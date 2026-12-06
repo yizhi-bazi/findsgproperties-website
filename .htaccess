@@ -1,0 +1,25 @@
+# Apache / Hostinger: clean URLs and redirects from the old site's addresses
+RewriteEngine On
+
+Redirect 301 /new-properties /new-launches
+Redirect 301 /project-spotlight /new-launches
+Redirect 301 /resale-listings /listings
+Redirect 301 /valuation-financial-calculation /calculators
+Redirect 301 /diy-sellers /sell
+Redirect 301 /hdb-resale-timeline /sell
+Redirect 301 /d19-punggol /listings/d19-punggol
+Redirect 301 /d22-673c-jurong-west-st-65 /listings/d22-673c-jurong-west-st-65
+Redirect 301 /d03-one-pearl-bank /listings/d03-one-pearl-bank
+Redirect 301 /d18-187-pasir-ris-st-11-hdb /listings/d18-187-pasir-ris-st-11-hdb
+Redirect 301 /d10-royalgreen-condominium /listings/d10-royalgreen-condominium
+Redirect 301 /latest-singapore-property-listings /listings/d10-freehold-detached-house
+Redirect 301 /latest-singapore-property-listings-2 /listings/d05-425-clementi-ave-1-hdb
+Redirect 301 /latest-property-listings-singapore /listings/d05-clavon-2-bedroom
+
+# Serve /page as /page.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+ErrorDocument 404 /404.html

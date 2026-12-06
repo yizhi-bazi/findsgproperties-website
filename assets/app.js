@@ -1,0 +1,382 @@
+/* FindSGProperties.com — site behaviour (no dependencies) */
+(function () {
+  var WA = "6596666653";
+  var ROOT = document.documentElement.getAttribute("data-root") || "";
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  var money = function (n) { return "S$" + Math.round(n).toLocaleString("en-SG"); };
+  var num = function (v) { return parseFloat(String(v).replace(/[^0-9.]/g, "")) || 0; };
+
+  function toast(msg) {
+    var t = $(".toast");
+    if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+  function waLink(text) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
+
+  /* hide images that fail to load, keeping their space */
+  document.addEventListener("error", function (e) { if (e.target.tagName === "IMG") e.target.classList.add("noimg"); }, true);
+  $$("img").forEach(function (i) { if (i.complete && !i.naturalWidth) i.classList.add("noimg"); });
+
+  /* ---------- mobile nav ---------- */
+  var menuBtn = $(".menu-btn"), nav = $(".nav");
+  if (menuBtn && nav) menuBtn.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  /* ---------- shortlist (saved in this browser only) ---------- */
+  var KEY = "fsp-shortlist";
+  function getList() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return window.__sl || []; } }
+  function setList(l) { window.__sl = l; try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} }
+  var LIST = window.LISTINGS || [];
+  function byId(id) { for (var i = 0; i < LIST.length; i++) if (LIST[i].id === id) return LIST[i]; return null; }
+
+  function renderShortlist() {
+    var l = getList().filter(byId);
+    $$(".shortlist-btn .count").forEach(function (c) { c.textContent = l.length; });
+    $$(".heart").forEach(function (h) {
+      var on = l.indexOf(h.dataset.id) > -1;
+      h.setAttribute("aria-pressed", on ? "true" : "false");
+      h.setAttribute("aria-label", (on ? "Remove " : "Save ") + h.dataset.name + (on ? " from" : " to") + " shortlist");
+    });
+    var box = $("#drawer-items");
+    if (!box) return;
+    if (!l.length) {
+      box.innerHTML = '<p class="muted" style="padding:20px 0">Tap the heart on any listing to save it here. Your shortlist stays on this device.</p>';
+      $("#send-shortlist").setAttribute("hidden", "");
+      return;
+    }
+    $("#send-shortlist").removeAttribute("hidden");
+    box.innerHTML = l.map(function (id) {
+      var x = byId(id);
+      return '<div class="item"><img src="' + x.thumb + '" alt=""><div><a href="' + ROOT + 'listings/' + x.id + '.html">' + x.title +
+        '</a><div class="small muted">' + x.priceText + '</div></div><button type="button" data-remove="' + x.id + '" aria-label="Remove ' + x.title + '">×</button></div>';
+    }).join("");
+    $("#send-shortlist").href = waLink("Hi, I'd like to know more about these listings on FindSGProperties.com:\n" +
+      l.map(function (id) { var x = byId(id); return "• " + x.title + " (" + location.origin + "/listings/" + x.id + ")"; }).join("\n"));
+  }
+  document.addEventListener("click", function (e) {
+    var h = e.target.closest(".heart");
+    if (h) {
+      e.preventDefault();
+      var l = getList(), i = l.indexOf(h.dataset.id);
+      if (i > -1) { l.splice(i, 1); toast("Removed from shortlist"); } else { l.push(h.dataset.id); toast("Saved to shortlist"); }
+      setList(l); renderShortlist(); return;
+    }
+    var r = e.target.closest("[data-remove]");
+    if (r) { setList(getList().filter(function (x) { return x !== r.dataset.remove; })); renderShortlist(); return; }
+    if (e.target.closest(".shortlist-btn")) { openDrawer(true); return; }
+    if (e.target.closest("[data-close-drawer]") || e.target.classList.contains("scrim")) openDrawer(false);
+  });
+  function openDrawer(on) {
+    var d = $(".drawer"), s = $(".scrim");
+    if (!d) return;
+    d.classList.toggle("open", on); s.classList.toggle("open", on);
+    d.setAttribute("aria-hidden", on ? "false" : "true");
+    if (on) $("[data-close-drawer]", d).focus();
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { openDrawer(false); closeLb(); } });
+  renderShortlist();
+
+  /* ---------- listing filters ---------- */
+  var filters = $("#filters");
+  if (filters) {
+    var params = new URLSearchParams(location.search);
+    ["q", "type", "district", "beds", "sort"].forEach(function (k) { if (params.get(k) && filters.elements[k]) filters.elements[k].value = params.get(k); });
+    var run = function () {
+      var f = filters.elements, q = f.q.value.trim().toLowerCase(), shown = 0;
+      var cards = $$("#results .listing-card");
+      cards.forEach(function (c) {
+        var ok = (!q || c.dataset.search.indexOf(q) > -1) &&
+          (!f.type.value || c.dataset.type === f.type.value) &&
+          (!f.district.value || c.dataset.region === f.district.value) &&
+          (!f.beds.value || num(c.dataset.beds) >= num(f.beds.value));
+        c.hidden = !ok; if (ok) shown++;
+      });
+      var sort = f.sort.value, box = $("#results");
+      cards.sort(function (a, b) {
+        if (sort === "price-asc") return (num(a.dataset.price) || 9e12) - (num(b.dataset.price) || 9e12);
+        if (sort === "price-desc") return num(b.dataset.price) - num(a.dataset.price);
+        if (sort === "size") return num(b.dataset.size) - num(a.dataset.size);
+        return num(a.dataset.order) - num(b.dataset.order);
+      }).forEach(function (c) { box.appendChild(c); });
+      $("#result-count").textContent = shown + (shown === 1 ? " home" : " homes") + " match";
+      $("#no-results").hidden = shown > 0;
+    };
+    filters.addEventListener("input", run);
+    filters.addEventListener("submit", function (e) { e.preventDefault(); run(); });
+    $("#clear-filters") && $("#clear-filters").addEventListener("click", function () { filters.reset(); run(); });
+    run();
+  }
+
+  /* ---------- gallery lightbox ---------- */
+  var lb = $(".lightbox"), lbImgs = [], lbI = 0;
+  function showLb() { $("img", lb).src = lbImgs[lbI].src; $("img", lb).alt = lbImgs[lbI].alt; $(".lb-count", lb).textContent = (lbI + 1) + " / " + lbImgs.length; }
+  function closeLb() { if (lb && lb.classList.contains("open")) { lb.classList.remove("open"); if (lb._from) lb._from.focus(); } }
+  if (lb) {
+    lbImgs = (window.GALLERY || []);
+    $$("[data-lb]").forEach(function (b) {
+      b.addEventListener("click", function () { lbI = +b.dataset.lb; lb._from = b; showLb(); lb.classList.add("open"); $(".lb-close", lb).focus(); });
+    });
+    $(".lb-prev", lb).addEventListener("click", function () { lbI = (lbI - 1 + lbImgs.length) % lbImgs.length; showLb(); });
+    $(".lb-next", lb).addEventListener("click", function () { lbI = (lbI + 1) % lbImgs.length; showLb(); });
+    $(".lb-close", lb).addEventListener("click", closeLb);
+    document.addEventListener("keydown", function (e) {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "ArrowLeft") $(".lb-prev", lb).click();
+      if (e.key === "ArrowRight") $(".lb-next", lb).click();
+    });
+  }
+
+  /* ---------- lightweight YouTube ---------- */
+  $$(".yt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+      f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = b.getAttribute("aria-label");
+      var w = document.createElement("div"); w.className = "yt-on"; w.appendChild(f);
+      b.replaceWith(w);
+    });
+  });
+
+  /* ---------- WhatsApp forms (no server needed) ---------- */
+  $$("form[data-wa]").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      var lines = [form.dataset.wa];
+      $$("input,select,textarea", form).forEach(function (el) {
+        if (!el.name || !el.value || el.type === "submit") return;
+        if ((el.type === "radio" || el.type === "checkbox") && !el.checked) return;
+        lines.push(el.dataset.label + ": " + el.value);
+      });
+      var url = waLink(lines.join("\n")), out = form.querySelector(".wa-out");
+      if (!out) { out = document.createElement("p"); out.className = "wa-out small"; form.appendChild(out); }
+      out.innerHTML = 'Your message is ready. <a target="_blank" rel="noopener" href="' + url + '">Open WhatsApp to send it</a>';
+      try { window.open(url, "_blank", "noopener"); } catch (err) {}
+    });
+  });
+
+  /* ---------- stamp duty ---------- */
+  // Residential BSD bands from 15 Feb 2023; ABSD rates from 27 Apr 2023 (IRAS).
+  function bsd(p) {
+    var bands = [[180000, .01], [180000, .02], [640000, .03], [500000, .04], [1500000, .05], [Infinity, .06]], left = p, t = 0;
+    for (var i = 0; i < bands.length && left > 0; i++) { var a = Math.min(left, bands[i][0]); t += a * bands[i][1]; left -= a; }
+    return Math.floor(t);
+  }
+  var ABSD = { sc: [0, .20, .30], pr: [.05, .30, .35], fr: [.60, .60, .60], en: [.65, .65, .65] };
+  var sd = $("#stamp-duty");
+  if (sd) {
+    var calcSd = function () {
+      var p = num(sd.elements.price.value), who = sd.elements.buyer.value, n = +sd.elements.count.value;
+      var b = bsd(p), r = ABSD[who][Math.min(n, 2)], a = Math.floor(p * r);
+      $("#sd-total").textContent = money(b + a);
+      $("#sd-bsd").textContent = money(b);
+      $("#sd-absd").textContent = money(a) + " (" + Math.round(r * 100) + "%)";
+      $("#sd-count").hidden = who === "fr" || who === "en";
+    };
+    sd.addEventListener("input", calcSd); calcSd();
+  }
+
+  /* ---------- mortgage ---------- */
+  function instalment(loan, ratePct, years) {
+    var r = ratePct / 100 / 12, n = years * 12;
+    if (!loan || !n) return 0;
+    if (!r) return loan / n;
+    return loan * r / (1 - Math.pow(1 + r, -n));
+  }
+  var mg = $("#mortgage");
+  if (mg) {
+    var calcMg = function () {
+      var f = mg.elements, price = num(f.price.value), ltv = num(f.ltv.value) / 100, rate = num(f.rate.value), yrs = num(f.years.value);
+      var loan = price * ltv, m = instalment(loan, rate, yrs), down = price - loan;
+      $("#mg-monthly").textContent = money(m);
+      $("#mg-loan").textContent = money(loan);
+      $("#mg-down").textContent = money(down);
+      $("#mg-cash").textContent = money(price * .05);
+      $("#mg-interest").textContent = money(m * yrs * 12 - loan);
+    };
+    mg.addEventListener("input", calcMg); calcMg();
+  }
+
+  /* ---------- affordability ---------- */
+  var af = $("#afford");
+  if (af) {
+    var calcAf = function () {
+      var f = af.elements, inc = num(f.income.value), debt = num(f.debts.value), yrs = num(f.years.value), type = f.ptype.value;
+      var stress = 4; // MAS medium-term interest rate floor used for TDSR / MSR checks (private/EC bank loans)
+      var tdsrRoom = Math.max(0, inc * .55 - debt);
+      var cap = type === "private" ? tdsrRoom : Math.min(tdsrRoom, inc * .30);
+      var r = stress / 100 / 12, n = yrs * 12, loan = cap * (1 - Math.pow(1 + r, -n)) / r;
+      var price = loan / .75;
+      $("#af-loan").textContent = money(loan);
+      $("#af-monthly").textContent = money(cap);
+      $("#af-price").textContent = money(price);
+      $("#af-rule").textContent = type === "private" ? "TDSR 55% of income, minus existing debts" : "Lower of MSR 30% and TDSR 55%";
+    };
+    af.addEventListener("input", calcAf); calcAf();
+  }
+
+  /* ---------- mini calculator on listing pages ---------- */
+  var mini = $("#mini-mortgage");
+  if (mini) {
+    var calcMini = function () {
+      var f = mini.elements, price = num(f.price.value), loan = price * num(f.ltv.value) / 100;
+      $("#mini-monthly").textContent = money(instalment(loan, num(f.rate.value), num(f.years.value)));
+    };
+    mini.addEventListener("input", calcMini); calcMini();
+  }
+
+  /* ---------- EC eligibility checker ---------- */
+  var ec = $("#ec-check");
+  if (ec) {
+    ec.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = ec.elements, fails = [];
+      var need = ["cit", "fam", "inc", "prop", "subs", "mop"];
+      for (var i = 0; i < need.length; i++) if (!f[need[i]].value) { toast("Answer all six questions first"); return; }
+      if (f.cit.value === "no") fails.push("At least one buyer must be a Singapore Citizen (the other can be a Citizen or PR).");
+      if (f.fam.value === "no") fails.push("You need an eligible family nucleus, or to buy under the Joint Singles Scheme (all buyers single citizens aged 35+).");
+      if (f.inc.value === "no") fails.push("Your household income is above the ceiling for the EC you're looking at.");
+      if (f.prop.value === "no") fails.push("No one in the application can own or have sold private property in the 30 months before applying.");
+      if (f.subs.value === "no") fails.push("Households who have already bought two subsidised flats (HDB, EC or DBSS) cannot buy a new EC.");
+      if (f.mop.value === "no") fails.push("If you own an HDB flat, it must have finished its 5-year Minimum Occupation Period.");
+      var v = $("#ec-verdict");
+      v.className = "verdict show " + (fails.length ? "no" : "ok");
+      v.innerHTML = fails.length
+        ? "<h3>You may not qualify yet</h3><ul>" + fails.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul><p>Rules have exceptions. Message us and we'll check your case.</p>"
+        : "<h3>You look eligible for a new EC</h3><p>This is a quick check, not an HDB decision. You'll still need an HDB Flat Eligibility (HFE) letter before booking.</p>";
+      v.insertAdjacentHTML("beforeend", '<a class="btn wa small" target="_blank" rel="noopener" href="' + waLink("Hi, I used the EC eligibility checker on FindSGProperties.com and would like to talk about buying an EC.") + '">Ask us on WhatsApp</a>');
+      v.focus();
+    });
+  }
+
+
+  /* ---------- recent sale prices (HDB via data.gov.sg, condos via URA feed) ---------- */
+  var CFG = window.FSP || {};
+  var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var SQM = 10.7639;
+  function median(a) { if (!a.length) return 0; a = a.slice().sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
+  function monthLabel(m) { var p = m.split("-"); return new Date(+p[0], +p[1] - 1, 1).toLocaleDateString("en-SG", { month: "short", year: "numeric" }); }
+  function monthsAgo(n) { var d = new Date(); d.setMonth(d.getMonth() - n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); }
+  function fetchJson(url, tries) {
+    tries = tries == null ? 3 : tries;
+    var ctl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { ctl && ctl.abort(); }, 20000);
+    return fetch(url, ctl ? { signal: ctl.signal } : {}).then(function (r) {
+      clearTimeout(t);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).catch(function (err) {
+      clearTimeout(t);
+      if (tries <= 1) throw err;
+      console.warn("[FSP] retrying", url, err);
+      return new Promise(function (res) { setTimeout(res, (4 - tries) * 1500); }).then(function () { return fetchJson(url, tries - 1); });
+    });
+  }
+  function title(s) { return String(s).toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
+
+  function mapDgs(r) {
+    var sqm = parseFloat(r.floor_area_sqm), price = parseFloat(r.resale_price);
+    return { month: r.month, where: "Blk " + r.block + " " + title(r.street_name), block: r.block, floor: String(r.storey_range).replace(" TO ", "–"), sqft: Math.round(sqm * SQM), price: price, psf: price / (sqm * SQM), type: title(r.flat_type) };
+  }
+  function hdbRows(q) {
+    var f = { town: q.town }; if (q.street) f.street_name = q.street; if (q.flat_type) f.flat_type = q.flat_type;
+    var url = "https://data.gov.sg/api/action/datastore_search?resource_id=" + CFG.hdb + "&limit=200&sort=" + encodeURIComponent("month desc") + "&filters=" + encodeURIComponent(JSON.stringify(f));
+    return fetchJson(url).then(function (j) {
+      if (!j.success || !j.result) throw new Error("data.gov.sg: " + JSON.stringify(j).slice(0, 120));
+      return j.result.records.map(mapDgs);
+    }).catch(function (err) {
+      // Fallback: the HDB copy held by our Replit data app
+      console.warn("[FSP] data.gov.sg failed, using backup source", err);
+      if (!CFG.hdbBackup) throw err;
+      var u = CFG.hdbBackup + "?limit=1000&sort_by=month&sort_dir=desc&town=" + encodeURIComponent(q.town) + (q.flat_type ? "&flat_type=" + encodeURIComponent(q.flat_type) : "");
+      return fetchJson(u, 2).then(function (j) {
+        return (j.records || []).filter(function (r) { return !q.street || r.streetName === q.street; }).map(function (r) {
+          return mapDgs({ month: r.month, block: r.block, street_name: r.streetName, storey_range: r.storeyRange, floor_area_sqm: r.floorAreaSqm, resale_price: r.resalePrice, flat_type: r.flatType });
+        });
+      });
+    });
+  }
+  function mapUra(r) {
+    return { month: r.contractMonth, where: title(r.project), floor: r.floorRange, sqft: Math.round(r.areaSqm * SQM), price: r.priceSgd, psf: r.psfSgd || r.priceSgd / (r.areaSqm * SQM), type: { "1": "New sale", "2": "Sub-sale", "3": "Resale" }[r.typeOfSale] || "", units: r.noOfUnits || 1 };
+  }
+  function uraRows(q) {
+    var DATA = ROOT + "data/ura/";
+    // 1) nightly data files on this website; 2) live feed from the data service
+    return fetchJson(DATA + "projects.json", 1).then(function (idx) {
+      var d = idx[q.project];
+      if (!d) return [];
+      return fetchJson(DATA + "t/" + d + ".json", 1).then(function (f) {
+        return f.rows.filter(function (r) { return r[1] === q.project; }).map(function (r) {
+          return mapUra({ contractMonth: r[0], project: r[1], floorRange: r[6], areaSqm: r[8], priceSgd: r[9], typeOfSale: r[5], noOfUnits: r[10] });
+        });
+      });
+    }).catch(function (err) {
+      console.warn("[FSP] stored URA data unavailable, using live feed", err);
+      return fetchJson(CFG.ura + "?limit=60&project=" + encodeURIComponent(q.project)).then(function (j) { return (j.records || []).map(mapUra); });
+    }).then(function (rows) {
+      return rows.filter(function (r) { return r.units === 1; }).sort(function (a, b) { return a.month < b.month ? 1 : -1; });
+    });
+  }
+  function renderSales(out, rows, opts) {
+    var recent = rows.filter(function (r) { return r.month >= monthsAgo(12); });
+    var basis = recent.length >= 3 ? recent : rows.slice(0, 10);
+    if (!rows.length) { out.innerHTML = '<p class="muted">No recorded sales found. Check the spelling, or try fewer filters.</p>'; return; }
+    var hl = opts.block ? function (r) { return r.block === opts.block; } : function () { return false; };
+    var sameBlock = opts.block ? rows.filter(hl).length : 0;
+    var period = basis === recent ? "in the last 12 months" : "in the " + basis.length + " latest sales";
+    var html = '<div class="sales-sum"><div><span>Median price</span><strong>' + money(median(basis.map(function (r) { return r.price; }))) + '</strong></div>' +
+      '<div><span>Median price psf</span><strong>' + money(median(basis.map(function (r) { return r.psf; }))) + '</strong></div>' +
+      '<div><span>Sales ' + (basis === recent ? "in 12 months" : "shown") + '</span><strong>' + basis.length + '</strong></div></div>';
+    if (opts.sqft && basis.length) {
+      var est = median(basis.map(function (r) { return r.psf; })) * opts.sqft;
+      html += '<p class="small">At the median ' + period + ', a ' + Number(opts.sqft).toLocaleString("en-SG") + ' sqft home works out to about <strong>' + money(Math.round(est / 1000) * 1000) + '</strong>. Floor, facing and condition can move this a lot.</p>';
+    }
+    if (sameBlock) html += '<p class="small muted">Highlighted rows are in the same block.</p>';
+    html += '<div class="scroll"><table class="sales-table"><thead><tr><th>Month</th><th>' + (opts.kind === "hdb" ? "Address" : "Project") + '</th><th>Floor</th><th>Type</th><th class="num">Size</th><th class="num">Price</th><th class="num">psf</th></tr></thead><tbody>' +
+      rows.slice(0, opts.max || 12).map(function (r) {
+        return '<tr' + (hl(r) ? ' class="hl"' : "") + '><td>' + esc(monthLabel(r.month)) + '</td><td>' + esc(r.where) + '</td><td>' + esc(r.floor) + '</td><td>' + esc(r.type) + '</td><td class="num">' + r.sqft.toLocaleString("en-SG") + ' sqft</td><td class="num">' + money(r.price) + '</td><td class="num">' + money(r.psf) + '</td></tr>';
+      }).join("") + '</tbody></table></div>' +
+      '<p class="small muted" style="margin-top:8px">Source: ' + (opts.kind === "hdb" ? "HDB resale prices, data.gov.sg" : "URA private residential transactions (caveats lodged)") + '. Updated as the agencies publish.</p>';
+    out.innerHTML = html;
+  }
+  function failSales(out, kind, err) {
+    console.warn("[FSP] recent sales failed", err);
+    out.innerHTML = '<p class="muted">Recent sales couldn\'t be loaded just now. You can check them on ' + (kind === "hdb" ? '<a href="https://homes.hdb.gov.sg/home/finding-a-flat" target="_blank" rel="noopener">HDB\'s resale prices page</a>' : '<a href="https://eservice.ura.gov.sg/property-market-information/pmiResidentialTransactionSearch" target="_blank" rel="noopener">URA\'s transaction search</a>') + ', or ask us for a full price report.</p>';
+  }
+  $$("section.sales").forEach(function (sec) {
+    var q = JSON.parse(sec.dataset.sales), out = $(".sales-out", sec);
+    (q.kind === "hdb" ? hdbRows(q) : uraRows(q)).then(function (rows) {
+      renderSales(out, rows, { kind: q.kind, block: q.block, sqft: num(sec.dataset.sqft), max: 12 });
+    }).catch(function (err) { failSales(out, q.kind, err); });
+  });
+  var hl = $("#hdb-lookup");
+  if (hl) hl.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = hl.elements, out = $(".sales-out", hl);
+    out.innerHTML = '<p class="muted">Loading…</p>';
+    hdbRows({ town: f.town.value, street: f.street.value.trim().toUpperCase().replace(/\bAVENUE\b/g, "AVE").replace(/\bSTREET\b/g, "ST").replace(/\bROAD\b/g, "RD").replace(/\bDRIVE\b/g, "DR"), flat_type: f.flat_type.value })
+      .then(function (rows) { renderSales(out, rows, { kind: "hdb", max: 15 }); }).catch(function () { failSales(out, "hdb"); });
+  });
+  var ul = $("#ura-lookup");
+  if (ul) ul.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!ul.reportValidity()) return;
+    var out = $(".sales-out", ul);
+    out.innerHTML = '<p class="muted">Loading…</p>';
+    uraRows({ project: ul.elements.project.value.trim().toUpperCase() })
+      .then(function (rows) { renderSales(out, rows, { kind: "ura", max: 15 }); }).catch(function () { failSales(out, "ura"); });
+  });
+
+  /* ---------- quick search (home) ---------- */
+  var qs = $("#quick-search");
+  if (qs) qs.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var p = new URLSearchParams();
+    ["type", "district", "beds"].forEach(function (k) { if (qs.elements[k].value) p.set(k, qs.elements[k].value); });
+    location.href = qs.getAttribute("action") + (p.toString() ? "?" + p : "");
+  });
+})();

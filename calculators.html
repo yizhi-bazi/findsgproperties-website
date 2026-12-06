@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en-SG" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stamp Duty, Mortgage &amp; Affordability Calculators Singapore | FindSGProperties.com</title>
+<meta name="description" content="Free Singapore property calculators: BSD and ABSD stamp duty, monthly mortgage instalment, TDSR and MSR borrowing limit, plus a free home valuation.">
+<link rel="canonical" href="https://findsgproperties.com/calculators">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindSGProperties.com">
+<meta property="og:title" content="Stamp Duty, Mortgage &amp; Affordability Calculators Singapore | FindSGProperties.com">
+<meta property="og:description" content="Free Singapore property calculators: BSD and ABSD stamp duty, monthly mortgage instalment, TDSR and MSR borrowing limit, plus a free home valuation.">
+<meta property="og:url" content="https://findsgproperties.com/calculators">
+<meta property="og:image" content="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1200/AGB4W899NVTZpZX7/findsgproperties-logo-banner-A0xwLQQpWai4pWVk.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=200/AGB4W899NVTZpZX7/findsgproperties-logo-mk39QRBx1yCB4jQN.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="strip">No agent fees for buyers of new or resale private homes. <a href="https://wa.me/6596666653?text=Hi%2C%20I%20saw%20the%20no%20agent%20fee%20offer%20on%20FindSGProperties.com." target="_blank" rel="noopener">Ask us on WhatsApp</a></div>
+<header class="site-header">
+  <div class="wrap" style="position:relative">
+    <a class="brand" href="index.html" aria-label="FindSGProperties.com home"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=200/AGB4W899NVTZpZX7/findsgproperties-logo-mk39QRBx1yCB4jQN.jpeg" alt="" width="44" height="44"><span>FindSG<b>Properties</b></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="listings.html">Listings</a><a href="transactions.html">Past transactions</a><a href="new-launches.html">New launches</a><a href="executive-condominiums.html">ECs</a><a href="sell.html">Sell</a><a href="calculators.html" aria-current="page">Calculators</a><a href="news.html">News</a><a href="feo-deals.html">FEO deals</a></nav>
+    <div class="header-actions">
+      <button class="shortlist-btn" type="button" aria-haspopup="dialog"><svg width="16" height="16" style="fill:var(--red)" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.3 4.3 0 0112 7.6a4.3 4.3 0 017.5 2.6c0 5.7-7.5 10.3-7.5 10.3z"/></svg><span class="label">Shortlist</span><span class="count">0</span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head"><div class="wrap"><h1>Property calculators</h1><p>Work out stamp duty, your monthly instalment and how much you can borrow. Estimates only: your bank and lawyer will confirm the final figures.</p></div></section>
+<section class="section tight">
+  <div class="wrap">
+    <nav class="calc-nav" aria-label="Calculators"><a href="#stamp-duty-calc">Stamp duty</a><a href="#mortgage-calc">Monthly instalment</a><a href="#afford-calc">Borrowing limit</a><a href="#prices">Recent sale prices</a><a href="#valuation">Property valuation</a></nav>
+
+    <h2 id="stamp-duty-calc">Stamp duty</h2>
+    <form class="calc" id="stamp-duty" style="margin-bottom:56px">
+      <div class="inputs">
+        <div class="field"><label for="sd-price">Purchase price or valuation, whichever is higher (S$)</label><input id="sd-price" name="price" inputmode="numeric" value="1500000"></div>
+        <div class="field"><label>Buyer</label><div class="radio-row">
+          <label><input type="radio" name="buyer" value="sc" checked> Singapore Citizen</label>
+          <label><input type="radio" name="buyer" value="pr"> PR</label>
+          <label><input type="radio" name="buyer" value="fr"> Foreigner</label>
+          <label><input type="radio" name="buyer" value="en"> Company</label></div></div>
+        <div class="field" id="sd-count"><label for="sd-n">This will be my</label><select id="sd-n" name="count"><option value="0">1st residential property</option><option value="1">2nd residential property</option><option value="2">3rd or more</option></select></div>
+      </div>
+      <div class="output" aria-live="polite">
+        <div>Total stamp duty</div><div class="big" id="sd-total">–</div>
+        <table><tr><td>Buyer's Stamp Duty (BSD)</td><td id="sd-bsd"></td></tr><tr><td>Additional Buyer's Stamp Duty (ABSD)</td><td id="sd-absd"></td></tr></table>
+        <p class="note">Uses residential BSD rates from 15 Feb 2023 and ABSD rates from 27 Apr 2023 (IRAS). Joint buyers pay the highest rate among them. HDB owners buying an EC, and married couples who sell their first home within 6 months, may get ABSD back.</p>
+      </div>
+    </form>
+
+    <h2 id="mortgage-calc">Monthly instalment</h2>
+    <form class="calc" id="mortgage" style="margin-bottom:56px">
+      <div class="inputs">
+        <div class="field"><label for="mg-price">Property price (S$)</label><input id="mg-price" name="price" inputmode="numeric" value="1200000"></div>
+        <div class="form-grid">
+          <div class="field"><label for="mg-ltv">Loan-to-value</label><select id="mg-ltv" name="ltv"><option value="75" selected>75% (first loan)</option><option value="55">55% (tenure past 65 / long loan)</option><option value="45">45% (second loan)</option><option value="35">35% (third loan)</option></select></div>
+          <div class="field"><label for="mg-years">Loan tenure (years)</label><input id="mg-years" name="years" inputmode="numeric" value="30"></div>
+        </div>
+        <div class="field"><label for="mg-rate">Interest rate (% a year)</label><input id="mg-rate" name="rate" inputmode="decimal" value="2.8"><span class="hint">HDB concessionary loans are 2.6%. Use your bank's quote for bank loans.</span></div>
+      </div>
+      <div class="output" aria-live="polite">
+        <div>Monthly instalment</div><div class="big" id="mg-monthly">–</div>
+        <table><tr><td>Loan amount</td><td id="mg-loan"></td></tr><tr><td>Down payment</td><td id="mg-down"></td></tr><tr><td>Of which minimum in cash (5%)</td><td id="mg-cash"></td></tr><tr><td>Total interest over the loan</td><td id="mg-interest"></td></tr></table>
+        <p class="note">For bank loans, at least 5% of the price must be paid in cash; the rest of the down payment can come from CPF. Loan limits are lower for older buyers and longer tenures.</p>
+      </div>
+    </form>
+
+    <h2 id="afford-calc">How much can I borrow?</h2>
+    <form class="calc" id="afford" style="margin-bottom:56px">
+      <div class="inputs">
+        <div class="field"><label for="af-inc">Gross monthly household income (S$)</label><input id="af-inc" name="income" inputmode="numeric" value="12000"></div>
+        <div class="field"><label for="af-debt">Existing monthly loan repayments (S$)</label><input id="af-debt" name="debts" inputmode="numeric" value="0"><span class="hint">Car loans, other mortgages, personal loans, card minimums</span></div>
+        <div class="form-grid">
+          <div class="field"><label for="af-type">Buying</label><select id="af-type" name="ptype"><option value="private">Private condo or landed</option><option value="hdbec">HDB flat or new EC</option></select></div>
+          <div class="field"><label for="af-years">Loan tenure (years)</label><input id="af-years" name="years" inputmode="numeric" value="30"></div>
+        </div>
+      </div>
+      <div class="output" aria-live="polite">
+        <div>Estimated maximum loan</div><div class="big" id="af-loan">–</div>
+        <table><tr><td>Maximum monthly instalment</td><td id="af-monthly"></td></tr><tr><td>Price at 75% loan</td><td id="af-price"></td></tr><tr><td>Rule applied</td><td id="af-rule"></td></tr></table>
+        <p class="note">Banks test affordability at a 4% interest rate (MAS medium-term rate floor), not your actual rate. Variable income such as bonuses is usually discounted by 30%.</p>
+      </div>
+    </form>
+
+
+    <h2 id="prices">Recent sale prices</h2>
+    <p class="muted" style="max-width:60ch">Look up what homes actually sold for. HDB prices come from HDB's resale records on data.gov.sg; condo prices come from URA's caveat records.</p>
+    <div class="split" style="align-items:start;margin-bottom:56px">
+      <form class="panel" id="hdb-lookup">
+        <h3>HDB resale prices</h3>
+        <div class="form-grid">
+          <div class="field"><label for="hl-town">Town</label><select id="hl-town" name="town"><option value="ANG MO KIO">Ang Mo Kio</option><option value="BEDOK">Bedok</option><option value="BISHAN">Bishan</option><option value="BUKIT BATOK">Bukit Batok</option><option value="BUKIT MERAH">Bukit Merah</option><option value="BUKIT PANJANG">Bukit Panjang</option><option value="BUKIT TIMAH">Bukit Timah</option><option value="CENTRAL AREA">Central Area</option><option value="CHOA CHU KANG">Choa Chu Kang</option><option value="CLEMENTI">Clementi</option><option value="GEYLANG">Geylang</option><option value="HOUGANG">Hougang</option><option value="JURONG EAST">Jurong East</option><option value="JURONG WEST">Jurong West</option><option value="KALLANG/WHAMPOA">Kallang/Whampoa</option><option value="MARINE PARADE">Marine Parade</option><option value="PASIR RIS">Pasir Ris</option><option value="PUNGGOL">Punggol</option><option value="QUEENSTOWN">Queenstown</option><option value="SEMBAWANG">Sembawang</option><option value="SENGKANG">Sengkang</option><option value="SERANGOON">Serangoon</option><option value="TAMPINES">Tampines</option><option value="TOA PAYOH">Toa Payoh</option><option value="WOODLANDS">Woodlands</option><option value="YISHUN">Yishun</option></select></div>
+          <div class="field"><label for="hl-type">Flat type</label><select id="hl-type" name="flat_type"><option value="">Any</option><option>2 ROOM</option><option>3 ROOM</option><option selected>4 ROOM</option><option>5 ROOM</option><option>EXECUTIVE</option></select></div>
+        </div>
+        <div class="field"><label for="hl-street">Street <span class="hint">optional, e.g. Punggol Field</span></label><input id="hl-street" name="street" autocomplete="off"></div>
+        <button class="btn red" type="submit">Show recent sales</button>
+        <div class="sales-out" style="margin-top:18px"></div>
+      </form>
+      <form class="panel" id="ura-lookup">
+        <h3>Condo and EC prices</h3>
+        <div class="field"><label for="ul-proj">Project name</label><input id="ul-proj" name="project" placeholder="e.g. Clavon" autocomplete="off" required></div>
+        <button class="btn red" type="submit">Show recent sales</button>
+        <div class="sales-out" style="margin-top:18px"></div>
+      </form>
+    </div>
+    <div id="valuation" class="split" style="align-items:start">
+      <div><h2>What is my home worth?</h2>
+        <p>Get a free estimate from recent transactions in your block or development. We'll reply with comparable sale prices and a suggested asking range.</p>
+        <p>Prefer to check yourself first? Try the <a href="https://www.srx.com.sg/xvalue-pricing" target="_blank" rel="noopener">SRX X-Value estimate</a> or HDB's <a href="https://homes.hdb.gov.sg/home/calculator/sale-proceeds" target="_blank" rel="noopener">sale proceeds calculator</a>.</p>
+        <button class="yt" type="button" data-id="JDbJqNsICXY" aria-label="Play video: Property financing explained"><img src="https://i.ytimg.com/vi/JDbJqNsICXY/hqdefault.jpg" alt="" loading="lazy"></button>
+      </div>
+      <form class="panel" data-wa="Hi, please send me a free valuation for my home.">
+        <h3>Request a free valuation</h3>
+        <div class="field"><label for="v-addr">Address or project name</label><input id="v-addr" name="addr" data-label="Address" required placeholder="e.g. 269B Punggol Field"></div>
+        <div class="form-grid">
+          <div class="field"><label for="v-type">Type</label><select id="v-type" name="type" data-label="Type"><option>HDB</option><option>Condo / EC</option><option>Landed</option></select></div>
+          <div class="field"><label for="v-size">Size or flat type</label><input id="v-size" name="size" data-label="Size" placeholder="e.g. 4-room, 1,000 sqft"></div>
+        </div>
+        <div class="field"><label for="v-floor">Floor level</label><select id="v-floor" name="floor" data-label="Floor"><option>Low</option><option>Mid</option><option>High</option></select></div>
+        <div class="field"><label for="v-name">Your name</label><input id="v-name" name="name" data-label="Name" required autocomplete="name"></div>
+        <button class="btn wa" type="submit">Send request on WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="section grey">
+  <div class="wrap narrow">
+    <h2>Thinking of refinancing?</h2>
+    <p>If your lock-in period has ended, refinancing to a lower rate can cut your monthly instalment and total interest. It can also free up equity for renovation. Send us your current rate and outstanding loan and we'll compare packages from several banks for you.</p>
+    <a class="btn wa" href="https://wa.me/6596666653?text=Hi%2C%20I%20would%20like%20to%20compare%20refinancing%20packages.%20My%20outstanding%20loan%20is%3A%20" target="_blank" rel="noopener">Compare refinancing rates</a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" style="color:#fff"><span>FindSG<b>Properties</b></span></a>
+        <p style="margin-top:12px">HDB, condo and landed homes in Singapore, with the numbers worked out for you.</p>
+        <div class="social">
+          <a href="https://www.facebook.com/danhoProperties" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.7C11 2 10 4 10 6.6V8H8v3h2v11h4V11h2.7l.3-3z"/></svg></a>
+          <a href="https://www.instagram.com/find_sg_properties/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 3.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1zM12 2C9.3 2 9 2 7.9 2.1 4.2 2.2 2.2 4.2 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.7 2.1 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.7-.1 5.7-2.1 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.7-2.1-5.7-5.8-5.8C15 2 14.7 2 12 2z"/></svg></a>
+          <a href="https://www.tiktok.com/@findsgproperty" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.3 6.3 0 105.4 6.2V8.5a8 8 0 004.4 1.4V6.6a4.6 4.6 0 01-4.4-4.6z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Buy</h4><ul>
+        <li><a href="listings.html">Resale listings</a></li>
+        <li><a href="new-launches.html">New launches</a></li>
+        <li><a href="executive-condominiums.html">Executive condos</a></li>
+        <li><a href="feo-deals.html">Far East deals</a></li></ul></div>
+      <div><h4>Plan</h4><ul>
+        <li><a href="calculators.html#stamp-duty-calc">Stamp duty</a></li>
+        <li><a href="calculators.html#mortgage-calc">Mortgage</a></li>
+        <li><a href="calculators.html#afford-calc">Affordability</a></li>
+        <li><a href="sell.html">Sell your HDB</a></li></ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="https://wa.me/6596666653" target="_blank" rel="noopener">WhatsApp +65 9666 6653</a></li>
+        <li><a href="tel:+6596666653">Call +65 9666 6653</a></li>
+        <li><a href="mailto:admin@findsgproperties.com">admin@findsgproperties.com</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>Daniel Ho · CEA Reg. No. R058874E · ERA Realty Network Pte Ltd · Estate Agent Licence No. L3002382K</span>
+      <span>© 2026 FindSGProperties.com</span>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/6596666653?text=Hi%2C%20I%20have%20a%20question%20about%20a%20property." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg><span>WhatsApp us</span></a>
+<div class="scrim"></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-label="Your shortlist" aria-hidden="true">
+  <header><h3 style="margin:0">Your shortlist</h3><button class="btn ghost small" type="button" data-close-drawer>Close</button></header>
+  <div class="items" id="drawer-items"></div>
+  <footer><a id="send-shortlist" class="btn wa" style="width:100%" target="_blank" rel="noopener" href="#" hidden>Send shortlist to us</a></footer>
+</aside>
+<script src="assets/listings.js"></script>
+<script src="assets/app.js"></script>
+
+</body>
+</html>

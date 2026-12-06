@@ -1,0 +1,337 @@
+# Content for FindSGProperties.com. Edit this file, then run build.py to regenerate the site.
+
+URA_FEED = "https://findsgproperties.replit.app/api/ura/transactions"  # your Replit app
+HDB_RESOURCE = "d_8b84c4ee58e3cfc0ece0d773c8ca6abc"  # data.gov.sg HDB resale prices, Jan 2017 onwards
+
+SITE = {
+    "name": "FindSGProperties.com",
+    "url": "https://findsgproperties.com",
+    "agent": "Daniel Ho",
+    "agent_reg": "R058874E",
+    "agency": "ERA Realty Network Pte Ltd",
+    "agency_licence": "L3002382K",
+    "phone": "+65 9666 6653",
+    "wa": "6596666653",
+    "email": "admin@findsgproperties.com",
+    "facebook": "https://www.facebook.com/danhoProperties",
+    "instagram": "https://www.instagram.com/find_sg_properties/",
+    "tiktok": "https://www.tiktok.com/@findsgproperty",
+    "youtube_channel": None,
+}
+
+ECOM = "https://cdn.zyrosite.com/cdn-cgi/image/format=auto,w={w}/cdn-ecommerce/store_01J6GXYCS8ARC3AHWWG0GW87JZ%2Fassets%2F"
+ASSET = "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w={w}/AGB4W899NVTZpZX7/"
+
+def ecom(f, w=1000):
+    return ECOM.format(w=w) + f
+
+def asset(f, w=900):
+    return ASSET.format(w=w) + f
+
+KUULA = "https://kuula.co/share/collection/{}?logo=0&info=0&fs=1&vr=1&zoom=1&initload=0&thumbs=1"
+
+LISTINGS = [
+    {
+        "id": "d19-punggol",
+        "sales": {"kind": "hdb", "town": "PUNGGOL", "street": "PUNGGOL FIELD", "block": "269B", "flat_type": "4 ROOM"},
+        "title": "269B Punggol Field",
+        "district": "D19", "area": "Punggol",
+        "type": "hdb", "type_label": "HDB 4-room",
+        "beds": 3, "baths": 2, "sqft": 1001, "price": None,
+        "tenure": "99-year HDB lease",
+        "summary": "Bright 4-room flat a short walk from Waterway Point and Punggol MRT. Selling only, so no extension of stay is needed.",
+        "body": [
+            "A spacious, bright 3-bedroom, 2-bathroom flat at 269B Punggol Field with 1,001 sqft of living space. Waterway Point and Punggol MRT are within walking distance, and there are schools close by, which makes this a comfortable home for a growing family.",
+            "The seller is selling only, so no extension of stay is required.",
+        ],
+        "nearby": {
+            "MRT": ["Punggol MRT (about 1 km)"],
+            "Schools": ["Punggol Green Primary (about 0.6 km)", "Compassvale Secondary (about 1.2 km)"],
+            "Shopping": ["Waterway Point (about 0.9 km)", "Sheng Siong supermarket (about 0.5 km)", "U Stars Supermarket @ 261 (about 0.7 km)"],
+        },
+        "images": ["1738587057485-Living1_cleanup.jpg", "1738587057485-Living_cleanup.jpg", "1738587057483-Kitchen_cleanup.jpg",
+                   "1738587057484-Kitchen1_cleanup.jpg", "1738587057484-Corridor1_cleanup.jpg", "1738587057484-CommonToilet_cleanup.jpg",
+                   "1738587057486-MasterBR1_cleanup.jpg", "1738587057486-CommonBR1_cleanup.jpg", "1738587057486-CommonBR2a_cleanup.jpg",
+                   "1738587057485-MasterToilet_cleanup.jpg"],
+        "tour": None, "video": None,
+    },
+    {
+        "id": "d22-673c-jurong-west-st-65",
+        "sales": {"kind": "hdb", "town": "JURONG WEST", "street": "JURONG WEST ST 65", "block": "673C", "flat_type": "5 ROOM"},
+        "title": "673C Jurong West St 65",
+        "district": "D22", "area": "Jurong West",
+        "type": "hdb", "type_label": "HDB 5-room",
+        "beds": 3, "baths": 2, "sqft": 1184, "price": 630000,
+        "floor": "High floor",
+        "tenure": "99-year HDB lease",
+        "summary": "High-floor 5-room flat near Pioneer Mall and the upcoming Jurong Region Line stations.",
+        "body": [
+            "A high-floor 5-room flat with 1,184 sqft of space, close to Pioneer Mall and market, a long list of schools and several Jurong Region Line stations now under construction. A practical family home in an established estate.",
+        ],
+        "nearby": {
+            "MRT / LRT": ["EW27 Boon Lay", "EW28 Pioneer", "JS6 Jurong West (under construction)", "JS7 Bahar Junction (under construction)", "JS8 Boon Lay (under construction)", "JW1 Gek Poh (under construction)"],
+            "Primary schools": ["West Grove Primary", "Westwood Primary", "Jurong West Primary", "Pioneer Primary", "Frontier Primary", "Corporation Primary"],
+            "Secondary and others": ["Boon Lay Secondary", "River Valley High (IP)", "One World International School"],
+        },
+        "images": ["1736576338720-Living.jpg", "1736576338720-Living2.jpg", "1736576338719-Study.jpg", "1736576338719-Balcony.jpg",
+                   "1736576338719-Masterbedroom1.jpg", "1736576338720-MasterBedroom2.jpg", "1736576338720-Master.jpg",
+                   "1736576338720-MasterToilet.jpg", "1736576338718-Common2.jpg", "1736576338720-Common1a.jpg",
+                   "1736576338720-Common1.jpg", "1736576338720-Commontoilet.jpg", "1736576338721-Kitchen.jpg"],
+        "tour": "7b4VQ", "video": None,
+    },
+    {
+        "id": "d03-one-pearl-bank",
+        "sales": {"kind": "ura", "project": "ONE PEARL BANK"},
+        "title": "One Pearl Bank",
+        "district": "D03", "area": "Outram",
+        "type": "condo", "type_label": "Condo, 1-bedroom",
+        "beds": 1, "baths": 1, "sqft": 570, "price": None,
+        "tenure": None,
+        "summary": "1-bedroom unit at CapitaLand's landmark on Pearl's Hill, right at Outram Park interchange.",
+        "body": [
+            "One Pearl Bank sits at the top of Pearl's Hill on the edge of the CBD, between Marina Bay and the Singapore River. Developed by CapitaLand, its design reimagines the former Pearl Bank Apartments, one of the city's best-known landmarks.",
+            "This bright, breezy 1-bedroom unit has open skyline views and a north-facing balcony, and is ready to rent out from day one.",
+            "The kitchenette is by Italian maker Ernestomeda, with Swiss V-Zug appliances: integrated fridge, oven, induction hob, glass hood and washer-dryer. The bathroom has a Hansgrohe Raindance rain shower and a Laufen wall-hung toilet.",
+        ],
+        "nearby": {
+            "MRT": ["Outram Park interchange (EWL, NEL, TEL) at the doorstep", "1 stop to HarbourFront", "3 stops to Orchard area"],
+            "Primary schools": ["Cantonment Primary (within 1 km)", "Zhangde Primary", "River Valley Primary", "CHIJ (Kellock)", "Alexandra Primary", "Radin Mas Primary"],
+            "Secondary schools": ["Outram Secondary", "Gan Eng Seng School"],
+            "Shopping": ["People's Park Complex", "Chinatown Point", "Tanjong Pagar Centre", "Clarke Quay Central"],
+        },
+        "images": ["1726152335826-Hero.jpeg", "1726152335827-Kitchen%20to%20Main.jpeg", "1726152335827-Kitchen%20to%20Room2.jpeg",
+                   "1726152335827-Kitchen%20to%20Balcony1.jpeg", "1726152335828-Master%20Bedroom3.jpeg", "1726152335828-Master%20Bedroom5.jpeg",
+                   "1726152335827-Master%20Bedroom1.jpeg", "1726152335826-Bathroom.jpeg", "1726152335825-Balcony.jpeg",
+                   "1726152335826-Hero3.jpeg", "1726152335828-Pool%20View1.jpeg", "1726152335828-Pool%20View2.jpeg", "1726152335826-Gym.jpeg"],
+        "tour": "7Z5nS", "video": None,
+    },
+    {
+        "id": "d18-187-pasir-ris-st-11-hdb",
+        "sales": {"kind": "hdb", "town": "PASIR RIS", "street": "PASIR RIS ST 11", "block": "187", "flat_type": ""},
+        "title": "187 Pasir Ris St 11",
+        "district": "D18", "area": "Pasir Ris",
+        "type": "hdb", "type_label": "HDB, 4 bedrooms",
+        "beds": 4, "baths": None, "sqft": 1345, "price": 725000,
+        "floor": "High floor",
+        "tenure": "99-year HDB lease",
+        "summary": "Rare high-floor 4-bedroom flat, breezy, near the upcoming Pasir Ris East MRT.",
+        "body": [
+            "A rare high-floor 4-bedroom flat of 125 sqm (1,345 sqft). The home is windy and bright, and the upcoming Pasir Ris East station on the Cross Island Line is about 300 m away.",
+        ],
+        "nearby": {
+            "MRT": ["CR4 Pasir Ris East, under construction (about 0.3 km)"],
+            "Primary schools": ["White Sands Primary (0.2 km)", "Loyang Primary (0.8 km)", "Casuarina Primary (0.9 km)", "Pasir Ris Primary (0.9 km)"],
+            "Secondary schools": ["Loyang Secondary (0.3 km)", "Dunman Secondary (0.6 km)", "Greenview Secondary (0.6 km)", "Pasir Ris Crest Secondary (0.9 km)", "East Spring Secondary (1.0 km)"],
+        },
+        "images": ["1726060179058-WhatsApp%20Image%202024-09-11%20at%2012.50.17%20PM.jpeg",
+                   "1726060179057-WhatsApp%20Image%202024-09-11%20at%2012.50.17%20PM%20(3).jpeg",
+                   "1726060179057-WhatsApp%20Image%202024-09-11%20at%2012.50.17%20PM%20(1).jpeg",
+                   "1726060179057-WhatsApp%20Image%202024-09-11%20at%2012.50.17%20PM%20(2).jpeg",
+                   "1726060179057-WhatsApp%20Image%202024-09-11%20at%2012.50.17%20PM%20(8).jpeg",
+                   "1726060179058-WhatsApp%20Image%202024-09-11%20at%2012.50.18%20PM.jpeg",
+                   "1726060179058-WhatsApp%20Image%202024-09-11%20at%2012.50.18%20PM%20(1).jpeg",
+                   "1726060179058-WhatsApp%20Image%202024-09-11%20at%2012.50.18%20PM%20(2).jpeg"],
+        "tour": None, "video": None,
+        # This listing is handled by another salesperson. Add his CEA number before going live.
+        "contact": {"name": "Peter Ho", "phone": "+65 9742 2441", "wa": "6597422441", "reg": "R009169G"},
+    },
+    {
+        "id": "d10-royalgreen-condominium",
+        "sales": {"kind": "ura", "project": "ROYALGREEN"},
+        "title": "RoyalGreen",
+        "district": "D10", "area": "Bukit Timah",
+        "type": "condo", "type_label": "Condo, 2-bedroom",
+        "beds": 2, "baths": 2, "sqft": None, "price": None,
+        "tenure": "Freehold",
+        "summary": "2-bedroom, 2-bathroom unit in a freehold condo off Bukit Timah Road, near Tan Kah Kee and Sixth Avenue MRT.",
+        "body": [
+            "RoyalGreen is a freehold condominium of 285 units at 2 Anamalai Avenue, in the heart of Bukit Timah. It was developed by Allgreen Properties and completes the developer's Bukit Timah trilogy with Fourth Avenue Residences and Juniper Hill.",
+            "Tan Kah Kee and Sixth Avenue MRT stations are nearby, and Marina Bay and Orchard Road are a few stops away. Buses run along Bukit Timah and Dunearn Roads, and drivers are minutes from the PIE.",
+        ],
+        "nearby": {
+            "Food": ["Bukit Timah Market & Food Centre", "Adam Road Food Centre", "Holland Village"],
+            "Schools": ["Hwa Chong Institution", "Nanyang Girls' High", "Nanyang Primary", "Raffles Girls' Primary", "Henry Park Primary", "Ngee Ann Polytechnic"],
+            "Shopping": ["Bukit Timah Plaza", "Coronation Shopping Plaza", "Beauty World Centre"],
+        },
+        "images": ["1725809731752-20220309_162855.jpg", "1725809971968-20220328_155108.jpg", "1725809971969-20220407_161423.jpg",
+                   "1725809971967-20220328_153020.jpg", "1725809971969-20220407_161234.jpg", "1725809971962-20220304_114517.jpg",
+                   "1725809971960-20220304_114034.jpg", "1725809971961-20220304_114435.jpg", "1725809971963-20220304_115241.jpg",
+                   "1725809971963-20220304_115325.jpg", "1725809971967-20220304_115918.jpg", "1725809971964-20220304_115451.jpg",
+                   "1725809971965-20220304_115657.jpg"],
+        "tour": None, "video": None,
+    },
+    {
+        "id": "d10-freehold-detached-house",
+        "old_slug": "latest-singapore-property-listings",
+        "title": "Freehold detached house",
+        "district": "D10", "area": "District 10",
+        "type": "landed", "type_label": "Detached house",
+        "beds": 6, "baths": None, "sqft": 5818, "land_sqft": 4358, "price": None,
+        "tenure": "Freehold",
+        "summary": "3-storey freehold detached house with pool, koi ponds and parking for 3 cars, on 4,358 sqft of land.",
+        "body": [
+            "A 3-storey freehold detached house in prime District 10, on 4,358 sqft (404 sqm) of land with about 5,818 sqft built up.",
+            "The first level has a car porch for 3 cars, 2 koi ponds, a leisure pool, landscaped garden, a large living hall, dry and wet kitchens, 2 poolside terraces, a bedroom, a helper's room with its own bath, and a store room.",
+            "The second level has a family area, a large master suite with a luxurious bathroom, and 2 more en-suite bedrooms. The third level has another family area, an open roof terrace with planters, and 2 bedrooms sharing a bathroom.",
+        ],
+        "nearby": {},
+        "images": ["1725452214440-HERO%20SHOT%201.jpeg", "1725452246211-L1-%20Main%20door%20view.jpeg", "1725467556036-L1-%20STUDY%20ROOM.jpeg",
+                   "1725467569657-L1-%20Pool%20view%202.jpeg", "1725467589175-L1-%20Dry%20kitchen.jpeg", "1725467619405-L1-%20Dining%20area.jpeg",
+                   "1725467683967-L2-%20COMMON%20BR%202.jpg", "1725467683967-L2-%20COMMON%20BR%201.jpeg", "1725467683967-L2-%20Common%20bedroom%201.jpeg",
+                   "1725467683968-L1-%20Maid%20Storage.jpeg", "1725467683968-L3-%20Attic%20view%202.jpeg",
+                   "1725467683968-L3-%20Attic%20bedroom%202%20view%202.jpeg", "1725467683968-L3-%20Attic%20Bedroom%201%20view%201.jpeg"],
+        "tour": "7KSSf", "video": "Wz2VvDkYdiE",
+    },
+    {
+        "id": "d05-425-clementi-ave-1-hdb",
+        "sales": {"kind": "hdb", "town": "CLEMENTI", "street": "CLEMENTI AVE 1", "block": "425", "flat_type": "5 ROOM"},
+        "old_slug": "latest-singapore-property-listings-2",
+        "title": "425 Clementi Ave 1",
+        "district": "D05", "area": "Clementi",
+        "type": "hdb", "type_label": "HDB 5-room",
+        "beds": 3, "baths": 2, "sqft": 1270, "price": None,
+        "tenure": "99-year HDB lease",
+        "summary": "Spacious 5-room flat by NUS High and Nan Hua, walking distance to Clementi Mall and MRT.",
+        "body": [
+            "A spacious 5-room flat of 1,270 sqft with 3 bedrooms (all with air-conditioning) and 2 bathrooms. The master bedroom is well laid out and generously sized.",
+            "425 Clementi Avenue 1 sits in Clementi's education belt, with Clementi Mall, supermarkets and two MRT stations close by.",
+        ],
+        "nearby": {
+            "MRT": ["Clementi MRT (1.2 km)", "Dover MRT (1.3 km)"],
+            "Schools": ["NUS High School of Math and Science (0.4 km)", "Nan Hua High (0.6 km)"],
+            "Shopping": ["Sheng Siong (0.2 km)", "FairPrice Clementi Ave (0.3 km)", "321 Clementi (0.9 km)", "West Coast Plaza (1.2 km)"],
+        },
+        "images": ["1725467081035-Living%20and%20Dining%204.jpeg", "1725467102180-Living%20and%20Dining%202.jpeg",
+                   "1725467115695-Master%20Bedroom%202.jpeg", "1725467153751-Common%20Bedroom.jpeg", "1725467172520-Common%20Bedroom%201.jpeg"],
+        "tour": "7KBh3", "video": "UcwgCfTTetw",
+    },
+    {
+        "id": "d05-clavon-2-bedroom",
+        "sales": {"kind": "ura", "project": "CLAVON"},
+        "old_slug": "latest-property-listings-singapore",
+        "title": "Clavon",
+        "district": "D05", "area": "Clementi",
+        "type": "condo", "type_label": "Condo, 2-bedroom (sub-sale)",
+        "beds": 2, "baths": 1, "sqft": 678, "price": None,
+        "tenure": None,
+        "summary": "2-bedroom sub-sale unit in Clementi with infinity pool, sky lounge and childcare on site.",
+        "body": [
+            "A 2-bedroom, 1-bathroom sub-sale unit of 678 sqft in Clavon, in sought-after Clementi. It suits own stay or investment.",
+            "The estate has a childcare centre at the arrival courtyard, an infinity pool framed by greenery, a kids' pool and playground on the lower deck, function rooms, music, games and karaoke rooms, and a sky lounge with BBQ pits on top of both towers.",
+            "Demand from students, professionals and families in the area supports steady rental interest.",
+        ],
+        "nearby": {
+            "Schools": ["Nan Hua High (0.2 km)", "New Town Secondary (0.7 km)", "Clementi Primary (0.9 km)", "Pei Tong Primary (0.9 km)"],
+        },
+        "images": ["1725467798961-001-%20Main%20Door_2024-08-22_13-05-52_screenshot.jpg", "1725467798962-002-%20Walkway_2024-08-22_13-06-13_screenshot.jpg",
+                   "1725467798962-002-%20Walkway_2024-08-22_13-06-19_screenshot1.jpg", "1725467798972-007-%20Balcony_2024-08-22_13-06-46_screenshot.jpg",
+                   "1725467798972-007-%20Balcony_2024-08-22_13-06-54_screenshot1.jpg", "1725467798972-012-%20Common%20Bedroom_2024-08-22_13-07-45_screenshot.jpg",
+                   "1725467798973-012-%20Common%20Bedroom_2024-08-22_13-07-51_screenshot.jpg", "1725467798973-013-%20Kitchen_2024-08-22_13-08-03_screenshot.jpg",
+                   "1725467798973-016-%20Master%20Bath_2024-08-22_13-08-24_screenshot.jpg"],
+        "tour": "7KnTc", "video": "i-o2mfanw8M",
+    },
+]
+
+ERA = "https://96666653-{}.eraprojects.sg/"
+
+PROJECTS = [
+    {"name": "The Orie", "dev": "Transcend Residential (Toa Payoh)", "units": 777, "district": "D12", "tenure": "99-year", "img": "the-orie--hero-Y4Lx8bMEbgS9LN2K.jpg", "slug": "the-orie", "note": "Expected completion 2030"},
+    {"name": "The Collective at One Sophia", "dev": "Sophia Residential", "units": 367, "district": "D09", "tenure": "99-year", "img": None, "slug": "the-collective-at-one-sophia"},
+    {"name": "Aurea", "dev": "Far East Organization & Perennial", "units": 188, "district": "D07", "tenure": "99-year", "img": "aurea-d95gb88bXWc6RMRw.png", "slug": "aurea-former-golden-mile-complex", "note": "Former Golden Mile Complex"},
+    {"name": "The Lakegarden Residences", "dev": "Winville Investment", "units": 306, "district": "D22", "tenure": "99-year", "img": "the-lakegarden-residences-mePn8lWq7XTE1JgO.jpg", "slug": "the-lakegarden-residences"},
+    {"name": "8@BT", "dev": "Bukit Sembawang (Bukit One)", "units": 158, "district": "D21", "tenure": "99-year", "img": "8-bt---hero-shot-YKbrBzeg1Vs99o4O.jpg", "slug": "8-at-bt"},
+    {"name": "One Bernam", "dev": "MCC Land & HaoYuan Realty", "units": 351, "district": "D02", "tenure": "99-year", "img": "one-bernam-YNqrx6zzJqs69ppg.png", "slug": "one-bernam"},
+    {"name": "SORA", "dev": "Lakeside Residential", "units": 440, "district": "D22", "tenure": "99-year", "img": "sora-A3QJzgL1Q9uDDkDL.jpg", "slug": "sora"},
+    {"name": "Norwood Grand", "dev": "CDL", "units": 348, "district": "D25", "tenure": "99-year", "img": "norwood-grand-AE04DL8QzPi9gr17.png", "slug": "norwood-grand"},
+    {"name": "Meyer Blue", "dev": "UOL & Singapore Land", "units": 226, "district": "D15", "tenure": "Freehold", "img": "meyer-blue-YZ9bJG6vXntqkPME.png", "slug": "meyer-blue"},
+    {"name": "ELTA", "dev": "MCL Land & CSC Land", "units": 501, "district": "D05", "tenure": "99-year", "img": "elta1-YBge8Jn702uy0OD9.png", "slug": "elta"},
+    {"name": "Chuan Park", "dev": "Kingsford Property Development", "units": None, "district": "D19", "tenure": "99-year", "img": "chuan-park-AQEp5bLBeWtZ6LKw.png", "slug": "chuan-park"},
+    {"name": "Lentor Mansion", "dev": "GuocoLand", "units": 533, "district": "D26", "tenure": "99-year", "img": "lentor-mansion-hero-view-YbN9K8PlencW5MP6.jpg", "slug": "lentor-mansion"},
+    {"name": "Kassia", "dev": "Tripartite Developers", "units": 276, "district": "D17", "tenure": "Freehold", "img": "kassia-A1aJ7GnqBauRWVw0.png", "slug": "kassia"},
+    {"name": "Emerald of Katong", "dev": "Sim Lian (Katong)", "units": 846, "district": "D15", "tenure": "99-year", "img": "emerald-katong-A854JPvGVOsry4P6.png", "slug": "emerald-of-katong"},
+]
+
+SPOTLIGHT = [
+    ("apr-may-2025-YZ982OWj56u6xJ8z.png", "New launch price guide, April to May 2025"),
+    ("lake-garden-residences-YrDWaMaDeJcjv9PW.png", "Lakegarden Residences price guide"),
+    ("pine-grove-A0xlNPNx8OIlbBM8.png", "Pine Grove price guide"),
+    ("the-continuum-m2W8424WwQt1kxMp.png", "The Continuum price guide"),
+    ("meyer-blue-YKb3JXJbBqTp1O97.png", "Meyer Blue price guide"),
+    ("sora-dJoZJwJoROT0vjpn.png", "SORA price guide"),
+]
+
+ECS = [
+    {"name": "Otto Place", "img": "otto-place-mnlW9GQZ4RuxoQBw.png", "link": "https://96666653.eraagent.sg/projects"},
+    {"name": "Novo Place", "img": "novo-place-A3Q2JGRojDSGr5w4.png", "link": ERA.format("novo-place")},
+    {"name": "Lumina Grand", "img": "lumina-grand-Yyv97l8EgRuaarky.png", "link": ERA.format("lumina-grand")},
+    {"name": "Altura", "img": "altura-YrDWNwK9pbuZZNqa.png", "link": ERA.format("altura")},
+    {"name": "Tenet", "img": "tenet-Aq2Wow41bLipvJJQ.png", "link": ERA.format("tenet")},
+    {"name": "Copen Grand", "img": "copen-grand-YD0l4GRyW6UrpNeV.png", "link": ERA.format("copen-grand")},
+]
+
+FEO_PROMOS = [
+    "whatsapp-image-2025-03-28-at-11.04.28-am-YleWyk1VBpse4rVB.jpeg",
+    "whatsapp-image-2025-04-09-at-3.33.33-pm-A3Q2JKXVDqhzKp2Y.jpeg",
+    "whatsapp-image-2025-03-15-at-4.18.33-pm-mP4OQvkrv1hKjek3.jpeg",
+    "whatsapp-image-2024-12-22-at-5.23.27-pm-Aq2Woy7KZWSD1MaV.jpeg",
+]
+
+VIDEOS = {
+    "home": [("BAUKxbzzpkU", "Find SG Properties introduction"), ("PY3r9SIeUxI", "Latest property updates from findsgproperties.com")],
+    "tours": [("zFzoCBgtqcE", "Property video tour"), ("gARX4BqOIcs", "Property video tour"), ("qR_Xn1kpgHU", "Property video tour")],
+    "ec": [("snG1yQ9Knl8", "Executive condominium video"), ("DFJPODCj5NY", "Executive condominium video"), ("J23Jq7oroUg", "Executive condominium video"), ("0k8kv5azknc", "Executive condominium video")],
+    "sell": [("uu-rkZqNb5A", "Selling your HDB flat"), ("IkWFLWotL0Q", "Selling your HDB flat"), ("zn60x7VSusU", "Selling your HDB flat"), ("diu3yJf4C-w", "Selling your HDB flat")],
+    "finance": [("JDbJqNsICXY", "Property financing explained")],
+}
+
+NEWS = [
+    {
+        "date": "2025-01-10", "source": "The Business Times",
+        "title": "What the property industry wants from Budget 2025",
+        "url": "https://www.businesstimes.com.sg/property/absd-tweak-housing-affordability-urban-rejuvenation-lead-property-players-budget-wish-list",
+        "summary": [
+            "Before Budget 2025, property players asked for three main things: ABSD changes for families who buy their next home before selling the current one, a review of the EC scheme because prices are rising faster than the income ceiling allows, and more help with renewing older estates, such as lowering the owner vote needed for en bloc sales of older leasehold condos.",
+        ],
+        "take": "If you're upgrading from HDB to private, the order in which you buy and sell still decides whether you pay ABSD upfront. Talk it through before you commit to an OTP.",
+    },
+    {
+        "date": "2024-09-14", "source": "The Straits Times",
+        "title": "Foreign buying of private homes keeps falling despite wealth inflows",
+        "url": "https://www.straitstimes.com/singapore/housing/even-as-wealth-flows-into-s-pore-the-number-of-private-homes-bought-by-foreigners-continues-to-shrink",
+        "summary": [
+            "Foreigners bought 321 condo units between May 2023 and April 2024, down from 1,054 in the previous 12 months. Analysts say this is mainly because of the 60% ABSD for non-residents.",
+            "Wealthy families and family offices are still moving to Singapore, but many put their money into commercial property, which has no ABSD. Others wait until they become PRs or citizens before buying a home.",
+        ],
+    },
+    {
+        "date": "2024-09-07", "source": "The Business Times",
+        "title": "8@BT opens for preview from $2,530 psf",
+        "url": "https://www.businesstimes.com.sg/property/bukit-sembawang-prices-8bt-s2530-psf",
+        "summary": [
+            "Bukit Sembawang's 158-unit, 99-year leasehold condo in Upper Bukit Timah (District 21) opened for preview with prices from $2,530 psf. About half the units are one- and two-bedroom. Bookings opened on 21 September 2024, and TOP is expected in Q4 2027.",
+        ],
+    },
+    {
+        "date": "2024-09-05", "source": "The Straits Times",
+        "title": "HDB resale prices in mature estates dip in August 2024",
+        "url": "https://www.straitstimes.com/singapore/housing/hdb-mature-estate-prices-dip-in-august-million-dollar-deals-slide-amid-ghost-month-lull-srx-99co",
+        "summary": [
+            "Early figures from SRX and 99.co show overall HDB resale prices rose 0.5% from July (7.5% from a year earlier), but mature estates fell 0.2%. Fewer flats changed hands during the Hungry Ghost Month: 2,605, about 15% fewer than in July. 104 of them sold for $1 million or more.",
+            "HDB also lowered its loan limit from 80% to 75% from 20 August, which may slow buyers who depend on HDB loans.",
+        ],
+    },
+    {
+        "date": "2024-09-04", "source": "The Business Times",
+        "title": "Foreign buying of luxury homes picks up slightly in Q2 2024",
+        "url": "https://www.businesstimes.com.sg/property/rise-foreign-buying-luxury-homes-singapore-q2-sign-market-thawing-after-cooling",
+        "summary": [
+            "According to Savills, foreigners bought 47 non-landed homes in the Core Central Region in Q2 2024, up from 21 in Q1. Their share of buyers rose from 3.4% to 6.7%, the first quarterly increase after a year of decline.",
+            "Analysts say it is too early to call this a recovery, because most demand for prime homes still comes from Singaporeans and PRs.",
+        ],
+    },
+]
+
+TESTIMONIALS = [
+    ("Findsgproperties.com made my property search easy and efficient. Highly recommend their services for real estate needs!", "Ivan Yeo"),
+    ("The timeline page was incredibly helpful! It clearly outlined each step of the property buying process, making everything easy to understand and follow.", "Jimmy Dou"),
+]

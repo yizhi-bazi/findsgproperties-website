@@ -1,0 +1,845 @@
+"""Builds the static FindSGProperties.com site into ../site from data.py."""
+import json, os, html
+from datetime import date
+from data import *
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+S = SITE
+e = html.escape
+TODAY = date.today().isoformat()
+LOGO = asset("findsgproperties-logo-mk39QRBx1yCB4jQN.jpeg", 200)
+
+def wa(text=None, number=None):
+    n = number or S["wa"]
+    if not text:
+        return f"https://wa.me/{n}"
+    from urllib.parse import quote
+    return f"https://wa.me/{n}?text={quote(text)}"
+
+def price_text(l):
+    return f"S${l['price']:,}" if l.get("price") else "Price on request"
+
+def plate(d, big=False):
+    return f'<span class="plate{" big" if big else ""}">District {int(d[1:])}</span>'
+
+ICONS = {
+    "fb": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.7C11 2 10 4 10 6.6V8H8v3h2v11h4V11h2.7l.3-3z"/></svg>',
+    "ig": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 3.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1zM12 2C9.3 2 9 2 7.9 2.1 4.2 2.2 2.2 4.2 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.7 2.1 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.7-.1 5.7-2.1 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.7-2.1-5.7-5.8-5.8C15 2 14.7 2 12 2z"/></svg>',
+    "tt": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.3 6.3 0 105.4 6.2V8.5a8 8 0 004.4 1.4V6.6a4.6 4.6 0 01-4.4-4.6z"/></svg>',
+    "wa": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg>',
+    "heart": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.3 4.3 0 0112 7.6a4.3 4.3 0 017.5 2.6c0 5.7-7.5 10.3-7.5 10.3z"/></svg>',
+}
+
+NAV = [
+    ("listings.html", "Listings"),
+    ("transactions.html", "Past transactions"),
+    ("new-launches.html", "New launches"),
+    ("executive-condominiums.html", "ECs"),
+    ("sell.html", "Sell"),
+    ("calculators.html", "Calculators"),
+    ("news.html", "News"),
+    ("feo-deals.html", "FEO deals"),
+]
+
+def head(title, desc, path, root, image=None, schema=None):
+    canon = S["url"] + "/" + (path.replace(".html", "") if path != "index.html" else "")
+    img = image or asset("findsgproperties-logo-banner-A0xwLQQpWai4pWVk.png", 1200)
+    sch = f'<script type="application/ld+json">{json.dumps(schema)}</script>' if schema else ""
+    return f"""<!DOCTYPE html>
+<html lang="en-SG" data-root="{root}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindSGProperties.com">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{img}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{LOGO}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{root}assets/style.css">
+{sch}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+"""
+
+def header(active, root):
+    links = "".join(
+        f'<a href="{root}{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
+    return f"""<div class="strip">No agent fees for buyers of new or resale private homes. <a href="{wa('Hi, I saw the no agent fee offer on FindSGProperties.com.')}" target="_blank" rel="noopener">Ask us on WhatsApp</a></div>
+<header class="site-header">
+  <div class="wrap" style="position:relative">
+    <a class="brand" href="{root}index.html" aria-label="FindSGProperties.com home"><img src="{LOGO}" alt="" width="44" height="44"><span>FindSG<b>Properties</b></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">{links}</nav>
+    <div class="header-actions">
+      <button class="shortlist-btn" type="button" aria-haspopup="dialog">{ICONS['heart'].replace('<svg', '<svg width="16" height="16" style="fill:var(--red)"')}<span class="label">Shortlist</span><span class="count">0</span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+"""
+
+def cea_line():
+    return (f"{S['agent']} · CEA Reg. No. {S['agent_reg']} · {S['agency']} · "
+            f"Estate Agent Licence No. {S['agency_licence']}")
+
+def footer(root, extra_js=""):
+    return f"""</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="{root}index.html" style="color:#fff"><span>FindSG<b>Properties</b></span></a>
+        <p style="margin-top:12px">HDB, condo and landed homes in Singapore, with the numbers worked out for you.</p>
+        <div class="social">
+          <a href="{S['facebook']}" target="_blank" rel="noopener" aria-label="Facebook">{ICONS['fb']}</a>
+          <a href="{S['instagram']}" target="_blank" rel="noopener" aria-label="Instagram">{ICONS['ig']}</a>
+          <a href="{S['tiktok']}" target="_blank" rel="noopener" aria-label="TikTok">{ICONS['tt']}</a>
+        </div>
+      </div>
+      <div><h4>Buy</h4><ul>
+        <li><a href="{root}listings.html">Resale listings</a></li>
+        <li><a href="{root}new-launches.html">New launches</a></li>
+        <li><a href="{root}executive-condominiums.html">Executive condos</a></li>
+        <li><a href="{root}feo-deals.html">Far East deals</a></li></ul></div>
+      <div><h4>Plan</h4><ul>
+        <li><a href="{root}calculators.html#stamp-duty-calc">Stamp duty</a></li>
+        <li><a href="{root}calculators.html#mortgage-calc">Mortgage</a></li>
+        <li><a href="{root}calculators.html#afford-calc">Affordability</a></li>
+        <li><a href="{root}sell.html">Sell your HDB</a></li></ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="{wa()}" target="_blank" rel="noopener">WhatsApp {S['phone']}</a></li>
+        <li><a href="tel:{S['phone'].replace(' ', '')}">Call {S['phone']}</a></li>
+        <li><a href="mailto:{S['email']}">{S['email']}</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>{e(cea_line())}</span>
+      <span>© {date.today().year} FindSGProperties.com</span>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" href="{wa('Hi, I have a question about a property.')}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{ICONS['wa']}<span>WhatsApp us</span></a>
+<div class="scrim"></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-label="Your shortlist" aria-hidden="true">
+  <header><h3 style="margin:0">Your shortlist</h3><button class="btn ghost small" type="button" data-close-drawer>Close</button></header>
+  <div class="items" id="drawer-items"></div>
+  <footer><a id="send-shortlist" class="btn wa" style="width:100%" target="_blank" rel="noopener" href="#" hidden>Send shortlist to us</a></footer>
+</aside>
+<script src="{root}assets/listings.js"></script>
+<script src="{root}assets/app.js"></script>
+{extra_js}
+</body>
+</html>
+"""
+
+def page(path, title, desc, body, active=None, root="", image=None, schema=None, extra_js=""):
+    out = head(title, desc, path, root, image, schema) + header(active, root) + body + footer(root, extra_js)
+    full = os.path.join(OUT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(out)
+
+def yt(vid, label):
+    return (f'<button class="yt" type="button" data-id="{vid}" aria-label="Play video: {e(label)}">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy"></button>')
+
+def listing_card(l, root, order):
+    facts = []
+    if l.get("beds"): facts.append(f"{l['beds']} bed")
+    if l.get("baths"): facts.append(f"{l['baths']} bath")
+    if l.get("sqft"): facts.append(f"{l['sqft']:,} sqft")
+    search = " ".join([l["title"], l["area"], l["district"], l["type_label"]]).lower()
+    pc = "price" if l.get("price") else "price ask"
+    return f"""<article class="listing-card" data-type="{l['type']}" data-region="{l['district']}" data-beds="{l.get('beds') or 0}" data-price="{l.get('price') or ''}" data-size="{l.get('sqft') or 0}" data-order="{order}" data-search="{e(search)}">
+  <div class="photo"><img src="{ecom(l['images'][0], 640)}" alt="{e(l['title'])}, {e(l['area'])}" loading="lazy">{plate(l['district'])}</div>
+  <button class="heart" type="button" data-id="{l['id']}" data-name="{e(l['title'])}" aria-pressed="false" aria-label="Save {e(l['title'])} to shortlist">{ICONS['heart']}</button>
+  <div class="body">
+    <span class="type-chip">{e(l['type_label'])}</span>
+    <h3><a href="{root}listings/{l['id']}.html">{e(l['title'])}</a></h3>
+    <div class="facts"><span>{e(l['area'])}</span>{''.join(f'<span>{f}</span>' for f in facts)}</div>
+    <div class="{pc}">{price_text(l)}</div>
+  </div>
+</article>"""
+
+def contact_section(root, heading="Questions about a property?", intro="Tell us what you're looking for, or ask about any listing. We usually reply on WhatsApp within the day."):
+    return f"""<section class="section grey" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>{heading}</h2>
+      <p class="muted">{intro}</p>
+      <ul class="contact-list">
+        <li><strong>WhatsApp or call</strong><a href="{wa()}" target="_blank" rel="noopener">{S['phone']}</a></li>
+        <li><strong>Email</strong><a href="mailto:{S['email']}">{S['email']}</a></li>
+        <li><strong>Showflat viewings</strong>Daily, 10am to 7pm, by appointment</li>
+      </ul>
+      <p class="cea">{e(cea_line())}</p>
+    </div>
+    <form class="panel" data-wa="Hi, I'm enquiring via FindSGProperties.com." novalidate>
+      <div class="form-grid">
+        <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" data-label="Name" autocomplete="name" required></div>
+        <div class="field"><label for="c-phone">Mobile number</label><input id="c-phone" name="phone" data-label="Mobile" type="tel" autocomplete="tel" inputmode="tel"></div>
+      </div>
+      <div class="field"><label for="c-want">I'm looking to</label>
+        <select id="c-want" name="want" data-label="Looking to"><option>Buy a resale home</option><option>Buy a new launch</option><option>Buy an EC</option><option>Sell my home</option><option>Rent out my home</option><option>Get a valuation</option></select></div>
+      <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="msg" data-label="Message" required placeholder="Area, budget, number of rooms, timeline…"></textarea></div>
+      <button class="btn wa" type="submit">{ICONS['wa'].replace('<svg', '<svg width="20" height="20" style="fill:#fff"')} Send on WhatsApp</button>
+      <p class="small muted" style="margin:10px 0 0">Opens WhatsApp with your message filled in. Nothing is sent until you press send there.</p>
+    </form>
+  </div>
+</section>"""
+
+# ---------------------------------------------------------------- listings.js
+os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
+with open(os.path.join(OUT, "assets", "listings.js"), "w") as f:
+    f.write("window.FSP=" + json.dumps({"ura": URA_FEED, "hdb": HDB_RESOURCE, "hdbBackup": URA_FEED.replace("/ura/transactions", "/hdb/transactions")}) + ";\n")
+    f.write("window.LISTINGS=" + json.dumps([
+        {"id": l["id"], "title": l["title"], "priceText": price_text(l), "thumb": ecom(l["images"][0], 200)} for l in LISTINGS
+    ]) + ";")
+
+AGENT_SCHEMA = {
+    "@context": "https://schema.org", "@type": "RealEstateAgent", "name": "FindSGProperties.com",
+    "url": S["url"], "telephone": S["phone"], "email": S["email"], "image": LOGO,
+    "areaServed": "Singapore",
+    "parentOrganization": {"@type": "Organization", "name": S["agency"]},
+    "sameAs": [S["facebook"], S["instagram"], S["tiktok"]],
+}
+
+# ---------------------------------------------------------------- home
+districts = sorted({l["district"] for l in LISTINGS})
+dist_opts = "".join(f'<option value="{d}">{d} {next(l["area"] for l in LISTINGS if l["district"] == d)}</option>' for d in districts)
+hero_l = LISTINGS[5]
+home = f"""
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Find your next home in Singapore.</h1>
+      <p class="lede">HDB flats, condos and landed homes, with the stamp duty, loan and eligibility numbers worked out before you view.</p>
+      <form class="quick-search" id="quick-search" action="listings.html" role="search" aria-label="Search listings">
+        <div><label for="qs-type">Type</label><select id="qs-type" name="type"><option value="">Any</option><option value="hdb">HDB</option><option value="condo">Condo</option><option value="landed">Landed</option></select></div>
+        <div><label for="qs-dist">District</label><select id="qs-dist" name="district"><option value="">Any</option>{dist_opts}</select></div>
+        <div><label for="qs-beds">Bedrooms</label><select id="qs-beds" name="beds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+        <button class="btn red" type="submit">Search homes</button>
+      </form>
+    </div>
+    <div class="hero-photo">
+      <img src="images/hero-family.png" onerror="this.onerror=null;this.src='https://files2.heygen.ai/gen_os/generated_images/e61c2e90543c432fa2782276b37242cb/17074362f3f34a338e4c3bdd3742230f.png?Expires=1797175789&Signature=AEWZDduV4tA3KMGjlMg~wGEqyer8beg7ochsLiJ2afpRrXxPXapHET8mw6E0SNeG1Dj9o9ZqseKHnruTEqJVG4SrWdEHlOuYGOFhoGNYwA1cn9OAgATPvI-cELxQKBWI8WEks4IEeW68-n9QobWBnjkvQQru0lmC2oikNNENS1CVQ4veNFzjcj9Vsemeg4JmWA6PElUyk8Vin0Ll24WC0hcpycHwvzCWZg1Gpee2tryoytxVIdtgr6NvucbKYccTmYZHjWGkhbP2Qqh1-HL6fucHB6liPSOcS-wqt6jB3S~ixirAo-SBD1UvWmeob-HhFA8uMrWmvYAxYVcgRb8q-g__&Key-Pair-Id=K3H8X2ML80PLF9'" alt="A Singaporean family of four laughing over a board game in their living room" width="1024" height="768">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><h2>Homes for sale</h2><p>Resale HDB flats, condos and landed homes we're marketing now. Save the ones you like and send us your shortlist.</p></div>
+    <a class="btn ghost" href="listings.html">See all listings</a></div>
+    <div class="grid cols-3">{''.join(listing_card(l, '', i) for i, l in enumerate(LISTINGS[:6]))}</div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="section-head"><div><h2>What we help with</h2></div></div>
+    <div class="services">
+      <a class="service" href="new-launches.html"><img src="{asset('skywaters-residences-AQEpn1lvKqTj8bRr.png', 900)}" alt="" loading="lazy"><div><h3>New launches</h3><p>Developer prices with no agent fees for buyers, plus showflat bookings.</p></div></a>
+      <a class="service" href="listings.html"><img src="{asset('living-room-1-YX4bp5RRkQSe1kqY.jpeg', 700)}" alt="" loading="lazy"><div><h3>HDB and private resale</h3><p>Photos, 360° tours and nearby schools for every listing.</p></div></a>
+      <a class="service" href="sell.html"><img src="{asset('1x1_calculating_financial_budget_for-dOq4oxQ29LsLEyny.png', 700)}" alt="" loading="lazy"><div><h3>Selling your home</h3><p>A free valuation and a step-by-step HDB resale timeline.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="section ink">
+  <div class="wrap">
+    <div class="section-head"><div><h2>Work out the numbers first</h2><p>Free calculators that use current IRAS stamp duty rates and MAS loan rules.</p></div></div>
+    <div class="tools">
+      <a class="tool" href="calculators.html#stamp-duty-calc"><h3>Stamp duty</h3><p>BSD and ABSD for citizens, PRs and foreigners.</p></a>
+      <a class="tool" href="calculators.html#mortgage-calc"><h3>Monthly instalment</h3><p>Loan amount, monthly payment and total interest.</p></a>
+      <a class="tool" href="calculators.html#afford-calc"><h3>How much can I borrow?</h3><p>Your loan limit under TDSR and MSR.</p></a>
+      <a class="tool" href="executive-condominiums.html#ec-checker"><h3>Can I buy an EC?</h3><p>Six questions to check your eligibility.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><h2>Watch before you visit</h2><p>Video walkthroughs of homes and new projects.</p></div>
+    <a class="btn ghost" href="{S['tiktok']}" target="_blank" rel="noopener">More on TikTok</a></div>
+    <div class="videos">{''.join(yt(v, t) for v, t in VIDEOS['home'] + VIDEOS['tours'][:1])}</div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap quotes">
+    {''.join(f'<figure style="margin:0"><blockquote class="quote">“{e(q)}”</blockquote><figcaption class="muted">{e(n)}</figcaption></figure>' for q, n in TESTIMONIALS)}
+  </div>
+</section>
+{contact_section('')}
+"""
+page("index.html", "Singapore HDB, Condo & Landed Homes for Sale | FindSGProperties.com",
+     "Browse HDB, condo and landed homes for sale in Singapore, new launches with no buyer agent fees, and free stamp duty, mortgage and EC eligibility calculators.",
+     home, "index.html", schema=AGENT_SCHEMA)
+
+# ---------------------------------------------------------------- listings index
+lst = f"""
+<section class="page-head"><div class="wrap"><h1>Homes for sale</h1><p>Resale HDB flats, condos and landed homes. Filter by type, district and size, and save homes to your shortlist.</p></div></section>
+<section class="section tight">
+  <div class="wrap">
+    <form class="filters" id="filters" role="search" aria-label="Filter listings">
+      <div class="search"><label for="f-q">Search</label><input id="f-q" name="q" type="search" placeholder="Estate, street or project"></div>
+      <div><label for="f-type">Type</label><select id="f-type" name="type"><option value="">Any</option><option value="hdb">HDB</option><option value="condo">Condo</option><option value="landed">Landed</option></select></div>
+      <div><label for="f-dist">District</label><select id="f-dist" name="district"><option value="">Any</option>{dist_opts}</select></div>
+      <div><label for="f-beds">Bedrooms</label><select id="f-beds" name="beds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+      <div><label for="f-sort">Sort by</label><select id="f-sort" name="sort"><option value="">Newest</option><option value="price-asc">Price, low to high</option><option value="price-desc">Price, high to low</option><option value="size">Largest first</option></select></div>
+    </form>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+    <div class="grid cols-3" id="results">{''.join(listing_card(l, '', i) for i, l in enumerate(LISTINGS))}</div>
+    <div class="empty" id="no-results" hidden><h3>No homes match these filters</h3><p class="muted">Try fewer filters, or tell us what you're after and we'll look beyond our listings.</p><div class="btn-row" style="justify-content:center"><button class="btn ghost" type="button" id="clear-filters">Clear filters</button><a class="btn wa" href="{wa('Hi, I am looking for a home. My requirements are: ')}" target="_blank" rel="noopener">Tell us what you need</a></div></div>
+  </div>
+</section>
+<section class="section grey">
+  <div class="wrap">
+    <div class="section-head"><div><h2>360° tours and videos</h2><p>Walk through homes from your phone before booking a viewing.</p></div></div>
+    <div class="videos">{''.join(yt(v, t) for v, t in VIDEOS['tours'])}</div>
+  </div>
+</section>
+{contact_section('', "Can't find the right home?", "Tell us the estate, budget and number of rooms. We'll send you matching homes, including ones not listed here.")}
+"""
+page("listings.html", "HDB & Private Homes for Sale in Singapore | FindSGProperties.com",
+     "Resale HDB flats, condos and landed homes for sale in Singapore, with photos, 360° virtual tours, nearby schools and MRT.",
+     lst, "listings.html")
+
+# ---------------------------------------------------------------- listing detail pages
+for l in LISTINGS:
+    root = "../"
+    imgs = [ecom(i, 1400) for i in l["images"]]
+    gallery_btns = ""
+    for i, src in enumerate(imgs[:5]):
+        more = f'<span class="more">+{len(imgs) - 5} photos</span>' if i == 4 and len(imgs) > 5 else ""
+        w = 1100 if i == 0 else 500
+        gallery_btns += f'<button type="button" data-lb="{i}" aria-label="Open photo {i + 1} of {len(imgs)}"><img src="{ecom(l["images"][i], w)}" alt="{e(l["title"])} photo {i + 1}" {"" if i == 0 else "loading=\"lazy\""}>{more}</button>'
+    gallery_js = json.dumps([{"src": s, "alt": f"{l['title']} photo {i + 1}"} for i, s in enumerate(imgs)])
+
+    facts = [("Type", l["type_label"]), ("District", f"{l['district']} {l['area']}")]
+    if l.get("beds"): facts.append(("Bedrooms", str(l["beds"])))
+    if l.get("baths"): facts.append(("Bathrooms", str(l["baths"])))
+    if l.get("sqft"): facts.append(("Floor area" if l["type"] != "landed" else "Built-up area", f"{l['sqft']:,} sqft"))
+    if l.get("land_sqft"): facts.append(("Land size", f"{l['land_sqft']:,} sqft"))
+    if l.get("floor"): facts.append(("Floor", l["floor"]))
+    if l.get("tenure"): facts.append(("Tenure", l["tenure"]))
+    if l.get("sqft") and l.get("price"): facts.append(("Price psf", f"S${round(l['price'] / l['sqft']):,}"))
+    keyfacts = "".join(f"<div><dt>{a}</dt><dd>{e(b)}</dd></div>" for a, b in facts)
+
+    nearby = ""
+    if l["nearby"]:
+        nearby = "<h2>What's nearby</h2><div class='nearby'>" + "".join(
+            f"<div><h3>{e(k)}</h3><ul>{''.join(f'<li>{e(x)}</li>' for x in v)}</ul></div>" for k, v in l["nearby"].items()) + "</div>"
+    media = ""
+    if l.get("tour"):
+        media += f'<h2>360° virtual tour</h2><p>Walk through every room in 3D.</p><p><a class="btn ghost" href="{KUULA.format(l["tour"])}" target="_blank" rel="noopener">Open the 360° tour</a></p>'
+    if l.get("video"):
+        media += f"<h2>Video walkthrough</h2>{yt(l['video'], l['title'] + ' video walkthrough')}"
+
+    sales_html = ""
+    if l.get("sales"):
+        what = "in this block and street" if l["sales"]["kind"] == "hdb" else f"at {l['title']}"
+        sales_html = (f'<section class="sales" data-sales=\'{json.dumps(l["sales"])}\' data-sqft="{l.get("sqft") or ""}">'
+                      f'<h2>Recent sales {what}</h2><div class="sales-out"><p class="muted">Loading recent transactions…</p></div></section>')
+    c = l.get("contact") or {"name": S["agent"], "phone": S["phone"], "wa": S["wa"], "reg": S["agent_reg"]}
+    msg = f"Hi, I'm interested in {l['title']} ({l['district']}) on FindSGProperties.com. Is it still available?"
+    initials = "".join(w[0] for w in c["name"].split()[:2])
+    price_val = l.get("price") or ""
+    lid = l["id"]
+    mini = f"""<form class="panel" id="mini-mortgage" aria-label="Monthly instalment estimate">
+        <h3 style="font-size:1.1rem">Estimate the monthly instalment</h3>
+        <div class="field"><label for="mm-price">Price (S$)</label><input id="mm-price" name="price" inputmode="numeric" value="{price_val or (1000000 if l['type'] != 'hdb' else 600000)}"></div>
+        <div class="form-grid">
+          <div class="field"><label for="mm-ltv">Loan (%)</label><select id="mm-ltv" name="ltv"><option value="75" selected>75%</option><option value="55">55%</option><option value="45">45%</option></select></div>
+          <div class="field"><label for="mm-years">Years</label><input id="mm-years" name="years" inputmode="numeric" value="{25 if l['type'] == 'hdb' else 30}"></div>
+        </div>
+        <div class="field"><label for="mm-rate">Interest rate (% a year)</label><input id="mm-rate" name="rate" inputmode="decimal" value="{2.6 if l['type'] == 'hdb' else 2.8}"></div>
+        <p style="margin:0">About <strong id="mini-monthly" style="font-family:var(--display);font-size:1.5rem">–</strong> a month</p>
+        <p class="small muted" style="margin:6px 0 0"><a href="../calculators.html">Full calculators</a> include stamp duty and your borrowing limit.</p>
+      </form>"""
+    body = f"""
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../listings.html">Listings</a> / {e(l['title'])}</nav>
+  <div class="detail-head">
+    <div>{plate(l['district'], True)}<h1>{e(l['title'])}</h1><p class="muted" style="margin:0">{e(l['type_label'])} in {e(l['area'])}</p></div>
+    <div><div class="detail-price">{price_text(l)}</div>
+      <div class="btn-row" style="justify-content:flex-end;margin-top:8px">
+        <button class="heart" style="position:static" type="button" data-id="{lid}" data-name="{e(l['title'])}" aria-pressed="false" aria-label="Save to shortlist">{ICONS['heart']}</button>
+      </div></div>
+  </div>
+  <div class="gallery">{gallery_btns}</div>
+  <div class="detail-body">
+    <div class="prose">
+      <dl class="keyfacts">{keyfacts}</dl>
+      <p style="font-size:1.15rem">{e(l['summary'])}</p>
+      {''.join(f'<p>{e(p)}</p>' for p in l['body'])}
+      {sales_html}
+      {nearby}
+      {media}
+    </div>
+    <aside>
+      <div class="sticky-card">
+        <div class="panel">
+          <div class="agent"><div class="avatar" aria-hidden="true">FS</div><div><strong>FindSGProperties.com</strong><small>Usually replies within the day</small></div></div>
+          <div class="btn-row" style="margin-top:16px">
+            <a class="btn wa" style="flex:1" href="{wa(msg, c['wa'])}" target="_blank" rel="noopener">WhatsApp us</a>
+            <a class="btn ghost" href="tel:{c['phone'].replace(' ', '')}">Call</a>
+          </div>
+          <a class="btn ghost" style="width:100%;margin-top:10px" href="{wa('Hi, I would like to book a viewing for ' + l['title'] + ' (' + l['district'] + '). My preferred dates are: ', c['wa'])}" target="_blank" rel="noopener">Book a viewing</a>
+          <p class="cea" style="margin:14px 0 0">Salesperson: {e(c['name'])}, CEA Reg. No. {c['reg']}. Estate Agent Licence No. {S['agency_licence']}</p>
+        </div>
+        {mini}
+      </div>
+    </aside>
+  </div>
+</div>
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-close" type="button" aria-label="Close photos">×</button>
+  <img src="" alt="">
+  <div class="lb-bar"><button class="lb-prev" type="button" aria-label="Previous photo">‹</button><span class="lb-count"></span><button class="lb-next" type="button" aria-label="Next photo">›</button></div>
+</div>
+<script>window.GALLERY={gallery_js};</script>
+"""
+    schema = {"@context": "https://schema.org", "@type": "Residence" if l["type"] != "hdb" else "Apartment",
+              "name": l["title"], "description": l["summary"], "image": imgs[:5],
+              "address": {"@type": "PostalAddress", "addressLocality": l["area"], "addressCountry": "SG"}}
+    if l.get("beds"): schema["numberOfRooms"] = l["beds"]
+    if l.get("sqft"): schema["floorSize"] = {"@type": "QuantitativeValue", "value": l["sqft"], "unitCode": "FTK"}
+    title = f"{l['title']}, {l['district']} {l['area']} – {l['type_label']} for Sale | FindSGProperties.com"
+    page(f"listings/{lid}.html", title, l["summary"], body, "listings.html", root, ecom(l["images"][0], 1200), schema)
+
+# ---------------------------------------------------------------- new launches
+def project_card(p):
+    photo = f'<img src="{asset(p["img"], 700)}" alt="{e(p["name"])}" loading="lazy">' if p["img"] else f'<span class="ph">{e(p["name"])}</span>'
+    units = f"<dt>Units</dt><dd>{p['units']:,}</dd>" if p.get("units") else ""
+    note = f'<p class="small muted" style="margin:0">{e(p["note"])}</p>' if p.get("note") else ""
+    return f"""<article class="project"><div class="photo">{photo}</div><div class="body">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">{e(p['name'])}</h3>{plate(p['district'])}</div>
+      {note}<dl><dt>Developer</dt><dd>{e(p['dev'])}</dd>{units}<dt>Tenure</dt><dd>{p['tenure']}</dd></dl>
+      <a class="btn small" href="{ERA.format(p['slug'])}" target="_blank" rel="noopener">Prices and floor plans</a></div></article>"""
+
+nl = f"""
+<section class="page-head"><div class="wrap"><h1>New launch condos</h1><p>Buy direct at developer prices. As a buyer, you pay no agent fees, and we'll book your showflat visit and run the numbers with you.</p></div></section>
+<section class="section tight">
+  <div class="wrap">
+    <div class="grid cols-3">{''.join(project_card(p) for p in PROJECTS)}</div>
+    <p style="margin-top:28px"><a class="btn ghost" href="https://96666653.eraagent.sg/projects" target="_blank" rel="noopener">See all other projects</a></p>
+  </div>
+</section>
+<section class="section grey">
+  <div class="wrap split">
+    <div><img src="{asset('8-at-bt-showflat1-YNqrkXZqEVH131M0.jpeg', 900)}" alt="Inside the 8@BT showflat" loading="lazy"></div>
+    <div><h2>Visit a showflat</h2><p>See actual room layouts, finishes and the site model before you decide. Showflats are open daily from 10am to 7pm. Book a slot and we'll meet you there with the price list and payment schemes.</p>
+      <a class="btn wa" href="{wa('Hi, I would like to book a showflat viewing for: ')}" target="_blank" rel="noopener">Book a showflat viewing</a></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><h2>Price guides</h2><p>Price snapshots of recent launches. Prices change as units sell, so ask for the latest list.</p></div></div>
+    <div class="grid cols-3">{''.join(f'<figure style="margin:0"><img src="{asset(f, 700)}" alt="{e(a)}" loading="lazy" style="border-radius:12px;border:1px solid var(--line)"><figcaption class="small muted" style="margin-top:6px">{e(a)}</figcaption></figure>' for f, a in SPOTLIGHT)}</div>
+  </div>
+</section>
+<section class="section grey">
+  <div class="wrap split">
+    <div><h2>Most affordable new units</h2><p>A lower entry price means a smaller loan, a lower monthly instalment and, if you rent it out, a better yield. Browse the cheapest units currently available across new launches, sorted by price.</p>
+      <a class="btn" href="https://app.singmap.com/share/index.html#/recommend?agentId=42ad7f7f3add4bce88db4ec97b5bf924&brokeId=c16b84966acc46c6ba69dc2a6291d711&keyword=rAzMZ3&VNK=ef2ef717" target="_blank" rel="noopener">Browse affordable units</a></div>
+    <div><img src="{asset('dairy-farm-YZ9bJGDD5Rc94En5.png', 900)}" alt="" loading="lazy"></div>
+  </div>
+</section>
+{contact_section('', 'Ask about a new launch', 'Which project are you looking at? We can send floor plans, the latest price list and the payment schedule.')}
+"""
+page("new-launches.html", "New Launch Condos in Singapore – Developer Prices, No Buyer Fees | FindSGProperties.com",
+     "Latest new launch condominiums in Singapore with developer, units, district and tenure. No agent fees for buyers. Book a showflat viewing.",
+     nl, "new-launches.html")
+
+# ---------------------------------------------------------------- ECs
+yn = lambda name, q: f"""<div class="q"><p id="{name}-l">{q}</p><div class="radio-row" role="radiogroup" aria-labelledby="{name}-l">
+  <label><input type="radio" name="{name}" value="yes"> Yes</label><label><input type="radio" name="{name}" value="no"> No</label></div></div>"""
+ec = f"""
+<section class="page-head"><div class="wrap"><h1>Executive condominiums</h1><p>Condo living at a lower entry price, for Singaporean households who qualify. Check your eligibility, then see what's launching.</p></div></section>
+<section class="section tight">
+  <div class="wrap split">
+    <div>
+      <h2>What is an EC?</h2>
+      <p>An executive condominium is a condo built and sold by a private developer, but only to eligible Singaporean households. There are eligibility conditions and ownership restrictions in the first 5 years, after which an EC gradually opens up to a wider pool of buyers.</p>
+      <p>New ECs are typically priced around 15% to 20% below comparable new condos.</p>
+    </div>
+    <img src="{asset('lumina-grand---hero-perspective-with-ai-mnl9rMR9jKhMNx1g.jpg', 900)}" alt="Artist's impression of Lumina Grand EC" loading="lazy">
+  </div>
+</section>
+<section class="section grey" id="ec-checker">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <h2>Can I buy a new EC?</h2>
+      <p>Answer six questions for a quick check. It's a guide, not an HDB decision.</p>
+      <p class="notice">Income ceiling: <strong>$16,000</strong> a month for ECs on land sold before 24 August 2026, and <strong>$18,000</strong> for EC sites whose tender closed on or after that date. Most ECs launching now are still on $16,000.</p>
+    </div>
+    <form class="panel checker" id="ec-check" novalidate>
+      {yn('cit', 'Is at least one buyer a Singapore Citizen, with the other a Citizen or PR?')}
+      {yn('fam', 'Are you buying as a family (spouse, fiancé(e), children or parents), or as singles all aged 35 or above?')}
+      {yn('inc', 'Is your average gross monthly household income within the ceiling for that EC?')}
+      {yn('prop', 'Has everyone in the application not owned or sold private property in the last 30 months?')}
+      {yn('subs', 'Have you bought fewer than two subsidised flats (HDB, EC or DBSS) before?')}
+      {yn('mop', 'If you own an HDB flat, has it finished its 5-year Minimum Occupation Period? (Choose yes if you don\'t own one.)')}
+      <button class="btn red" type="submit" style="margin-top:16px">Check my eligibility</button>
+      <div class="verdict" id="ec-verdict" tabindex="-1" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><h2>Why HDB upgraders pick ECs</h2></div></div>
+    <div class="why">
+      <div><h3>No ABSD for HDB owners</h3><p>If you own an HDB flat, you don't pay 20% ABSD upfront and then claim it back, as you would when buying a private condo.</p></div>
+      <div><h3>Keep your flat until the EC is ready</h3><p>You can stay in your HDB flat after signing for the EC, and sell it within 6 months after the EC gets its TOP.</p></div>
+      <div><h3>CPF housing grants</h3><p>First-time buyers may get CPF housing grants of up to $30,000, depending on household income and citizenship.</p></div>
+      <div><h3>Deferred payment</h3><p>Where the developer offers the Deferred Payment Scheme, you pay the 5% and 15% down payment first, then the rest when the EC gets its TOP. Nothing in between.</p></div>
+      <div><h3>Lower entry price</h3><p>New ECs usually cost 15% to 20% less than similar new condos nearby.</p></div>
+      <div><h3>Bank loan without second-loan limits</h3><p>Bank loans for a new EC aren't counted as a second housing loan, even if you still have an HDB mortgage, so you may borrow up to 75%.</p></div>
+    </div>
+    <p class="small muted" style="margin-top:24px">Rules change. Check the latest conditions on <a href="https://www.hdb.gov.sg/residential/buying-a-flat/executive-condominium/eligibility" target="_blank" rel="noopener">HDB's EC page</a> before you commit.</p>
+  </div>
+</section>
+<section class="section grey">
+  <div class="wrap">
+    <div class="section-head"><div><h2>Latest executive condominiums</h2></div></div>
+    <div class="grid cols-3">{''.join(f'<a class="project" style="text-decoration:none" href="{x["link"]}" target="_blank" rel="noopener"><div class="photo"><img src="{asset(x["img"], 700)}" alt="{e(x["name"])}" loading="lazy"></div><div class="body"><h3 style="margin:0">{e(x["name"])}</h3><span class="small muted">Prices and floor plans</span></div></a>' for x in ECS)}</div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap split">
+    <div><h2>Resale ECs</h2><p>Past their 5-year MOP, resale ECs can be bought by Singaporeans and PRs without the income ceiling. Here are the most popular resale ECs since 2018, as of April 2025.</p>
+    <a class="btn" href="https://96666653-aurelle-of-tampines.eraprojects.sg/fact-sheet" target="_blank" rel="noopener">Aurelle of Tampines fact sheet</a></div>
+    <img src="{asset('top-10-resale-ec-since-2018-d95149Dje8sk0JWZ.png', 900)}" alt="Top 10 most transacted resale ECs since 2018, as of 18 April 2025" loading="lazy">
+  </div>
+</section>
+<section class="section grey">
+  <div class="wrap">
+    <div class="section-head"><div><h2>EC videos</h2></div></div>
+    <div class="videos">{''.join(yt(v, t) for v, t in VIDEOS['ec'])}</div>
+  </div>
+</section>
+{contact_section('', 'Talk to us about ECs', "We'll check your eligibility in detail and walk you through the grants and payment schemes.")}
+"""
+page("executive-condominiums.html", "Executive Condominiums (EC) in Singapore – Eligibility Checker & Launches | FindSGProperties.com",
+     "Check if you can buy an executive condominium in 6 questions. EC income ceiling, grants, deferred payment and the latest EC launches in Singapore.",
+     ec, "executive-condominiums.html")
+
+# ---------------------------------------------------------------- calculators
+calc = f"""
+<section class="page-head"><div class="wrap"><h1>Property calculators</h1><p>Work out stamp duty, your monthly instalment and how much you can borrow. Estimates only: your bank and lawyer will confirm the final figures.</p></div></section>
+<section class="section tight">
+  <div class="wrap">
+    <nav class="calc-nav" aria-label="Calculators"><a href="#stamp-duty-calc">Stamp duty</a><a href="#mortgage-calc">Monthly instalment</a><a href="#afford-calc">Borrowing limit</a><a href="#prices">Recent sale prices</a><a href="#valuation">Property valuation</a></nav>
+
+    <h2 id="stamp-duty-calc">Stamp duty</h2>
+    <form class="calc" id="stamp-duty" style="margin-bottom:56px">
+      <div class="inputs">
+        <div class="field"><label for="sd-price">Purchase price or valuation, whichever is higher (S$)</label><input id="sd-price" name="price" inputmode="numeric" value="1500000"></div>
+        <div class="field"><label>Buyer</label><div class="radio-row">
+          <label><input type="radio" name="buyer" value="sc" checked> Singapore Citizen</label>
+          <label><input type="radio" name="buyer" value="pr"> PR</label>
+          <label><input type="radio" name="buyer" value="fr"> Foreigner</label>
+          <label><input type="radio" name="buyer" value="en"> Company</label></div></div>
+        <div class="field" id="sd-count"><label for="sd-n">This will be my</label><select id="sd-n" name="count"><option value="0">1st residential property</option><option value="1">2nd residential property</option><option value="2">3rd or more</option></select></div>
+      </div>
+      <div class="output" aria-live="polite">
+        <div>Total stamp duty</div><div class="big" id="sd-total">–</div>
+        <table><tr><td>Buyer's Stamp Duty (BSD)</td><td id="sd-bsd"></td></tr><tr><td>Additional Buyer's Stamp Duty (ABSD)</td><td id="sd-absd"></td></tr></table>
+        <p class="note">Uses residential BSD rates from 15 Feb 2023 and ABSD rates from 27 Apr 2023 (IRAS). Joint buyers pay the highest rate among them. HDB owners buying an EC, and married couples who sell their first home within 6 months, may get ABSD back.</p>
+      </div>
+    </form>
+
+    <h2 id="mortgage-calc">Monthly instalment</h2>
+    <form class="calc" id="mortgage" style="margin-bottom:56px">
+      <div class="inputs">
+        <div class="field"><label for="mg-price">Property price (S$)</label><input id="mg-price" name="price" inputmode="numeric" value="1200000"></div>
+        <div class="form-grid">
+          <div class="field"><label for="mg-ltv">Loan-to-value</label><select id="mg-ltv" name="ltv"><option value="75" selected>75% (first loan)</option><option value="55">55% (tenure past 65 / long loan)</option><option value="45">45% (second loan)</option><option value="35">35% (third loan)</option></select></div>
+          <div class="field"><label for="mg-years">Loan tenure (years)</label><input id="mg-years" name="years" inputmode="numeric" value="30"></div>
+        </div>
+        <div class="field"><label for="mg-rate">Interest rate (% a year)</label><input id="mg-rate" name="rate" inputmode="decimal" value="2.8"><span class="hint">HDB concessionary loans are 2.6%. Use your bank's quote for bank loans.</span></div>
+      </div>
+      <div class="output" aria-live="polite">
+        <div>Monthly instalment</div><div class="big" id="mg-monthly">–</div>
+        <table><tr><td>Loan amount</td><td id="mg-loan"></td></tr><tr><td>Down payment</td><td id="mg-down"></td></tr><tr><td>Of which minimum in cash (5%)</td><td id="mg-cash"></td></tr><tr><td>Total interest over the loan</td><td id="mg-interest"></td></tr></table>
+        <p class="note">For bank loans, at least 5% of the price must be paid in cash; the rest of the down payment can come from CPF. Loan limits are lower for older buyers and longer tenures.</p>
+      </div>
+    </form>
+
+    <h2 id="afford-calc">How much can I borrow?</h2>
+    <form class="calc" id="afford" style="margin-bottom:56px">
+      <div class="inputs">
+        <div class="field"><label for="af-inc">Gross monthly household income (S$)</label><input id="af-inc" name="income" inputmode="numeric" value="12000"></div>
+        <div class="field"><label for="af-debt">Existing monthly loan repayments (S$)</label><input id="af-debt" name="debts" inputmode="numeric" value="0"><span class="hint">Car loans, other mortgages, personal loans, card minimums</span></div>
+        <div class="form-grid">
+          <div class="field"><label for="af-type">Buying</label><select id="af-type" name="ptype"><option value="private">Private condo or landed</option><option value="hdbec">HDB flat or new EC</option></select></div>
+          <div class="field"><label for="af-years">Loan tenure (years)</label><input id="af-years" name="years" inputmode="numeric" value="30"></div>
+        </div>
+      </div>
+      <div class="output" aria-live="polite">
+        <div>Estimated maximum loan</div><div class="big" id="af-loan">–</div>
+        <table><tr><td>Maximum monthly instalment</td><td id="af-monthly"></td></tr><tr><td>Price at 75% loan</td><td id="af-price"></td></tr><tr><td>Rule applied</td><td id="af-rule"></td></tr></table>
+        <p class="note">Banks test affordability at a 4% interest rate (MAS medium-term rate floor), not your actual rate. Variable income such as bonuses is usually discounted by 30%.</p>
+      </div>
+    </form>
+
+
+    <h2 id="prices">Recent sale prices</h2>
+    <p class="muted" style="max-width:60ch">Look up what homes actually sold for. HDB prices come from HDB's resale records on data.gov.sg; condo prices come from URA's caveat records.</p>
+    <div class="split" style="align-items:start;margin-bottom:56px">
+      <form class="panel" id="hdb-lookup">
+        <h3>HDB resale prices</h3>
+        <div class="form-grid">
+          <div class="field"><label for="hl-town">Town</label><select id="hl-town" name="town"><option value="ANG MO KIO">Ang Mo Kio</option><option value="BEDOK">Bedok</option><option value="BISHAN">Bishan</option><option value="BUKIT BATOK">Bukit Batok</option><option value="BUKIT MERAH">Bukit Merah</option><option value="BUKIT PANJANG">Bukit Panjang</option><option value="BUKIT TIMAH">Bukit Timah</option><option value="CENTRAL AREA">Central Area</option><option value="CHOA CHU KANG">Choa Chu Kang</option><option value="CLEMENTI">Clementi</option><option value="GEYLANG">Geylang</option><option value="HOUGANG">Hougang</option><option value="JURONG EAST">Jurong East</option><option value="JURONG WEST">Jurong West</option><option value="KALLANG/WHAMPOA">Kallang/Whampoa</option><option value="MARINE PARADE">Marine Parade</option><option value="PASIR RIS">Pasir Ris</option><option value="PUNGGOL">Punggol</option><option value="QUEENSTOWN">Queenstown</option><option value="SEMBAWANG">Sembawang</option><option value="SENGKANG">Sengkang</option><option value="SERANGOON">Serangoon</option><option value="TAMPINES">Tampines</option><option value="TOA PAYOH">Toa Payoh</option><option value="WOODLANDS">Woodlands</option><option value="YISHUN">Yishun</option></select></div>
+          <div class="field"><label for="hl-type">Flat type</label><select id="hl-type" name="flat_type"><option value="">Any</option><option>2 ROOM</option><option>3 ROOM</option><option selected>4 ROOM</option><option>5 ROOM</option><option>EXECUTIVE</option></select></div>
+        </div>
+        <div class="field"><label for="hl-street">Street <span class="hint">optional, e.g. Punggol Field</span></label><input id="hl-street" name="street" autocomplete="off"></div>
+        <button class="btn red" type="submit">Show recent sales</button>
+        <div class="sales-out" style="margin-top:18px"></div>
+      </form>
+      <form class="panel" id="ura-lookup">
+        <h3>Condo and EC prices</h3>
+        <div class="field"><label for="ul-proj">Project name</label><input id="ul-proj" name="project" placeholder="e.g. Clavon" autocomplete="off" required></div>
+        <button class="btn red" type="submit">Show recent sales</button>
+        <div class="sales-out" style="margin-top:18px"></div>
+      </form>
+    </div>
+    <div id="valuation" class="split" style="align-items:start">
+      <div><h2>What is my home worth?</h2>
+        <p>Get a free estimate from recent transactions in your block or development. We'll reply with comparable sale prices and a suggested asking range.</p>
+        <p>Prefer to check yourself first? Try the <a href="https://www.srx.com.sg/xvalue-pricing" target="_blank" rel="noopener">SRX X-Value estimate</a> or HDB's <a href="https://homes.hdb.gov.sg/home/calculator/sale-proceeds" target="_blank" rel="noopener">sale proceeds calculator</a>.</p>
+        {yt(*VIDEOS['finance'][0])}
+      </div>
+      <form class="panel" data-wa="Hi, please send me a free valuation for my home.">
+        <h3>Request a free valuation</h3>
+        <div class="field"><label for="v-addr">Address or project name</label><input id="v-addr" name="addr" data-label="Address" required placeholder="e.g. 269B Punggol Field"></div>
+        <div class="form-grid">
+          <div class="field"><label for="v-type">Type</label><select id="v-type" name="type" data-label="Type"><option>HDB</option><option>Condo / EC</option><option>Landed</option></select></div>
+          <div class="field"><label for="v-size">Size or flat type</label><input id="v-size" name="size" data-label="Size" placeholder="e.g. 4-room, 1,000 sqft"></div>
+        </div>
+        <div class="field"><label for="v-floor">Floor level</label><select id="v-floor" name="floor" data-label="Floor"><option>Low</option><option>Mid</option><option>High</option></select></div>
+        <div class="field"><label for="v-name">Your name</label><input id="v-name" name="name" data-label="Name" required autocomplete="name"></div>
+        <button class="btn wa" type="submit">Send request on WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="section grey">
+  <div class="wrap narrow">
+    <h2>Thinking of refinancing?</h2>
+    <p>If your lock-in period has ended, refinancing to a lower rate can cut your monthly instalment and total interest. It can also free up equity for renovation. Send us your current rate and outstanding loan and we'll compare packages from several banks for you.</p>
+    <a class="btn wa" href="{wa('Hi, I would like to compare refinancing packages. My outstanding loan is: ')}" target="_blank" rel="noopener">Compare refinancing rates</a>
+  </div>
+</section>
+"""
+page("calculators.html", "Stamp Duty, Mortgage & Affordability Calculators Singapore | FindSGProperties.com",
+     "Free Singapore property calculators: BSD and ABSD stamp duty, monthly mortgage instalment, TDSR and MSR borrowing limit, plus a free home valuation.",
+     calc, "calculators.html")
+
+# ---------------------------------------------------------------- sell
+steps = [
+    ("Check you can sell", "Your flat must have finished its Minimum Occupation Period. Register an Intent to Sell on the HDB Flat Portal at least 7 days before you grant an Option to Purchase. HDB will also show you the ethnic and PR quota for your block and recent prices nearby."),
+    ("Plan your next home first", "Sort out where you'll live next before you put your flat on the market, so your family isn't left without a home."),
+    ("Set your asking price", "Check recent transacted prices on HDB's map services and resale statistics. Work out your net proceeds after repaying the loan, refunding CPF with interest, and clearing property tax and conservancy charges."),
+    ("Advertise your flat", "List it on the HDB Flat Portal, property portals or with us. Include the block and street, flat type, floor level, size, asking price, photos, and what makes it stand out: facing, renovation, and distance to MRT, schools and amenities."),
+    ("Negotiate and grant the OTP", "Agree a price with the buyer, collect the option fee and issue the Option to Purchase. The buyer then requests an HDB valuation and exercises the OTP by paying the exercise fee."),
+    ("Submit the resale application", "Both sides submit their parts of the resale application on the HDB portal within 7 days of each other. HDB will ask both to accept within 28 working days and may inspect the flat within a week."),
+    ("Endorse the documents", "HDB checks the documents and the buyer's finances, usually in about 3 weeks, then asks both parties to endorse them online within 6 days. Pay your conservancy charges and the year's property tax."),
+    ("Complete and hand over the keys", "HDB confirms the completion date. Both parties sign at HDB (lawyers can attend for you), you hand over the keys, and the buyer pays you the pro-rated property tax."),
+]
+sell = f"""
+<section class="page-head"><div class="wrap"><h1>Sell your HDB flat</h1><p>Sell on your own with our step-by-step guide, or let us handle it. Start with a free valuation either way.</p></div></section>
+<section class="section tight">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <h2>The HDB resale process, step by step</h2>
+      <p class="muted">From registering your Intent to Sell to handing over the keys, it usually takes around 3 to 4 months.</p>
+      <ol class="steps" style="margin-top:28px">{''.join(f'<li><h3>{e(t)}</h3><p>{e(d)}</p></li>' for t, d in steps)}</ol>
+      <p class="small muted">Based on HDB's guide to <a href="https://www.hdb.gov.sg/residential/selling-a-flat/overview/managing-the-sale-of-your-flat" target="_blank" rel="noopener">managing the sale of your flat</a>. Check there for the latest rules.</p>
+    </div>
+    <div class="sticky-card">
+      <form class="panel" data-wa="Hi, I'm thinking of selling my home. Please send me a free valuation.">
+        <h3>Get a free valuation</h3>
+        <p class="small muted">We'll reply with recent sale prices in your block and a suggested asking range.</p>
+        <div class="field"><label for="s-addr">Block and street</label><input id="s-addr" name="addr" data-label="Address" required></div>
+        <div class="form-grid">
+          <div class="field"><label for="s-type">Flat type</label><select id="s-type" name="type" data-label="Flat type"><option>3-room</option><option>4-room</option><option>5-room</option><option>Executive</option><option>Condo / EC</option><option>Landed</option></select></div>
+          <div class="field"><label for="s-floor">Floor</label><select id="s-floor" name="floor" data-label="Floor"><option>Low</option><option>Mid</option><option>High</option></select></div>
+        </div>
+        <div class="field"><label for="s-when">When do you want to sell?</label><select id="s-when" name="when" data-label="Timeline"><option>Within 3 months</option><option>3 to 6 months</option><option>Just exploring</option></select></div>
+        <button class="btn wa" type="submit" style="width:100%">Send on WhatsApp</button>
+      </form>
+      <div class="panel">
+        <h3>Buyers may ask you for</h3>
+        <ul class="ticks" style="margin:0"><li>Proof you've met the Minimum Occupation Period (from My HDBPage)</li><li>Property tax statement</li><li>Town council statement</li><li>Title deed</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section grey">
+  <div class="wrap">
+    <div class="section-head"><div><h2>HDB resale timeline at a glance</h2></div></div>
+    <div class="grid cols-3">
+      <img src="{asset('selling-process-mePxGq6agEfKgy1K.jpg', 900)}" alt="Diagram of the HDB selling process" loading="lazy" style="border-radius:12px">
+      <img src="{asset('otp-process1-mePxG8jajZUpGxrQ.jpg', 900)}" alt="HDB resale OTP process, part 1" loading="lazy" style="border-radius:12px">
+      <img src="{asset('otp-process2-mP4ONjGLwKSXxWLK.jpg', 900)}" alt="HDB resale OTP process, part 2" loading="lazy" style="border-radius:12px">
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><h2>Selling videos</h2></div></div>
+    <div class="videos">{''.join(yt(v, t) for v, t in VIDEOS['sell'])}</div>
+  </div>
+</section>
+{contact_section('', 'Rather have us sell it for you?', "We handle pricing, photos, 360° tours, advertising, viewings and all the HDB paperwork.")}
+"""
+page("sell.html", "Sell Your HDB Flat: Step-by-Step Resale Guide & Free Valuation | FindSGProperties.com",
+     "How to sell your HDB flat yourself: eligibility, asking price, OTP, resale application and completion timeline. Get a free valuation of your home.",
+     sell, "sell.html")
+
+# ---------------------------------------------------------------- news
+from datetime import datetime
+news_items = "".join(f"""<article class="news-item">
+  <div><time datetime="{n['date']}">{datetime.fromisoformat(n['date']).strftime('%-d %b %Y')}</time><span class="src">{e(n['source'])}</span></div>
+  <div><h2>{e(n['title'])}</h2>{''.join(f'<p>{e(p)}</p>' for p in n['summary'])}
+  {f'<p class="notice"><strong>What it means for you:</strong> {e(n["take"])}</p>' if n.get('take') else ''}
+  <a href="{n['url']}" target="_blank" rel="noopener">Read the full article on {e(n['source'])}</a></div></article>""" for n in NEWS)
+news = f"""
+<section class="page-head"><div class="wrap"><h1>Property news</h1><p>Short summaries of Singapore property news, with links to the full articles.</p></div></section>
+<section class="section tight"><div class="wrap narrow" style="max-width:960px">{news_items}</div></section>
+{contact_section('', 'Want news like this on WhatsApp?', "Message us and we'll send you short market updates when something affects buyers or sellers.")}
+"""
+page("news.html", "Singapore Property News & Market Updates | FindSGProperties.com",
+     "Short summaries of Singapore property market news on HDB resale prices, new launches, ABSD and foreign buying, with links to the full articles.",
+     news, "news.html")
+
+# ---------------------------------------------------------------- FEO
+feo = f"""
+<section class="page-head"><div class="wrap"><h1>Far East Organization deals</h1><p>Current promotions on Far East Organization homes. Ask us for the full price list and terms.</p></div></section>
+<section class="section tight">
+  <div class="wrap split">
+    <div>
+      <h2>About Far East Organization</h2>
+      <p>Far East Organization is Singapore's largest private property developer. It was founded in 1960 by the late Ng Teng Fong and has completed more than 780 developments across homes, offices, hotels, retail, healthcare and industrial property.</p>
+      <p>Its homes include the Inessence luxury series, such as Alba and Skyline @ Orchard Boulevard, the Far East SOHO developments The Scotts Tower and The Siena, and mixed-use projects such as One Holland Village and The Reserve Residences.</p>
+    </div>
+    <img src="{asset('feo-m5KMbxJNz6hb7vWW.png', 900)}" alt="Far East Organization logo" loading="lazy">
+  </div>
+</section>
+<section class="section grey">
+  <div class="wrap">
+    <div class="section-head"><div><h2>Current promotions</h2><p>Offers are limited and can end at any time.</p></div>
+    <a class="btn wa" href="{wa('Hi, please send me the latest Far East Organization promotions.')}" target="_blank" rel="noopener">Get the latest offers</a></div>
+    <div class="grid cols-4">{''.join(f'<img src="{asset(f, 800)}" alt="Far East Organization promotion" loading="lazy" style="border-radius:12px;width:100%">' for f in FEO_PROMOS)}</div>
+  </div>
+</section>
+{contact_section('')}
+"""
+page("feo-deals.html", "Far East Organization Promotions & Deals | FindSGProperties.com",
+     "Latest Far East Organization property promotions in Singapore. Ask for price lists, payment terms and showflat appointments.",
+     feo, "feo-deals.html")
+
+
+# ---------------------------------------------------------------- past transactions
+HDB_TOWNS = ["ANG MO KIO","BEDOK","BISHAN","BUKIT BATOK","BUKIT MERAH","BUKIT PANJANG","BUKIT TIMAH","CENTRAL AREA","CHOA CHU KANG","CLEMENTI","GEYLANG","HOUGANG","JURONG EAST","JURONG WEST","KALLANG/WHAMPOA","MARINE PARADE","PASIR RIS","PUNGGOL","QUEENSTOWN","SEMBAWANG","SENGKANG","SERANGOON","TAMPINES","TOA PAYOH","WOODLANDS","YISHUN"]
+DISTRICTS = [('01', 'Raffles Place, Marina'), ('02', 'Tanjong Pagar, Chinatown'), ('03', 'Tiong Bahru, Queenstown'), ('04', 'Telok Blangah, HarbourFront'), ('05', 'Pasir Panjang, Clementi'), ('06', 'City Hall, Clarke Quay'), ('07', 'Beach Road, Bugis'), ('08', 'Farrer Park, Little India'), ('09', 'Orchard, River Valley'), ('10', 'Bukit Timah, Holland'), ('11', 'Novena, Newton'), ('12', 'Balestier, Toa Payoh'), ('13', 'Macpherson, Potong Pasir'), ('14', 'Geylang, Eunos'), ('15', 'Katong, Marine Parade'), ('16', 'Bedok, Upper East Coast'), ('17', 'Changi, Loyang'), ('18', 'Tampines, Pasir Ris'), ('19', 'Serangoon, Hougang, Punggol'), ('20', 'Bishan, Ang Mo Kio'), ('21', 'Upper Bukit Timah, Clementi Park'), ('22', 'Jurong, Boon Lay'), ('23', 'Bukit Batok, Bukit Panjang'), ('24', 'Lim Chu Kang, Tengah'), ('25', 'Kranji, Woodlands'), ('26', 'Upper Thomson, Springleaf'), ('27', 'Yishun, Sembawang'), ('28', 'Seletar, Yio Chu Kang')]
+tx_towns = "".join(f'<option value="{t}">{t.title()}</option>' for t in HDB_TOWNS)
+tx_dists = "".join(f'<option value="{c}">D{c} {n}</option>' for c, n in DISTRICTS)
+tx = f"""
+<section class="page-head"><div class="wrap"><h1>Past transactions</h1><p>See what HDB flats and private homes have actually sold for. Pick an area and home type to chart prices and sales over time.</p></div></section>
+<section class="section tight">
+  <div class="wrap">
+    <div class="tx-tabs" role="tablist" aria-label="Market">
+      <button type="button" role="tab" id="tab-hdb" aria-selected="true" aria-controls="tx-panel" data-market="hdb">HDB resale</button>
+      <button type="button" role="tab" id="tab-pte" aria-selected="false" aria-controls="tx-panel" data-market="pte">Private homes</button>
+    </div>
+    <div id="tx-panel" role="tabpanel" aria-labelledby="tab-hdb">
+      <form class="filters tx-filters" id="tx-hdb" aria-label="HDB filters">
+        <div><label for="th-town">Town</label><select id="th-town" name="town"><option value="">All towns</option>{tx_towns}</select></div>
+        <div><label for="th-type">Flat type</label><select id="th-type" name="flat_type"><option value="">All flat types</option><option>2 ROOM</option><option>3 ROOM</option><option>4 ROOM</option><option>5 ROOM</option><option>EXECUTIVE</option></select></div>
+        <div><label for="th-years">Period</label><select id="th-years" name="years"><option value="1">Last 1 year</option><option value="3">Last 3 years</option><option value="5" selected>Last 5 years</option><option value="10">Last 10 years</option><option value="20">Last 20 years</option></select></div>
+      </form>
+      <form class="filters tx-filters" id="tx-pte" aria-label="Private home filters" hidden>
+        <div><label for="tp-dist">District</label><select id="tp-dist" name="district"><option value="">All districts</option>{tx_dists}</select></div>
+        <div><label for="tp-seg">Region</label><select id="tp-seg" name="marketSegment"><option value="">All regions</option><option value="CCR">Core Central (CCR)</option><option value="RCR">Rest of Central (RCR)</option><option value="OCR">Outside Central (OCR)</option></select></div>
+        <div><label for="tp-type">Property type</label><select id="tp-type" name="propertyType"><option value="">All types</option><option>Apartment</option><option>Condominium</option><option>Executive Condominium</option><option>Terrace</option><option>Semi-detached</option><option>Detached</option><option>Strata Terrace</option><option>Strata Semi-detached</option></select></div>
+        <div><label for="tp-sale">Sale type</label><select id="tp-sale" name="typeOfSale"><option value="">All sales</option><option value="1">New sale</option><option value="2">Sub-sale</option><option value="3">Resale</option></select></div>
+        <div><label for="tp-years">Period</label><select id="tp-years" name="years"><option value="1">Last 1 year</option><option value="3">Last 3 years</option><option value="5" selected>Last 5 years</option></select></div>
+      </form>
+
+      <div class="tx-stats" id="tx-stats" aria-live="polite"></div>
+
+      <div class="tx-card">
+        <div class="tx-card-head"><h2 id="tx-price-title">Average resale price</h2>
+          <div class="seg" id="tx-measure" hidden role="group" aria-label="Price measure"><button type="button" aria-pressed="true" data-m="psf">Per sqft</button><button type="button" aria-pressed="false" data-m="price">Total price</button></div></div>
+        <div class="tx-chart"><canvas id="tx-price" aria-label="Price trend chart" role="img"></canvas></div>
+        <h3 class="tx-sub">Number of sales each month</h3>
+        <div class="tx-chart short"><canvas id="tx-vol" aria-label="Monthly sales chart" role="img"></canvas></div>
+        <p class="small muted" id="tx-note"></p>
+      </div>
+
+      <div class="tx-card"><h2 id="tx-break-title">By flat type</h2><div class="tx-chart" style="height:260px"><canvas id="tx-break" aria-label="Breakdown chart" role="img"></canvas></div></div>
+      <div class="tx-card" id="tx-list">
+        <div class="tx-card-head"><h2>All transactions</h2>
+          <div class="tx-sort"><label for="tx-sort">Sort by</label><select id="tx-sort"><option value="new">Newest first</option><option value="high">Highest price</option><option value="low">Lowest price</option></select></div></div>
+        <div class="scroll" id="tx-table"></div>
+        <div class="tx-pager"><span id="tx-count" aria-live="polite"></span>
+          <div class="btn-row"><button type="button" class="btn ghost small" id="tx-prev">Previous</button><button type="button" class="btn ghost small" id="tx-next">Next</button></div></div>
+      </div>
+      <p class="small muted">Sources: HDB resale flat prices (data.gov.sg) and URA private residential transactions (caveats lodged), via our data service. Figures update as the agencies publish. Past prices do not guarantee future values.</p>
+    </div>
+  </div>
+</section>
+{contact_section('', 'Want a price report for your home?', "Tell us the address and we'll send you recent comparable sales and a suggested price range.")}
+"""
+page("transactions.html", "Past HDB & Private Property Transactions in Singapore | FindSGProperties.com",
+     "Chart past HDB resale and private property transaction prices in Singapore by town, district, flat type and property type.",
+     tx, "transactions.html", extra_js='<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script><script src="assets/transactions.js"></script>')
+
+# ---------------------------------------------------------------- 404
+page("404.html", "Page not found | FindSGProperties.com", "This page doesn't exist.",
+     f"""<section class="section"><div class="wrap narrow"><h1>This page has moved or doesn't exist</h1>
+     <p>The listing may have been sold. Browse what's available now, or tell us what you're looking for.</p>
+     <div class="btn-row"><a class="btn" href="/listings.html">See current listings</a><a class="btn wa" href="{wa()}">WhatsApp us</a></div></div></section>""")
+
+# ---------------------------------------------------------------- sitemap, robots, redirects
+pages = ["", "listings", "transactions", "new-launches", "executive-condominiums", "calculators", "sell", "news", "feo-deals"] + [f"listings/{l['id']}" for l in LISTINGS]
+with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+            "".join(f"  <url><loc>{S['url']}/{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in pages) + "</urlset>\n")
+with open(os.path.join(OUT, "robots.txt"), "w") as f:
+    f.write(f"User-agent: *\nAllow: /\n\nSitemap: {S['url']}/sitemap.xml\n")
+
+redirects = {
+    "new-properties": "new-launches", "project-spotlight": "new-launches", "resale-listings": "listings",
+    "valuation-financial-calculation": "calculators", "diy-sellers": "sell", "hdb-resale-timeline": "sell",
+}
+for l in LISTINGS:
+    redirects[l.get("old_slug") or l["id"]] = f"listings/{l['id']}"
+with open(os.path.join(OUT, ".htaccess"), "w") as f:
+    f.write("# Apache / Hostinger: clean URLs and redirects from the old site's addresses\nRewriteEngine On\n\n")
+    for old, new in redirects.items():
+        f.write(f"Redirect 301 /{old} /{new}\n")
+    f.write("\n# Serve /page as /page.html\nRewriteCond %{REQUEST_FILENAME} !-f\nRewriteCond %{REQUEST_FILENAME} !-d\n"
+            "RewriteCond %{REQUEST_FILENAME}.html -f\nRewriteRule ^(.+?)/?$ $1.html [L]\n\nErrorDocument 404 /404.html\n")
+# Redirect pages for the old site's addresses (GitHub Pages has no .htaccess)
+for old, new in redirects.items():
+    target = new + ".html"
+    with open(os.path.join(OUT, old + ".html"), "w") as f:
+        f.write(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title>
+<link rel="canonical" href="{S['url']}/{new}"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={target}"></head>
+<body><p>This page has moved to <a href="{target}">{S['url']}/{new}</a>.</p></body></html>""")
+print("built", len(pages), "pages")
