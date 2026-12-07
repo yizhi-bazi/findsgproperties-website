@@ -420,7 +420,70 @@ for l in LISTINGS:
     title = f"{l['title']}, {l['district']} {l['area']} – {l['type_label']} for Sale | FindSGProperties.com"
     page(f"listings/{lid}.html", title, l["summary"], body, "listings.html", root, ecom(l["images"][0], 1200), schema)
 
-# ---------------------------------------------------------------- new launches
+
+# ---------------------------------------------------------------- new launches (from data/launches.json)
+def load_launches():
+    try:
+        with open(os.path.join(OUT, "data", "launches.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, ValueError):
+        return None
+
+def beds_text(b):
+    if not b:
+        return ""
+    parts = [x.strip() for x in b.split(",") if x.strip()]
+    nums = [x for x in parts if x.isdigit()]
+    out = (["Studio"] if any(x.lower() == "studio" for x in parts) else []) + ([", ".join(nums) + "-bed"] if nums else [])
+    return ", ".join(out)
+
+def launch_card(p, this_year):
+    status = "completed" if p.get("top_year") and p["top_year"] < this_year else "building"
+    top = p.get("top") or ""
+    top_txt = (f"Completed {p['top_year']}" if status == "completed" else top.replace(" of ", " ")) if top else ""
+    facts = [x for x in [beds_text(p.get("beds")), p.get("tenure", ""), f"{p['units']:,} units" if p.get("units") else ""] if x]
+    price = f'<div class="price">From S${p["price"]:,}</div>' if p.get("price") else '<div class="price ask">Price on request</div>'
+    photo = f'<img src="{p["image"]}" alt="{e(p["name"])}" loading="lazy">' if p.get("image") else f'<span class="ph">{e(p["name"])}</span>'
+    search = " ".join([p["name"], p.get("area", ""), p.get("address", ""), p.get("developer", ""), p.get("district", "")]).lower()
+    msg = f"Hi, please send me the price list and floor plans for {p['name']}."
+    dist = p.get("district", "")
+    return f"""<article class="project launch" data-type="{e(p.get('type',''))}" data-district="{dist}" data-price="{p.get('price') or ''}" data-top="{p.get('top_year') or ''}" data-status="{status}" data-search="{e(search)}">
+  <div class="photo">{photo}{f'<span class="plate">District {int(dist[1:])}</span>' if dist[1:].isdigit() else ''}</div>
+  <div class="body">
+    <span class="type-chip">{e(p.get('type') or 'Project')}</span>
+    <h3 style="margin:0">{e(p['name'])}</h3>
+    <p class="small muted" style="margin:0">{e(p.get('address') or p.get('area',''))}{(' · ' + e(p['area'])) if p.get('address') and p.get('area') else ''}</p>
+    <dl>{f"<dt>Developer</dt><dd>{e(p['developer'])}</dd>" if p.get('developer') else ''}{f"<dt>Completion</dt><dd>{e(top_txt)}</dd>" if top_txt else ''}</dl>
+    <p class="small" style="margin:0">{e(' · '.join(facts))}</p>
+    {price}
+    <a class="btn small wa" href="{wa(msg)}" target="_blank" rel="noopener">Get price list</a>
+  </div>
+</article>"""
+
+def launches_html():
+    data = load_launches()
+    if not data or not data.get("projects"):
+        return f'<div class="grid cols-3">{"".join(project_card(p) for p in PROJECTS)}</div>'
+    this_year = date.today().year
+    ps = data["projects"]
+    types = sorted({p.get("type") for p in ps if p.get("type") and len(p.get("type")) < 30})
+    dists = sorted({p.get("district") for p in ps if p.get("district")})
+    cards = "".join(launch_card(p, this_year) for p in ps)
+    return f"""
+    <form class="filters launch-filters" id="lf" role="search" aria-label="Filter new launches">
+      <div class="search"><label for="lf-q">Search</label><input id="lf-q" name="q" type="search" placeholder="Project, area or developer"></div>
+      <div><label for="lf-type">Type</label><select id="lf-type" name="type"><option value="homes">Homes (condo and landed)</option><option value="">All types</option>{''.join(f'<option>{e(t)}</option>' for t in types)}</select></div>
+      <div><label for="lf-dist">District</label><select id="lf-dist" name="district"><option value="">All districts</option>{''.join(f'<option value="{d}">District {int(d[1:])}</option>' for d in dists if d[1:].isdigit())}</select></div>
+      <div><label for="lf-max">Budget up to</label><select id="lf-max" name="max"><option value="">Any budget</option><option value="1000000">S$1M</option><option value="1500000">S$1.5M</option><option value="2000000">S$2M</option><option value="3000000">S$3M</option><option value="5000000">S$5M</option></select></div>
+      <div><label for="lf-status">Stage</label><select id="lf-status" name="status"><option value="building">Under construction</option><option value="">All</option><option value="completed">Completed</option></select></div>
+      <div><label for="lf-sort">Sort by</label><select id="lf-sort" name="sort"><option value="">Featured</option><option value="price-asc">Price, low to high</option><option value="price-desc">Price, high to low</option><option value="top">Completing soonest</option><option value="name">Name A–Z</option></select></div>
+    </form>
+    <p class="result-count" id="lf-count" aria-live="polite"></p>
+    <div class="grid cols-3" id="lf-results">{cards}</div>
+    <div class="empty" id="lf-none" hidden><h3>No projects match these filters</h3><p class="muted">Try a bigger budget or another district, or tell us what you're looking for.</p></div>
+    <p class="small muted" style="margin-top:20px">Prices are the lowest developer prices last listed and can change as units sell. Project list updated {e(data.get('updated',''))}.</p>"""
+
+# ---------------------------------------------------------------- new launches (page)
 def project_card(p):
     photo = f'<img src="{asset(p["img"], 700)}" alt="{e(p["name"])}" loading="lazy">' if p["img"] else f'<span class="ph">{e(p["name"])}</span>'
     units = f"<dt>Units</dt><dd>{p['units']:,}</dd>" if p.get("units") else ""
@@ -431,11 +494,10 @@ def project_card(p):
       <a class="btn small" href="{ERA.format(p['slug'])}" target="_blank" rel="noopener">Prices and floor plans</a></div></article>"""
 
 nl = f"""
-<section class="page-head"><div class="wrap"><h1>New launch condos</h1><p>Buy direct at developer prices. As a buyer, you pay no agent fees, and we'll book your showflat visit and run the numbers with you.</p></div></section>
+<section class="page-head"><div class="wrap"><h1>New launches</h1><p>Buy direct at developer prices. As a buyer, you pay no agent fees, and we'll send you the latest price list, floor plans and showflat slots.</p></div></section>
 <section class="section tight">
   <div class="wrap">
-    <div class="grid cols-3">{''.join(project_card(p) for p in PROJECTS)}</div>
-    <p style="margin-top:28px"><a class="btn ghost" href="https://96666653.eraagent.sg/projects" target="_blank" rel="noopener">See all other projects</a></p>
+    {launches_html()}
   </div>
 </section>
 <section class="section grey">

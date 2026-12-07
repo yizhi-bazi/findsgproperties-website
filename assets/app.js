@@ -371,6 +371,40 @@
       .then(function (rows) { renderSales(out, rows, { kind: "ura", max: 15 }); }).catch(function () { failSales(out, "ura"); });
   });
 
+
+  /* ---------- new launch filters ---------- */
+  var lf = $("#lf");
+  if (lf) {
+    var HOMES = ["Condo", "Landed", "Executive Condominium", "EC", "Apartment", "Cluster House"];
+    var runLf = function () {
+      var f = lf.elements, q = f.q.value.trim().toLowerCase(), max = num(f.max.value), shown = 0, box = $("#lf-results");
+      var cards = $$("#lf-results .launch");
+      cards.forEach(function (c) {
+        var t = c.dataset.type, pr = num(c.dataset.price);
+        var ok = (!q || c.dataset.search.indexOf(q) > -1) &&
+          (f.type.value === "" || (f.type.value === "homes" ? HOMES.indexOf(t) > -1 : t === f.type.value)) &&
+          (!f.district.value || c.dataset.district === f.district.value) &&
+          (!max || (pr && pr <= max)) &&
+          (!f.status.value || c.dataset.status === f.status.value);
+        c.hidden = !ok; if (ok) shown++;
+      });
+      var sort = f.sort.value;
+      if (!box._order) box._order = cards.slice();
+      var list = sort ? cards.slice().sort(function (a, b) {
+        if (sort === "price-asc") return (num(a.dataset.price) || 9e12) - (num(b.dataset.price) || 9e12);
+        if (sort === "price-desc") return num(b.dataset.price) - num(a.dataset.price);
+        if (sort === "top") return (num(a.dataset.top) || 9999) - (num(b.dataset.top) || 9999);
+        return $("h3", a).textContent.localeCompare($("h3", b).textContent);
+      }) : box._order;
+      list.forEach(function (c) { box.appendChild(c); });
+      $("#lf-count").textContent = shown + (shown === 1 ? " project" : " projects");
+      $("#lf-none").hidden = shown > 0;
+    };
+    lf.addEventListener("input", runLf);
+    lf.addEventListener("submit", function (e) { e.preventDefault(); });
+    runLf();
+  }
+
   /* ---------- quick search (home) ---------- */
   var qs = $("#quick-search");
   if (qs) qs.addEventListener("submit", function (e) {

@@ -32,6 +32,11 @@ jobs:
           URA_ACCESS_KEY: ${{ secrets.URA_ACCESS_KEY }}
         run: python scripts/update_data.py
 
+      - name: Fetch new launch projects
+        run: |
+          pip install --quiet pillow
+          python scripts/update_launches.py
+
       - name: Copy photos from the old site
         run: |
           python src/build.py
