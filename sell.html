@@ -92,6 +92,18 @@
       <li><span class="when">After endorsement</span><h4>HDB approves the sale</h4><p>Before completion, settle any outstanding service and conservancy charges with your town council and any property tax with IRAS, and fix anything HDB flags at its final check.</p></li>
       <li><span class="when">Completion</span><h4>Complete the sale and hand over the keys</h4><p>HDB confirms the completion appointment. Your sale proceeds are paid out after deducting any outstanding loan and refunding your CPF.</p></li>
     </ol>
+    <div class="panel tl-plan" id="tl-plan">
+      <h3 class="tl-title" style="margin-top:0">Plan your dates</h3>
+      <p>Enter the date the OTP is granted. Each step's date is worked out from the one before it, using typical timings. Change any number of days to match your own case. For example, if the buyer exercises after 10 days instead of 21, type 10.</p>
+      <div class="tl-start"><label for="tl-otp">OTP granted on</label><input type="date" id="tl-otp"></div>
+      <div class="scroll"><table class="tl-table">
+        <thead><tr><th scope="col">Step</th><th scope="col">Days</th><th scope="col">Counted from</th><th scope="col">Date</th></tr></thead>
+        <tbody id="tl-rows"></tbody>
+      </table></div>
+      <label class="tl-ext"><input type="checkbox" id="tl-ext"> Show a 3-month extension of stay after completion</label>
+      <div class="tl-chart" id="tl-chart" aria-hidden="true"></div>
+      <p class="small muted" style="margin:12px 0 0">Days are calendar days, including weekends and public holidays. The OTP lasts 21 days. The other timings are typical of recent cases, not HDB deadlines: HDB's own letters give the actual dates.</p>
+    </div>
     <p class="small muted" style="margin-top:18px">A simplified guide based on HDB's resale procedures as at December 2026. Rules can change, so check the latest on hdb.gov.sg or ask us. Timings vary from case to case.</p>
   </div>
 </section>

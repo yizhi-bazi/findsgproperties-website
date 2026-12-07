@@ -406,6 +406,70 @@
     runLf();
   }
 
+
+  /* ---------- HDB resale timeline planner (sell page) ---------- */
+  var tlp = $("#tl-plan");
+  if (tlp) {
+    var STEPS = [
+      { id: "exercise", label: "Buyer exercises the OTP", note: "By 4pm, within 21 days", from: "otp", days: 21, max: 21 },
+      { id: "submit", label: "Resale application submitted", note: "Days agreed in the OTP", from: "exercise", days: 30 },
+      { id: "accept", label: "HDB accepts the application", note: "Can take up to about 28 working days", from: "submit", days: 21 },
+      { id: "inspect", label: "HDB inspects the flat", note: "Usually within about 10 days", from: "accept", days: 10 },
+      { id: "sms", label: "HDB asks you to endorse documents", note: "By SMS, usually within 21 days", from: "accept", days: 10 },
+      { id: "endorse", label: "Documents endorsed, fees paid", note: "Within about 6 days", from: "sms", days: 6 },
+      { id: "approve", label: "HDB approves the sale", note: "About 10 days later", from: "endorse", days: 10 },
+      { id: "complete", label: "Completion: keys handed over", note: "About 8 weeks after acceptance", from: "accept", days: 56 },
+      { id: "extend", label: "Extension of stay ends", note: "Only if the buyer agrees, up to 3 months", from: "complete", days: 90, optional: true }
+    ];
+    var NAMES = { otp: "OTP granted", exercise: "OTP exercised", submit: "Application submitted", accept: "HDB acceptance", inspect: "Inspection", sms: "SMS to endorse", endorse: "Endorsement", approve: "Approval", complete: "Completion", extend: "Extension" };
+    var otpIn = $("#tl-otp"), rowsEl = $("#tl-rows"), chart = $("#tl-chart"), ext = $("#tl-ext");
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var iso = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
+    var fmt = function (d) { return d.toLocaleDateString("en-SG", { day: "numeric", month: "short", year: "numeric" }); };
+    var wk = function (d) { return d.toLocaleDateString("en-SG", { weekday: "long" }); };
+    var short = function (d) { return d.toLocaleDateString("en-SG", { day: "numeric", month: "short" }); };
+    try { otpIn.value = localStorage.getItem("fsp-tl-otp") || iso(today); } catch (e) { otpIn.value = iso(today); }
+    rowsEl.innerHTML = STEPS.map(function (st) {
+      return '<tr data-id="' + st.id + '"' + (st.optional ? ' hidden' : '') + '><td>' + st.label + '<small>' + st.note + '</small></td>' +
+        '<td><input type="number" min="0" max="400" inputmode="numeric" value="' + st.days + '" aria-label="Days for: ' + st.label + '"></td>' +
+        '<td class="muted">after ' + NAMES[st.from].toLowerCase().replace("otp", "OTP").replace("hdb", "HDB").replace("sms", "SMS") + '</td><td class="d"></td></tr>';
+    }).join("");
+    var calc = function () {
+      var start = otpIn.value ? new Date(otpIn.value + "T00:00:00") : null;
+      if (!start || isNaN(start)) { chart.innerHTML = ""; return; }
+      try { localStorage.setItem("fsp-tl-otp", otpIn.value); } catch (e) {}
+      var dates = { otp: start }, spans = [];
+      $$("tr", rowsEl).forEach(function (tr) {
+        var st = STEPS.filter(function (x) { return x.id === tr.dataset.id; })[0];
+        if (st.optional) tr.hidden = !ext.checked;
+        var n = Math.max(0, parseInt($("input", tr).value, 10) || 0);
+        var d = new Date(dates[st.from]); d.setDate(d.getDate() + n);
+        dates[st.id] = d;
+        var warn = st.max && n > st.max ? '<span class="warn">The OTP expires after ' + st.max + ' days</span>' : "";
+        $(".d", tr).innerHTML = fmt(d) + '<small>' + wk(d) + '</small>' + warn;
+        if (!tr.hidden) spans.push({ st: st, a: dates[st.from], b: d });
+      });
+      // chart
+      var end = spans.reduce(function (m, x) { return x.b > m ? x.b : m; }, start);
+      var total = Math.max(1, (end - start) / 864e5);
+      var pct = function (d) { return ((d - start) / 864e5) / total * 100; };
+      var ticks = "", m = new Date(start.getFullYear(), start.getMonth() + 1, 1);
+      while (m <= end) { ticks += '<span class="tick" style="left:' + pct(m) + '%">' + m.toLocaleDateString("en-SG", { month: "short" }) + '</span>'; m.setMonth(m.getMonth() + 1); }
+      var row = function (label, a, b, cls) {
+        var l = pct(a), w = Math.max(0, pct(b) - l);
+        var mark = cls === "dot" ? '<span class="dot" style="left:' + l + '%"></span>' : '<span class="bar ' + (cls || "") + '" style="left:' + l + '%;width:' + w + '%"></span>';
+        return '<div class="tl-row"><div class="lab">' + label + '</div><div class="track">' + mark +
+          '<span class="when" style="left:' + Math.min(96, Math.max(4, l + w)) + '%">' + short(b) + '</span></div></div>';
+      };
+      chart.innerHTML = '<div class="tl-axis"><div></div><div class="track">' + ticks + '</div></div>' +
+        row("OTP granted", start, start, "dot") +
+        spans.map(function (x) { return row(NAMES[x.st.id], x.a, x.b, x.st.optional ? "soft" : ""); }).join("");
+    };
+    tlp.addEventListener("input", calc);
+    tlp.addEventListener("change", calc);
+    calc();
+  }
+
   /* ---------- quick search (home) ---------- */
   var qs = $("#quick-search");
   if (qs) qs.addEventListener("submit", function (e) {
