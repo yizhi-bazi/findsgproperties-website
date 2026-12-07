@@ -113,6 +113,11 @@ def main():
         i["source"] = NAMES.get(i["source"], i["source"])
     items = [i for i in data["items"] if wanted(i)]  # re-apply the current filters to older drafts
     seen = {key(i["title"]) for i in data["items"]}
+    try:  # don't collect stories again once they're published
+        with open(os.path.join(os.path.dirname(DRAFTS), "published.json"), encoding="utf-8") as f:
+            seen |= {key(p["title"]) for p in json.load(f)}
+    except (FileNotFoundError, ValueError):
+        pass
     cutoff = time.time() - KEEP_DAYS * 86400
     new = 0
     for url in FEEDS:
