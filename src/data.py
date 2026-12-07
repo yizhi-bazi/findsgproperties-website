@@ -433,3 +433,26 @@ FEO = [
      "type": "Townhouse", "beds": "4 bedrooms + family room", "size": "3,574 sqft", "from": 4806943,
      "points": ["Open to PRs and foreigners, no landed approval needed"]},
 ]
+
+# One photo per FEO project, from the developer's sales portal. The nightly job saves resized copies to images/feo/.
+FEO_PHOTOS = {
+    "The Serra Residences": "images/p/87664608.jpg",
+    "Aurea": "images/p/11737673.jpg",
+    'Amber House': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2F019bc6cd-c101-7475-b078-a3b5b0ce3f7a__jpg?alt=media&token=a99c8afa-2d5e-4587-8e79-217842994f82",
+    'One Leonie Residences': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2F01a21b79-d50e-7247-804c-367309844dbf__jpg?alt=media&token=d231cd2f-bee2-44a2-af70-16c6c3619c8c",
+    'Parksuites': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2Fd240d8cf-018c-47e0-8990-3d050f307ad2__jpg?alt=media&token=7fe85699-7248-42b0-b041-e7ea6d5fe049",
+    'Centro Residences': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2F1371a5ad-7499-4f4e-9946-1aeb3814a94b__jpg?alt=media&token=12b727a4-0945-49f8-acf1-ecb50b030701",
+    'Bijou': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2Fffd8a5d5-1ef5-4f10-84d6-5edac820fa14__jpg?alt=media&token=a42027ee-0c57-4e7d-b210-2eaee3d8ac90",
+    'Woodhaven': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2F019db94b-dca7-7ccd-a33f-9581c05dd38b__jpg?alt=media&token=525c835e-4b68-41b0-85ac-32b18699b4ea",
+    'Altez': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2F5c4f9768-de55-44fb-bf98-7e9adf0af15e__jpg?alt=media&token=3e0d2d4e-a351-4427-ab98-bfe208e47923",
+    'Alana': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2F98289d4a-a872-4d7f-8b8e-f12a5f1aff64__jpg?alt=media&token=53d2a4ae-e3b0-4780-87d3-93e930cce39b",
+    '74 Gentle Villas': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2Fe9ae7411-7a80-4184-913b-03d48ffbe765__jpg?alt=media&token=cc248bba-6962-4409-84b9-4535b3927f64",
+    'Greenwood Mews': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2F019ee7f3-2ce6-7b54-b109-2ec8c40bfaa5__jpg?alt=media&token=ea36cf0b-934e-440d-903d-3e5d339bc36f",
+    '154 Shelford Road': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2F01a0fb06-08e0-7ccc-bbc3-78a02c1b0057__jpg?alt=media&token=89cde136-489a-4e42-a762-a8ece1772a51",
+    'Cashew Green': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2F6c7f7435-4edc-4ee4-8762-6d1c7f6c6982__jpg?alt=media&token=08a0f914-c245-486a-9337-2c72622a515f",
+    'Seahill Townhouses': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2Fab59fd8f-14fd-4ff0-9978-034ab44bedd7__png?alt=media&token=3c408cf2-d70c-4458-a28b-da08ba334060",
+    'Skyline @ Orchard Boulevard': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2F019bc027-77e4-7616-86ca-c9fa94d88726__webp?alt=media&token=838f8f90-7501-4417-adaf-22089b3e8ab9",
+    'Alba': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2F27a79ee1-4cf0-4c1b-b9bf-b4d9f3525eef__jpg?alt=media&token=eab54d8e-230c-4aa5-8033-e74fe3982ed8",
+    'Cyan': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2F4c96d8a2-1bfc-482d-82b5-eca6a7c8d30e__jpg?alt=media&token=307a10c1-0cfa-407b-baff-6fe0fb2240df",
+    'Silversea': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2Facf6dc80-cfcb-4101-b515-2d59baf08862__jpg?alt=media&token=bcaa81f5-b872-4873-9410-9e497e2cc125",
+}

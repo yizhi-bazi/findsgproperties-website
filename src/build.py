@@ -2,6 +2,11 @@
 import json, os, html
 from datetime import date
 from data import *
+import hashlib as _hl
+def _ver(f):
+    try: return _hl.md5(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f),"rb").read()).hexdigest()[:8]
+    except OSError: return "1"
+V_CSS, V_APP, V_TX, V_EC = _ver("assets/style.css"), _ver("assets/app.js"), _ver("assets/transactions.js"), _ver("assets/ec.js")
 from images_map import localize
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -129,7 +134,7 @@ def head(title, desc, path, root, image=None, schema=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/style.css">
+<link rel="stylesheet" href="{root}assets/style.css?v={V_CSS}">
 {sch}
 </head>
 <body>
@@ -202,7 +207,7 @@ def footer(root, extra_js=""):
   <footer><a id="send-shortlist" class="btn wa" style="width:100%" target="_blank" rel="noopener" href="#" hidden>Send shortlist to us</a></footer>
 </aside>
 <script src="{root}assets/listings.js"></script>
-<script src="{root}assets/app.js"></script>
+<script src="{root}assets/app.js?v={V_APP}"></script>
 {extra_js}
 </body>
 </html>
@@ -954,7 +959,7 @@ ec = f"""
 """
 page("executive-condominiums.html", "Executive Condominiums (EC) in Singapore – Eligibility Checker & Launches | FindSGProperties.com",
      "Check if you can buy an executive condominium in 6 questions. EC income ceiling, grants, deferred payment and the latest EC launches in Singapore.",
-     ec, "executive-condominiums.html", extra_js='<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script><script src="assets/ec.js"></script>')
+     ec, "executive-condominiums.html", extra_js='<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script><script src="assets/ec.js?v='+V_EC+'"></script>')
 
 # ---------------------------------------------------------------- calculators
 calc = f"""
@@ -1266,11 +1271,18 @@ def feo_card(x):
              else f'<p class="feo-price ask">{x.get("soon") or "Ask us for the latest prices"}</p>')
     facts = [f"{x['district']}, {x['area']}", x["type"]] + ([x["tenure"]] if x.get("tenure") else [])
     msg = f'Hi, I am interested in {x["name"]} (Far East Organization). Please send me the available units and prices.'
-    return (f'<article class="feo-card" data-group="{x["group"]}">'
+    slug = slugify(x["name"])
+    if os.path.exists(os.path.join(OUT, "images", "feo", slug + ".jpg")):
+        src = f"images/feo/{slug}.jpg"
+    else:
+        src = x.get("photo") or FEO_PHOTOS.get(x["name"])
+    pic = (f'<div class="feo-photo"><img src="{src}" alt="{x["name"]}" loading="lazy" width="900" height="600"></div>' if src
+           else f'<div class="feo-photo none"><span>{x["name"]}</span></div>')
+    return (f'<article class="feo-card" data-group="{x["group"]}">{pic}<div class="feo-body">'
             f'<h3>{x["name"]}</h3><p class="feo-meta">{" | ".join(facts)}</p>'
             f'<dl><div><dt>Homes</dt><dd>{x["beds"]}</dd></div><div><dt>Size</dt><dd>{x["size"]}</dd></div></dl>'
             f'<ul>{"".join(f"<li>{p}</li>" for p in x["points"])}</ul>{price}'
-            f'<a class="btn wa" href="{wa(msg)}" target="_blank" rel="noopener">Ask about {x["name"]}</a></article>')
+            f'<a class="btn wa" href="{wa(msg)}" target="_blank" rel="noopener">Ask about {x["name"]}</a></div></article>')
 
 FEO_GROUPS = [("launch", "New launches", "Brand new projects, sold by the developer."),
               ("ready", "Completed condos", "Ready homes. Some are vacant, others come with an existing tenancy."),
@@ -1377,7 +1389,7 @@ tx = f"""
 """
 page("transactions.html", "Past HDB & Private Property Transactions in Singapore | FindSGProperties.com",
      "Chart past HDB resale and private property transaction prices in Singapore by town, district, flat type and property type.",
-     tx, "transactions.html", extra_js='<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script><script src="assets/transactions.js"></script>')
+     tx, "transactions.html", extra_js='<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script><script src="assets/transactions.js?v='+V_TX+'"></script>')
 
 # ---------------------------------------------------------------- 404
 page("404.html", "Page not found | FindSGProperties.com", "This page doesn't exist.",
