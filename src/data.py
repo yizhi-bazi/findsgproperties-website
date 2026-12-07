@@ -368,7 +368,7 @@ TESTIMONIALS = [
 
 # Far East Organization homes for sale (residential only), from the FEO sales portal, December 2026.
 # Prices are guide prices; no unit numbers or tenancy details are shown, as the developer asks.
-FEO_UPDATED = "December 2026"
+FEO_UPDATED = "8 Dec 2026"
 FEO = [
     {"group": "launch", "name": "Amber House", "district": "D15", "area": "Amber Gardens, Katong", "tenure": "Freehold",
      "type": "Condo", "beds": "2, 3 and 4 bedrooms", "size": "635 to 1,744 sqft", "from": 2100280,

@@ -25,6 +25,21 @@ def wa(text=None, number=None):
 def price_text(l):
     return f"S${l['price']:,}" if l.get("price") else "Price on request"
 
+
+SENT_FROM = "(Sent from findsgproperties.com)"
+
+def listing_brief(l):
+    bits = [l.get("type_label"), f"{l['beds']} bed, {l['baths']} bath" if l.get("beds") else "", f"{l['sqft']:,} sqft" if l.get("sqft") else "", l.get("floor")]
+    return (f"- {l['title']} ({l['district']}, {l.get('area','')})\n- " + ", ".join(b for b in bits if b) +
+            f"\n- Asking {price_text(l)}")
+
+def launch_brief(p):
+    loc = ", ".join(x for x in [p.get("district"), p.get("area") or p.get("address")] if x)
+    bits = [p.get("type"), p.get("tenure"), beds_text(p.get("beds")), f"{p['units']:,} units" if p.get("units") else "", ("TOP " + p["top"].replace(" of ", " ")) if p.get("top") else ""]
+    lines = [f"- {p['name']}" + (f" ({loc})" if loc else ""), "- " + ", ".join(b for b in bits if b)]
+    lines.append(f"- From S${p['price']:,}" if p.get("price") else "- Price: please advise")
+    return "\n".join(lines)
+
 # ---------------------------------------------------------------- HDB town data (from data/hdb, refreshed nightly)
 def town_slug(t):
     import re
@@ -497,7 +512,7 @@ for l in LISTINGS:
         sales_html = (f'<section class="sales" data-sales=\'{json.dumps(l["sales"])}\' data-sqft="{l.get("sqft") or ""}">'
                       f'<h2>Recent sales {what}</h2><div class="sales-out"><p class="muted">Loading recent transactions…</p></div></section>')
     c = l.get("contact") or {"name": S["agent"], "phone": S["phone"], "wa": S["wa"], "reg": S["agent_reg"]}
-    msg = f"Hi, I'm interested in {l['title']} ({l['district']}) on FindSGProperties.com. Is it still available?"
+    msg = f"Hi, I'm interested in this listing:\n{listing_brief(l)}\nIs it still available?\n{SENT_FROM}"
     initials = "".join(w[0] for w in c["name"].split()[:2])
     price_val = l.get("price") or ""
     lid = l["id"]
@@ -541,7 +556,7 @@ for l in LISTINGS:
             <a class="btn wa" style="flex:1" href="{wa(msg, c['wa'])}" target="_blank" rel="noopener">WhatsApp us</a>
             <a class="btn ghost" href="tel:{c['phone'].replace(' ', '')}">Call</a>
           </div>
-          <a class="btn ghost" style="width:100%;margin-top:10px" href="{wa('Hi, I would like to book a viewing for ' + l['title'] + ' (' + l['district'] + '). My preferred dates are: ', c['wa'])}" target="_blank" rel="noopener">Book a viewing</a>
+          <a class="btn ghost" style="width:100%;margin-top:10px" href="{wa('Hi, I would like to book a viewing for this listing:' + chr(10) + listing_brief(l) + chr(10) + SENT_FROM + chr(10) + 'My preferred dates are: ', c['wa'])}" target="_blank" rel="noopener">Book a viewing</a>
           <p class="cea" style="margin:14px 0 0">Salesperson: {e(c['name'])}, CEA Reg. No. {c['reg']}. Estate Agent Licence No. {S['agency_licence']}</p>
         </div>
         {mini}
@@ -616,7 +631,7 @@ def launch_card(p, this_year):
     price = f'<div class="price">From S${p["price"]:,}</div>' if p.get("price") else '<div class="price ask">Price on request</div>'
     photo = f'<img src="{p["image"]}" alt="{e(p["name"])}" loading="lazy">' if p.get("image") else f'<span class="ph">{e(p["name"])}</span>'
     search = " ".join([p["name"], p.get("area", ""), p.get("address", ""), p.get("developer", ""), p.get("district", "")]).lower()
-    msg = f"Hi, please send me the price list and floor plans for {p['name']}."
+    msg = f"Hi, please send me the price list and floor plans for {p['name']}.\n{launch_brief(p)}\n{SENT_FROM}"
     dist = p.get("district", "")
     href = f"new-launches/{p['slug']}.html"
     if p.get("image"):
@@ -726,6 +741,7 @@ def launch_page(p):
             more = f'<span class="more">+{len(slides) - 5} more</span>' if i == 4 and len(slides) > 5 else ""
             gal += f'<button type="button" data-lb="{i}" aria-label="Open image {i + 1} of {len(slides)}"><img src="{root}{src}" alt="{e(name)} image {i + 1}"{lazy if i else ""}>{more}</button>'
         gal = f'<div class="gallery g{len(shown)}">{gal}</div>'
+    brief = launch_brief(p)
     facts = [("Developer", p.get("developer")), ("Tenure", p.get("tenure")), ("Total units", f"{p['units']:,}" if p.get("units") else ""),
              ("Completion", top_txt), ("District", f"District {dnum}" if dnum else ""), ("Bedrooms", beds_text(p.get("beds"))),
              ("Address", p.get("address_full") or p.get("address"))]
@@ -737,7 +753,7 @@ def launch_page(p):
         rows = "".join(f"<tr><td>{e(u['type'])}</td><td>{e(u.get('size',''))}</td><td>{e(u['price']) if u.get('price') else ask}</td></tr>" for u in um)
         units_html = f"""<h2>Unit types and prices</h2>
       <div class="scroll"><table class="sales-table unit-table"><thead><tr><th scope="col">Unit type</th><th scope="col">Size</th><th scope="col">Price range</th></tr></thead><tbody>{rows}</tbody></table></div>
-      <p class="small muted">Developer prices as last listed. They change as units sell, so <a href="{wa(f'Hi, please send me the latest price list for {name}.')}" target="_blank" rel="noopener">ask us for the latest price list</a>.</p>"""
+      <p class="small muted">Developer prices as last listed. They change as units sell, so <a href="{wa(f'Hi, please send me the latest price list for {name}.' + chr(10) + brief + chr(10) + SENT_FROM)}" target="_blank" rel="noopener">ask us for the latest price list</a>.</p>"""
     desc = (p.get("description") or "").strip()
     about = ""
     if desc:
@@ -748,7 +764,7 @@ def launch_page(p):
         n = p.get("plans_count") or 0
         plan = f"""<h2>Site plan</h2>
       <button type="button" class="plan" data-lb="{len(slides) - 1}" aria-label="Enlarge the site plan"><img src="{root}{p['plan']}" alt="{e(name)} site plan" loading="lazy"></button>
-      <p class="small muted">{f'We have {n} site and floor plans for this project. ' if n > 1 else ''}<a href="{wa(f'Hi, please send me the floor plans for {name}.')}" target="_blank" rel="noopener">Ask us for the floor plans</a> of the unit types you're considering.</p>"""
+      <p class="small muted">{f'We have {n} site and floor plans for this project. ' if n > 1 else ''}<a href="{wa(f'Hi, please send me the floor plans for {name}.' + chr(10) + brief + chr(10) + SENT_FROM)}" target="_blank" rel="noopener">Ask us for the floor plans</a> of the unit types you're considering.</p>"""
     import re
     nb = {}
     for k, v in (p.get("nearby") or {}).items():
@@ -770,7 +786,7 @@ def launch_page(p):
     price = f"From S${p['price']:,}" if p.get("price") else "Price on request"
     psf = f'<p class="small muted" style="margin:4px 0 0;text-align:right">from S${p["psf_from"]:,} psf</p>' if p.get("psf_from") and p.get("price") else ""
     sub = " in ".join(x for x in [p.get("type") or "", p.get("area", "")] if x)
-    msg_pl = f"Hi, please send me the price list and floor plans for {name}."
+    msg_pl = f"Hi, please send me the price list and floor plans for {name}.\n{brief}\n{SENT_FROM}"
     mini = f"""<form class="panel" id="mini-mortgage" aria-label="Monthly instalment estimate">
         <h3 style="font-size:1.1rem">Estimate the monthly instalment</h3>
         <div class="field"><label for="mm-price">Price (S$)</label><input id="mm-price" name="price" inputmode="numeric" value="{p.get('price') or 1500000}"></div>
@@ -805,7 +821,7 @@ def launch_page(p):
           <div class="agent"><div class="avatar" aria-hidden="true">FS</div><div><strong>FindSGProperties.com</strong><small>Usually replies within the day</small></div></div>
           <p class="small" style="margin:14px 0 0">No agent fees for buyers. We'll send the latest price list, floor plans and payment schedule.</p>
           <a class="btn wa" style="width:100%;margin-top:12px" href="{wa(msg_pl)}" target="_blank" rel="noopener">Get price list and floor plans</a>
-          <a class="btn ghost" style="width:100%;margin-top:10px" href="{wa(f'Hi, I would like to book a showflat viewing for {name}. My preferred dates are: ')}" target="_blank" rel="noopener">Book a showflat viewing</a>
+          <a class="btn ghost" style="width:100%;margin-top:10px" href="{wa(f'Hi, I would like to book a showflat viewing for {name}.' + chr(10) + brief + chr(10) + SENT_FROM + chr(10) + 'My preferred dates are: ')}" target="_blank" rel="noopener">Book a showflat viewing</a>
           <a class="btn ghost" style="width:100%;margin-top:10px" href="tel:{S['phone'].replace(' ', '')}">Call {S['phone']}</a>
           <p class="cea" style="margin:14px 0 0">{e(cea_line())}</p>
         </div>
@@ -1277,7 +1293,7 @@ def feo_card(x):
            f'- {x["beds"]}, {x["size"]}\n'
            f'- {price_line}\n'
            f'Please send me the available units and prices.\n'
-           '(Sent from the Far East Organization page on findsgproperties.com)')
+           '(Sent from findsgproperties.com, Far East Organization page)')
     slug = slugify(x["name"])
     if os.path.exists(os.path.join(OUT, "images", "feo", slug + ".jpg")):
         src = f"images/feo/{slug}.jpg"
@@ -1300,7 +1316,7 @@ feo_sections = "".join(
     for i, (g, t, d) in enumerate(FEO_GROUPS))
 feo = f"""
 <section class="page-head"><div class="wrap"><h1>Far East Organization homes for sale</h1>
-<p>{len(FEO)} Far East Organization residential projects with homes available now, from new launches to ready condos and landed homes. Updated {FEO_UPDATED}.</p>
+<p>{len(FEO)} Far East Organization residential projects with homes available now, from new launches to ready condos and landed homes. Checked {FEO_UPDATED}.</p>
 <div class="chips feo-jump">{''.join(f'<a class="chip" href="#{g}">{t} ({sum(1 for x in FEO if x["group"] == g)})</a>' for g, t, _ in FEO_GROUPS)}</div></div></section>
 {feo_sections}
 <section class="section tight"><div class="wrap narrow">
