@@ -401,6 +401,7 @@
       $("#lf-none").hidden = shown > 0;
     };
     lf.addEventListener("input", runLf);
+    lf.addEventListener("change", runLf);
     lf.addEventListener("submit", function (e) { e.preventDefault(); });
     runLf();
   }
