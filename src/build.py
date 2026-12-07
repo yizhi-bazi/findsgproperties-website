@@ -324,7 +324,7 @@ finder = f"""
 <section class="section tight">
   <div class="wrap finder-wrap">
     <form id="finder" class="finder" novalidate>
-      <fieldset><legend>What you're looking for</legend>
+      <fieldset data-h="Looking for"><legend>What you're looking for</legend>
         <div class="q"><span class="ql">I want to</span><div class="chips"><label class="chip"><input type="radio" name="goal" value="Buy" checked><span>Buy</span></label><label class="chip"><input type="radio" name="goal" value="Rent"><span>Rent</span></label></div></div>
         <div class="q"><span class="ql">Property type</span><div class="chips"><label class="chip"><input type="checkbox" name="ptype" value="HDB"><span>HDB</span></label><label class="chip"><input type="checkbox" name="ptype" value="Condo"><span>Condo</span></label><label class="chip"><input type="checkbox" name="ptype" value="EC"><span>EC</span></label><label class="chip"><input type="checkbox" name="ptype" value="Landed"><span>Landed</span></label></div></div>
         <div class="q"><span class="ql">HDB flat type</span><div class="chips"><label class="chip"><input type="checkbox" name="flat" value="2-room"><span>2-room</span></label><label class="chip"><input type="checkbox" name="flat" value="3-room"><span>3-room</span></label><label class="chip"><input type="checkbox" name="flat" value="4-room"><span>4-room</span></label><label class="chip"><input type="checkbox" name="flat" value="5-room"><span>5-room</span></label><label class="chip"><input type="checkbox" name="flat" value="Executive"><span>Executive</span></label><label class="chip"><input type="checkbox" name="flat" value="Jumbo"><span>Jumbo</span></label></div></div>
@@ -359,7 +359,7 @@ finder = f"""
         <div class="q"><span class="ql">How you'll pay</span><div class="chips"><label class="chip"><input type="checkbox" name="pay" value="HDB loan"><span>HDB loan</span></label><label class="chip"><input type="checkbox" name="pay" value="Bank loan"><span>Bank loan</span></label><label class="chip"><input type="checkbox" name="pay" value="CPF"><span>CPF</span></label><label class="chip"><input type="checkbox" name="pay" value="Cash"><span>Cash</span></label></div></div>
         <div class="q"><span class="ql">Ready to go</span><div class="chips"><label class="chip"><input type="checkbox" name="ready" value="I have an HFE letter"><span>I have an HFE letter</span></label><label class="chip"><input type="checkbox" name="ready" value="I have a bank loan approval (IPA)"><span>I have a bank loan approval (IPA)</span></label><label class="chip"><input type="checkbox" name="ready" value="I need to sell my current home first"><span>I need to sell my current home first</span></label></div></div>
       </fieldset>
-      <fieldset><legend>About you</legend>
+      <fieldset data-h="Contact"><legend>About you</legend>
         <div class="form-grid">
           <div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" required autocomplete="name"></div>
           <div class="field"><label for="f-phone">Mobile number *</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="e.g. 9123 4567"></div>

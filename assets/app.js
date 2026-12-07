@@ -509,7 +509,7 @@
           vals[el.name].push(String(el.value).trim());
         });
         if (!order.length) return;
-        lines.push("", "*" + $("legend", fs).textContent + "*");
+        lines.push("", "*" + (fs.dataset.h || $("legend", fs).textContent) + "*");
         order.forEach(function (k) { lines.push((FL[k] || k) + ": " + vals[k].map(function (v) { return fmtVal(k, v); }).join(", ")); });
       });
       var url = waLink(lines.join("\n")), out = finder.querySelector(".wa-out");
