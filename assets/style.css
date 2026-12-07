@@ -468,3 +468,12 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .prep-card h4{font-size:1.15rem;margin:16px 8px 6px}
 .prep-card p{margin:0 8px;font-size:1.02rem;line-height:1.6;color:var(--ink-2)}
 .prep-card.ask .btn{margin:14px 8px 0;align-self:flex-start}
+/* calculators: IRAS-style blue */
+:root{--calc-blue:#0B4F94;--calc-blue-dark:#083C72;--calc-blue-tint:#EAF2FB}
+.calc .output{background:linear-gradient(160deg,var(--calc-blue) 0%,var(--calc-blue-dark) 100%)}
+.calc .output td{border-bottom-color:rgba(255,255,255,.18)}
+.calc .output .note{color:#C9DAEE}
+.calc .inputs input:focus,.calc .inputs select:focus{border-color:var(--calc-blue);outline:2px solid var(--calc-blue-tint);outline-offset:0}
+.calc .radio-row label:has(input:checked){border-color:var(--calc-blue);background:var(--calc-blue-tint);color:var(--calc-blue-dark)}
+.calc .radio-row input{accent-color:var(--calc-blue)}
+.calc-nav a:hover{border-color:var(--calc-blue);color:var(--calc-blue)}
