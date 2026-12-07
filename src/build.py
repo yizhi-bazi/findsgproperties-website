@@ -1211,7 +1211,7 @@ def fmt_day(d):
 latest_items = "".join(f"""<article class="news-item">
   <div><time datetime="{n['date']}">{fmt_day(n['date'])}</time><span class="src">{e(n['source'])}</span></div>
   <div><h2>{e(n['title'])}</h2>{f'<p>{e(n["summary"])}</p>' if n.get('summary') else ''}
-  <a href="{e(n['url'])}" target="_blank" rel="noopener">Read the full story on {e(n['source'])}</a></div></article>""" for n in (load_news("published.json") or []))
+  <p class="small" style="margin:6px 0 0">Reference: <a href="{e(n['url'])}" target="_blank" rel="noopener">{e(n['source'])}</a></p></div></article>""" for n in (load_news("published.json") or []))
 news_items = latest_items + news_items
 news = f"""
 <section class="page-head"><div class="wrap"><h1>Property news</h1><p>Short summaries of Singapore property news, with links to the full articles.</p></div></section>
