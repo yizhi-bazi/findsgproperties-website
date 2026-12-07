@@ -838,11 +838,10 @@ calc = f"""
         <div class="sales-out" style="margin-top:18px"></div>
       </form>
     </div>
-    <div id="valuation" class="split" style="align-items:start">
+    <div id="valuation" class="valuation-block">
       <div><h2>What is my home worth?</h2>
         <p>Get a free estimate from recent transactions in your block or development. We'll reply with comparable sale prices and a suggested asking range.</p>
         <p>Prefer to check yourself first? Try the <a href="https://www.srx.com.sg/xvalue-pricing" target="_blank" rel="noopener">SRX X-Value estimate</a> or HDB's <a href="https://homes.hdb.gov.sg/home/calculator/sale-proceeds" target="_blank" rel="noopener">sale proceeds calculator</a>.</p>
-        {yt(*VIDEOS['finance'][0])}
       </div>
       <form class="panel" data-wa="Hi, please send me a free estimated valuation for my home.">
         <h3>Request a free estimated valuation</h3>
@@ -864,6 +863,7 @@ calc = f"""
     <h2>Thinking of refinancing?</h2>
     <p>If your lock-in period has ended, refinancing to a lower rate can cut your monthly instalment and total interest. It can also free up equity for renovation. Send us your current rate and outstanding loan and we'll compare packages from several banks for you.</p>
     <a class="btn wa" href="{wa('Hi, I would like to compare refinancing packages. My outstanding loan is: ')}" target="_blank" rel="noopener">Compare refinancing rates</a>
+    <div style="margin-top:28px">{yt(*VIDEOS['finance'][0])}</div>
   </div>
 </section>
 """

@@ -480,3 +480,4 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .ltv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .ltv-chips button{font:inherit;font-size:.85rem;padding:4px 10px;border:1px solid #BFC7CC;border-radius:999px;background:#fff;cursor:pointer}
 .ltv-chips button:hover{border-color:var(--calc-blue);color:var(--calc-blue)}
+.valuation-block{max-width:760px}.valuation-block form{margin-top:20px}
