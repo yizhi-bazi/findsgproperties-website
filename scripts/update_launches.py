@@ -5,7 +5,8 @@ saved to images/p/. Runs in GitHub Actions before the site is rebuilt.
 
 If the ERA site can't be read, the previous data/launches.json is kept.
 """
-import html, io, json, os, re, sys, time, urllib.parse, urllib.request
+import functools, html, io, json, os, re, sys, time, urllib.parse, urllib.request
+print = functools.partial(print, flush=True)
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 BASE = "https://r058874e.eraagent.sg"
@@ -14,11 +15,15 @@ OUT = os.path.join(ROOT, "data", "launches.json")
 IMG_DIR = os.path.join(ROOT, "images", "p")
 
 
-def get(url, binary=False, tries=4):
+START = time.time()
+BUDGET = 15 * 60  # stop fetching details/photos after 15 minutes; finish them on later runs
+
+
+def get(url, binary=False, tries=2, timeout=25):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-SG,en"})
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 data = r.read()
             return data if binary else data.decode("utf-8", errors="replace")
         except Exception as e:
@@ -102,7 +107,10 @@ def save_image(pid, src):
         return rel
     try:
         from PIL import Image
-        raw = get(src, binary=True)
+        try:
+            raw = get(f"{BASE}/api/media?url={urllib.parse.quote(src, safe='')}&w=1000", binary=True)
+        except Exception:
+            raw = get(src, binary=True, timeout=60)
         im = Image.open(io.BytesIO(raw)).convert("RGB")
         im.thumbnail((960, 960))
         os.makedirs(IMG_DIR, exist_ok=True)
@@ -123,6 +131,7 @@ def main():
             for c in cards:
                 seen.add(c["id"])
             projects.extend(cards)
+            print(f"  list page {page}: {len(cards)} projects")
             time.sleep(0.5)
     except Exception as e:
         print(f"Launches: could not read the project list ({e}); keeping previous data")
@@ -132,12 +141,24 @@ def main():
         return
     print(f"Launches: {len(projects)} projects")
 
-    for c in projects:
-        try:
-            d = parse_detail(get(f"{BASE}/projects/{c['id']}"))
-        except Exception as e:
-            print(f"  details for {c['name']} not read ({e})")
-            d = {}
+    previous = {}
+    try:
+        with open(OUT, encoding="utf-8") as f:
+            previous = {p["id"]: p for p in json.load(f)["projects"]}
+    except (FileNotFoundError, ValueError, KeyError):
+        pass
+    for n, c in enumerate(projects, 1):
+        old = previous.get(c["id"], {})
+        d = {}
+        if time.time() - START < BUDGET:
+            try:
+                d = parse_detail(get(f"{BASE}/projects/{c['id']}"))
+            except Exception as e:
+                print(f"  details for {c['name']} not read ({e})")
+        if not d and old:  # keep what we had
+            d = {"Developer": old.get("developer", ""), "Units": str(old.get("units") or ""), "TOP": old.get("top", ""), "beds": old.get("beds", "")}
+        if n % 20 == 0:
+            print(f"  {n}/{len(projects)} projects read")
         c["developer"] = d.get("Developer", "")
         c["units"] = int(re.sub(r"[^\d]", "", d.get("Units", "")) or 0) or None
         c["top"] = d.get("TOP", "")
@@ -146,7 +167,8 @@ def main():
         c["beds"] = d.get("beds") or c["beds"]
         m = re.search(r"(19|20)\d\d", c["top"])
         c["top_year"] = int(m.group(0)) if m else None
-        c["image"] = save_image(c["id"], c.pop("image_src"))
+        src = c.pop("image_src")
+        c["image"] = save_image(c["id"], src) if time.time() - START < BUDGET else (old.get("image") or "")
         time.sleep(0.25)
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
