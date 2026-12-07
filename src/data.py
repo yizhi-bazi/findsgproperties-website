@@ -32,6 +32,31 @@ KUULA = "https://kuula.co/share/collection/{}?logo=0&info=0&fs=1&vr=1&zoom=1&ini
 
 LISTINGS = [
     {
+        "id": "d23-289g-bukit-batok-st-25",
+        "sales": {"kind": "hdb", "town": "BUKIT BATOK", "street": "BT BATOK ST 25", "block": "289G", "flat_type": "4 ROOM"},
+        "title": "289G Bukit Batok Street 25",
+        "district": "D23", "area": "Bukit Batok",
+        "type": "hdb", "type_label": "HDB 4-room (Model A)",
+        "beds": 3, "baths": 2, "sqft": 1087, "price": 538888,
+        "floor": "Ground floor",
+        "tenure": "99-year HDB lease from 1997",
+        "summary": "Spacious ground-floor 4A flat in Bukit Batok, 1,087 sqft with 3 bedrooms and 2 bathrooms. No ethnic quota restrictions and ready to move in.",
+        "body": [
+            "A generous 1,087 sqft 4A flat on the ground floor at 289G Bukit Batok Street 25. Three bedrooms and two bathrooms, with a bright living and dining area that opens straight out to greenery. Step-free entry makes it a good fit for elderly parents or anyone who prefers not to rely on the lift.",
+            "Partially furnished, with air-conditioning and water heaters included. There are no ethnic quota restrictions, so the flat is open to a wide range of buyers, and it's available for immediate move-in. The price has room for negotiation.",
+            "Bukit Batok is a mature estate with MRT stations, schools, markets and shops close by.",
+        ],
+        "nearby": {
+            "MRT": ["NS2 Bukit Batok", "DT4 Hume", "NS3 Bukit Gombak"],
+            "Primary schools": ["Keming Primary", "Bukit View Primary"],
+        },
+        "images": ["bukit-batok-289g-01-living.jpg", "bukit-batok-289g-02-dining.jpg", "bukit-batok-289g-03-living-2.jpg",
+                   "bukit-batok-289g-04-kitchen.jpg", "bukit-batok-289g-05-kitchen-2.jpg", "bukit-batok-289g-06-master-bedroom.jpg",
+                   "bukit-batok-289g-07-bedroom-2.jpg", "bukit-batok-289g-08-bedroom-3.jpg", "bukit-batok-289g-09-master-bath.jpg",
+                   "bukit-batok-289g-10-common-bath.jpg"],
+        "tour": None, "video": None,
+    },
+    {
         "id": "d19-punggol",
         "sales": {"kind": "hdb", "town": "PUNGGOL", "street": "PUNGGOL FIELD", "block": "269B", "flat_type": "4 ROOM"},
         "title": "269B Punggol Field",

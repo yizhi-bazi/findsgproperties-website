@@ -7,6 +7,7 @@ Redirect 301 /resale-listings /listings
 Redirect 301 /valuation-financial-calculation /calculators
 Redirect 301 /diy-sellers /sell
 Redirect 301 /hdb-resale-timeline /sell
+Redirect 301 /d23-289g-bukit-batok-st-25 /listings/d23-289g-bukit-batok-st-25
 Redirect 301 /d19-punggol /listings/d19-punggol
 Redirect 301 /d22-673c-jurong-west-st-65 /listings/d22-673c-jurong-west-st-65
 Redirect 301 /d03-one-pearl-bank /listings/d03-one-pearl-bank
