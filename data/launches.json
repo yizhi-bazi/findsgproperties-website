@@ -111,12 +111,12 @@
 "1.14KM"
 ],
 [
-"Bishan (NS17|CC15)",
-"1.25KM"
-],
-[
 "Serangoon (CC13|NE12)",
 "1.49KM"
+],
+[
+"Braddell (NS18)",
+"1.88KM"
 ]
 ],
 "Schools": [
@@ -567,12 +567,12 @@
 "0.98KM"
 ],
 [
-"HarbourFront (NE1|CC29)",
-"0.98KM"
-],
-[
 "Sentosa (Sentosa1)",
 "1.15KM"
+],
+[
+"Waterfront (Sentosa2)",
+"1.37KM"
 ]
 ],
 "Schools": [
@@ -666,8 +666,8 @@
 "1.09KM"
 ],
 [
-"Little India (NE7|DT12)",
-"1.12KM"
+"Bendemeer (DT23)",
+"1.14KM"
 ]
 ],
 "Schools": [
@@ -863,10 +863,6 @@
 "1.25KM"
 ],
 [
-"Woodlands (NS9|TE2)",
-"1.37KM"
-],
-[
 "Admiralty (NS10)",
 "1.96KM"
 ]
@@ -1012,12 +1008,12 @@
 "0.74KM"
 ],
 [
-"Bright Hill (TE7|CR13)",
-"0.86KM"
-],
-[
 "Marymount (CC16)",
 "1.29KM"
+],
+[
+"Teck Ghee (CR12)",
+"1.68KM"
 ]
 ],
 "Schools": [
@@ -1421,16 +1417,16 @@
 "0.90KM"
 ],
 [
-"King Albert Park (DT6|CR15)",
-"0.94KM"
-],
-[
 "Sixth Avenue (DT7)",
 "1.09KM"
 ],
 [
 "Maju (CR16)",
 "1.40KM"
+],
+[
+"Turf City (CR14)",
+"1.44KM"
 ]
 ],
 "Schools": [
@@ -1624,8 +1620,8 @@
 "1.48KM"
 ],
 [
-"Serangoon (CC13|NE12)",
-"1.61KM"
+"Woodleigh (NE11)",
+"1.64KM"
 ]
 ],
 "Schools": [
@@ -1718,8 +1714,8 @@
 "1.13KM"
 ],
 [
-"Newton (NS21|DT11)",
-"1.30KM"
+"Toa Payoh (NS19)",
+"1.35KM"
 ]
 ],
 "Schools": [
@@ -1859,8 +1855,8 @@
 "1.09KM"
 ],
 [
-"King Albert Park (DT6|CR15)",
-"1.13KM"
+"Tan Kah Kee (DT8)",
+"1.82KM"
 ]
 ],
 "Schools": [
@@ -2128,16 +2124,16 @@
 "0.13KM"
 ],
 [
-"Little India (DT12|NE7)",
-"0.34KM"
-],
-[
 "Rochor (DT13)",
 "0.37KM"
 ],
 [
 "Bencoolen (DT21)",
 "0.62KM"
+],
+[
+"Jalan Besar (DT22)",
+"0.67KM"
 ]
 ],
 "Schools": [
@@ -2733,12 +2729,12 @@
 "0.94KM"
 ],
 [
-"Buona Vista (CC22|EW21)",
-"1.02KM"
-],
-[
 "Dover (EW22)",
 "1.21KM"
+],
+[
+"One-North (CC23)",
+"1.76KM"
 ]
 ],
 "Schools": [
@@ -2886,8 +2882,8 @@
 "1.27KM"
 ],
 [
-"Tampines (DT32|EW2)",
-"1.31KM"
+"Simei (EW3)",
+"1.58KM"
 ]
 ],
 "Schools": [
@@ -3577,16 +3573,12 @@
 "0.99KM"
 ],
 [
-"Pasir Ris (CP1|EW1|CR5)",
-"0.99KM"
-],
-[
-"Pasir Ris (CR5|EW1|CP1)",
-"0.99KM"
-],
-[
 "Pasir Ris East (CR4)",
 "1.10KM"
+],
+[
+"Loyang (CR3)",
+"1.77KM"
 ]
 ],
 "Schools": [
@@ -3678,16 +3670,16 @@
 "0.19KM"
 ],
 [
-"Stevens (DT10|TE11)",
-"0.21KM"
-],
-[
 "Newton (DT11|NS21)",
 "1.26KM"
 ],
 [
 "Botanic Gardens (DT9|CC19)",
 "1.34KM"
+],
+[
+"Mount Pleasant (TE10)",
+"1.40KM"
 ]
 ],
 "Schools": [
@@ -4462,8 +4454,8 @@
 "1.12KM"
 ],
 [
-"Bright Hill (TE7|CR13)",
-"1.16KM"
+"Bishan (NS17|CC15)",
+"1.37KM"
 ]
 ],
 "Schools": [
@@ -5079,8 +5071,8 @@
 "0.74KM"
 ],
 [
-"Orchard (NS22|TE14)",
-"0.94KM"
+"Great World (TE15)",
+"1.45KM"
 ]
 ],
 "Schools": [
@@ -5483,8 +5475,8 @@
 "0.73KM"
 ],
 [
-"Paya Lebar (EW8|CC9)",
-"0.86KM"
+"Mountbatten (CC7)",
+"0.93KM"
 ]
 ],
 "Schools": [
@@ -5575,10 +5567,6 @@
 [
 "King Albert Park (DT6|CR15)",
 "1.62KM"
-],
-[
-"King Albert Park (CR15|DT16)",
-"1.63KM"
 ],
 [
 "Beauty World (DT5)",
@@ -5888,16 +5876,16 @@
 "0.71KM"
 ],
 [
-"Stevens (DT10|TE11)",
-"0.84KM"
-],
-[
 "Orchard (NS22|TE14)",
 "1.07KM"
 ],
 [
 "Newton (DT11|NS21)",
 "1.08KM"
+],
+[
+"Napier (TE12)",
+"1.19KM"
 ]
 ],
 "Schools": [
@@ -6127,8 +6115,8 @@
 "0.96KM"
 ],
 [
-"Bugis (EW12|DT14)",
-"1.07KM"
+"Promenade (CC4|DT15)",
+"1.10KM"
 ]
 ],
 "Schools": [
@@ -6264,12 +6252,12 @@
 "1.45KM"
 ],
 [
-"Pasir Ris (CR5|EW1|CP1)",
-"1.45KM"
+"Tampines (DT32|EW2)",
+"1.49KM"
 ],
 [
-"Pasir Ris (EW1|CR5|CP1)",
-"1.45KM"
+"Elias (CP2)",
+"1.79KM"
 ]
 ],
 "Schools": [
@@ -6408,10 +6396,6 @@
 [
 "Clementi (EW23|CR17)",
 "0.88KM"
-],
-[
-"Clementi (CR17|WE23)",
-"0.90KM"
 ],
 [
 "Dover (EW22)",
@@ -6567,8 +6551,8 @@
 "1.16KM"
 ],
 [
-"Caldecott (TE9|CC17)",
-"1.17KM"
+"Bishan (NS17|CC15)",
+"1.26KM"
 ]
 ],
 "Schools": [
@@ -6699,16 +6683,16 @@
 "0.45KM"
 ],
 [
-"Sungei Bedok (TE31|DT37)",
-"0.45KM"
-],
-[
 "Bedok South (TE30)",
 "0.90KM"
 ],
 [
 "Tanah Merah (EW4)",
 "1.17KM"
+],
+[
+"Xilin (DT36)",
+"1.47KM"
 ]
 ],
 "Schools": [
@@ -6848,12 +6832,12 @@
 "0.42KM"
 ],
 [
-"Dhoby Ghaut (NE6|NS24|CC1)",
+"Rochor (DT13)",
 "0.45KM"
 ],
 [
-"Dhoby Ghaut (NS24|NE6|CC1)",
-"0.45KM"
+"Little India (NE7|DT12)",
+"0.46KM"
 ]
 ],
 "Schools": [
@@ -7087,12 +7071,12 @@
 "0.40KM"
 ],
 [
-"Chinatown (DT19|NE4)",
-"0.46KM"
-],
-[
 "Fort Canning (DT20)",
 "0.47KM"
+],
+[
+"Maxwell (TE18)",
+"0.79KM"
 ]
 ],
 "Schools": [
@@ -7231,8 +7215,8 @@
 "1.20KM"
 ],
 [
-"Clementi (EW23|CR17)",
-"1.21KM"
+"King Albert Park (CR15|DT16)",
+"1.99KM"
 ]
 ],
 "Schools": [
@@ -7348,12 +7332,12 @@
 "0.95KM"
 ],
 [
-"Serangoon (NE12|CC13)",
-"1.06KM"
-],
-[
 "Woodleigh (NE11)",
 "1.64KM"
+],
+[
+"Bishan (CC15|NS17)",
+"1.71KM"
 ]
 ],
 "Schools": [
@@ -7492,12 +7476,12 @@
 "0.98KM"
 ],
 [
-"Woodlands (NS9|TE2)",
-"1.11KM"
-],
-[
 "Admiralty (NS10)",
 "1.75KM"
+],
+[
+"Marsiling (NS8)",
+"1.92KM"
 ]
 ],
 "Schools": [
@@ -7600,7 +7584,7 @@
 "0.45KM"
 ],
 [
-"Dhoby Ghaut (NS24|NE6|CC1)",
+"Little India (NE7|DT12)",
 "0.48KM"
 ]
 ],
@@ -7712,16 +7696,16 @@
 "0.70KM"
 ],
 [
-"Newton (NS21|DT11)",
-"0.70KM"
-],
-[
 "Orchard (NS22|TE14)",
 "0.88KM"
 ],
 [
 "Stevens (TE11|DT10)",
 "0.99KM"
+],
+[
+"Orchard Boulevard (TE13)",
+"1.34KM"
 ]
 ],
 "Schools": [
@@ -7963,12 +7947,12 @@
 "0.96KM"
 ],
 [
-"King Albert Park (CR15|DT16)",
-"1.01KM"
-],
-[
 "Maju (CR16)",
 "1.41KM"
+],
+[
+"Turf City (CR14)",
+"1.56KM"
 ]
 ],
 "Schools": [
@@ -9147,16 +9131,16 @@
 "0.22KM"
 ],
 [
-"Jurong East (EW24|NS1|JE5)",
-"0.25KM"
-],
-[
-"Jurong East (NS1|EW24)",
-"0.25KM"
-],
-[
 "Jurong Lake District (CR19)",
 "0.69KM"
+],
+[
+"Toh Guan (JE4)",
+"0.74KM"
+],
+[
+"Jurong Town Hall (JE6)",
+"0.98KM"
 ]
 ],
 "Schools": [
@@ -9377,12 +9361,8 @@
 "1.37KM"
 ],
 [
-"Pasir Ris (CP1|EW1|CR5)",
-"1.38KM"
-],
-[
-"Pasir Ris (CR5|EW1|CP1)",
-"1.38KM"
+"Loyang (CR3)",
+"1.59KM"
 ]
 ],
 "Schools": [
@@ -9681,8 +9661,8 @@
 "0.99KM"
 ],
 [
-"Paya Lebar (EW8|CC9)",
-"1.10KM"
+"Tanjong Katong (TE25)",
+"1.25KM"
 ]
 ],
 "Schools": [
@@ -9820,8 +9800,8 @@
 "0.55KM"
 ],
 [
-"Bukit Panjang (DT1|BP6)",
-"0.56KM"
+"Pending (BP8)",
+"0.84KM"
 ]
 ],
 "Schools": [
@@ -9951,16 +9931,16 @@
 "0.29KM"
 ],
 [
-"Buona Vista (EW21|CC22)",
-"0.37KM"
-],
-[
 "One-North (CC23)",
 "0.55KM"
 ],
 [
 "Commonwealth (EW20)",
 "1.01KM"
+],
+[
+"Holland Village (CC21)",
+"1.18KM"
 ]
 ],
 "Schools": [
@@ -10536,16 +10516,16 @@
 "0.33KM"
 ],
 [
-"Dhoby Ghaut (CC1|NS24)",
-"0.40KM"
-],
-[
-"Dhoby Ghaut (NS24|NE6|CC1)",
-"0.43KM"
-],
-[
 "Little India (NE7|DT12)",
 "0.48KM"
+],
+[
+"Bencoolen (DT21)",
+"0.60KM"
+],
+[
+"Rochor (DT13)",
+"0.70KM"
 ]
 ],
 "Schools": [
@@ -10654,12 +10634,12 @@
 "0.55KM"
 ],
 [
-"Newton (NS21|DT11)",
-"0.57KM"
-],
-[
 "Little India (DT12|NE7)",
 "1.23KM"
+],
+[
+"Farrer Park (NE8)",
+"1.40KM"
 ]
 ],
 "Schools": [
@@ -11077,12 +11057,12 @@
 "1.06KM"
 ],
 [
-"Paya Lebar (CC9|EW8)",
-"1.10KM"
-],
-[
 "Marine Parade (TE26)",
 "1.25KM"
+],
+[
+"Dakota (CC8)",
+"1.47KM"
 ]
 ],
 "Schools": [
@@ -11399,16 +11379,16 @@
 "0.31KM"
 ],
 [
-"Paya Lebar (EW8|CC9)",
-"0.37KM"
-],
-[
 "Dakota (CC8)",
 "0.85KM"
 ],
 [
 "Aljunied (EW9)",
 "1.19KM"
+],
+[
+"Eunos (EW7)",
+"1.25KM"
 ]
 ],
 "Schools": [
@@ -11660,16 +11640,16 @@
 "0.37KM"
 ],
 [
-"Orchard (NS22|TE14)",
-"0.58KM"
-],
-[
 "Orchard Boulevard (TE13)",
 "0.62KM"
 ],
 [
 "Great World (TE15)",
 "0.90KM"
+],
+[
+"Somerset (NS23)",
+"1.13KM"
 ]
 ],
 "Schools": [
@@ -12165,8 +12145,8 @@
 "0.42KM"
 ],
 [
-"Bugis (EW12|DT14)",
-"0.49KM"
+"City Hall (EW13|NS25)",
+"0.65KM"
 ]
 ],
 "Schools": [
@@ -12395,12 +12375,12 @@
 "0.76KM"
 ],
 [
-"Newton (NS21|DT11)",
-"0.76KM"
+"Orchard (NS22|TE14)",
+"1.21KM"
 ],
 [
-"Stevens (DT10|TE11)",
-"0.84KM"
+"Novena (NS20)",
+"1.50KM"
 ]
 ],
 "Schools": [
@@ -12487,16 +12467,16 @@
 "0.23KM"
 ],
 [
-"Woodlands (TE2|NS9)",
-"0.30KM"
-],
-[
 "Woodlands South (TE3)",
 "1.18KM"
 ],
 [
 "Marsiling (NS8)",
 "1.28KM"
+],
+[
+"Woodlands North (TE1)",
+"1.57KM"
 ]
 ],
 "Schools": [
@@ -12903,12 +12883,12 @@
 "0.70KM"
 ],
 [
-"Orchard (TE14|NS22)",
-"0.80KM"
-],
-[
 "Great World (TE15)",
 "0.84KM"
+],
+[
+"Dhoby Ghaut (NE6|NS24|CC1)",
+"0.91KM"
 ]
 ],
 "Schools": [
@@ -13553,15 +13533,15 @@
 "0.06KM"
 ],
 [
-"Bukit Panjang (BP6|DT1)",
-"0.09KM"
-],
-[
 "Ten Mile Junction (BP14)",
 "0.34KM"
 ],
 [
 "Petir (BP7)",
+"0.46KM"
+],
+[
+"Senja (BP13)",
 "0.46KM"
 ]
 ],
@@ -13876,16 +13856,16 @@
 "0.17KM"
 ],
 [
-"City Hall (NS25|EW13)",
-"0.17KM"
-],
-[
 "Bras Basah (CC2)",
 "0.43KM"
 ],
 [
 "Esplanade (CC3)",
 "0.45KM"
+],
+[
+"Bencoolen (DT21)",
+"0.66KM"
 ]
 ],
 "Schools": [
@@ -14266,16 +14246,16 @@
 "0.48KM"
 ],
 [
-"Newton (NS21|DT11)",
-"0.55KM"
-],
-[
 "Novena (NS20)",
 "0.58KM"
 ],
 [
 "Little India (DT12|NE7)",
 "1.20KM"
+],
+[
+"Farrer Park (NE8)",
+"1.38KM"
 ]
 ],
 "Schools": [
@@ -14566,12 +14546,12 @@
 "0.54KM"
 ],
 [
-"Bugis (EW12|DT14)",
-"0.68KM"
-],
-[
 "Promenade (CC4|DT15)",
 "0.72KM"
+],
+[
+"Lavender (EW11)",
+"0.80KM"
 ]
 ],
 "Schools": [
@@ -14668,16 +14648,16 @@
 "0.25KM"
 ],
 [
-"Newton (DT11|NS21)",
-"0.33KM"
-],
-[
 "Orchard (NS22|TE14)",
 "0.92KM"
 ],
 [
-"Orchard (TE14|NS22)",
-"1.13KM"
+"Somerset (NS23)",
+"1.29KM"
+],
+[
+"Novena (NS20)",
+"1.33KM"
 ]
 ],
 "Schools": [
@@ -14808,12 +14788,12 @@
 "0.63KM"
 ],
 [
-"Newton (DT11|NS21)",
-"0.66KM"
+"Somerset (NS23)",
+"0.92KM"
 ],
 [
-"Orchard (TE14|NS22)",
-"0.85KM"
+"Little India (DT12|NE7)",
+"1.36KM"
 ]
 ],
 "Schools": [
@@ -14995,16 +14975,16 @@
 "0.45KM"
 ],
 [
-"Orchard (NS22|TE14)",
-"0.55KM"
-],
-[
 "Great World (TE15)",
 "0.65KM"
 ],
 [
 "Somerset (NS23)",
 "0.79KM"
+],
+[
+"Orchard Boulevard (TE13)",
+"0.97KM"
 ]
 ],
 "Schools": [
@@ -15146,16 +15126,16 @@
 "0.67KM"
 ],
 [
-"Newton (DT11|NS21)",
-"0.71KM"
-],
-[
 "Orchard (NS22|TE14)",
 "0.73KM"
 ],
 [
-"Orchard (TE14|NS22)",
-"0.87KM"
+"Stevens (TE11|DT10)",
+"1.16KM"
+],
+[
+"Orchard Boulevard (TE13)",
+"1.27KM"
 ]
 ],
 "Schools": [
@@ -15297,16 +15277,16 @@
 "0.20KM"
 ],
 [
-"Orchard (TE14|NS22)",
-"0.42KM"
-],
-[
 "Somerset (NS23)",
 "0.74KM"
 ],
 [
 "Newton (NS21|DT11)",
 "0.98KM"
+],
+[
+"Orchard Boulevard (TE13)",
+"1.12KM"
 ]
 ],
 "Schools": [
