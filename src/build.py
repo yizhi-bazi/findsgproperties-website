@@ -252,7 +252,7 @@ home = f"""
     <div class="services">
       <a class="service" href="new-launches.html"><img src="{asset('skywaters-residences-AQEpn1lvKqTj8bRr.png', 900)}" alt="" loading="lazy"><div><h3>New launches</h3><p>Developer prices with no agent fees for buyers, plus showflat bookings.</p></div></a>
       <a class="service" href="listings.html"><img src="{asset('living-room-1-YX4bp5RRkQSe1kqY.jpeg', 700)}" alt="" loading="lazy"><div><h3>HDB and private resale</h3><p>Photos, 360° tours and nearby schools for every listing.</p></div></a>
-      <a class="service" href="sell.html"><img src="{asset('1x1_calculating_financial_budget_for-dOq4oxQ29LsLEyny.png', 700)}" alt="" loading="lazy"><div><h3>Selling your home</h3><p>A free valuation and a step-by-step HDB resale timeline.</p></div></a>
+      <a class="service" href="sell.html"><img src="{asset('1x1_calculating_financial_budget_for-dOq4oxQ29LsLEyny.png', 700)}" alt="" loading="lazy"><div><h3>Selling your home</h3><p>A free estimated valuation and a step-by-step HDB resale timeline.</p></div></a>
     </div>
   </div>
 </section>
@@ -843,8 +843,8 @@ calc = f"""
         <p>Prefer to check yourself first? Try the <a href="https://www.srx.com.sg/xvalue-pricing" target="_blank" rel="noopener">SRX X-Value estimate</a> or HDB's <a href="https://homes.hdb.gov.sg/home/calculator/sale-proceeds" target="_blank" rel="noopener">sale proceeds calculator</a>.</p>
         {yt(*VIDEOS['finance'][0])}
       </div>
-      <form class="panel" data-wa="Hi, please send me a free valuation for my home.">
-        <h3>Request a free valuation</h3>
+      <form class="panel" data-wa="Hi, please send me a free estimated valuation for my home.">
+        <h3>Request a free estimated valuation</h3>
         <div class="field"><label for="v-addr">Address or project name</label><input id="v-addr" name="addr" data-label="Address" required placeholder="e.g. 269B Punggol Field"></div>
         <div class="form-grid">
           <div class="field"><label for="v-type">Type</label><select id="v-type" name="type" data-label="Type"><option>HDB</option><option>Condo / EC</option><option>Landed</option></select></div>
@@ -853,6 +853,7 @@ calc = f"""
         <div class="field"><label for="v-floor">Floor level</label><select id="v-floor" name="floor" data-label="Floor"><option>Low</option><option>Mid</option><option>High</option></select></div>
         <div class="field"><label for="v-name">Your name</label><input id="v-name" name="name" data-label="Name" required autocomplete="name"></div>
         <button class="btn wa" type="submit">Send request on WhatsApp</button>
+        <p class="small muted" style="margin:10px 0 0">This is an estimate based on recent sales nearby, not a formal valuation. For a valuation report, you need a licensed valuer or your bank.</p>
       </form>
     </div>
   </div>
@@ -881,7 +882,7 @@ steps = [
     ("Complete and hand over the keys", "HDB confirms the completion date. Both parties sign at HDB (lawyers can attend for you), you hand over the keys, and the buyer pays you the pro-rated property tax."),
 ]
 sell = f"""
-<section class="page-head"><div class="wrap"><h1>Sell your HDB flat</h1><p>Sell on your own with our step-by-step guide, or let us handle it. Start with a free valuation either way.</p></div></section>
+<section class="page-head"><div class="wrap"><h1>Sell your HDB flat</h1><p>Sell on your own with our step-by-step guide, or let us handle it. Start with a free estimated valuation either way.</p></div></section>
 <section class="section tight">
   <div class="wrap split" style="align-items:start">
     <div>
@@ -891,9 +892,9 @@ sell = f"""
       <p class="small muted">Based on HDB's guide to <a href="https://www.hdb.gov.sg/residential/selling-a-flat/overview/managing-the-sale-of-your-flat" target="_blank" rel="noopener">managing the sale of your flat</a>. Check there for the latest rules.</p>
     </div>
     <div class="sticky-card">
-      <form class="panel" data-wa="Hi, I'm thinking of selling my home. Please send me a free valuation.">
-        <h3>Get a free valuation</h3>
-        <p class="small muted">We'll reply with recent sale prices in your block and a suggested asking range.</p>
+      <form class="panel" data-wa="Hi, I'm thinking of selling my home. Please send me a free estimated valuation.">
+        <h3>Get a free estimated valuation</h3>
+        <p class="small muted">We'll reply with recent sale prices in your block and an estimated asking range. It's an estimate, not a formal valuation by a licensed valuer.</p>
         <div class="field"><label for="s-addr">Block and street</label><input id="s-addr" name="addr" data-label="Address" required></div>
         <div class="form-grid">
           <div class="field"><label for="s-type">Flat type</label><select id="s-type" name="type" data-label="Flat type"><option>3-room</option><option>4-room</option><option>5-room</option><option>Executive</option><option>Condo / EC</option><option>Landed</option></select></div>
@@ -978,7 +979,7 @@ sell = f"""
 {contact_section('', 'Rather have us sell it for you?', "We handle pricing, photos, 360° tours, advertising, viewings and all the HDB paperwork.")}
 """
 page("sell.html", "Sell Your HDB Flat: Step-by-Step Resale Guide & Free Valuation | FindSGProperties.com",
-     "How to sell your HDB flat yourself: eligibility, asking price, OTP, resale application and completion timeline. Get a free valuation of your home.",
+     "How to sell your HDB flat yourself: eligibility, asking price, OTP, resale application and completion timeline. Get a free estimated valuation of your home.",
      sell, "sell.html")
 
 # ---------------------------------------------------------------- news
