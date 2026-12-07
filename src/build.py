@@ -1269,8 +1269,15 @@ with open(_f, "w", encoding="utf-8") as fh:
 def feo_card(x):
     price = (f'<p class="feo-price"><span>From about</span> S${x["from"]:,}</p>' if x.get("from")
              else f'<p class="feo-price ask">{x.get("soon") or "Ask us for the latest prices"}</p>')
+    slug = slugify(x["name"])
     facts = [f"{x['district']}, {x['area']}", x["type"]] + ([x["tenure"]] if x.get("tenure") else [])
-    msg = f'Hi, I am interested in {x["name"]} (Far East Organization). Please send me the available units and prices.'
+    price_line = f'From about S${x["from"]:,}' if x.get("from") else (x.get("soon") or "Price: please advise")
+    msg = (f'Hi, I am interested in {x["name"]} (Far East Organization).\n'
+           f'- {", ".join(facts)}\n'
+           f'- {x["beds"]}, {x["size"]}\n'
+           f'- {price_line}\n'
+           f'Please send me the available units and prices.\n'
+           '(Sent from the Far East Organization page on findsgproperties.com)')
     slug = slugify(x["name"])
     if os.path.exists(os.path.join(OUT, "images", "feo", slug + ".jpg")):
         src = f"images/feo/{slug}.jpg"
@@ -1278,7 +1285,7 @@ def feo_card(x):
         src = x.get("photo") or FEO_PHOTOS.get(x["name"])
     pic = (f'<div class="feo-photo p-{slug}"><img src="{src}" alt="{x["name"]}" loading="lazy" width="900" height="600"></div>' if src
            else f'<div class="feo-photo none"><span>{x["name"]}</span></div>')
-    return (f'<article class="feo-card" data-group="{x["group"]}">{pic}<div class="feo-body">'
+    return (f'<article class="feo-card" id="{slug}" data-group="{x["group"]}">{pic}<div class="feo-body">'
             f'<h3>{x["name"]}</h3><p class="feo-meta">{" | ".join(facts)}</p>'
             f'<dl><div><dt>Homes</dt><dd>{x["beds"]}</dd></div><div><dt>Size</dt><dd>{x["size"]}</dd></div></dl>'
             f'<ul>{"".join(f"<li>{p}</li>" for p in x["points"])}</ul>{price}'
