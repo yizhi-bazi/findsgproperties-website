@@ -1193,8 +1193,22 @@ page("sell.html", "Sell Your HDB Flat: Step-by-Step Resale Guide & Free Valuatio
 
 # ---------------------------------------------------------------- news
 from datetime import datetime
+import re as _re2
+def news_topic(t):
+    t = t.lower()
+    for k, rx in [("school", r"school|phase 2c|\bp1\b|primary"), ("land", r"\bgls\b|land sales?|land supply|tender|site"),
+                  ("record", r"record|million|sells for|sold for"), ("town", r"\btowns?\b|estate|rank"),
+                  ("condo", r"condo|new launch|executive condo|\bec\b|developer"), ("money", r"loan|rate|mortgage|absd|stamp|cpf|grant|tax"),
+                  ("hdb", r"hdb|jumbo|bto|flat")]:
+        if _re2.search(rx, t):
+            return k
+    return "general"
+
+def news_thumb(t):
+    return f'<img class="news-art" src="images/news/{news_topic(t)}.svg" alt="" width="320" height="200" loading="lazy">'
+
 news_items = "".join(f"""<article class="news-item">
-  <div><time datetime="{n['date']}">{datetime.fromisoformat(n['date']).strftime('%-d %b %Y')}</time><span class="src">{e(n['source'])}</span></div>
+  <div>{news_thumb(n['title'])}<time datetime="{n['date']}">{datetime.fromisoformat(n['date']).strftime('%-d %b %Y')}</time><span class="src">{e(n['source'])}</span></div>
   <div><h2>{e(n['title'])}</h2>{''.join(f'<p>{e(p)}</p>' for p in n['summary'])}
   {f'<p class="notice"><strong>What it means for you:</strong> {e(n["take"])}</p>' if n.get('take') else ''}
   <a href="{n['url']}" target="_blank" rel="noopener">Read the full article on {e(n['source'])}</a></div></article>""" for n in NEWS)
@@ -1209,7 +1223,7 @@ def fmt_day(d):
     return datetime.fromisoformat(d).strftime('%-d %b %Y')
 
 latest_items = "".join(f"""<article class="news-item">
-  <div><time datetime="{n['date']}">{fmt_day(n['date'])}</time><span class="src">{e(n['source'])}</span></div>
+  <div>{news_thumb(n['title'])}<time datetime="{n['date']}">{fmt_day(n['date'])}</time><span class="src">{e(n['source'])}</span></div>
   <div><h2>{e(n['title'])}</h2>{f'<p>{e(n["summary"])}</p>' if n.get('summary') else ''}
   <p class="small" style="margin:6px 0 0">Reference: <a href="{e(n['url'])}" target="_blank" rel="noopener">{e(n['source'])}</a></p></div></article>""" for n in (load_news("published.json") or []))
 news_items = latest_items + news_items
