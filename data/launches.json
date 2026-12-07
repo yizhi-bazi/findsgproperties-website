@@ -1315,22 +1315,6 @@
 "image": "images/p/15918.jpg"
 },
 {
-"id": "13371141",
-"name": "Vue Aston (Cambodia)",
-"price": null,
-"district": "",
-"area": "",
-"address": "",
-"beds": "",
-"type": "Condo",
-"tenure": "Freehold",
-"developer": "Vue Aston",
-"units": 895,
-"top": "Q2 of 2023",
-"top_year": 2023,
-"image": "images/p/13371141.jpg"
-},
-{
 "id": "15915",
 "name": "Terra Hill",
 "price": 1563000,
@@ -1459,22 +1443,6 @@
 "image": "images/p/88624873.jpg"
 },
 {
-"id": "13371146",
-"name": "Le Conde Bkk1 Cambodia",
-"price": 164912635,
-"district": "",
-"area": "",
-"address": "",
-"beds": "studio,1,2,3",
-"type": "Condo",
-"tenure": "Freehold",
-"developer": "Wangfu International Real Estate Development Co., Ltd",
-"units": 1080,
-"top": "Q4 of 2023",
-"top_year": 2023,
-"image": "images/p/13371146.jpg"
-},
-{
 "id": "13084",
 "name": "Cape Royale",
 "price": 3520000,
@@ -1514,7 +1482,7 @@
 "area": "Alexandra / Commonwealth",
 "address": "265/267/269/271 Outram Road,",
 "beds": "",
-"type": "Freehold",
+"type": "Residential",
 "tenure": "Freehold",
 "developer": "Chiu Teng Group",
 "units": 21,
@@ -1619,22 +1587,6 @@
 "image": "images/p/14591.jpg"
 },
 {
-"id": "13380425",
-"name": "R&F Princess Cove",
-"price": null,
-"district": "",
-"area": "",
-"address": "",
-"beds": "",
-"type": "Freehold",
-"tenure": "Freehold",
-"developer": "R&F Development Sdn Bhd",
-"units": 3458,
-"top": "Q4 of 2022",
-"top_year": 2022,
-"image": ""
-},
-{
 "id": "145511704",
 "name": "Forett@Bukit Timah",
 "price": 1020000,
@@ -1649,22 +1601,6 @@
 "top": "Q3 of 2024",
 "top_year": 2024,
 "image": ""
-},
-{
-"id": "13706462",
-"name": "Urban Village",
-"price": 101528138,
-"district": "",
-"area": "",
-"address": "",
-"beds": "1,2,3",
-"type": "Condo",
-"tenure": "Freehold",
-"developer": "Urban Hub Development",
-"units": 1600,
-"top": "Q4 of 2023",
-"top_year": 2023,
-"image": "images/p/13706462.jpg"
 },
 {
 "id": "15090",
@@ -1715,22 +1651,6 @@
 "image": "images/p/15887.jpg"
 },
 {
-"id": "13371144",
-"name": "Wealth Mansion",
-"price": 17517839,
-"district": "",
-"area": "",
-"address": "",
-"beds": "1,2",
-"type": "Condo",
-"tenure": "Freehold",
-"developer": "Everhealth International Investment and Development Co., Ltd.",
-"units": 1184,
-"top": "Q2 of 2022",
-"top_year": 2022,
-"image": "images/p/13371144.jpg"
-},
-{
 "id": "15337",
 "name": "The Oliv",
 "price": 13080000,
@@ -1745,22 +1665,6 @@
 "top": "Q2 of 2013",
 "top_year": 2013,
 "image": "images/p/15337.jpg"
-},
-{
-"id": "13371151",
-"name": "Royal Platinum",
-"price": 156941337,
-"district": "",
-"area": "",
-"address": "",
-"beds": "studio,1,2,3,4",
-"type": "Condo",
-"tenure": "Freehold",
-"developer": "Royal Hong Lai Huat One Co. ltd",
-"units": 901,
-"top": "Q3 of 2023",
-"top_year": 2023,
-"image": "images/p/13371151.jpg"
 },
 {
 "id": "51275",
@@ -1793,22 +1697,6 @@
 "top": "Q2 of 2022",
 "top_year": 2022,
 "image": "images/p/13896.jpg"
-},
-{
-"id": "13371160",
-"name": "Premier Tower",
-"price": 493997772,
-"district": "",
-"area": "",
-"address": "",
-"beds": "1,2",
-"type": "Condo",
-"tenure": "Freehold",
-"developer": "Fragrance Group",
-"units": 796,
-"top": "Q4 of 2020",
-"top_year": 2020,
-"image": "images/p/13371160.jpg"
 },
 {
 "id": "15112",
@@ -1937,22 +1825,6 @@
 "top": "Q4 of 2016",
 "top_year": 2016,
 "image": ""
-},
-{
-"id": "13371150",
-"name": "Nv Apartments",
-"price": null,
-"district": "",
-"area": "",
-"address": "",
-"beds": "studio,1,2",
-"type": "Condo",
-"tenure": "Freehold",
-"developer": "Fragrance Group Limited",
-"units": 388,
-"top": "Q1 of 2016",
-"top_year": 2016,
-"image": "images/p/13371150.jpg"
 },
 {
 "id": "50082",
@@ -2298,7 +2170,7 @@
 "area": "Sembawang / Yishun",
 "address": "38 Carpmael Road 429781",
 "beds": "",
-"type": "Freehold",
+"type": "Residential",
 "tenure": "Freehold",
 "developer": "LWH Carpmael Pte Ltd",
 "units": 16,
@@ -2314,7 +2186,7 @@
 "area": "Sembawang / Yishun",
 "address": "33 Tan Kim Cheng Road",
 "beds": "",
-"type": "99 yrs Leasehold",
+"type": "Residential",
 "tenure": "99 yrs Leasehold",
 "developer": "Far East Soho Private Limited",
 "units": 54,
@@ -2330,7 +2202,7 @@
 "area": "Sembawang / Yishun",
 "address": "Yishun Central 1",
 "beds": "",
-"type": "99 yrs Leasehold",
+"type": "Residential",
 "tenure": "99 yrs Leasehold",
 "developer": "North Gem Development Pte Ltd",
 "units": 920,

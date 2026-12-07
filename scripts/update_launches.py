@@ -164,6 +164,8 @@ def main():
         c["top"] = d.get("TOP", "")
         c["type"] = d.get("Type") or c["type"]
         c["tenure"] = d.get("Tenure") or c["tenure"]
+        if not c["type"] or re.search(r"freehold|leasehold|\byrs?\b", c["type"], re.I):
+            c["type"] = "Residential"
         c["beds"] = d.get("beds") or c["beds"]
         m = re.search(r"(19|20)\d\d", c["top"])
         c["top_year"] = int(m.group(0)) if m else None
@@ -171,6 +173,7 @@ def main():
         c["image"] = save_image(c["id"], src) if time.time() - START < BUDGET else (old.get("image") or "")
         time.sleep(0.25)
 
+    projects = [p for p in projects if p.get("district")]  # Singapore projects only
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"source": f"{BASE}/projects", "updated": time.strftime("%Y-%m-%d"), "projects": projects}, f, ensure_ascii=False, indent=0)

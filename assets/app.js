@@ -375,7 +375,7 @@
   /* ---------- new launch filters ---------- */
   var lf = $("#lf");
   if (lf) {
-    var HOMES = ["Condo", "Landed", "Executive Condominium", "EC", "Apartment", "Cluster House"];
+    var HOMES = ["Condo", "Landed", "Residential", "Executive Condominium", "EC", "Apartment", "Cluster House"];
     var runLf = function () {
       var f = lf.elements, q = f.q.value.trim().toLowerCase(), max = num(f.max.value), shown = 0, box = $("#lf-results");
       var cards = $$("#lf-results .launch");
