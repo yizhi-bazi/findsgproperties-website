@@ -1276,7 +1276,7 @@ def feo_card(x):
         src = f"images/feo/{slug}.jpg"
     else:
         src = x.get("photo") or FEO_PHOTOS.get(x["name"])
-    pic = (f'<div class="feo-photo"><img src="{src}" alt="{x["name"]}" loading="lazy" width="900" height="600"></div>' if src
+    pic = (f'<div class="feo-photo p-{slug}"><img src="{src}" alt="{x["name"]}" loading="lazy" width="900" height="600"></div>' if src
            else f'<div class="feo-photo none"><span>{x["name"]}</span></div>')
     return (f'<article class="feo-card" data-group="{x["group"]}">{pic}<div class="feo-body">'
             f'<h3>{x["name"]}</h3><p class="feo-meta">{" | ".join(facts)}</p>'
