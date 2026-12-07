@@ -231,7 +231,7 @@ home = f"""
         <div><label for="qs-beds">Bedrooms</label><select id="qs-beds" name="beds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
         <button class="btn red" type="submit">Search homes</button>
       </form>
-      <p class="small" style="margin:12px 0 0">Can't find it? <a href="find-a-home.html">Tell us exactly what you need</a> and we'll search for you.</p>
+      <p style="margin:14px 0 0"><a class="btn wa finder-cta" href="find-a-home.html">Tell us what you need</a></p>
     </div>
     <div class="hero-photo">
       <img src="images/hero-family.png" onerror="this.onerror=null;this.src='https://files2.heygen.ai/gen_os/generated_images/e61c2e90543c432fa2782276b37242cb/17074362f3f34a338e4c3bdd3742230f.png?Expires=1797175789&Signature=AEWZDduV4tA3KMGjlMg~wGEqyer8beg7ochsLiJ2afpRrXxPXapHET8mw6E0SNeG1Dj9o9ZqseKHnruTEqJVG4SrWdEHlOuYGOFhoGNYwA1cn9OAgATPvI-cELxQKBWI8WEks4IEeW68-n9QobWBnjkvQQru0lmC2oikNNENS1CVQ4veNFzjcj9Vsemeg4JmWA6PElUyk8Vin0Ll24WC0hcpycHwvzCWZg1Gpee2tryoytxVIdtgr6NvucbKYccTmYZHjWGkhbP2Qqh1-HL6fucHB6liPSOcS-wqt6jB3S~ixirAo-SBD1UvWmeob-HhFA8uMrWmvYAxYVcgRb8q-g__&Key-Pair-Id=K3H8X2ML80PLF9'" alt="A Singaporean family of four laughing over a board game in their living room" width="1024" height="768">
@@ -291,7 +291,7 @@ page("index.html", "Singapore HDB, Condo & Landed Homes for Sale | FindSGPropert
 
 # ---------------------------------------------------------------- listings index
 lst = f"""
-<section class="page-head"><div class="wrap"><h1>Homes for sale</h1><p>Resale HDB flats, condos and landed homes. Filter by type, district and size, and save homes to your shortlist.</p><p><a class="btn ghost" href="find-a-home.html">Not here? Tell us what you need</a></p></div></section>
+<section class="page-head"><div class="wrap"><h1>Homes for sale</h1><p>Resale HDB flats, condos and landed homes. Filter by type, district and size, and save homes to your shortlist.</p><p><a class="btn wa finder-cta" href="find-a-home.html">Tell us what you need</a></p></div></section>
 <section class="section tight">
   <div class="wrap">
     <form class="filters" id="filters" role="search" aria-label="Filter listings">
@@ -303,7 +303,7 @@ lst = f"""
     </form>
     <p class="result-count" id="result-count" aria-live="polite"></p>
     <div class="grid cols-3" id="results">{''.join(listing_card(l, '', i) for i, l in enumerate(LISTINGS))}</div>
-    <div class="empty" id="no-results" hidden><h3>No homes match these filters</h3><p class="muted">Try fewer filters, or tell us what you're after and we'll look beyond our listings.</p><div class="btn-row" style="justify-content:center"><button class="btn ghost" type="button" id="clear-filters">Clear filters</button><a class="btn wa" href="find-a-home.html">Tell us what you need</a></div></div>
+    <div class="empty" id="no-results" hidden><h3>No homes match these filters</h3><p class="muted">Try fewer filters, or tell us what you're after and we'll look beyond our listings.</p><div class="btn-row" style="justify-content:center"><button class="btn ghost" type="button" id="clear-filters">Clear filters</button><a class="btn wa finder-cta" href="find-a-home.html">Tell us what you need</a></div></div>
   </div>
 </section>
 <section class="section grey">
