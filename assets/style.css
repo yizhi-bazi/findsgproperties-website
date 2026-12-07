@@ -409,3 +409,11 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .launch h3 a:hover{text-decoration:underline}
 .launch .btn-row{margin-top:6px;gap:8px}
 .launch .btn-row .btn{margin-top:0}
+.tl-title{font-size:1.3rem;margin:36px 0 14px}
+.prep .panel h4,.steps-tl h4{font-size:1.08rem;margin:0 0 6px}
+.prep .panel p,.steps-tl p{margin:0;font-size:1rem;line-height:1.6}
+.steps-tl{list-style:none;padding:0;margin:0;counter-reset:st;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.steps-tl li{counter-increment:st;background:#fff;border:1px solid var(--line);border-radius:var(--radius-m);padding:18px 18px 18px;position:relative;border-top:4px solid var(--red,#d7262b)}
+.steps-tl li::before{content:counter(st);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink,#17202a);color:#fff;font-weight:700;font-size:.95rem;margin-bottom:10px}
+.steps-tl .when{display:block;font-size:.85rem;font-weight:600;color:var(--red,#d7262b);margin-bottom:4px}
+.prep{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
