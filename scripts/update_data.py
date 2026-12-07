@@ -87,7 +87,7 @@ def month_list(start, end):
 
 
 def this_month():
-    t = datetime.datetime.utcnow() + datetime.timedelta(hours=8)  # Singapore time
+    t = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=8)  # Singapore time
     return f"{t.year}-{t.month:02d}"
 
 
@@ -257,7 +257,7 @@ def update_ura():
 
 def main():
     meta = read("meta.json", {})
-    now = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M SGT")
+    now = (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M SGT")
     ok = True
     try:
         update_hdb()
