@@ -487,3 +487,21 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 @media (max-width:960px){.ec-grid{grid-template-columns:1fr}}
 .ec-grid h3,#resale-ec .tx-card h3{font-size:1.15rem;margin:0 0 4px}
 .ec-gain-wrap{position:relative;min-height:120px}
+/* find a home */
+.finder-wrap{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start}
+@media (max-width:960px){.finder-wrap{grid-template-columns:1fr}.finder-side{order:-1}}
+.finder fieldset{border:1px solid var(--line);border-radius:16px;padding:22px 24px 10px;margin:0 0 20px;background:#fff}
+.finder legend{font-family:var(--display);font-weight:600;font-size:1.2rem;padding:0 8px;margin-left:-8px}
+.finder .q{margin:6px 0 16px}
+.finder .ql{display:block;font-weight:600;font-size:.95rem;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;cursor:pointer;margin:0;font-weight:500}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-block;padding:8px 14px;border:1px solid #BFC7CC;border-radius:999px;font-size:.95rem;background:#fff;transition:background .15s,border-color .15s}
+.chip:hover span{border-color:var(--calc-blue,#0B4F94)}
+.chip input:checked+span{background:var(--calc-blue-tint,#EAF2FB);border-color:var(--calc-blue,#0B4F94);color:var(--calc-blue-dark,#083C72);font-weight:650}
+.chip input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.finder-send{margin:4px 0 0}
+.finder-side .sticky-card,.finder-side .panel{position:sticky;top:96px}
+.finder-steps{padding-left:20px;margin:10px 0 14px}
+.finder-steps li{margin-bottom:8px}

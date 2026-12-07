@@ -482,6 +482,43 @@
     });
   });
 
+
+  /* ---------- home finder: requirements sent on WhatsApp ---------- */
+  var finder = $("#finder");
+  if (finder) {
+    var FL = { goal: "Want to", ptype: "Property type", flat: "HDB flat type", beds: "Bedrooms", region: "Regions", towns: "Towns / districts",
+      near: "Near", mrt: "Walk to MRT", schools: "Schools", bmin: "Budget from", bmax: "Budget up to", size: "Min size", lease: "Min remaining lease",
+      age: "Building age", tenure: "Tenure", floor: "Floor", must: "Must-haves", other: "Other needs", when: "Move by", pay: "Paying with",
+      ready: "Status", name: "Name", phone: "Mobile", call: "Best time to call" };
+    var fmtVal = function (k, v) {
+      if ((k === "bmin" || k === "bmax") && num(v)) return money(num(v));
+      if (k === "size" && num(v)) return num(v).toLocaleString("en-SG") + " sqft";
+      if (k === "lease" && num(v)) return num(v) + " years";
+      return v;
+    };
+    finder.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!finder.reportValidity()) return;
+      var lines = ["Hi, I'm looking for a home. My requirements:"];
+      $$("fieldset", finder).forEach(function (fs) {
+        var vals = {}, order = [];
+        $$("input,select,textarea", fs).forEach(function (el) {
+          if (!el.name || !String(el.value).trim()) return;
+          if ((el.type === "checkbox" || el.type === "radio") && !el.checked) return;
+          if (!vals[el.name]) { vals[el.name] = []; order.push(el.name); }
+          vals[el.name].push(String(el.value).trim());
+        });
+        if (!order.length) return;
+        lines.push("", "*" + $("legend", fs).textContent + "*");
+        order.forEach(function (k) { lines.push((FL[k] || k) + ": " + vals[k].map(function (v) { return fmtVal(k, v); }).join(", ")); });
+      });
+      var url = waLink(lines.join("\n")), out = finder.querySelector(".wa-out");
+      if (!out) { out = document.createElement("p"); out.className = "wa-out small"; $(".finder-send", finder).appendChild(out); }
+      out.innerHTML = 'Your message is ready. <a target="_blank" rel="noopener" href="' + url + '">Open WhatsApp to send it</a>';
+      try { window.open(url, "_blank", "noopener"); } catch (err) {}
+    });
+  }
+
   /* ---------- quick search (home) ---------- */
   var qs = $("#quick-search");
   if (qs) qs.addEventListener("submit", function (e) {

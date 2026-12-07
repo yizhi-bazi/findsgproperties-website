@@ -231,6 +231,7 @@ home = f"""
         <div><label for="qs-beds">Bedrooms</label><select id="qs-beds" name="beds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
         <button class="btn red" type="submit">Search homes</button>
       </form>
+      <p class="small" style="margin:12px 0 0">Can't find it? <a href="find-a-home.html">Tell us exactly what you need</a> and we'll search for you.</p>
     </div>
     <div class="hero-photo">
       <img src="images/hero-family.png" onerror="this.onerror=null;this.src='https://files2.heygen.ai/gen_os/generated_images/e61c2e90543c432fa2782276b37242cb/17074362f3f34a338e4c3bdd3742230f.png?Expires=1797175789&Signature=AEWZDduV4tA3KMGjlMg~wGEqyer8beg7ochsLiJ2afpRrXxPXapHET8mw6E0SNeG1Dj9o9ZqseKHnruTEqJVG4SrWdEHlOuYGOFhoGNYwA1cn9OAgATPvI-cELxQKBWI8WEks4IEeW68-n9QobWBnjkvQQru0lmC2oikNNENS1CVQ4veNFzjcj9Vsemeg4JmWA6PElUyk8Vin0Ll24WC0hcpycHwvzCWZg1Gpee2tryoytxVIdtgr6NvucbKYccTmYZHjWGkhbP2Qqh1-HL6fucHB6liPSOcS-wqt6jB3S~ixirAo-SBD1UvWmeob-HhFA8uMrWmvYAxYVcgRb8q-g__&Key-Pair-Id=K3H8X2ML80PLF9'" alt="A Singaporean family of four laughing over a board game in their living room" width="1024" height="768">
@@ -290,7 +291,7 @@ page("index.html", "Singapore HDB, Condo & Landed Homes for Sale | FindSGPropert
 
 # ---------------------------------------------------------------- listings index
 lst = f"""
-<section class="page-head"><div class="wrap"><h1>Homes for sale</h1><p>Resale HDB flats, condos and landed homes. Filter by type, district and size, and save homes to your shortlist.</p></div></section>
+<section class="page-head"><div class="wrap"><h1>Homes for sale</h1><p>Resale HDB flats, condos and landed homes. Filter by type, district and size, and save homes to your shortlist.</p><p><a class="btn ghost" href="find-a-home.html">Not here? Tell us what you need</a></p></div></section>
 <section class="section tight">
   <div class="wrap">
     <form class="filters" id="filters" role="search" aria-label="Filter listings">
@@ -302,7 +303,7 @@ lst = f"""
     </form>
     <p class="result-count" id="result-count" aria-live="polite"></p>
     <div class="grid cols-3" id="results">{''.join(listing_card(l, '', i) for i, l in enumerate(LISTINGS))}</div>
-    <div class="empty" id="no-results" hidden><h3>No homes match these filters</h3><p class="muted">Try fewer filters, or tell us what you're after and we'll look beyond our listings.</p><div class="btn-row" style="justify-content:center"><button class="btn ghost" type="button" id="clear-filters">Clear filters</button><a class="btn wa" href="{wa('Hi, I am looking for a home. My requirements are: ')}" target="_blank" rel="noopener">Tell us what you need</a></div></div>
+    <div class="empty" id="no-results" hidden><h3>No homes match these filters</h3><p class="muted">Try fewer filters, or tell us what you're after and we'll look beyond our listings.</p><div class="btn-row" style="justify-content:center"><button class="btn ghost" type="button" id="clear-filters">Clear filters</button><a class="btn wa" href="find-a-home.html">Tell us what you need</a></div></div>
   </div>
 </section>
 <section class="section grey">
@@ -316,6 +317,77 @@ lst = f"""
 page("listings.html", "HDB & Private Homes for Sale in Singapore | FindSGProperties.com",
      "Resale HDB flats, condos and landed homes for sale in Singapore, with photos, 360° virtual tours, nearby schools and MRT.",
      lst, "listings.html")
+
+# ---------------------------------------------------------------- find a home (requirements form)
+finder = f"""
+<section class="page-head"><div class="wrap"><h1>Tell us what you're looking for</h1><p>Fill in as much as you can, from budget and size to how far you'll walk to the MRT. We'll search the market for homes that fit, then call you to arrange viewings. Everything is optional except your name and number.</p></div></section>
+<section class="section tight">
+  <div class="wrap finder-wrap">
+    <form id="finder" class="finder" novalidate>
+      <fieldset><legend>What you're looking for</legend>
+        <div class="q"><span class="ql">I want to</span><div class="chips"><label class="chip"><input type="radio" name="goal" value="Buy" checked><span>Buy</span></label><label class="chip"><input type="radio" name="goal" value="Rent"><span>Rent</span></label></div></div>
+        <div class="q"><span class="ql">Property type</span><div class="chips"><label class="chip"><input type="checkbox" name="ptype" value="HDB"><span>HDB</span></label><label class="chip"><input type="checkbox" name="ptype" value="Condo"><span>Condo</span></label><label class="chip"><input type="checkbox" name="ptype" value="EC"><span>EC</span></label><label class="chip"><input type="checkbox" name="ptype" value="Landed"><span>Landed</span></label></div></div>
+        <div class="q"><span class="ql">HDB flat type</span><div class="chips"><label class="chip"><input type="checkbox" name="flat" value="2-room"><span>2-room</span></label><label class="chip"><input type="checkbox" name="flat" value="3-room"><span>3-room</span></label><label class="chip"><input type="checkbox" name="flat" value="4-room"><span>4-room</span></label><label class="chip"><input type="checkbox" name="flat" value="5-room"><span>5-room</span></label><label class="chip"><input type="checkbox" name="flat" value="Executive"><span>Executive</span></label><label class="chip"><input type="checkbox" name="flat" value="Jumbo"><span>Jumbo</span></label></div></div>
+        <div class="q"><span class="ql">Bedrooms</span><div class="chips"><label class="chip"><input type="checkbox" name="beds" value="Studio"><span>Studio</span></label><label class="chip"><input type="checkbox" name="beds" value="1"><span>1</span></label><label class="chip"><input type="checkbox" name="beds" value="2"><span>2</span></label><label class="chip"><input type="checkbox" name="beds" value="3"><span>3</span></label><label class="chip"><input type="checkbox" name="beds" value="4"><span>4</span></label><label class="chip"><input type="checkbox" name="beds" value="5+"><span>5+</span></label></div></div>
+      </fieldset>
+      <fieldset><legend>Where</legend>
+        <div class="q"><span class="ql">Regions</span><div class="chips"><label class="chip"><input type="checkbox" name="region" value="North"><span>North</span></label><label class="chip"><input type="checkbox" name="region" value="North-East"><span>North-East</span></label><label class="chip"><input type="checkbox" name="region" value="East"><span>East</span></label><label class="chip"><input type="checkbox" name="region" value="West"><span>West</span></label><label class="chip"><input type="checkbox" name="region" value="Central"><span>Central</span></label><label class="chip"><input type="checkbox" name="region" value="Anywhere"><span>Anywhere</span></label></div></div>
+        <div class="field"><label for="f-towns">Preferred towns, districts or estates</label><input id="f-towns" name="towns" placeholder="e.g. Bukit Batok, Clementi, D21"></div>
+        <div class="field"><label for="f-near">Near a place that matters to you</label><input id="f-near" name="near" placeholder="e.g. parents' home at Blk 123 Toa Payoh, my office at one-north"></div>
+        <div class="q"><span class="ql">Walk to the MRT</span><div class="chips"><label class="chip"><input type="radio" name="mrt" value="Up to 5 min"><span>Up to 5 min</span></label><label class="chip"><input type="radio" name="mrt" value="Up to 10 min"><span>Up to 10 min</span></label><label class="chip"><input type="radio" name="mrt" value="Up to 15 min"><span>Up to 15 min</span></label><label class="chip"><input type="radio" name="mrt" value="Doesn't matter"><span>Doesn't matter</span></label></div></div>
+        <div class="field"><label for="f-schools">Primary schools you want to be near</label><input id="f-schools" name="schools" placeholder="e.g. Nan Hua Primary (within 1 km)"></div>
+      </fieldset>
+      <fieldset><legend>Budget and size</legend>
+        <div class="form-grid">
+          <div class="field"><label for="f-bmin">Budget from (S$)</label><input id="f-bmin" name="bmin" inputmode="numeric" placeholder="e.g. 500,000"></div>
+          <div class="field"><label for="f-bmax">Budget up to (S$)</label><input id="f-bmax" name="bmax" inputmode="numeric" placeholder="e.g. 650,000"></div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="f-size">Minimum size (sqft)</label><input id="f-size" name="size" inputmode="numeric" placeholder="e.g. 1,000"></div>
+          <div class="field"><label for="f-lease">Minimum remaining lease (years)</label><input id="f-lease" name="lease" inputmode="numeric" placeholder="e.g. 70"></div>
+        </div>
+        <div class="q"><span class="ql">Age of the building</span><div class="chips"><label class="chip"><input type="radio" name="age" value="Under 10 years"><span>Under 10 years</span></label><label class="chip"><input type="radio" name="age" value="Under 20 years"><span>Under 20 years</span></label><label class="chip"><input type="radio" name="age" value="Under 30 years"><span>Under 30 years</span></label><label class="chip"><input type="radio" name="age" value="Any age"><span>Any age</span></label></div></div>
+        <div class="q"><span class="ql">Tenure (private homes)</span><div class="chips"><label class="chip"><input type="radio" name="tenure" value="Freehold or 999"><span>Freehold or 999</span></label><label class="chip"><input type="radio" name="tenure" value="99-year is fine"><span>99-year is fine</span></label><label class="chip"><input type="radio" name="tenure" value="Either"><span>Either</span></label></div></div>
+        <div class="q"><span class="ql">Floor</span><div class="chips"><label class="chip"><input type="radio" name="floor" value="Low"><span>Low</span></label><label class="chip"><input type="radio" name="floor" value="Mid"><span>Mid</span></label><label class="chip"><input type="radio" name="floor" value="High"><span>High</span></label><label class="chip"><input type="radio" name="floor" value="Any"><span>Any</span></label></div></div>
+      </fieldset>
+      <fieldset><legend>Must-haves</legend>
+        <div class="chips"><label class="chip"><input type="checkbox" name="must" value="No west sun"><span>No west sun</span></label><label class="chip"><input type="checkbox" name="must" value="Unblocked view"><span>Unblocked view</span></label><label class="chip"><input type="checkbox" name="must" value="Corner unit"><span>Corner unit</span></label><label class="chip"><input type="checkbox" name="must" value="Near a market or food centre"><span>Near a market or food centre</span></label><label class="chip"><input type="checkbox" name="must" value="Near a mall"><span>Near a mall</span></label><label class="chip"><input type="checkbox" name="must" value="Near a park"><span>Near a park</span></label><label class="chip"><input type="checkbox" name="must" value="Renovated, move-in ready"><span>Renovated, move-in ready</span></label><label class="chip"><input type="checkbox" name="must" value="Quiet, away from the main road"><span>Quiet, away from the main road</span></label><label class="chip"><input type="checkbox" name="must" value="Balcony"><span>Balcony</span></label><label class="chip"><input type="checkbox" name="must" value="Lift on my floor"><span>Lift on my floor</span></label><label class="chip"><input type="checkbox" name="must" value="Pet-friendly"><span>Pet-friendly</span></label><label class="chip"><input type="checkbox" name="must" value="Wheelchair-friendly"><span>Wheelchair-friendly</span></label></div>
+        <div class="field" style="margin-top:14px"><label for="f-other">Anything else</label><textarea id="f-other" name="other" rows="3" placeholder="e.g. need a lift landing, space for a piano, a room for a helper"></textarea></div>
+      </fieldset>
+      <fieldset><legend>Timing and money</legend>
+        <div class="q"><span class="ql">When do you need to move?</span><div class="chips"><label class="chip"><input type="radio" name="when" value="Within 3 months"><span>Within 3 months</span></label><label class="chip"><input type="radio" name="when" value="3 to 6 months"><span>3 to 6 months</span></label><label class="chip"><input type="radio" name="when" value="6 to 12 months"><span>6 to 12 months</span></label><label class="chip"><input type="radio" name="when" value="Just exploring"><span>Just exploring</span></label></div></div>
+        <div class="q"><span class="ql">How you'll pay</span><div class="chips"><label class="chip"><input type="checkbox" name="pay" value="HDB loan"><span>HDB loan</span></label><label class="chip"><input type="checkbox" name="pay" value="Bank loan"><span>Bank loan</span></label><label class="chip"><input type="checkbox" name="pay" value="CPF"><span>CPF</span></label><label class="chip"><input type="checkbox" name="pay" value="Cash"><span>Cash</span></label></div></div>
+        <div class="q"><span class="ql">Ready to go</span><div class="chips"><label class="chip"><input type="checkbox" name="ready" value="I have an HFE letter"><span>I have an HFE letter</span></label><label class="chip"><input type="checkbox" name="ready" value="I have a bank loan approval (IPA)"><span>I have a bank loan approval (IPA)</span></label><label class="chip"><input type="checkbox" name="ready" value="I need to sell my current home first"><span>I need to sell my current home first</span></label></div></div>
+      </fieldset>
+      <fieldset><legend>About you</legend>
+        <div class="form-grid">
+          <div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="f-phone">Mobile number *</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="e.g. 9123 4567"></div>
+        </div>
+        <div class="q"><span class="ql">Best time to call</span><div class="chips"><label class="chip"><input type="radio" name="call" value="Weekday daytime"><span>Weekday daytime</span></label><label class="chip"><input type="radio" name="call" value="Weekday evening"><span>Weekday evening</span></label><label class="chip"><input type="radio" name="call" value="Weekend"><span>Weekend</span></label></div></div>
+      </fieldset>
+      <div class="finder-send">
+        <button class="btn wa" type="submit">{ICONS['wa'].replace('<svg', '<svg width="20" height="20" style="fill:#fff"')} Send my requirements on WhatsApp</button>
+        <p class="small muted" style="margin:10px 0 0">Opens WhatsApp with everything filled in. Nothing is sent until you press send there. By sending, you agree to us contacting you about homes that match.</p>
+      </div>
+    </form>
+    <aside class="finder-side">
+      <div class="panel">
+        <h3 style="font-size:1.15rem">What happens next</h3>
+        <ol class="finder-steps">
+          <li>We search resale and new homes across the market for ones that match.</li>
+          <li>We call you to talk through the options and any trade-offs.</li>
+          <li>We arrange viewings at times that suit you.</li>
+        </ol>
+        <p class="small muted" style="margin:0">No agent fees for buyers of new launches.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+"""
+page("find-a-home.html", "Tell Us What Home You Need | FindSGProperties.com",
+     "Tell us your budget, size, location, MRT and school needs, and we'll search the Singapore market for HDB flats, condos and landed homes that fit.",
+     finder, "listings.html")
 
 # ---------------------------------------------------------------- listing detail pages
 for l in LISTINGS:
@@ -1118,7 +1190,7 @@ page("404.html", "Page not found | FindSGProperties.com", "This page doesn't exi
      <div class="btn-row"><a class="btn" href="/listings.html">See current listings</a><a class="btn wa" href="{wa()}">WhatsApp us</a></div></div></section>""")
 
 # ---------------------------------------------------------------- sitemap, robots, redirects
-pages = ["", "listings", "transactions", "new-launches", "executive-condominiums", "calculators", "sell", "news", "feo-deals"] + [f"listings/{l['id']}" for l in LISTINGS] + LAUNCH_PAGES
+pages = ["", "find-a-home", "listings", "transactions", "new-launches", "executive-condominiums", "calculators", "sell", "news", "feo-deals"] + [f"listings/{l['id']}" for l in LISTINGS] + LAUNCH_PAGES
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f"  <url><loc>{S['url']}/{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in pages) + "</urlset>\n")
