@@ -519,3 +519,6 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .town-links a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;color:var(--ink);font-weight:600}
 .town-links a:hover{border-color:var(--calc-blue,#0B4F94);color:var(--calc-blue,#0B4F94)}
 .town-links a small{font-weight:500;color:var(--muted);white-space:nowrap}
+.draft{display:grid;grid-template-columns:48px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.draft .dn{width:40px;height:40px;border-radius:50%;background:var(--calc-blue,#0B4F94);color:#fff;display:grid;place-items:center;font-weight:700}
+.draft h3{font-size:1.1rem;margin:0 0 4px}

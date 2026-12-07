@@ -1198,6 +1198,21 @@ news_items = "".join(f"""<article class="news-item">
   <div><h2>{e(n['title'])}</h2>{''.join(f'<p>{e(p)}</p>' for p in n['summary'])}
   {f'<p class="notice"><strong>What it means for you:</strong> {e(n["take"])}</p>' if n.get('take') else ''}
   <a href="{n['url']}" target="_blank" rel="noopener">Read the full article on {e(n['source'])}</a></div></article>""" for n in NEWS)
+def load_news(name):
+    try:
+        with open(os.path.join(OUT, "data", "news", name), encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, ValueError):
+        return None
+
+def fmt_day(d):
+    return datetime.fromisoformat(d).strftime('%-d %b %Y')
+
+latest_items = "".join(f"""<article class="news-item">
+  <div><time datetime="{n['date']}">{fmt_day(n['date'])}</time><span class="src">{e(n['source'])}</span></div>
+  <div><h2>{e(n['title'])}</h2>{f'<p>{e(n["summary"])}</p>' if n.get('summary') else ''}
+  <a href="{e(n['url'])}" target="_blank" rel="noopener">Read the full story on {e(n['source'])}</a></div></article>""" for n in (load_news("published.json") or []))
+news_items = latest_items + news_items
 news = f"""
 <section class="page-head"><div class="wrap"><h1>Property news</h1><p>Short summaries of Singapore property news, with links to the full articles.</p></div></section>
 <section class="section tight"><div class="wrap narrow" style="max-width:960px">{news_items}</div></section>
@@ -1206,6 +1221,26 @@ news = f"""
 page("news.html", "Singapore Property News & Market Updates | FindSGProperties.com",
      "Short summaries of Singapore property market news on HDB resale prices, new launches, ABSD and foreign buying, with links to the full articles.",
      news, "news.html")
+
+# ---------------------------------------------------------------- news drafts (private review page, not indexed)
+_dr = load_news("drafts.json") or {"items": []}
+def draft_row(n):
+    summ = f'<p>{e(n["summary"])}</p>' if n.get("summary") else ('<p class="muted small">Not enough detail in the feed to summarise accurately. Publish as a headline link, or skip.</p>' if n.get("no_summary") else '<p class="muted small">No summary yet. Summaries are written automatically once the AI key is added, or publish it as a headline link.</p>')
+    return f"""<article class="draft"><div class="dn">{n['n']}</div><div><h3>{e(n['title'])}</h3>
+  <p class="small muted" style="margin:0 0 6px">{e(n['source'])} · {fmt_day(n['date'])} · <a href="{e(n['link'])}" target="_blank" rel="noopener">Read the original</a></p>{summ}</div></article>"""
+drafts_body = f"""
+<section class="page-head"><div class="wrap"><h1>News drafts</h1><p>Property stories collected overnight{(' on ' + fmt_day(_dr['updated'])) if _dr.get('updated') else ''}. Nothing here is public until you approve it. This page isn't listed on the site or shown to search engines.</p></div></section>
+<section class="section tight"><div class="wrap narrow" style="max-width:960px">
+  <div class="notice" role="note"><p style="margin:0"><strong>To publish:</strong> note the numbers you want, then on GitHub open <em>Actions</em>, choose <em>Publish news</em>, press <em>Run workflow</em>, type the numbers (for example <code>3, 7</code>) and run it. They appear on the News page within about 10 minutes. Check each summary against the original first.</p></div>
+  {''.join(draft_row(n) for n in _dr['items']) or '<p class="muted">No drafts yet. New stories are collected every night.</p>'}
+</div></section>
+"""
+page("news-drafts.html", "News drafts | FindSGProperties.com", "Private review page for news drafts.", drafts_body)
+_f = os.path.join(OUT, "news-drafts.html")
+with open(_f, encoding="utf-8") as fh:
+    _h = fh.read()
+with open(_f, "w", encoding="utf-8") as fh:
+    fh.write(_h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,nofollow">', 1))
 
 # ---------------------------------------------------------------- FEO
 feo = f"""
@@ -1392,7 +1427,7 @@ with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f"  <url><loc>{S['url']}/{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in pages) + "</urlset>\n")
 with open(os.path.join(OUT, "robots.txt"), "w") as f:
-    f.write(f"User-agent: *\nAllow: /\n\nSitemap: {S['url']}/sitemap.xml\n")
+    f.write(f"User-agent: *\nAllow: /\nDisallow: /news-drafts.html\n\nSitemap: {S['url']}/sitemap.xml\n")
 
 redirects = {
     "new-properties": "new-launches", "project-spotlight": "new-launches", "resale-listings": "listings",
