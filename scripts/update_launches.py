@@ -16,7 +16,9 @@ IMG_DIR = os.path.join(ROOT, "images", "p")
 
 
 START = time.time()
-BUDGET = 15 * 60  # stop fetching details/photos after 15 minutes; finish them on later runs
+BUDGET = 15 * 60  # stop fetching details after 15 minutes; finish them on later runs
+PHOTO_BUDGET = 30 * 60  # gallery photos and site plans continue until 30 minutes, the rest next night
+GALLERY_MAX = 4
 
 
 def get(url, binary=False, tries=2, timeout=25):
@@ -98,23 +100,81 @@ def parse_detail(page_html):
     return out
 
 
-def save_image(pid, src):
+def rsc_text(page_html):
+    """The page's embedded data (Next.js flight payload) as one string."""
+    out = []
+    for m in re.finditer(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', page_html):
+        try:
+            out.append(json.loads(m.group(1)))
+        except ValueError:
+            pass
+    return "".join(out)
+
+
+def json_after(blob, key):
+    i = blob.find(key)
+    if i < 0:
+        return None
+    try:
+        return json.JSONDecoder().raw_decode(blob, i + len(key))[0]
+    except ValueError:
+        return None
+
+
+def near(items, n):
+    seen, out = set(), []
+    for x in items or []:
+        name = (x.get("name") or "").strip()
+        if not name or name.lower() in seen:
+            continue
+        seen.add(name.lower())
+        out.append([re.sub(r"^#\d+\s*", "", name), x.get("distance", "")])
+        if len(out) >= n:
+            break
+    return out
+
+
+def parse_extra(page_html):
+    """Description, unit mix, nearby places, photos and site plan from the project page data."""
+    blob = rsc_text(page_html)
+    p = json_after(blob, '"project":')
+    if not isinstance(p, dict):
+        return {}
+    units = []
+    for u in p.get("units") or []:
+        pr = (u.get("priceRange") or "").replace("$$", "$").strip()
+        units.append({"type": u.get("type", ""), "size": u.get("size", ""), "price": "" if pr in ("—", "-", "$") else pr})
+    lc = p.get("locationCategories") or {}
+    nearby = {k: v for k, v in [("MRT / LRT", near(lc.get("mrtLrt"), 4)), ("Schools", near(lc.get("schools"), 5)),
+                                ("Supermarkets", near(lc.get("supermarkets"), 3)), ("Clinics and hospitals", near(lc.get("healthCare"), 3))] if v}
+    k = blob.find('"media":[{"kind"')
+    media = json_after(blob[k:], '"media":') if k >= 0 else []
+    photos = [m["url"] for m in media if isinstance(m, dict) and m.get("kind") == "image" and m.get("url")]
+    plans = [u for u in (p.get("planImages") or []) if isinstance(u, str)]
+    psf = (p.get("unitSummary") or {}).get("minPsf")
+    return {"description": (p.get("description") or "").strip()[:2500], "unit_mix": units, "nearby": nearby,
+            "address_full": (p.get("locationAddress") or "").title(), "psf_from": round(psf) if psf else None,
+            "plans_count": p.get("planImagesCount") or len(plans),
+            "_photos": photos[:GALLERY_MAX + 1], "_plan": plans[0] if plans else ""}
+
+
+def save_image(pid, src, name=None, size=960, quality=78):
     if not src:
         return ""
-    rel = f"images/p/{pid}.jpg"
+    rel = f"images/p/{name or pid}.jpg"
     dest = os.path.join(ROOT, rel)
     if os.path.exists(dest) and os.path.getsize(dest) > 1000:
         return rel
     try:
         from PIL import Image
         try:
-            raw = get(f"{BASE}/api/media?url={urllib.parse.quote(src, safe='')}&w=1000", binary=True)
+            raw = get(f"{BASE}/api/media?url={urllib.parse.quote(src, safe='')}&w={1000 if size <= 1000 else 1600}", binary=True)
         except Exception:
             raw = get(src, binary=True, timeout=60)
         im = Image.open(io.BytesIO(raw)).convert("RGB")
-        im.thumbnail((960, 960))
+        im.thumbnail((size, size))
         os.makedirs(IMG_DIR, exist_ok=True)
-        im.save(dest, "JPEG", quality=78, optimize=True, progressive=True)
+        im.save(dest, "JPEG", quality=quality, optimize=True, progressive=True)
         return rel
     except Exception as e:
         print(f"  photo for {pid} not saved ({e})")
@@ -149,12 +209,21 @@ def main():
         pass
     for n, c in enumerate(projects, 1):
         old = previous.get(c["id"], {})
-        d = {}
+        d, x = {}, {}
         if time.time() - START < BUDGET:
             try:
-                d = parse_detail(get(f"{BASE}/projects/{c['id']}"))
+                page_html = get(f"{BASE}/projects/{c['id']}")
+                d = parse_detail(page_html)
+                try:
+                    x = parse_extra(page_html)
+                except Exception as e:
+                    print(f"  extra details for {c['name']} not read ({e})")
             except Exception as e:
                 print(f"  details for {c['name']} not read ({e})")
+        if not x and old:
+            x = {k: old[k] for k in ("description", "unit_mix", "nearby", "address_full", "psf_from", "plans_count", "gallery", "plan") if k in old}
+        c.update({k: v for k, v in x.items() if not k.startswith("_")})
+        c["_photos"], c["_plan"] = x.get("_photos", []), x.get("_plan", "")
         if not d and old:  # keep what we had
             d = {"Developer": old.get("developer", ""), "Units": str(old.get("units") or ""), "TOP": old.get("top", ""), "beds": old.get("beds", "")}
         if n % 20 == 0:
@@ -174,6 +243,35 @@ def main():
         time.sleep(0.25)
 
     projects = [p for p in projects if p.get("district")]  # Singapore projects only
+
+    # gallery photos and site plan (saved once; later runs only fetch what's missing)
+    for c in projects:
+        photos, plan = c.pop("_photos", []), c.pop("_plan", "")
+        if "gallery" not in c:
+            c["gallery"] = []
+        if photos or plan:
+            late = time.time() - START > PHOTO_BUDGET  # out of time: list only photos already saved
+            have = lambda name: os.path.exists(os.path.join(IMG_DIR, name + ".jpg"))
+            gal = []
+            for k, src in enumerate(photos[1:] if c.get("image") else photos, 1):
+                if len(gal) >= GALLERY_MAX:
+                    break
+                name = f"{c['id']}-{k}"
+                r = f"images/p/{name}.jpg" if have(name) else ("" if late else save_image(c["id"], src, name, 1100, 76))
+                if r:
+                    gal.append(r)
+            c["gallery"] = gal
+            if plan:
+                name = f"{c['id']}-plan"
+                c["plan"] = f"images/p/{name}.jpg" if have(name) else ("" if late else save_image(c["id"], plan, name, 1400, 82))
+
+    # remove photos of projects no longer listed
+    keep = {p["id"] for p in projects}
+    if os.path.isdir(IMG_DIR):
+        for fn in os.listdir(IMG_DIR):
+            if fn.split("-")[0].split(".")[0] not in keep:
+                os.remove(os.path.join(IMG_DIR, fn))
+
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"source": f"{BASE}/projects", "updated": time.strftime("%Y-%m-%d"), "projects": projects}, f, ensure_ascii=False, indent=0)

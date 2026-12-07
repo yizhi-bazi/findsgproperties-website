@@ -422,12 +422,29 @@ for l in LISTINGS:
 
 
 # ---------------------------------------------------------------- new launches (from data/launches.json)
+def slugify(t):
+    import re
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-") or "project"
+
+_LAUNCHES = None
 def load_launches():
+    global _LAUNCHES
+    if _LAUNCHES is not None:
+        return _LAUNCHES or None
     try:
         with open(os.path.join(OUT, "data", "launches.json"), encoding="utf-8") as f:
-            return json.load(f)
+            _LAUNCHES = json.load(f)
     except (FileNotFoundError, ValueError):
+        _LAUNCHES = {}
         return None
+    used = set()
+    for p in _LAUNCHES.get("projects", []):
+        sl = slugify(p["name"])
+        if sl in used:
+            sl = f"{sl}-{p['id']}"
+        used.add(sl)
+        p["slug"] = sl
+    return _LAUNCHES
 
 def beds_text(b):
     if not b:
@@ -447,16 +464,19 @@ def launch_card(p, this_year):
     search = " ".join([p["name"], p.get("area", ""), p.get("address", ""), p.get("developer", ""), p.get("district", "")]).lower()
     msg = f"Hi, please send me the price list and floor plans for {p['name']}."
     dist = p.get("district", "")
+    href = f"new-launches/{p['slug']}.html"
+    if p.get("image"):
+        photo = f'<a href="{href}" tabindex="-1" aria-hidden="true"><img src="{p["image"]}" alt="" loading="lazy"></a>'
     return f"""<article class="project launch" data-type="{e(p.get('type',''))}" data-district="{dist}" data-price="{p.get('price') or ''}" data-top="{p.get('top_year') or ''}" data-status="{status}" data-search="{e(search)}">
   <div class="photo">{photo}{f'<span class="plate">District {int(dist[1:])}</span>' if dist[1:].isdigit() else ''}</div>
   <div class="body">
     <span class="type-chip">{e(p.get('type') or 'Project')}</span>
-    <h3 style="margin:0">{e(p['name'])}</h3>
+    <h3 style="margin:0"><a href="{href}">{e(p['name'])}</a></h3>
     <p class="small muted" style="margin:0">{e(p.get('address') or p.get('area',''))}{(' · ' + e(p['area'])) if p.get('address') and p.get('area') else ''}</p>
     <dl>{f"<dt>Developer</dt><dd>{e(p['developer'])}</dd>" if p.get('developer') else ''}{f"<dt>Completion</dt><dd>{e(top_txt)}</dd>" if top_txt else ''}</dl>
     <p class="small" style="margin:0">{e(' · '.join(facts))}</p>
     {price}
-    <a class="btn small wa" href="{wa(msg)}" target="_blank" rel="noopener">Get price list</a>
+    <div class="btn-row"><a class="btn small ghost" href="{href}">View details</a><a class="btn small wa" href="{wa(msg)}" target="_blank" rel="noopener">Get price list</a></div>
   </div>
 </article>"""
 
@@ -525,6 +545,136 @@ nl = f"""
 page("new-launches.html", "New Launch Condos in Singapore – Developer Prices, No Buyer Fees | FindSGProperties.com",
      "Latest new launch condominiums in Singapore with developer, units, district and tenure. No agent fees for buyers. Book a showflat viewing.",
      nl, "new-launches.html")
+
+
+# ---------------------------------------------------------------- new launch project pages
+def near_li(a, b):
+    name = a.title() if a.isupper() else a
+    return f'<li>{e(name)} <span class="muted">{e(b.replace("KM", " km"))}</span></li>'
+
+def launch_page(p):
+    root = "../"
+    name, dist = p["name"], p.get("district", "")
+    dnum = int(dist[1:]) if dist[1:].isdigit() else None
+    this_year = date.today().year
+    done = bool(p.get("top_year") and p["top_year"] < this_year)
+    top = p.get("top") or ""
+    top_txt = (f"Completed {p['top_year']}" if done else top.replace(" of ", " ")) if top else ""
+    photos = [x for x in [p.get("image")] + (p.get("gallery") or []) if x]
+    slides = [{"src": root + x, "alt": f"{name} image {i + 1}"} for i, x in enumerate(photos)]
+    if p.get("plan"):
+        slides.append({"src": root + p["plan"], "alt": f"{name} site plan"})
+    shown = photos[:5]
+    lazy = ' loading="lazy"'
+    gal = ""
+    if shown:
+        for i, src in enumerate(shown):
+            more = f'<span class="more">+{len(slides) - 5} more</span>' if i == 4 and len(slides) > 5 else ""
+            gal += f'<button type="button" data-lb="{i}" aria-label="Open image {i + 1} of {len(slides)}"><img src="{root}{src}" alt="{e(name)} image {i + 1}"{lazy if i else ""}>{more}</button>'
+        gal = f'<div class="gallery g{len(shown)}">{gal}</div>'
+    facts = [("Developer", p.get("developer")), ("Tenure", p.get("tenure")), ("Total units", f"{p['units']:,}" if p.get("units") else ""),
+             ("Completion", top_txt), ("District", f"District {dnum}" if dnum else ""), ("Bedrooms", beds_text(p.get("beds"))),
+             ("Address", p.get("address_full") or p.get("address"))]
+    keyfacts = "".join(f"<div><dt>{a}</dt><dd>{e(str(b))}</dd></div>" for a, b in facts if b)
+    um = p.get("unit_mix") or []
+    units_html = ""
+    ask = '<span class="muted">Ask us</span>'
+    if um:
+        rows = "".join(f"<tr><td>{e(u['type'])}</td><td>{e(u.get('size',''))}</td><td>{e(u['price']) if u.get('price') else ask}</td></tr>" for u in um)
+        units_html = f"""<h2>Unit types and prices</h2>
+      <div class="scroll"><table class="sales-table unit-table"><thead><tr><th scope="col">Unit type</th><th scope="col">Size</th><th scope="col">Price range</th></tr></thead><tbody>{rows}</tbody></table></div>
+      <p class="small muted">Developer prices as last listed. They change as units sell, so <a href="{wa(f'Hi, please send me the latest price list for {name}.')}" target="_blank" rel="noopener">ask us for the latest price list</a>.</p>"""
+    desc = (p.get("description") or "").strip()
+    about = ""
+    if desc:
+        paras = [x.strip() for x in desc.split("\n") if x.strip()]
+        about = "<h2>About the project</h2>" + "".join(f"<p>{e(x)}</p>" for x in paras)
+    plan = ""
+    if p.get("plan"):
+        n = p.get("plans_count") or 0
+        plan = f"""<h2>Site plan</h2>
+      <button type="button" class="plan" data-lb="{len(slides) - 1}" aria-label="Enlarge the site plan"><img src="{root}{p['plan']}" alt="{e(name)} site plan" loading="lazy"></button>
+      <p class="small muted">{f'We have {n} site and floor plans for this project. ' if n > 1 else ''}<a href="{wa(f'Hi, please send me the floor plans for {name}.')}" target="_blank" rel="noopener">Ask us for the floor plans</a> of the unit types you're considering.</p>"""
+    nb = p.get("nearby") or {}
+    nearby = ""
+    if nb:
+        nearby = "<h2>What's nearby</h2><div class='nearby'>" + "".join(
+            f"<div><h3>{e(k)}</h3><ul>{''.join(near_li(a, b) for a, b in v)}</ul></div>" for k, v in nb.items()) + "</div>"
+    past = ""
+    if dnum and p.get("type") in ("Condo", "Landed", "Residential", "Executive Condominium", "EC", "Apartment"):
+        past = f"""<h2>Past sales in District {dnum}</h2>
+      <p>See what private homes nearby have sold for, month by month, from URA's caveat records.</p>
+      <p><a class="btn ghost" href="{root}transactions.html?market=pte&amp;district={dnum:02d}">Past sales in District {dnum}</a></p>"""
+    price = f"From S${p['price']:,}" if p.get("price") else "Price on request"
+    psf = f'<p class="small muted" style="margin:4px 0 0;text-align:right">from S${p["psf_from"]:,} psf</p>' if p.get("psf_from") and p.get("price") else ""
+    sub = " in ".join(x for x in [p.get("type") or "", p.get("area", "")] if x)
+    msg_pl = f"Hi, please send me the price list and floor plans for {name}."
+    mini = f"""<form class="panel" id="mini-mortgage" aria-label="Monthly instalment estimate">
+        <h3 style="font-size:1.1rem">Estimate the monthly instalment</h3>
+        <div class="field"><label for="mm-price">Price (S$)</label><input id="mm-price" name="price" inputmode="numeric" value="{p.get('price') or 1500000}"></div>
+        <div class="form-grid">
+          <div class="field"><label for="mm-ltv">Loan (%)</label><select id="mm-ltv" name="ltv"><option value="75" selected>75%</option><option value="55">55%</option><option value="45">45%</option></select></div>
+          <div class="field"><label for="mm-years">Years</label><input id="mm-years" name="years" inputmode="numeric" value="30"></div>
+        </div>
+        <div class="field"><label for="mm-rate">Interest rate (% a year)</label><input id="mm-rate" name="rate" inputmode="decimal" value="2.8"></div>
+        <p style="margin:0">About <strong id="mini-monthly" style="font-family:var(--display);font-size:1.5rem">–</strong> a month</p>
+        <p class="small muted" style="margin:6px 0 0"><a href="{root}calculators.html">Full calculators</a> include stamp duty and your borrowing limit.</p>
+      </form>"""
+    body = f"""
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{root}index.html">Home</a> / <a href="{root}new-launches.html">New launches</a> / {e(name)}</nav>
+  <div class="detail-head">
+    <div>{plate(dist, True) if dnum else ''}<h1>{e(name)}</h1><p class="muted" style="margin:0">{e(sub)}</p></div>
+    <div><div class="detail-price">{price}</div>{psf}</div>
+  </div>
+  {gal}
+  <div class="detail-body">
+    <div class="prose">
+      <dl class="keyfacts">{keyfacts}</dl>
+      {units_html}
+      {about}
+      {plan}
+      {nearby}
+      {past}
+    </div>
+    <aside>
+      <div class="sticky-card">
+        <div class="panel">
+          <div class="agent"><div class="avatar" aria-hidden="true">FS</div><div><strong>FindSGProperties.com</strong><small>Usually replies within the day</small></div></div>
+          <p class="small" style="margin:14px 0 0">No agent fees for buyers. We'll send the latest price list, floor plans and payment schedule.</p>
+          <a class="btn wa" style="width:100%;margin-top:12px" href="{wa(msg_pl)}" target="_blank" rel="noopener">Get price list and floor plans</a>
+          <a class="btn ghost" style="width:100%;margin-top:10px" href="{wa(f'Hi, I would like to book a showflat viewing for {name}. My preferred dates are: ')}" target="_blank" rel="noopener">Book a showflat viewing</a>
+          <a class="btn ghost" style="width:100%;margin-top:10px" href="tel:{S['phone'].replace(' ', '')}">Call {S['phone']}</a>
+          <p class="cea" style="margin:14px 0 0">{e(cea_line())}</p>
+        </div>
+        {mini}
+      </div>
+    </aside>
+  </div>
+</div>
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-close" type="button" aria-label="Close">×</button>
+  <img src="" alt="">
+  <div class="lb-bar"><button class="lb-prev" type="button" aria-label="Previous image">‹</button><span class="lb-count"></span><button class="lb-next" type="button" aria-label="Next image">›</button></div>
+</div>
+<script>window.GALLERY={json.dumps(slides)};</script>
+"""
+    desc_meta = f"{name}: {sub}" + (f", from S${p['price']:,}" if p.get("price") else "") + (f", by {p['developer']}" if p.get("developer") else "") + (f", completing {top_txt}" if top_txt and not done else "") + ". Unit types, prices, site plan and what's nearby. No agent fees for buyers."
+    schema = {"@context": "https://schema.org", "@type": "ApartmentComplex" if p.get("type") != "Landed" else "Residence", "name": name,
+              "address": {"@type": "PostalAddress", "streetAddress": p.get("address_full") or p.get("address", ""), "addressLocality": p.get("area", ""), "addressCountry": "SG"}}
+    if photos:
+        schema["image"] = [S["url"] + "/" + x for x in photos[:5]]
+    if p.get("units"):
+        schema["numberOfAccommodationUnits"] = p["units"]
+    page(f"new-launches/{p['slug']}.html", f"{name}{f' (District {dnum})' if dnum else ''} – Prices, Unit Types & Site Plan | FindSGProperties.com",
+         desc_meta[:300], body, "new-launches.html", root, (S["url"] + "/" + photos[0]) if photos else None, schema)
+
+_ld = load_launches()
+LAUNCH_PAGES = []
+if _ld:
+    for _p in _ld.get("projects", []):
+        launch_page(_p)
+        LAUNCH_PAGES.append(f"new-launches/{_p['slug']}")
 
 # ---------------------------------------------------------------- ECs
 yn = lambda name, q: f"""<div class="q"><p id="{name}-l">{q}</p><div class="radio-row" role="radiogroup" aria-labelledby="{name}-l">
@@ -879,7 +1029,7 @@ page("404.html", "Page not found | FindSGProperties.com", "This page doesn't exi
      <div class="btn-row"><a class="btn" href="/listings.html">See current listings</a><a class="btn wa" href="{wa()}">WhatsApp us</a></div></div></section>""")
 
 # ---------------------------------------------------------------- sitemap, robots, redirects
-pages = ["", "listings", "transactions", "new-launches", "executive-condominiums", "calculators", "sell", "news", "feo-deals"] + [f"listings/{l['id']}" for l in LISTINGS]
+pages = ["", "listings", "transactions", "new-launches", "executive-condominiums", "calculators", "sell", "news", "feo-deals"] + [f"listings/{l['id']}" for l in LISTINGS] + LAUNCH_PAGES
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f"  <url><loc>{S['url']}/{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in pages) + "</urlset>\n")

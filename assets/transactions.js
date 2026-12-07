@@ -311,5 +311,16 @@
   $("#tx-pte").addEventListener("change", load);
   $("#tx-hdb").addEventListener("submit", function (e) { e.preventDefault(); });
   $("#tx-pte").addEventListener("submit", function (e) { e.preventDefault(); });
+  // links like transactions.html?market=pte&district=20 open on that view
+  (function () {
+    var q = new URLSearchParams(location.search), m = q.get("market"), d = q.get("district");
+    if (m === "pte") {
+      market = "pte";
+      Array.prototype.forEach.call(document.querySelectorAll(".tx-tabs [role=tab]"), function (x) { x.setAttribute("aria-selected", x.dataset.market === "pte" ? "true" : "false"); });
+      $("#tx-panel").setAttribute("aria-labelledby", "tab-pte");
+      $("#tx-hdb").hidden = true; $("#tx-pte").hidden = false; $("#tx-measure").hidden = false;
+      if (d) { d = ("0" + parseInt(d, 10)).slice(-2); if ($("#tp-dist option[value='" + d + "']")) $("#tp-dist").value = d; }
+    }
+  })();
   getJson(DATA + "meta.json").then(function (m) { META = m || {}; }).catch(function () {}).then(load);
 })();
