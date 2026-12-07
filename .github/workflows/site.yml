@@ -42,9 +42,6 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python -u scripts/update_news.py || echo "news step failed, continuing"
 
-      - name: Fetch free-licence stock photos
-        run: python -u scripts/fetch_stock.py || echo "stock photos step failed, continuing"
-
       - name: Copy photos from the old site
         run: |
           python src/build.py
