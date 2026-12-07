@@ -51,7 +51,7 @@
     $("#send-shortlist").removeAttribute("hidden");
     box.innerHTML = l.map(function (id) {
       var x = byId(id);
-      return '<div class="item"><img src="' + x.thumb + '" alt=""><div><a href="' + ROOT + 'listings/' + x.id + '.html">' + x.title +
+      return '<div class="item"><img src="' + (/^https?:/.test(x.thumb) ? x.thumb : ROOT + x.thumb) + '" alt=""><div><a href="' + ROOT + 'listings/' + x.id + '.html">' + x.title +
         '</a><div class="small muted">' + x.priceText + '</div></div><button type="button" data-remove="' + x.id + '" aria-label="Remove ' + x.title + '">×</button></div>';
     }).join("");
     $("#send-shortlist").href = waLink("Hi, I'd like to know more about these listings on FindSGProperties.com:\n" +

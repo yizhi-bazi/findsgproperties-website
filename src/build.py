@@ -2,6 +2,7 @@
 import json, os, html
 from datetime import date
 from data import *
+from images_map import localize
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 S = SITE
@@ -143,6 +144,7 @@ def footer(root, extra_js=""):
 
 def page(path, title, desc, body, active=None, root="", image=None, schema=None, extra_js=""):
     out = head(title, desc, path, root, image, schema) + header(active, root) + body + footer(root, extra_js)
+    out = localize(out, root, S["url"])
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
@@ -202,7 +204,7 @@ os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
 with open(os.path.join(OUT, "assets", "listings.js"), "w") as f:
     f.write("window.FSP=" + json.dumps({"ura": URA_FEED, "hdb": HDB_RESOURCE, "hdbBackup": URA_FEED.replace("/ura/transactions", "/hdb/transactions")}) + ";\n")
     f.write("window.LISTINGS=" + json.dumps([
-        {"id": l["id"], "title": l["title"], "priceText": price_text(l), "thumb": ecom(l["images"][0], 200)} for l in LISTINGS
+        {"id": l["id"], "title": l["title"], "priceText": price_text(l), "thumb": localize(ecom(l["images"][0], 200))} for l in LISTINGS
     ]) + ";")
 
 AGENT_SCHEMA = {
