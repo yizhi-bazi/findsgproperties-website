@@ -43,7 +43,12 @@ def get_json(url, headers=None, tries=5):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
             with urllib.request.urlopen(req, timeout=120) as r:
-                return json.loads(r.read().decode("utf-8"))
+                raw = r.read()
+            try:
+                text = raw.decode("utf-8")
+            except UnicodeDecodeError:  # URA occasionally sends accented names in Windows-1252
+                text = raw.decode("cp1252", errors="replace")
+            return json.loads(text)
         except urllib.error.HTTPError as e:
             if e.code == 429 or e.code >= 500:
                 wait = 2 ** (i + 1)
