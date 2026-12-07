@@ -127,9 +127,10 @@ def near(items, n):
         if not isinstance(x, dict):
             continue
         name = (x.get("name") or "").strip()
-        if not name or name.lower() in seen:
+        key = re.sub(r"\(.*?\)", "", name).strip().lower()
+        if not name or key in seen:
             continue
-        seen.add(name.lower())
+        seen.add(key)
         out.append([re.sub(r"^#\d+\s*", "", name), x.get("distance", "")])
         if len(out) >= n:
             break

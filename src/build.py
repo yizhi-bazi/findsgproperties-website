@@ -595,7 +595,15 @@ def launch_page(p):
         plan = f"""<h2>Site plan</h2>
       <button type="button" class="plan" data-lb="{len(slides) - 1}" aria-label="Enlarge the site plan"><img src="{root}{p['plan']}" alt="{e(name)} site plan" loading="lazy"></button>
       <p class="small muted">{f'We have {n} site and floor plans for this project. ' if n > 1 else ''}<a href="{wa(f'Hi, please send me the floor plans for {name}.')}" target="_blank" rel="noopener">Ask us for the floor plans</a> of the unit types you're considering.</p>"""
-    nb = p.get("nearby") or {}
+    import re
+    nb = {}
+    for k, v in (p.get("nearby") or {}).items():
+        seen, keep = set(), []
+        for a, b in v:
+            key = re.sub(r"\(.*?\)", "", a).strip().lower()
+            if key not in seen:
+                seen.add(key); keep.append((a, b))
+        nb[k] = keep
     nearby = ""
     if nb:
         nearby = "<h2>What's nearby</h2><div class='nearby'>" + "".join(
