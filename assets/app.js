@@ -328,12 +328,12 @@
     var hl = opts.block ? function (r) { return r.block === opts.block; } : function () { return false; };
     var sameBlock = opts.block ? rows.filter(hl).length : 0;
     var period = basis === recent ? "in the last 12 months" : "in the " + basis.length + " latest sales";
-    var html = '<div class="sales-sum"><div><span>Median price</span><strong>' + money(median(basis.map(function (r) { return r.price; }))) + '</strong></div>' +
-      '<div><span>Median price psf</span><strong>' + money(median(basis.map(function (r) { return r.psf; }))) + '</strong></div>' +
+    var html = '<div class="sales-sum"><div><span>Median price of past sales</span><strong>' + money(median(basis.map(function (r) { return r.price; }))) + '</strong></div>' +
+      '<div><span>Median psf of past sales</span><strong>' + money(median(basis.map(function (r) { return r.psf; }))) + '</strong></div>' +
       '<div><span>Sales ' + (basis === recent ? "in 12 months" : "shown") + '</span><strong>' + basis.length + '</strong></div></div>';
     if (opts.sqft && basis.length) {
       var est = median(basis.map(function (r) { return r.psf; })) * opts.sqft;
-      html += '<p class="small">At the median ' + period + ', a ' + Number(opts.sqft).toLocaleString("en-SG") + ' sqft home works out to about <strong>' + money(Math.round(est / 1000) * 1000) + '</strong>. Floor, facing and condition can move this a lot.</p>';
+      html += '<div class="notice" role="note"><p class="small" style="margin:0"><strong>This is not a valuation.</strong> It is simple arithmetic: the median price psf ' + period + ' multiplied by this home\'s size, which comes to about ' + money(Math.round(est / 1000) * 1000) + '. A home\'s actual value depends on its floor, facing, condition, remaining lease and the buyers in the market at the time. For a valuation, ask a licensed valuer or check with your bank.</p></div>';
     }
     if (sameBlock) html += '<p class="small muted">Highlighted rows are in the same block.</p>';
     html += '<div class="scroll"><table class="sales-table"><thead><tr><th>Month</th><th>' + (opts.kind === "hdb" ? "Address" : "Project") + '</th><th>Floor</th><th>Type</th><th class="num">Size</th><th class="num">Price</th><th class="num">psf</th></tr></thead><tbody>' +
