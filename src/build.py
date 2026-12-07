@@ -437,8 +437,18 @@ def load_launches():
     except (FileNotFoundError, ValueError):
         _LAUNCHES = {}
         return None
+    import re as _re
+    norm = lambda t: _re.sub(r"[^A-Z0-9]", "", t.upper())
+    ec_names = {norm(n) for n in EC_NAMES}
+    try:
+        with open(os.path.join(OUT, "data", "ura", "ec.json"), encoding="utf-8") as f:
+            ec_names |= {norm(n) for n in json.load(f).get("names", [])}
+    except (FileNotFoundError, ValueError):
+        pass
     used = set()
     for p in _LAUNCHES.get("projects", []):
+        if norm(p["name"]) in ec_names or "executive condominium" in (p.get("description") or "").lower():
+            p["type"] = "Executive Condominium"
         sl = slugify(p["name"])
         if sl in used:
             sl = f"{sl}-{p['id']}"
@@ -684,6 +694,15 @@ if _ld:
         launch_page(_p)
         LAUNCH_PAGES.append(f"new-launches/{_p['slug']}")
 
+def ec_launches_html():
+    data = load_launches()
+    ps = [p for p in (data or {}).get("projects", []) if p.get("type") == "Executive Condominium"]
+    if not ps:
+        return '<p class="muted">No ECs are on our launch list right now. <a href="' + wa("Hi, please let me know about upcoming EC launches.") + '" target="_blank" rel="noopener">Ask us about upcoming ECs</a>.</p>'
+    this_year = date.today().year
+    ps.sort(key=lambda p: (p.get("top_year") or 9999) < this_year)
+    return '<div class="grid cols-3">' + "".join(launch_card(p, this_year) for p in ps) + "</div>"
+
 # ---------------------------------------------------------------- ECs
 yn = lambda name, q: f"""<div class="q"><p id="{name}-l">{q}</p><div class="radio-row" role="radiogroup" aria-labelledby="{name}-l">
   <label><input type="radio" name="{name}" value="yes"> Yes</label><label><input type="radio" name="{name}" value="no"> No</label></div></div>"""
@@ -734,15 +753,25 @@ ec = f"""
 </section>
 <section class="section grey">
   <div class="wrap">
-    <div class="section-head"><div><h2>Latest executive condominiums</h2></div></div>
-    <div class="grid cols-3">{''.join(f'<a class="project" style="text-decoration:none" href="{x["link"]}" target="_blank" rel="noopener"><div class="photo"><img src="{asset(x["img"], 700)}" alt="{e(x["name"])}" loading="lazy"></div><div class="body"><h3 style="margin:0">{e(x["name"])}</h3><span class="small muted">Prices and floor plans</span></div></a>' for x in ECS)}</div>
+    <div class="section-head"><div><h2>Executive condominiums now selling</h2><p>ECs from our new launch list, with prices, unit types and site plans. This list updates every night.</p></div></div>
+    {ec_launches_html()}
   </div>
 </section>
-<section class="section">
-  <div class="wrap split">
-    <div><h2>Resale ECs</h2><p>Past their 5-year MOP, resale ECs can be bought by Singaporeans and PRs without the income ceiling. Here are the most popular resale ECs since 2018, as of April 2025.</p>
-    <a class="btn" href="https://96666653-aurelle-of-tampines.eraprojects.sg/fact-sheet" target="_blank" rel="noopener">Aurelle of Tampines fact sheet</a></div>
-    <img src="{asset('top-10-resale-ec-since-2018-d95149Dje8sk0JWZ.png', 900)}" alt="Top 10 most transacted resale ECs since 2018, as of 18 April 2025" loading="lazy">
+<section class="section" id="resale-ec">
+  <div class="wrap">
+    <div class="section-head"><div><h2>Resale ECs: how prices have moved</h2><p>Once an EC is past its 5-year MOP, Singaporeans and PRs can buy it on the resale market without the income ceiling. Pick a district or project to see resale prices over time and how much each project has gained.</p></div></div>
+    <form class="filters ec-filters" id="ec-f" aria-label="Resale EC filters">
+      <div><label for="ec-dist">District</label><select id="ec-dist" name="district"><option value="">All districts</option></select></div>
+      <div><label for="ec-proj">Project</label><select id="ec-proj" name="project"><option value="">All EC projects</option></select></div>
+      <div><label for="ec-years">Compare with</label><select id="ec-years" name="years"><option value="4" selected>About 4 years ago</option><option value="3">3 years ago</option><option value="2">2 years ago</option><option value="1">1 year ago</option></select></div>
+    </form>
+    <div class="tx-stats" id="ec-stats" aria-live="polite"></div>
+    <div class="ec-grid">
+      <div class="tx-card"><h3 id="ec-gain-title">Price gain by project</h3><p class="small muted" id="ec-gain-note"></p><div class="ec-gain-wrap"><canvas id="ec-gain" role="img" aria-label="Price gain by EC project"></canvas></div></div>
+      <div class="tx-card"><h3>Median resale price per sqft</h3><p class="small muted">Each month's middle price, across the ECs you picked.</p><div class="tx-chart"><canvas id="ec-trend" role="img" aria-label="Resale EC price trend"></canvas></div></div>
+    </div>
+    <div class="tx-card" style="margin-top:20px"><h3>Latest resale EC transactions</h3><div class="scroll" id="ec-table"></div></div>
+    <div class="notice" role="note" style="margin-top:16px"><p class="small" style="margin:0"><strong>How to read the gains.</strong> URA's records go back 5 years, so they don't include the launch prices most resale EC owners paid. The gain shown compares each project's median resale price psf in the 12 months before the date you pick with its median in the last 12 months. It's a guide to how prices have moved, not the actual profit on any unit. Projects need at least 5 resales in both periods to be shown.</p></div>
   </div>
 </section>
 <section class="section grey">
@@ -755,7 +784,7 @@ ec = f"""
 """
 page("executive-condominiums.html", "Executive Condominiums (EC) in Singapore – Eligibility Checker & Launches | FindSGProperties.com",
      "Check if you can buy an executive condominium in 6 questions. EC income ceiling, grants, deferred payment and the latest EC launches in Singapore.",
-     ec, "executive-condominiums.html")
+     ec, "executive-condominiums.html", extra_js='<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script><script src="assets/ec.js"></script>')
 
 # ---------------------------------------------------------------- calculators
 calc = f"""

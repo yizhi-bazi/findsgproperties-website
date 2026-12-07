@@ -481,3 +481,9 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .ltv-chips button{font:inherit;font-size:.85rem;padding:4px 10px;border:1px solid #BFC7CC;border-radius:999px;background:#fff;cursor:pointer}
 .ltv-chips button:hover{border-color:var(--calc-blue);color:var(--calc-blue)}
 .valuation-block{max-width:760px}.valuation-block form{margin-top:20px}
+.ec-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.ec-filters{grid-template-columns:1fr}}
+.ec-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+@media (max-width:960px){.ec-grid{grid-template-columns:1fr}}
+.ec-grid h3,#resale-ec .tx-card h3{font-size:1.15rem;margin:0 0 4px}
+.ec-gain-wrap{position:relative;min-height:120px}

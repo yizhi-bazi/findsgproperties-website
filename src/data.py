@@ -285,6 +285,11 @@ SPOTLIGHT = [
     ("sora-dJoZJwJoROT0vjpn.png", "SORA price guide"),
 ]
 
+# Projects to treat as executive condominiums on the New launches and EC pages, on top of
+# the ones URA's records already mark as ECs. Add a name here if a new EC isn't picked up.
+EC_NAMES = ["Coastal Cabana", "North Gaia", "Provence Residence", "Otto Place", "Novo Place", "Lumina Grand", "Altura",
+            "Tenet", "Copen Grand", "Aurelle of Tampines", "Rivelle Tampines"]
+
 ECS = [
     {"name": "Otto Place", "img": "otto-place-mnlW9GQZ4RuxoQBw.png", "link": "https://96666653.eraagent.sg/projects"},
     {"name": "Novo Place", "img": "novo-place-A3Q2JGRojDSGr5w4.png", "link": ERA.format("novo-place")},

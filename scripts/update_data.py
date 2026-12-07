@@ -256,6 +256,13 @@ def update_ura():
         write(f"ura/t/{d}.json", {"district": d, "fields": ["month", "project", "street", "segment", "type", "sale", "floor", "tenure", "areaSqm", "price", "units"], "rows": lst})
     write("ura/t/ALL.json", {"district": "ALL", "fields": ["month", "project", "street", "segment", "type", "sale", "floor", "tenure", "areaSqm", "price", "units", "district"], "rows": rows[:3000]})
     write("ura/projects.json", {r[1]: r[11] for r in reversed(rows)})
+    # executive condominiums: every EC project name, plus single-unit resale deals for the EC page
+    ec = [r for r in rows if "executive" in r[4].lower()]
+    write("ura/ec.json", {
+        "names": sorted({r[1] for r in ec}),
+        "fields": ["month", "project", "district", "floor", "sqft", "price"],
+        "rows": [[r[0], r[1], r[11], r[6], round(r[8] * SQM), round(r[9])] for r in ec if str(r[5]) == "3" and r[10] == 1 and r[8] > 0],
+    })
     log(f"URA: {len(rows):,} transactions, {len(agg) - 1} districts")
     return True
 
