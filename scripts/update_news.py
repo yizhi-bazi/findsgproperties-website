@@ -34,6 +34,21 @@ FEEDS = [
 TOPIC = re.compile(r"\b(hdb|bto|resale|condo|condominium|property|properties|housing|home loan|mortgage|absd|stamp duty|ura|landlord|rent|rental|new launch|en bloc|executive condo|ec\b|cpf housing|mop|developer)", re.I)
 
 
+# Sources we collect from (matched against the source name); listings sites and blogs are left out.
+GOOD_SOURCES = re.compile(r"straits times|business ?times|businesstimes|\bcna\b|channel ?news ?asia|channelnewsasia|today|mothership|edgeprop|the edge singapore|"
+                          r"stacked homes|housing (?:&|and) development|\bhdb\b|urban redevelopment|\bura\b|gov\.sg|ministry of national development|\bmnd\b|"
+                          r"\biras\b|monetary authority|asiaone|yahoo news singapore|bloomberg|reuters|8world|zaobao|dollarsandsense", re.I)
+SG = re.compile(r"singapore|\bsg\b|hdb|\bbto\b|\bura\b|\bcpf\b|\babsd\b|executive condo|\bec\b|en bloc|punggol|tampines|bishan|toa payoh|tengah|jurong|woodlands|sengkang|bedok|clementi|queenstown|yishun|bukit", re.I)
+NAMES = {"www.businesstimes.com.sg": "The Business Times", "businesstimes.com.sg": "The Business Times"}
+LISTING_TITLE = re.compile(r"\| (HDB )?Block Details|for sale|for rent|\d{6}\b.*\|", re.I)
+
+
+def wanted(it):
+    text = it["title"] + " " + it.get("desc", "")
+    return (GOOD_SOURCES.search(it["source"]) and SG.search(text) and TOPIC.search(text)
+            and not LISTING_TITLE.search(it["title"]))
+
+
 def get(url, timeout=25):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -94,8 +109,10 @@ def main():
             data = json.load(f)
     except (FileNotFoundError, ValueError):
         data = {"next": 1, "items": []}
-    items = data["items"]
-    seen = {key(i["title"]) for i in items}
+    for i in data["items"]:
+        i["source"] = NAMES.get(i["source"], i["source"])
+    items = [i for i in data["items"] if wanted(i)]  # re-apply the current filters to older drafts
+    seen = {key(i["title"]) for i in data["items"]}
     cutoff = time.time() - KEEP_DAYS * 86400
     new = 0
     for url in FEEDS:
@@ -107,7 +124,8 @@ def main():
         print(f"  {len(found)} items from {url[:90]}")
         for it in found:
             k = key(it["title"])
-            if k in seen or it["ts"] < cutoff or not TOPIC.search(it["title"] + " " + it["desc"]):
+            it["source"] = NAMES.get(it["source"], it["source"])
+            if k in seen or it["ts"] < cutoff or not wanted(it):
                 continue
             seen.add(k)
             it.update({"n": data["next"], "id": hashlib.sha1(it["link"].encode()).hexdigest()[:10],
