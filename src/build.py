@@ -1204,7 +1204,7 @@ def news_topic(t):
             return k
     return "general"
 
-NEWS_PHOTOS = {"hdb": ("hdb", "Galen Crout"), "record": ("record", "Amos Lee"), "town": ("hdb", "Galen Crout"), "school": ("school", "Bing Hui Yau"),
+NEWS_PHOTOS = {"hdb": ("hdb", "Galen Crout"), "record": ("record", "Amos Lee"), "town": ("town", "Kelvin Zyteng"), "school": ("school", "Bing Hui Yau"),
                "land": ("land", "Chris Mok"), "condo": ("condo", "Eduard Galitskiy"), "money": ("money", "Joshua Ang"), "general": ("general", "Tareq Ismail")}
 def news_thumb(t):
     f, who = NEWS_PHOTOS[news_topic(t)]
