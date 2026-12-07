@@ -55,12 +55,47 @@
         </div>
         <div class="field"><label for="s-when">When do you want to sell?</label><select id="s-when" name="when" data-label="Timeline"><option>Within 3 months</option><option>3 to 6 months</option><option>Just exploring</option></select></div>
         <button class="btn wa" type="submit" style="width:100%">Send on WhatsApp</button>
+        <p class="small" style="margin:12px 0 0"><a href="transactions.html#block-search">See what your neighbours sold for</a> · <a href="#proceeds-calc">Work out your cash from selling</a></p>
       </form>
       <div class="panel">
         <h3>Buyers may ask you for</h3>
         <ul class="ticks" style="margin:0"><li>Proof you've met the Minimum Occupation Period (from My HDBPage)</li><li>Property tax statement</li><li>Town council statement</li><li>Title deed</li></ul>
       </div>
     </div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="proceeds-calc">How much cash will I get from selling?</h2>
+    <p class="muted" style="max-width:70ch">Your sale price first pays off your housing loan, then goes back into your CPF account, and the rest comes to you in cash. Get your exact loan and CPF figures from your bank and from my cpf (Home Ownership dashboard).</p>
+    <form class="calc" id="proceeds" style="margin-bottom:56px">
+      <div class="inputs">
+        <div class="field"><label for="pr-price">Expected selling price (S$)</label><input id="pr-price" name="price" inputmode="numeric" value="600000"></div>
+        <div class="field"><label for="pr-loan">Outstanding housing loan (S$)</label><input id="pr-loan" name="loan" inputmode="numeric" value="150000"></div>
+        <div class="form-grid">
+          <div class="field"><label for="pr-cpf">CPF used for this home (S$)</label><input id="pr-cpf" name="cpf" inputmode="numeric" value="120000"><span class="hint">Principal only</span></div>
+          <div class="field"><label for="pr-int">Accrued interest (S$)</label><input id="pr-int" name="interest" inputmode="numeric" placeholder="Leave blank to estimate"><span class="hint">On your CPF statement</span></div>
+        </div>
+        <div class="field" id="pr-years-f"><label for="pr-years">Years since you started using CPF for this home</label><input id="pr-years" name="years" inputmode="numeric" value="10"><span class="hint">Used only to estimate the interest, at 2.5% a year</span></div>
+        <div class="form-grid">
+          <div class="field"><label for="pr-comm">Agent fee (% of price)</label><input id="pr-comm" name="comm" inputmode="decimal" value="2"><label class="inline-check"><input type="checkbox" name="gst" checked> Add 9% GST</label></div>
+          <div class="field"><label for="pr-legal">Legal and other fees (S$)</label><input id="pr-legal" name="legal" inputmode="numeric" value="3000"><span class="hint">Conveyancing, loan redemption, etc.</span></div>
+        </div>
+      </div>
+      <div class="output" aria-live="polite">
+        <div id="pr-label">Estimated cash to you</div><div class="big" id="pr-cash">–</div>
+        <table>
+          <tr><td>Selling price</td><td id="pr-o-price"></td></tr>
+          <tr><td>Pays off your loan</td><td id="pr-o-loan"></td></tr>
+          <tr><td>Back to your CPF account</td><td id="pr-o-cpf"></td></tr>
+          <tr><td id="pr-o-int-l">of which accrued interest</td><td id="pr-o-int"></td></tr>
+          <tr><td>Agent fee</td><td id="pr-o-comm"></td></tr>
+          <tr><td>Legal and other fees</td><td id="pr-o-legal"></td></tr>
+        </table>
+        <p class="note">An estimate only. The CPF refund isn't lost: it goes back into your Ordinary Account for your next home. If the sale price doesn't cover the full refund, CPF generally limits the refund to what's left after the loan when the flat is sold at market value. Check your exact figures with CPF and your bank.</p>
+      </div>
+    </form>
+    <p style="margin-top:-28px"><a class="btn ghost" href="transactions.html#block-search">See what your neighbours sold for</a></p>
   </div>
 </section>
 <section class="section grey">
@@ -176,7 +211,9 @@
         <li><a href="calculators.html#stamp-duty-calc">Stamp duty</a></li>
         <li><a href="calculators.html#mortgage-calc">Mortgage</a></li>
         <li><a href="calculators.html#afford-calc">Affordability</a></li>
-        <li><a href="sell.html">Sell your HDB</a></li></ul></div>
+        <li><a href="sell.html">Sell your HDB</a></li>
+        <li><a href="transactions.html#towns">HDB prices by town</a></li>
+        <li><a href="find-a-home.html">Tell us what you need</a></li></ul></div>
       <div><h4>Contact</h4><ul>
         <li><a href="https://wa.me/6596666653" target="_blank" rel="noopener">WhatsApp +65 9666 6653</a></li>
         <li><a href="tel:+6596666653">Call +65 9666 6653</a></li>

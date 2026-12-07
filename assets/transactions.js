@@ -313,7 +313,8 @@
   $("#tx-pte").addEventListener("submit", function (e) { e.preventDefault(); });
   // links like transactions.html?market=pte&district=20 open on that view
   (function () {
-    var q = new URLSearchParams(location.search), m = q.get("market"), d = q.get("district");
+    var q = new URLSearchParams(location.search), m = q.get("market"), d = q.get("district"), tw = q.get("town");
+    if (tw && $("#th-town option[value='" + tw.toUpperCase() + "']")) $("#th-town").value = tw.toUpperCase();
     if (m === "pte") {
       market = "pte";
       Array.prototype.forEach.call(document.querySelectorAll(".tx-tabs [role=tab]"), function (x) { x.setAttribute("aria-selected", x.dataset.market === "pte" ? "true" : "false"); });

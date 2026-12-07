@@ -20,6 +20,70 @@ def wa(text=None, number=None):
 def price_text(l):
     return f"S${l['price']:,}" if l.get("price") else "Price on request"
 
+# ---------------------------------------------------------------- HDB town data (from data/hdb, refreshed nightly)
+def town_slug(t):
+    import re
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+def town_title(t):
+    return " ".join(w.capitalize() if w not in ("/",) else w for w in t.lower().replace("/", " / ").split()).replace(" / ", "/")
+
+_TOWNS = None
+def hdb_towns():
+    """{town: stats} for towns with enough recent sales. Months run to the last complete month."""
+    global _TOWNS
+    if _TOWNS is not None:
+        return _TOWNS
+    _TOWNS = {}
+    base = os.path.join(OUT, "data", "hdb")
+    try:
+        names = json.load(open(os.path.join(base, "index.json"), encoding="utf-8"))["towns"]
+    except (FileNotFoundError, ValueError, KeyError):
+        return _TOWNS
+    this_m = date.today().strftime("%Y-%m")
+    for t in names:
+        try:
+            d = json.load(open(os.path.join(base, t.replace("/", "-").replace(" ", "_") + ".json"), encoding="utf-8"))
+        except (FileNotFoundError, ValueError):
+            continue
+        months = d["months"]
+        end = len(months)
+        while end and months[end - 1] >= this_m:
+            end -= 1
+        if end < 24:
+            continue
+        def agg(series, a, b):
+            n = sum(x[0] for x in series[a:b]); tot = sum(x[0] * x[1] for x in series[a:b])
+            return n, (tot / n if n else 0)
+        types = {}
+        for ft, ser in d["series"].items():
+            n1, a1 = agg(ser, end - 12, end); n0, a0 = agg(ser, end - 24, end - 12)
+            types[ft] = {"n": n1, "avg": a1, "prev": a0, "chg": ((a1 / a0 - 1) * 100) if (a0 and n1 >= 5 and n0 >= 5) else None}
+        if types.get("ALL", {}).get("n", 0) < 20:
+            continue
+        # quarterly averages for the last 5 years, per main flat type
+        q = {}
+        start = max(0, end - 60)
+        for ft in ("ALL", "3 ROOM", "4 ROOM", "5 ROOM", "EXECUTIVE"):
+            ser = d["series"].get(ft)
+            if not ser:
+                continue
+            pts = []
+            for i in range(start, end, 3):
+                n, a = agg(ser, i, min(i + 3, end))
+                pts.append(round(a) if n >= 3 else None)
+            q[ft] = pts
+        labels = []
+        for i in range(start, end, 3):
+            y, m = months[i].split("-")
+            labels.append(f"Q{(int(m) - 1) // 3 + 1} {y}")
+        _TOWNS[t] = {"types": types, "q": q, "labels": labels, "from": months[end - 12], "to": months[end - 1]}
+    return _TOWNS
+
+def month_name(m):
+    y, mm = m.split("-")
+    return date(int(y), int(mm), 1).strftime("%b %Y")
+
 def plate(d, big=False):
     return f'<span class="plate{" big" if big else ""}">District {int(d[1:])}</span>'
 
@@ -116,7 +180,9 @@ def footer(root, extra_js=""):
         <li><a href="{root}calculators.html#stamp-duty-calc">Stamp duty</a></li>
         <li><a href="{root}calculators.html#mortgage-calc">Mortgage</a></li>
         <li><a href="{root}calculators.html#afford-calc">Affordability</a></li>
-        <li><a href="{root}sell.html">Sell your HDB</a></li></ul></div>
+        <li><a href="{root}sell.html">Sell your HDB</a></li>
+        <li><a href="{root}transactions.html#towns">HDB prices by town</a></li>
+        <li><a href="{root}find-a-home.html">Tell us what you need</a></li></ul></div>
       <div><h4>Contact</h4><ul>
         <li><a href="{wa()}" target="_blank" rel="noopener">WhatsApp {S['phone']}</a></li>
         <li><a href="tel:{S['phone'].replace(' ', '')}">Call {S['phone']}</a></li>
@@ -459,6 +525,7 @@ for l in LISTINGS:
       {''.join(f'<p>{e(p)}</p>' for p in l['body'])}
       {sales_html}
       {nearby}
+      {(f'<p><a class="btn ghost" href="../hdb/{town_slug(l["sales"]["town"])}.html">{e(town_title(l["sales"]["town"]))} HDB prices and recent sales</a></p>' if l.get("sales", {}).get("kind") == "hdb" and l["sales"]["town"] in hdb_towns() else "")}
       {media}
     </div>
     <aside>
@@ -766,6 +833,37 @@ if _ld:
         launch_page(_p)
         LAUNCH_PAGES.append(f"new-launches/{_p['slug']}")
 
+def proceeds_html(heading_tag="h2"):
+    return f"""<{heading_tag} id="proceeds-calc">How much cash will I get from selling?</{heading_tag}>
+    <p class="muted" style="max-width:70ch">Your sale price first pays off your housing loan, then goes back into your CPF account, and the rest comes to you in cash. Get your exact loan and CPF figures from your bank and from my cpf (Home Ownership dashboard).</p>
+    <form class="calc" id="proceeds" style="margin-bottom:56px">
+      <div class="inputs">
+        <div class="field"><label for="pr-price">Expected selling price (S$)</label><input id="pr-price" name="price" inputmode="numeric" value="600000"></div>
+        <div class="field"><label for="pr-loan">Outstanding housing loan (S$)</label><input id="pr-loan" name="loan" inputmode="numeric" value="150000"></div>
+        <div class="form-grid">
+          <div class="field"><label for="pr-cpf">CPF used for this home (S$)</label><input id="pr-cpf" name="cpf" inputmode="numeric" value="120000"><span class="hint">Principal only</span></div>
+          <div class="field"><label for="pr-int">Accrued interest (S$)</label><input id="pr-int" name="interest" inputmode="numeric" placeholder="Leave blank to estimate"><span class="hint">On your CPF statement</span></div>
+        </div>
+        <div class="field" id="pr-years-f"><label for="pr-years">Years since you started using CPF for this home</label><input id="pr-years" name="years" inputmode="numeric" value="10"><span class="hint">Used only to estimate the interest, at 2.5% a year</span></div>
+        <div class="form-grid">
+          <div class="field"><label for="pr-comm">Agent fee (% of price)</label><input id="pr-comm" name="comm" inputmode="decimal" value="2"><label class="inline-check"><input type="checkbox" name="gst" checked> Add 9% GST</label></div>
+          <div class="field"><label for="pr-legal">Legal and other fees (S$)</label><input id="pr-legal" name="legal" inputmode="numeric" value="3000"><span class="hint">Conveyancing, loan redemption, etc.</span></div>
+        </div>
+      </div>
+      <div class="output" aria-live="polite">
+        <div id="pr-label">Estimated cash to you</div><div class="big" id="pr-cash">–</div>
+        <table>
+          <tr><td>Selling price</td><td id="pr-o-price"></td></tr>
+          <tr><td>Pays off your loan</td><td id="pr-o-loan"></td></tr>
+          <tr><td>Back to your CPF account</td><td id="pr-o-cpf"></td></tr>
+          <tr><td id="pr-o-int-l">of which accrued interest</td><td id="pr-o-int"></td></tr>
+          <tr><td>Agent fee</td><td id="pr-o-comm"></td></tr>
+          <tr><td>Legal and other fees</td><td id="pr-o-legal"></td></tr>
+        </table>
+        <p class="note">An estimate only. The CPF refund isn't lost: it goes back into your Ordinary Account for your next home. If the sale price doesn't cover the full refund, CPF generally limits the refund to what's left after the loan when the flat is sold at market value. Check your exact figures with CPF and your bank.</p>
+      </div>
+    </form>"""
+
 def ec_launches_html():
     data = load_launches()
     ps = [p for p in (data or {}).get("projects", []) if p.get("type") == "Executive Condominium"]
@@ -863,7 +961,7 @@ calc = f"""
 <section class="page-head"><div class="wrap"><h1>Property calculators</h1><p>Work out stamp duty, your monthly instalment and how much you can borrow. Estimates only: your bank and lawyer will confirm the final figures.</p></div></section>
 <section class="section tight">
   <div class="wrap">
-    <nav class="calc-nav" aria-label="Calculators"><a href="#stamp-duty-calc">Stamp duty</a><a href="#mortgage-calc">Monthly instalment</a><a href="#afford-calc">Borrowing limit</a><a href="#prices">Recent sale prices</a><a href="#valuation">Property valuation</a></nav>
+    <nav class="calc-nav" aria-label="Calculators"><a href="#stamp-duty-calc">Stamp duty</a><a href="#mortgage-calc">Monthly instalment</a><a href="#afford-calc">Borrowing limit</a><a href="#proceeds-calc">Cash from selling</a><a href="#prices">Recent sale prices</a><a href="#valuation">Property valuation</a></nav>
 
     <h2 id="stamp-duty-calc">Stamp duty</h2>
     <form class="calc" id="stamp-duty" style="margin-bottom:56px">
@@ -900,6 +998,8 @@ calc = f"""
         <p class="note">For bank loans, part of the down payment must be in cash: 5% of the price at 75% loan-to-value, 10% at 55%, and 25% for second and later loans (45% or less). The rest can come from CPF. Loan limits are lower for older buyers and longer tenures.</p>
       </div>
     </form>
+
+    {proceeds_html()}
 
     <h2 id="afford-calc">How much can I borrow?</h2>
     <form class="calc" id="afford" style="margin-bottom:56px">
@@ -1004,12 +1104,19 @@ sell = f"""
         </div>
         <div class="field"><label for="s-when">When do you want to sell?</label><select id="s-when" name="when" data-label="Timeline"><option>Within 3 months</option><option>3 to 6 months</option><option>Just exploring</option></select></div>
         <button class="btn wa" type="submit" style="width:100%">Send on WhatsApp</button>
+        <p class="small" style="margin:12px 0 0"><a href="transactions.html#block-search">See what your neighbours sold for</a> · <a href="#proceeds-calc">Work out your cash from selling</a></p>
       </form>
       <div class="panel">
         <h3>Buyers may ask you for</h3>
         <ul class="ticks" style="margin:0"><li>Proof you've met the Minimum Occupation Period (from My HDBPage)</li><li>Property tax statement</li><li>Town council statement</li><li>Title deed</li></ul>
       </div>
     </div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    {proceeds_html()}
+    <p style="margin-top:-28px"><a class="btn ghost" href="transactions.html#block-search">See what your neighbours sold for</a></p>
   </div>
 </section>
 <section class="section grey">
@@ -1130,6 +1237,12 @@ page("feo-deals.html", "Far East Organization Promotions & Deals | FindSGPropert
 # ---------------------------------------------------------------- past transactions
 HDB_TOWNS = ["ANG MO KIO","BEDOK","BISHAN","BUKIT BATOK","BUKIT MERAH","BUKIT PANJANG","BUKIT TIMAH","CENTRAL AREA","CHOA CHU KANG","CLEMENTI","GEYLANG","HOUGANG","JURONG EAST","JURONG WEST","KALLANG/WHAMPOA","MARINE PARADE","PASIR RIS","PUNGGOL","QUEENSTOWN","SEMBAWANG","SENGKANG","SERANGOON","TAMPINES","TOA PAYOH","WOODLANDS","YISHUN"]
 DISTRICTS = [('01', 'Raffles Place, Marina'), ('02', 'Tanjong Pagar, Chinatown'), ('03', 'Tiong Bahru, Queenstown'), ('04', 'Telok Blangah, HarbourFront'), ('05', 'Pasir Panjang, Clementi'), ('06', 'City Hall, Clarke Quay'), ('07', 'Beach Road, Bugis'), ('08', 'Farrer Park, Little India'), ('09', 'Orchard, River Valley'), ('10', 'Bukit Timah, Holland'), ('11', 'Novena, Newton'), ('12', 'Balestier, Toa Payoh'), ('13', 'Macpherson, Potong Pasir'), ('14', 'Geylang, Eunos'), ('15', 'Katong, Marine Parade'), ('16', 'Bedok, Upper East Coast'), ('17', 'Changi, Loyang'), ('18', 'Tampines, Pasir Ris'), ('19', 'Serangoon, Hougang, Punggol'), ('20', 'Bishan, Ang Mo Kio'), ('21', 'Upper Bukit Timah, Clementi Park'), ('22', 'Jurong, Boon Lay'), ('23', 'Bukit Batok, Bukit Panjang'), ('24', 'Lim Chu Kang, Tengah'), ('25', 'Kranji, Woodlands'), ('26', 'Upper Thomson, Springleaf'), ('27', 'Yishun, Sembawang'), ('28', 'Seletar, Yio Chu Kang')]
+def town_links_html():
+    ts = hdb_towns()
+    if not ts:
+        return '<p class="muted">Town pages are being prepared.</p>'
+    return "".join(f'<a href="hdb/{town_slug(t)}.html">{e(town_title(t))} <small>avg {"S$" + format(round(v["types"]["ALL"]["avg"] / 1000), ",") + "k"}</small></a>' for t, v in sorted(ts.items()))
+
 tx_towns = "".join(f'<option value="{t}">{t.title()}</option>' for t in HDB_TOWNS)
 tx_dists = "".join(f'<option value="{c}">D{c} {n}</option>' for c, n in DISTRICTS)
 tx = f"""
@@ -1177,6 +1290,27 @@ tx = f"""
     </div>
   </div>
 </section>
+<section class="section grey" id="block-search">
+  <div class="wrap">
+    <div class="section-head"><div><h2>What did my neighbours sell for?</h2><p>Look up every recent HDB resale on your street. Add your block number to highlight the sales in your own block.</p></div></div>
+    <form class="panel block-form" id="blk-form">
+      <div class="block-grid">
+        <div class="field"><label for="bk-town">Town</label><select id="bk-town" name="town" required><option value="">Choose a town</option>{tx_towns}</select></div>
+        <div class="field"><label for="bk-street">Street</label><input id="bk-street" name="street" list="bk-streets" required placeholder="Choose a town first" autocomplete="off"><datalist id="bk-streets"></datalist></div>
+        <div class="field"><label for="bk-block">Block (optional)</label><input id="bk-block" name="block" placeholder="e.g. 289G" autocomplete="off"></div>
+        <div class="field"><label for="bk-type">Flat type</label><select id="bk-type" name="flat_type"><option value="">All</option><option>2 ROOM</option><option>3 ROOM</option><option>4 ROOM</option><option>5 ROOM</option><option>EXECUTIVE</option></select></div>
+        <div class="field bk-go"><button class="btn" type="submit">Show sales</button></div>
+      </div>
+      <div class="sales-out" style="margin-top:18px"></div>
+    </form>
+  </div>
+</section>
+<section class="section" id="towns">
+  <div class="wrap">
+    <div class="section-head"><div><h2>HDB prices by town</h2><p>Average resale prices, the past year's change and recent sales for each HDB town, updated every night.</p></div></div>
+    <div class="town-links">{town_links_html()}</div>
+  </div>
+</section>
 {contact_section('', 'Want a price report for your home?', "Tell us the address and we'll send you recent comparable sales and a suggested price range.")}
 """
 page("transactions.html", "Past HDB & Private Property Transactions in Singapore | FindSGProperties.com",
@@ -1189,8 +1323,71 @@ page("404.html", "Page not found | FindSGProperties.com", "This page doesn't exi
      <p>The listing may have been sold. Browse what's available now, or tell us what you're looking for.</p>
      <div class="btn-row"><a class="btn" href="/listings.html">See current listings</a><a class="btn wa" href="{wa()}">WhatsApp us</a></div></div></section>""")
 
+
+# ---------------------------------------------------------------- HDB town pages
+TOWN_PAGES = []
+COLORS = {"ALL": "#17202A", "3 ROOM": "#1A8A7A", "4 ROOM": "#0B4F94", "5 ROOM": "#C2410C", "EXECUTIVE": "#7B3FA0"}
+for _t, _v in hdb_towns().items():
+    root = "../"
+    name = town_title(_t)
+    ty = _v["types"]
+    allv = ty["ALL"]
+    order = ["2 ROOM", "3 ROOM", "4 ROOM", "5 ROOM", "EXECUTIVE", "MULTI-GENERATION", "1 ROOM"]
+    rows = ""
+    for ft in order:
+        x = ty.get(ft)
+        if not x or not x["n"]:
+            continue
+        chg = "–" if x["chg"] is None else f'{"+" if x["chg"] >= 0 else ""}{x["chg"]:.1f}%'
+        rows += f'<tr><td>{e(ft.title())}</td><td class="num">{x["n"]:,}</td><td class="num">S${round(x["avg"]):,}</td><td class="num">{chg}</td></tr>'
+    period = f'{month_name(_v["from"])} to {month_name(_v["to"])}'
+    busiest = max((ft for ft in order if ty.get(ft, {}).get("n")), key=lambda ft: ty[ft]["n"])
+    b = ty[busiest]
+    lead = (f'From {period}, {allv["n"]:,} HDB flats were resold in {name}, at an average of S${round(allv["avg"]):,}. '
+            f'{busiest.title()} flats changed hands most often, {b["n"]:,} of them, averaging S${round(b["avg"]):,}')
+    if b["chg"] is not None:
+        lead += f', {"up" if b["chg"] >= 0 else "down"} {abs(b["chg"]):.1f}% on the 12 months before.'
+    else:
+        lead += "."
+    ds = [{"label": ("All flats" if ft == "ALL" else ft.title()), "data": pts, "borderColor": COLORS[ft], "backgroundColor": COLORS[ft],
+           "borderWidth": 2 if ft != "ALL" else 3, "pointRadius": 0, "spanGaps": True, "tension": 0.25, "borderDash": [6, 4] if ft == "ALL" else []}
+          for ft, pts in _v["q"].items() if any(pts)]
+    chart_js = f"""<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script>(function(){{if(!window.Chart)return;Chart.defaults.font.family='"Hanken Grotesk", system-ui, sans-serif';Chart.defaults.color='#5B6670';
+new Chart(document.getElementById('town-chart'),{{type:'line',data:{{labels:{json.dumps(_v["labels"])},datasets:{json.dumps(ds)}}},
+options:{{maintainAspectRatio:false,animation:false,interaction:{{mode:'index',intersect:false}},plugins:{{legend:{{position:'bottom',labels:{{usePointStyle:true,boxWidth:8}}}},tooltip:{{callbacks:{{label:function(c){{return c.dataset.label+': S$'+Math.round(c.parsed.y).toLocaleString('en-SG')}}}}}}}},
+scales:{{x:{{grid:{{display:false}},ticks:{{maxTicksLimit:8}}}},y:{{grid:{{color:'#E6E9EB'}},ticks:{{callback:function(v){{return 'S$'+Math.round(v/1000)+'k'}}}}}}}}}}}});}})();</script>"""
+    mine = [l for l in LISTINGS if l.get("sales", {}).get("town") == _t]
+    mine_html = ""
+    if mine:
+        mine_html = f'<section class="section grey"><div class="wrap"><div class="section-head"><div><h2>Our homes for sale in {e(name)}</h2></div></div><div class="grid cols-3">{"".join(listing_card(l, root, i) for i, l in enumerate(mine))}</div></div></section>'
+    body = f"""
+<section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb" style="padding:0 0 10px"><a href="{root}index.html">Home</a> / <a href="{root}transactions.html#towns">HDB prices by town</a> / {e(name)}</nav>
+<h1>{e(name)} HDB resale prices</h1><p>{e(lead)}</p>
+<div class="btn-row" style="margin-top:14px"><a class="btn wa finder-cta" href="{root}find-a-home.html">Tell us what you need</a><a class="btn ghost" href="{root}sell.html">Selling in {e(name)}? Get an estimate</a></div></div></section>
+<section class="section tight">
+  <div class="wrap">
+    <div class="tx-stats"><div><span>Resales, last 12 months</span><strong>{allv["n"]:,}</strong></div><div><span>Average price, last 12 months</span><strong>S${round(allv["avg"]):,}</strong></div><div><span>Change on the year before</span><strong>{"–" if allv["chg"] is None else ("+" if allv["chg"] >= 0 else "") + format(allv["chg"], ".1f") + "%"}</strong></div><div><span>Busiest flat type</span><strong>{e(busiest.title())}</strong></div></div>
+    <div class="ec-grid">
+      <div class="tx-card"><h2 style="font-size:1.2rem">Average price by flat type</h2><p class="small muted">{period}, compared with the 12 months before.</p>
+        <div class="scroll"><table class="sales-table" style="min-width:0"><thead><tr><th>Flat type</th><th class="num">Resales</th><th class="num">Average price</th><th class="num">Change</th></tr></thead><tbody>{rows}</tbody></table></div></div>
+      <div class="tx-card"><h2 style="font-size:1.2rem">Prices over the last 5 years</h2><p class="small muted">Average resale price each quarter.</p><div class="tx-chart"><canvas id="town-chart" role="img" aria-label="{e(name)} HDB resale prices by quarter"></canvas></div></div>
+    </div>
+    <section class="sales tx-card" data-sales='{json.dumps({"kind": "hdb", "town": _t})}'><h2 style="font-size:1.2rem">Latest resales in {e(name)}</h2><div class="sales-out"><p class="muted">Loading recent transactions…</p></div></section>
+    <p class="small muted">Averages mix flats of different sizes, floors and ages, so they're a guide to the town, not the value of a particular flat. <a href="{root}transactions.html#block-search">Look up your own block</a> or <a href="{root}transactions.html?town={_t.replace(' ', '%20').replace('/', '%2F')}">chart {e(name)} in detail</a>. Source: HDB resale prices on data.gov.sg, updated nightly.</p>
+  </div>
+</section>
+{mine_html}
+{contact_section(root, f"Buying or selling in {name}?", "Tell us what you're looking for, or the address of the flat you're selling, and we'll send you comparable sales.")}
+"""
+    slug = town_slug(_t)
+    page(f"hdb/{slug}.html", f"{name} HDB Resale Prices {date.today().year}: Latest Sales and Trends | FindSGProperties.com",
+         f"{name} HDB resale prices: {allv['n']:,} resales in the last 12 months, averaging S${round(allv['avg']):,}. Prices by flat type, 5-year trend and the latest sales.",
+         body, "transactions.html", root, extra_js=chart_js)
+    TOWN_PAGES.append(f"hdb/{slug}")
+
 # ---------------------------------------------------------------- sitemap, robots, redirects
-pages = ["", "find-a-home", "listings", "transactions", "new-launches", "executive-condominiums", "calculators", "sell", "news", "feo-deals"] + [f"listings/{l['id']}" for l in LISTINGS] + LAUNCH_PAGES
+pages = ["", "find-a-home", "listings", "transactions", "new-launches", "executive-condominiums", "calculators", "sell", "news", "feo-deals"] + [f"listings/{l['id']}" for l in LISTINGS] + LAUNCH_PAGES + TOWN_PAGES
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f"  <url><loc>{S['url']}/{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in pages) + "</urlset>\n")

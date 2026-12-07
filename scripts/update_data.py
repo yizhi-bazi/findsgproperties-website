@@ -180,6 +180,14 @@ def update_hdb():
             "series": {ft: [s.get(m, [0, 0]) for m in months] for ft, s in sorted(series.items())},
         })
     write("hdb/index.json", {"towns": [t for t in towns if t != "ALL"]})
+    # street names per town, for the "search your block" box (kept and added to each night)
+    streets = defaultdict(set)
+    for t, lst in (read("hdb/streets.json") or {}).items():
+        streets[t].update(lst)
+    for r in records:
+        if r.get("town") and r.get("street_name"):
+            streets[r["town"]].add(r["street_name"])
+    write("hdb/streets.json", {t: sorted(v) for t, v in sorted(streets.items())})
     log(f"HDB: wrote {len(towns)} town files")
 
 

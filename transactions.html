@@ -79,6 +79,27 @@
     </div>
   </div>
 </section>
+<section class="section grey" id="block-search">
+  <div class="wrap">
+    <div class="section-head"><div><h2>What did my neighbours sell for?</h2><p>Look up every recent HDB resale on your street. Add your block number to highlight the sales in your own block.</p></div></div>
+    <form class="panel block-form" id="blk-form">
+      <div class="block-grid">
+        <div class="field"><label for="bk-town">Town</label><select id="bk-town" name="town" required><option value="">Choose a town</option><option value="ANG MO KIO">Ang Mo Kio</option><option value="BEDOK">Bedok</option><option value="BISHAN">Bishan</option><option value="BUKIT BATOK">Bukit Batok</option><option value="BUKIT MERAH">Bukit Merah</option><option value="BUKIT PANJANG">Bukit Panjang</option><option value="BUKIT TIMAH">Bukit Timah</option><option value="CENTRAL AREA">Central Area</option><option value="CHOA CHU KANG">Choa Chu Kang</option><option value="CLEMENTI">Clementi</option><option value="GEYLANG">Geylang</option><option value="HOUGANG">Hougang</option><option value="JURONG EAST">Jurong East</option><option value="JURONG WEST">Jurong West</option><option value="KALLANG/WHAMPOA">Kallang/Whampoa</option><option value="MARINE PARADE">Marine Parade</option><option value="PASIR RIS">Pasir Ris</option><option value="PUNGGOL">Punggol</option><option value="QUEENSTOWN">Queenstown</option><option value="SEMBAWANG">Sembawang</option><option value="SENGKANG">Sengkang</option><option value="SERANGOON">Serangoon</option><option value="TAMPINES">Tampines</option><option value="TOA PAYOH">Toa Payoh</option><option value="WOODLANDS">Woodlands</option><option value="YISHUN">Yishun</option></select></div>
+        <div class="field"><label for="bk-street">Street</label><input id="bk-street" name="street" list="bk-streets" required placeholder="Choose a town first" autocomplete="off"><datalist id="bk-streets"></datalist></div>
+        <div class="field"><label for="bk-block">Block (optional)</label><input id="bk-block" name="block" placeholder="e.g. 289G" autocomplete="off"></div>
+        <div class="field"><label for="bk-type">Flat type</label><select id="bk-type" name="flat_type"><option value="">All</option><option>2 ROOM</option><option>3 ROOM</option><option>4 ROOM</option><option>5 ROOM</option><option>EXECUTIVE</option></select></div>
+        <div class="field bk-go"><button class="btn" type="submit">Show sales</button></div>
+      </div>
+      <div class="sales-out" style="margin-top:18px"></div>
+    </form>
+  </div>
+</section>
+<section class="section" id="towns">
+  <div class="wrap">
+    <div class="section-head"><div><h2>HDB prices by town</h2><p>Average resale prices, the past year's change and recent sales for each HDB town, updated every night.</p></div></div>
+    <div class="town-links"><a href="hdb/ang-mo-kio.html">Ang Mo Kio <small>avg S$638k</small></a><a href="hdb/bedok.html">Bedok <small>avg S$638k</small></a><a href="hdb/bishan.html">Bishan <small>avg S$878k</small></a><a href="hdb/bukit-batok.html">Bukit Batok <small>avg S$617k</small></a><a href="hdb/bukit-merah.html">Bukit Merah <small>avg S$775k</small></a><a href="hdb/bukit-panjang.html">Bukit Panjang <small>avg S$632k</small></a><a href="hdb/bukit-timah.html">Bukit Timah <small>avg S$976k</small></a><a href="hdb/central-area.html">Central Area <small>avg S$892k</small></a><a href="hdb/choa-chu-kang.html">Choa Chu Kang <small>avg S$607k</small></a><a href="hdb/clementi.html">Clementi <small>avg S$718k</small></a><a href="hdb/geylang.html">Geylang <small>avg S$635k</small></a><a href="hdb/hougang.html">Hougang <small>avg S$662k</small></a><a href="hdb/jurong-east.html">Jurong East <small>avg S$561k</small></a><a href="hdb/jurong-west.html">Jurong West <small>avg S$562k</small></a><a href="hdb/kallang-whampoa.html">Kallang/Whampoa <small>avg S$741k</small></a><a href="hdb/marine-parade.html">Marine Parade <small>avg S$639k</small></a><a href="hdb/pasir-ris.html">Pasir Ris <small>avg S$753k</small></a><a href="hdb/punggol.html">Punggol <small>avg S$681k</small></a><a href="hdb/queenstown.html">Queenstown <small>avg S$824k</small></a><a href="hdb/sembawang.html">Sembawang <small>avg S$608k</small></a><a href="hdb/sengkang.html">Sengkang <small>avg S$673k</small></a><a href="hdb/serangoon.html">Serangoon <small>avg S$709k</small></a><a href="hdb/tampines.html">Tampines <small>avg S$724k</small></a><a href="hdb/toa-payoh.html">Toa Payoh <small>avg S$776k</small></a><a href="hdb/woodlands.html">Woodlands <small>avg S$605k</small></a><a href="hdb/yishun.html">Yishun <small>avg S$561k</small></a></div>
+  </div>
+</section>
 <section class="section grey" id="contact">
   <div class="wrap contact-grid">
     <div>
@@ -126,7 +147,9 @@
         <li><a href="calculators.html#stamp-duty-calc">Stamp duty</a></li>
         <li><a href="calculators.html#mortgage-calc">Mortgage</a></li>
         <li><a href="calculators.html#afford-calc">Affordability</a></li>
-        <li><a href="sell.html">Sell your HDB</a></li></ul></div>
+        <li><a href="sell.html">Sell your HDB</a></li>
+        <li><a href="transactions.html#towns">HDB prices by town</a></li>
+        <li><a href="find-a-home.html">Tell us what you need</a></li></ul></div>
       <div><h4>Contact</h4><ul>
         <li><a href="https://wa.me/6596666653" target="_blank" rel="noopener">WhatsApp +65 9666 6653</a></li>
         <li><a href="tel:+6596666653">Call +65 9666 6653</a></li>

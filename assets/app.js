@@ -363,6 +363,49 @@
     hdbRows({ town: f.town.value, street: f.street.value.trim().toUpperCase().replace(/\bAVENUE\b/g, "AVE").replace(/\bSTREET\b/g, "ST").replace(/\bROAD\b/g, "RD").replace(/\bDRIVE\b/g, "DR"), flat_type: f.flat_type.value })
       .then(function (rows) { renderSales(out, rows, { kind: "hdb", max: 15 }); }).catch(function () { failSales(out, "hdb"); });
   });
+
+  /* ---------- what did my neighbours sell for (block search) ---------- */
+  var bk = $("#blk-form");
+  if (bk) {
+    var streetsByTown = null;
+    var loadStreets = function () {
+      if (streetsByTown) return Promise.resolve(streetsByTown);
+      return fetchJson(ROOT + "data/hdb/streets.json", 1).then(function (j) { streetsByTown = j; return j; }).catch(function () { streetsByTown = {}; return {}; });
+    };
+    var ABBR = [[/\bAVENUE\b/g, "AVE"], [/\bSTREET\b/g, "ST"], [/\bROAD\b/g, "RD"], [/\bDRIVE\b/g, "DR"], [/\bBUKIT\b/g, "BT"], [/\bCRESCENT\b/g, "CRES"],
+      [/\bCENTRAL\b/g, "CTRL"], [/\bNORTH\b/g, "NTH"], [/\bSOUTH\b/g, "STH"], [/\bUPPER\b/g, "UPP"], [/\bJALAN\b/g, "JLN"], [/\bLORONG\b/g, "LOR"],
+      [/\bKAMPONG\b/g, "KG"], [/\bTANJONG\b/g, "TG"], [/\bGARDENS?\b/g, "GDNS"], [/\bHEIGHTS\b/g, "HTS"], [/\bPLACE\b/g, "PL"], [/\bCLOSE\b/g, "CL"],
+      [/\bTERRACE\b/g, "TER"], [/\bPARK\b/g, "PK"], [/\bMARKET\b/g, "MKT"], [/\bCOMMONWEALTH\b/g, "C'WEALTH"]];
+    var normStreet = function (v) { v = String(v).trim().toUpperCase().replace(/\s+/g, " "); ABBR.forEach(function (a) { v = v.replace(a[0], a[1]); }); return v; };
+    bk.elements.town.addEventListener("change", function () {
+      var t = bk.elements.town.value;
+      bk.elements.street.placeholder = t ? "Start typing, e.g. Bt Batok St 25" : "Choose a town first";
+      loadStreets().then(function (all) {
+        $("#bk-streets").innerHTML = (all[t] || []).map(function (st) { return '<option value="' + esc(title(st)) + '">'; }).join("");
+      });
+    });
+    bk.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!bk.reportValidity()) return;
+      var f = bk.elements, out = $(".sales-out", bk), block = f.block.value.trim().toUpperCase().replace(/^BLK\s*/, "");
+      var street = normStreet(f.street.value);
+      loadStreets().then(function (all) {
+        var list = all[f.town.value] || [];
+        var exact = list.filter(function (s2) { return s2 === street; })[0] || list.filter(function (s2) { return s2.indexOf(street) === 0; })[0];
+        if (exact) street = exact;
+        out.innerHTML = '<p class="muted">Loading…</p>';
+        return hdbRows({ town: f.town.value, street: street, flat_type: f.flat_type.value }).then(function (rows) {
+          if (block) {
+            var mine = rows.filter(function (r) { return r.block === block; }), rest = rows.filter(function (r) { return r.block !== block; });
+            rows = mine.concat(rest);
+          }
+          renderSales(out, rows, { kind: "hdb", block: block, max: 40 });
+          if (block && !rows.some(function (r) { return r.block === block; })) out.insertAdjacentHTML("afterbegin", '<p class="small muted">No recent resales found in block ' + esc(block) + ', so here are the sales on the rest of the street.</p>');
+        });
+      }).catch(function (err) { failSales(out, "hdb", err); });
+    });
+  }
+
   var ul = $("#ura-lookup");
   if (ul) ul.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -471,6 +514,34 @@
     tlp.addEventListener("input", calc);
     tlp.addEventListener("change", calc);
     calc();
+  }
+
+
+  /* ---------- cash from selling (sale proceeds) ---------- */
+  var pr = $("#proceeds");
+  if (pr) {
+    var calcPr = function () {
+      var f = pr.elements, price = num(f.price.value), loan = Math.min(num(f.loan.value), price), cpf = num(f.cpf.value);
+      var known = String(f.interest.value).trim() !== "", yrs = num(f.years.value);
+      var interest = known ? num(f.interest.value) : cpf * (Math.pow(1.025, yrs) - 1);
+      $("#pr-years-f").hidden = known;
+      var left = Math.max(0, price - loan), refund = Math.min(cpf + interest, left);
+      var comm = price * num(f.comm.value) / 100 * (f.gst.checked ? 1.09 : 1), legal = num(f.legal.value);
+      var cash = left - refund - comm - legal;
+      $("#pr-label").textContent = cash >= 0 ? "Estimated cash to you" : "Estimated cash you'd need to top up";
+      $("#pr-cash").textContent = money(Math.abs(cash));
+      $("#pr-o-price").textContent = money(price);
+      $("#pr-o-loan").textContent = "− " + money(loan);
+      $("#pr-o-cpf").textContent = "− " + money(refund);
+      $("#pr-o-int-l").textContent = "of which accrued interest" + (known ? "" : " (estimated)");
+      $("#pr-o-int").textContent = money(Math.min(interest, refund));
+      $("#pr-o-comm").textContent = "− " + money(comm);
+      $("#pr-o-legal").textContent = "− " + money(legal);
+    };
+    pr.addEventListener("input", calcPr);
+    pr.addEventListener("change", calcPr);
+    pr.addEventListener("submit", function (e) { e.preventDefault(); });
+    calcPr();
   }
 
   /* ---------- loan-to-value quick picks ---------- */
