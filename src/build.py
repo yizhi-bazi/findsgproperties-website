@@ -1261,29 +1261,38 @@ with open(_f, "w", encoding="utf-8") as fh:
     fh.write(_h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,nofollow">', 1))
 
 # ---------------------------------------------------------------- FEO
+def feo_card(x):
+    price = (f'<p class="feo-price"><span>From about</span> S${x["from"]:,}</p>' if x.get("from")
+             else f'<p class="feo-price ask">{x.get("soon") or "Ask us for the latest prices"}</p>')
+    facts = [f"{x['district']}, {x['area']}", x["type"]] + ([x["tenure"]] if x.get("tenure") else [])
+    msg = f'Hi, I am interested in {x["name"]} (Far East Organization). Please send me the available units and prices.'
+    return (f'<article class="feo-card" data-group="{x["group"]}">'
+            f'<h3>{x["name"]}</h3><p class="feo-meta">{" | ".join(facts)}</p>'
+            f'<dl><div><dt>Homes</dt><dd>{x["beds"]}</dd></div><div><dt>Size</dt><dd>{x["size"]}</dd></div></dl>'
+            f'<ul>{"".join(f"<li>{p}</li>" for p in x["points"])}</ul>{price}'
+            f'<a class="btn wa" href="{wa(msg)}" target="_blank" rel="noopener">Ask about {x["name"]}</a></article>')
+
+FEO_GROUPS = [("launch", "New launches", "Brand new projects, sold by the developer."),
+              ("ready", "Completed condos", "Ready homes. Some are vacant, others come with an existing tenancy."),
+              ("landed", "Landed, cluster homes and townhouses", "Strata landed and landed homes. Most landed homes need a Singapore citizen buyer or LDAU approval for PRs, unless stated.")]
+feo_sections = "".join(
+    f'<section class="section{" grey" if i % 2 else ""}" id="{g}"><div class="wrap"><div class="section-head"><div><h2>{t}</h2><p>{d}</p></div></div>'
+    f'<div class="feo-grid">{"".join(feo_card(x) for x in FEO if x["group"] == g)}</div></div></section>'
+    for i, (g, t, d) in enumerate(FEO_GROUPS))
 feo = f"""
-<section class="page-head"><div class="wrap"><h1>Far East Organization deals</h1><p>Current promotions on Far East Organization homes. Ask us for the full price list and terms.</p></div></section>
-<section class="section tight">
-  <div class="wrap split">
-    <div>
-      <h2>About Far East Organization</h2>
-      <p>Far East Organization is Singapore's largest private property developer. It was founded in 1960 by the late Ng Teng Fong and has completed more than 780 developments across homes, offices, hotels, retail, healthcare and industrial property.</p>
-      <p>Its homes include the Inessence luxury series, such as Alba and Skyline @ Orchard Boulevard, the Far East SOHO developments The Scotts Tower and The Siena, and mixed-use projects such as One Holland Village and The Reserve Residences.</p>
-    </div>
-    <img src="{asset('feo-m5KMbxJNz6hb7vWW.png', 900)}" alt="Far East Organization logo" loading="lazy">
-  </div>
-</section>
-<section class="section grey">
-  <div class="wrap">
-    <div class="section-head"><div><h2>Current promotions</h2><p>Offers are limited and can end at any time.</p></div>
-    <a class="btn wa" href="{wa('Hi, please send me the latest Far East Organization promotions.')}" target="_blank" rel="noopener">Get the latest offers</a></div>
-    <div class="grid cols-4">{''.join(f'<img src="{asset(f, 800)}" alt="Far East Organization promotion" loading="lazy" style="border-radius:12px;width:100%">' for f in FEO_PROMOS)}</div>
-  </div>
-</section>
-{contact_section('')}
+<section class="page-head"><div class="wrap"><h1>Far East Organization homes for sale</h1>
+<p>{len(FEO)} Far East Organization residential projects with homes available now, from new launches to ready condos and landed homes. Updated {FEO_UPDATED}.</p>
+<div class="chips feo-jump">{''.join(f'<a class="chip" href="#{g}">{t} ({sum(1 for x in FEO if x["group"] == g)})</a>' for g, t, _ in FEO_GROUPS)}</div></div></section>
+{feo_sections}
+<section class="section tight"><div class="wrap narrow">
+  <p class="small muted">Prices shown are the lowest guide prices we have, after the developer's current discount where one applies. They change often and units sell quickly, so please check with us before deciding. Discounts, payment schemes and availability are set by the developer and need its approval. Pictures and details are for reference only.</p>
+  <h2>About Far East Organization</h2>
+  <p>Far East Organization is Singapore's largest private property developer. It was founded in 1960 by the late Ng Teng Fong and has completed more than 780 developments across homes, offices, hotels, retail, healthcare and industrial property.</p>
+</div></section>
+{contact_section('', heading="Want the full price list?", intro="Tell us which project you like. We'll send the available units, floor plans and payment schemes, and arrange a viewing where one is possible.")}
 """
-page("feo-deals.html", "Far East Organization Promotions & Deals | FindSGProperties.com",
-     "Latest Far East Organization property promotions in Singapore. Ask for price lists, payment terms and showflat appointments.",
+page("feo-deals.html", "Far East Organization Homes for Sale | FindSGProperties.com",
+     "Far East Organization new launches, ready condos and landed homes for sale in Singapore, with guide prices, unit types and sizes.",
      feo, "feo-deals.html")
 
 
