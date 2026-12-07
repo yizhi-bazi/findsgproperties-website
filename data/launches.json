@@ -12,12 +12,81 @@
 "beds": "",
 "type": "Condo",
 "tenure": "99 yrs Leasehold",
+"description": "",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Canberra (NS12)",
+"0.82KM"
+],
+[
+"Yishun (NS13)",
+"1.26KM"
+],
+[
+"Sembawang (NS11)",
+"1.55KM"
+]
+],
+"Schools": [
+[
+"Sunflower Preschool @ Sembawang Pte Ltd",
+"0.06KM"
+],
+[
+"Hi5 Hol Sembawang Pte Ltd",
+"0.16KM"
+],
+[
+"BRAINY BUNCH INTERNATIONAL MONTESSORI (SEMBAWANG)",
+"0.17KM"
+],
+[
+"LITTLE TREE HOUSE @ SEMBAWANG LLP",
+"0.20KM"
+]
+],
+"Supermarkets": [
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.61KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"1.25KM"
+],
+[
+"SONG FISH DEALER PTE LTD",
+"1.31KM"
+]
+],
+"Clinics and hospitals": [
+[
+"FIRST MEDICAL CENTRE (YISHUN) PTE LTD",
+"0.44KM"
+],
+[
+"H S LEE CLINIC & SURGERY",
+"0.55KM"
+],
+[
+"G & H MEDICAL CLINIC PTE LTD",
+"0.58KM"
+]
+]
+},
+"address_full": "D27 Sembawang / Yishun",
+"psf_from": null,
+"plans_count": 0,
 "developer": "JBE Holdings",
 "units": 265,
 "top": "Q4 of 2029",
 "top_year": 2029,
 "image": "images/p/52114380.jpg",
-"gallery": []
+"gallery": [
+"images/p/52114380-1.jpg"
+]
 },
 {
 "id": "52114375",
@@ -29,12 +98,92 @@
 "beds": "",
 "type": "Condo",
 "tenure": "99 yrs Leasehold",
+"description": "",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Lorong Chuan (CC14)",
+"0.53KM"
+],
+[
+"Bishan (CC15|NS17)",
+"1.14KM"
+],
+[
+"Bishan (NS17|CC15)",
+"1.25KM"
+],
+[
+"Serangoon (CC13|NE12)",
+"1.49KM"
+]
+],
+"Schools": [
+[
+"MINDCHAMPS PRESCHOOL @ SERANGOON PTE. LIMITED",
+"0.15KM"
+],
+[
+"SHAWS CDLC @LORONG CHUAN PTE. LTD",
+"0.32KM"
+],
+[
+"St. Gabriel's Primary School",
+"0.43KM"
+],
+[
+"Kuo Chuan Presbyterian Secondary School",
+"0.52KM"
+],
+[
+"Kuo Chuan Presbyterian Primary School",
+"0.55KM"
+]
+],
+"Supermarkets": [
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"1.08KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"1.12KM"
+],
+[
+"LIN POH LING",
+"1.36KM"
+]
+],
+"Clinics and hospitals": [
+[
+"GARDEN CLINIC",
+"0.96KM"
+],
+[
+"Tan & Yik Clinic & Surgery",
+"1.20KM"
+],
+[
+"LIFELINE BISHAN MEDICAL CLINIC",
+"1.20KM"
+]
+]
+},
+"address_full": "D19 Hougang / Punggol / Sengkang",
+"psf_from": null,
+"plans_count": 0,
 "developer": "Sing Holdings / Sunway Development",
 "units": 1055,
 "top": "Q4 of 2029",
 "top_year": 2029,
 "image": "images/p/52114375.jpg",
-"gallery": []
+"gallery": [
+"images/p/52114375-1.jpg",
+"images/p/52114375-2.jpg",
+"images/p/52114375-3.jpg",
+"images/p/52114375-4.jpg"
+]
 },
 {
 "id": "52114381",
@@ -46,12 +195,92 @@
 "beds": "",
 "type": "Condo",
 "tenure": "99 yrs Leasehold",
+"description": "",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Jelapang (BP12)",
+"0.38KM"
+],
+[
+"Senja (BP13)",
+"0.74KM"
+],
+[
+"Segar (BP11)",
+"0.82KM"
+],
+[
+"Ten Mile Junction (BP14)",
+"1.04KM"
+]
+],
+"Schools": [
+[
+"MY FIRST SKOOL",
+"0.27KM"
+],
+[
+"West Spring Secondary School",
+"0.30KM"
+],
+[
+"Zhenghua Secondary School",
+"0.37KM"
+],
+[
+"ICHIBAN MONTESSORI KIDDIE KOLLEGE PTE. LTD.",
+"0.39KM"
+],
+[
+"PCF Sparkletots Preschool @ Zhenghua Blk 620 (KN)",
+"0.40KM"
+]
+],
+"Supermarkets": [
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.53KM"
+],
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.62KM"
+],
+[
+"SHENG SIONG SUPERMARKET PTE LTD",
+"0.81KM"
+]
+],
+"Clinics and hospitals": [
+[
+"My Family Clinic (Senja)",
+"0.52KM"
+],
+[
+"BUKIT PANJANG FAMILY CLINIC",
+"0.62KM"
+],
+[
+"Chin Medical Clinic",
+"0.62KM"
+]
+]
+},
+"address_full": "D23 Dairy Farm / Bukit Panjang / Choa Chu Kang",
+"psf_from": null,
+"plans_count": 0,
 "developer": "CDL",
 "units": 295,
 "top": "Q4 of 2029",
 "top_year": 2029,
 "image": "images/p/52114381.jpg",
-"gallery": []
+"gallery": [
+"images/p/52114381-1.jpg",
+"images/p/52114381-2.jpg",
+"images/p/52114381-3.jpg",
+"images/p/52114381-4.jpg"
+]
 },
 {
 "id": "136346015",
@@ -63,12 +292,87 @@
 "beds": "",
 "type": "Condo",
 "tenure": "999 yrs Leasehold",
+"description": "🏙️ THE PROJECT AT A GLANCE\n📍 Former Valley Point, 491 River Valley Road\n🏗️ Frasers Property × Mitsubishi Estate\n💎 999-Year Leasehold, possibly the only 999-yr new launch in 2027\n🏠 ~407 residences + serviced residences + refreshed retail podium\n🚇 Near Great World MRT, Singapore River, Orchard & CBD\n📅 Target launch: Feb 2027\n💡 WHY THIS IS AN EASY SELL\n✅ Legacy angle: 999-yr tenure is a strong talking point with parents buying for the next generation\n✅ D10 address: River Valley is still one of the most sought-after CCR enclaves\n✅ Trusted developers: Frasers Property × Mitsubishi Estate\n✅ Limited supply: only 407 units, so serious buyers have to move early",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Great World (TE15)",
+"0.78KM"
+],
+[
+"Tiong Bahru (EW17)",
+"0.79KM"
+],
+[
+"Havelock (TE16)",
+"0.97KM"
+],
+[
+"Orchard Boulevard (TE13)",
+"1.08KM"
+]
+],
+"Schools": [
+[
+"JHS Montessori Kindergarten",
+"0.02KM"
+],
+[
+"BRIGHTON MONTESSORI CENTRES PTE LTD",
+"0.11KM"
+],
+[
+"SAM'S EARLY LEARNING CENTRE PTE LTD",
+"0.28KM"
+],
+[
+"THE LITTLE SKOOL-HOUSE INTERNATIONAL PTE LTD",
+"0.29KM"
+]
+],
+"Supermarkets": [
+[
+"LITTLE FARMS PTE. LTD.",
+"0.02KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.02KM"
+],
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.55KM"
+]
+],
+"Clinics and hospitals": [
+[
+"Dr Gary's Family Clinic",
+"0.23KM"
+],
+[
+"Frontier Medical Associates",
+"0.37KM"
+],
+[
+"HAVELOCK FAMILY CLINIC",
+"0.54KM"
+]
+]
+},
+"address_full": "D10 Tanglin / Holland / Bukit Timah",
+"psf_from": null,
+"plans_count": 0,
 "developer": "Fraser Property",
 "units": 407,
 "top": "Q2 of 2030",
 "top_year": 2030,
 "image": "images/p/136346015.jpg",
-"gallery": []
+"gallery": [
+"images/p/136346015-1.jpg",
+"images/p/136346015-2.jpg",
+"images/p/136346015-3.jpg"
+]
 },
 {
 "id": "141550799",
@@ -80,12 +384,79 @@
 "beds": "",
 "type": "Condo",
 "tenure": "99 yrs Leasehold",
+"description": "Lentor Signature - The Best of Lentor by GUOCOLAND\n🏡 Approx. 553 Units | 3 Towers | 26–27 Storeys\n🛏️ Exclusive 3 & 4 BRs Type \n🌅 Unblocked Landed & Reservoir Views\n🚇 Sheltered to Lentor MRT (TEL)\n🛍️ Next to Lentor Modern Mall\n🌳 Park Connector Right Below",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Lentor (TE5)",
+"0.49KM"
+],
+[
+"Yio Chu Kang (NS15)",
+"1.44KM"
+],
+[
+"Mayflower (TE6)",
+"1.59KM"
+]
+],
+"Schools": [
+[
+"MAPLEBEAR EXPLORERS PTE. LTD.",
+"0.42KM"
+],
+[
+"LITTLE FOOTPRINTS PRESCHOOL PTE LTD",
+"0.59KM"
+],
+[
+"SAFARI HOUSE PRESCHOOL THOMSON",
+"0.61KM"
+],
+[
+"MY FIRST SKOOL",
+"0.66KM"
+]
+],
+"Supermarkets": [
+[
+"HAO MART PTE. LTD.",
+"1.54KM"
+],
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"1.55KM"
+]
+],
+"Clinics and hospitals": [
+[
+"THE CHUNGKIAW FAMILY PRACTICE PTE LTD",
+"0.87KM"
+],
+[
+"Eterna Medical Clinic",
+"1.10KM"
+],
+[
+"TAN MEDICARE CLINIC PTE LTD",
+"1.10KM"
+]
+]
+},
+"address_full": "D26 Mandai / Upper Thomson",
+"psf_from": null,
+"plans_count": 0,
 "developer": "GuocoLand",
 "units": 553,
 "top": "Q1 of 2029",
 "top_year": 2029,
 "image": "images/p/141550799.jpg",
-"gallery": []
+"gallery": [
+"images/p/141550799-1.jpg",
+"images/p/141550799-2.jpg",
+"images/p/141550799-3.jpg"
+]
 },
 {
 "id": "146139322",
@@ -97,12 +468,81 @@
 "beds": "",
 "type": "Condo",
 "tenure": "99 yrs Leasehold",
+"description": "$59",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Yishun (NS13)",
+"0.17KM"
+],
+[
+"Khatib (NS14)",
+"1.45KM"
+],
+[
+"Canberra (NS12)",
+"1.64KM"
+]
+],
+"Schools": [
+[
+"APPLE TREE PLAYHOUSE PTE LTD",
+"0.22KM"
+],
+[
+"THE ORANGE ACADEMY (YISHUN) PTE LTD",
+"0.22KM"
+],
+[
+"EAGER BEAVER SCHOOLHOUSE 1 PTE. LTD.",
+"0.22KM"
+],
+[
+"SUNFLOWER PRESCHOOL @ NSE PTE. LTD.",
+"0.26KM"
+]
+],
+"Supermarkets": [
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.08KM"
+],
+[
+"SONG FISH DEALER PTE LTD",
+"0.08KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.17KM"
+]
+],
+"Clinics and hospitals": [
+[
+"Pidemco Medical Centre Pte Ltd",
+"0.38KM"
+],
+[
+"HEALTHWAY MEDICAL CLINIC",
+"0.43KM"
+],
+[
+"SHENTON FAMILY MEDICAL CLINIC (YISHUN)",
+"0.44KM"
+]
+]
+},
+"address_full": "D27 Sembawang / Yishun • 51 Yishun Central 1",
+"psf_from": null,
+"plans_count": 0,
 "developer": "Frasers Property Singapore",
 "units": 110,
 "top": "Q2 of 2026",
 "top_year": 2026,
 "image": "",
-"gallery": []
+"gallery": [
+"images/p/146139322-1.jpg"
+]
 },
 {
 "id": "11737678",
@@ -114,12 +554,90 @@
 "beds": "",
 "type": "Condo",
 "tenure": "Freehold",
+"description": "",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Telok Blangah (CC28)",
+"0.81KM"
+],
+[
+"HarbourFront (CC29|NE1)",
+"0.98KM"
+],
+[
+"HarbourFront (NE1|CC29)",
+"0.98KM"
+],
+[
+"Sentosa (Sentosa1)",
+"1.15KM"
+]
+],
+"Schools": [
+[
+"LEARNING SEEDS CHILD DEVELOPMENT CENTRE PTE.LTD.",
+"0.54KM"
+],
+[
+"The Capstone Kindergarten",
+"0.62KM"
+],
+[
+"Kiddiwinkie Schoolhouse Pte Ltd",
+"0.65KM"
+],
+[
+"Brighton Montessori @ Harbourfront",
+"0.69KM"
+],
+[
+"PCF SPARKLETOTS PRESCHOOL @ TELOK BLANGAH BLK 44 (CC)",
+"0.84KM"
+]
+],
+"Supermarkets": [
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.68KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"1.12KM"
+],
+[
+"NG CHAI SENG",
+"1.77KM"
+]
+],
+"Clinics and hospitals": [
+[
+"Shenton Medical Group",
+"0.71KM"
+],
+[
+"RafflesMedical",
+"0.83KM"
+],
+[
+"Elyon Family Clinic And Surgery",
+"1.17KM"
+]
+]
+},
+"address_full": "D04 Harbourfront / Telok Blangah",
+"psf_from": null,
+"plans_count": 0,
 "developer": "KEPPEL LAND",
 "units": 86,
 "top": "Q4 of 2027",
 "top_year": 2027,
 "image": "images/p/11737678.jpg",
-"gallery": []
+"gallery": [
+"images/p/11737678-1.jpg",
+"images/p/11737678-2.jpg"
+]
 },
 {
 "id": "150091020",
@@ -131,12 +649,81 @@
 "beds": "",
 "type": "Condo",
 "tenure": "99 yrs Leasehold",
+"description": "Dorset Gardens\nAn Unicorn New Launch Coming Your Way\n\nThe Next SML Integrated Lifestyle New Launch With at the City’s Fringe with Panoramic Views\n- 📍Prime RCR site minutes from the city\n- ⁠🚇 3 mins walk to Farrer Park MRT\n- ⁠🎒 Within 1KM to St Joseph's Institution Junior and Hong Wen Primary\n- ⁠🎒 Within 2KM to ACS Junior, ACS Primary and St Margaret's Primary \n- ⁠🏙️ Unblocked city views\n- 💲Attractive land cost of only $1,338psfppr (lower than OCR)\n\n🗓️ Target Preview: March 2027\n--------------------\nℹ️ Preliminary Details\n- 425 units\n- 2 Blocks of 28 Storey\n* Estimated TOP: 2Q'2030\n- Architect: P&T Consultants\n- Builder: United Tec Construction\n——————-",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Farrer Park (NE8)",
+"0.36KM"
+],
+[
+"Little India (DT12|NE7)",
+"0.98KM"
+],
+[
+"Boon Keng (NE9)",
+"1.09KM"
+],
+[
+"Little India (NE7|DT12)",
+"1.12KM"
+]
+],
+"Schools": [
+[
+"PCF Sparkletots Preschool @ Moulmein-Cairnhill Blk 10 (DS)",
+"0.14KM"
+],
+[
+"PCF Sparkletots Preschool @ Moulmein-Cairnhill Blk 10 (DS",
+"0.14KM"
+],
+[
+"PCF SPARKLETOTS PRESCHOOL @ MOULMEIN-CAIRNHILL BLK 50 (CC)",
+"0.30KM"
+]
+],
+"Supermarkets": [
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.37KM"
+],
+[
+"PAN PACIFIC INTERNATIONAL HOLDINGS PTE. LTD.",
+"0.58KM"
+],
+[
+"MUSTAFA HOLDINGS PTE LTD",
+"0.67KM"
+]
+],
+"Clinics and hospitals": [
+[
+"E.C. NG MEDICAL CENTRE",
+"0.52KM"
+],
+[
+"Balestier Clinic and Health Screening Centre",
+"0.69KM"
+],
+[
+"ROWELL CLINIC & SURGERY",
+"0.91KM"
+]
+]
+},
+"address_full": "D08 Farrer Park / Serangoon Rd • Dorset Road",
+"psf_from": null,
+"plans_count": 0,
 "developer": "United Venture Development (2022) Pte. Ltd.",
 "units": 425,
 "top": "Q2 of 2030",
 "top_year": 2030,
 "image": "",
-"gallery": []
+"gallery": [
+"images/p/150091020-1.jpg"
+]
 },
 {
 "id": "52114374",
@@ -148,12 +735,84 @@
 "beds": "",
 "type": "Condo",
 "tenure": "99 yrs Leasehold",
+"description": "Chencharu Central Residences\n\nAt Chencharu Central Residences, CCR stands for more than just a name — it represents a new Central lifestyle, a Connected community, and a Refined way of living in the North, within District 27. Comprising 875 homes, CCR is designed around the way people live, bringing everyday conveniences and community living together in one place.\nWith a retail mall at your doorstep, a vibrant 40-stall hawker centre serving up local favourites, and an air-conditioned bus interchange seamlessly integrated beneath your home, daily life becomes that much easier. From picking up groceries and enjoying a familiar hawker meal to commuting to work or school, everything is within easy reach - giving residents more time for what truly matters.",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Khatib (NS14)",
+"0.49KM"
+],
+[
+"Yishun (NS13)",
+"1.60KM"
+]
+],
+"Schools": [
+[
+"Peiying Primary School",
+"0.21KM"
+],
+[
+"Safari House Preschool Khatib",
+"0.34KM"
+],
+[
+"Naval Base Secondary School",
+"0.41KM"
+],
+[
+"Saraswathy Darma Muneeswaran Kindergarten",
+"0.55KM"
+],
+[
+"MY FIRST SKOOL",
+"0.58KM"
+]
+],
+"Supermarkets": [
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.49KM"
+],
+[
+"SHENG SIONG SUPERMARKET PTE LTD",
+"0.71KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.73KM"
+]
+],
+"Clinics and hospitals": [
+[
+"LIFELINE YISHUN RING MEDICAL CLINIC",
+"0.67KM"
+],
+[
+"PACIFIC MEDICAL & DENTAL GROUP",
+"1.07KM"
+],
+[
+"HEALTHWAY MEDICAL CLINIC",
+"1.33KM"
+]
+]
+},
+"address_full": "D27 Sembawang / Yishun",
+"psf_from": null,
+"plans_count": 0,
 "developer": "Evia Real Estate / Gamuda Land / Ho Lee Group",
 "units": 875,
 "top": "Q4 of 2029",
 "top_year": 2029,
 "image": "images/p/52114374.jpg",
-"gallery": []
+"gallery": [
+"images/p/52114374-1.jpg",
+"images/p/52114374-2.jpg",
+"images/p/52114374-3.jpg",
+"images/p/52114374-4.jpg"
+]
 },
 {
 "id": "52114382",
@@ -165,12 +824,119 @@
 "beds": "3,4,5",
 "type": "Condo",
 "tenure": "99 yrs Leasehold",
+"description": "",
+"unit_mix": [
+{
+"type": "3 BR Deluxe",
+"size": "829 sqft",
+"price": ""
+},
+{
+"type": "3 BR Premium + Study",
+"size": "883-915 sqft",
+"price": ""
+},
+{
+"type": "4 BR Premium",
+"size": "1,066-1,076 sqft",
+"price": ""
+},
+{
+"type": "4 BR Premium + Study",
+"size": "1,163-1,173 sqft",
+"price": ""
+},
+{
+"type": "5 BR Premium",
+"size": "1,313 sqft",
+"price": ""
+}
+],
+"nearby": {
+"MRT / LRT": [
+[
+"Woodlands South (TE3)",
+"0.30KM"
+],
+[
+"Woodlands (TE2|NS9)",
+"1.25KM"
+],
+[
+"Woodlands (NS9|TE2)",
+"1.37KM"
+],
+[
+"Admiralty (NS10)",
+"1.96KM"
+]
+],
+"Schools": [
+[
+"Singapore Sports School",
+"0.19KM"
+],
+[
+"SWEETLANDS CHILDCARE WOODLANDS @ ACE THE PLACE PTE. LTD.",
+"0.21KM"
+],
+[
+"Christ Church Secondary School",
+"0.27KM"
+],
+[
+"Innova Primary School",
+"0.34KM"
+],
+[
+"CUDDLE KIDS PLAYHOUSE PTE. LTD.",
+"0.37KM"
+]
+],
+"Supermarkets": [
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.57KM"
+],
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.60KM"
+],
+[
+"SHENG SIONG SUPERMARKET PTE LTD",
+"1.00KM"
+]
+],
+"Clinics and hospitals": [
+[
+"RafflesMedical",
+"1.26KM"
+],
+[
+"FRONTIER MEDICAL ASSOCIATES",
+"1.26KM"
+],
+[
+"ESSENTIAL FAMILY CLINIC & SURGERY",
+"1.35KM"
+]
+]
+},
+"address_full": "47 Woodlands Drive 17",
+"psf_from": null,
+"plans_count": 17,
 "developer": "CDL",
 "units": 430,
 "top": "Q4 of 2029",
 "top_year": 2029,
 "image": "images/p/52114382.jpg",
-"gallery": []
+"gallery": [
+"images/p/52114382-1.jpg",
+"images/p/52114382-2.jpg",
+"images/p/52114382-3.jpg",
+"images/p/52114382-4.jpg"
+],
+"plan": "images/p/52114382-plan.jpg"
 },
 {
 "id": "28177823",
@@ -841,12 +1607,89 @@
 "beds": "",
 "type": "Industrial",
 "tenure": "Freehold",
+"description": "PROPOSED NEW ERECTION OF A BLOCK OF 7-STOREY MULTI-USER CLEAN INDUSTRIAL (B1) DEVELOPMENT (TOTAL: 47 STRATA UNITS) MK23 ON LOT 02214L AT 21 NEW INDUSTRIAL ROAD (HOUGANG PLANNING AREA)",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Bartley (CC12)",
+"0.55KM"
+],
+[
+"Tai Seng (CC11)",
+"0.94KM"
+],
+[
+"Serangoon (NE12|CC13)",
+"1.48KM"
+],
+[
+"Serangoon (CC13|NE12)",
+"1.61KM"
+]
+],
+"Schools": [
+[
+"EMILE PRESCHOOL PTE. LTD.",
+"0.10KM"
+],
+[
+"SDM Childcare Centre (Bartley) Pte Ltd",
+"0.32KM"
+],
+[
+"Bethany Kindergarten",
+"0.38KM"
+],
+[
+"Brilliant Tots @ Kensington",
+"0.40KM"
+]
+],
+"Supermarkets": [
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.40KM"
+],
+[
+"SIVAMANI MINIMART PTE LTD",
+"0.46KM"
+],
+[
+"SARATHI STORES PTE LTD",
+"0.64KM"
+]
+],
+"Clinics and hospitals": [
+[
+"Kensington Square Medical Clinic And Surgery",
+"0.40KM"
+],
+[
+"TAI SENG CLINIC",
+"0.77KM"
+],
+[
+"DAILY MEDICAL CENTRE",
+"1.13KM"
+]
+]
+},
+"address_full": "21 New Industrial Road",
+"psf_from": null,
+"plans_count": 1,
 "developer": "JVA NIR PTE LTD",
 "units": 47,
 "top": "Q2 of 2028",
 "top_year": 2028,
 "image": "images/p/41702794.jpg",
-"gallery": []
+"gallery": [
+"images/p/41702794-1.jpg",
+"images/p/41702794-2.jpg",
+"images/p/41702794-3.jpg",
+"images/p/41702794-4.jpg"
+],
+"plan": "images/p/41702794-plan.jpg"
 },
 {
 "id": "145503347",
@@ -858,12 +1701,85 @@
 "beds": "",
 "type": "Landed",
 "tenure": "Freehold",
+"description": "Nestled within one of Singapore’s most prestigious landed enclaves, Chancery Hill Collection presents a rare opportunity to own a brand-new freehold luxury residence in the heart of Prime District 11.",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Mount Pleasant (TE10)",
+"0.63KM"
+],
+[
+"Novena (NS20)",
+"0.66KM"
+],
+[
+"Newton (DT11|NS21)",
+"1.13KM"
+],
+[
+"Newton (NS21|DT11)",
+"1.30KM"
+]
+],
+"Schools": [
+[
+"KIDDIWINKIE SCHOOLHOUSE @ NOVENA PTE. LTD.",
+"0.48KM"
+],
+[
+"Little Woods Montessori Preschool",
+"0.56KM"
+],
+[
+"Kinderland Preschool",
+"0.60KM"
+]
+],
+"Supermarkets": [
+[
+"CAVEMEN PTE. LTD.",
+"0.62KM"
+],
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.66KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.66KM"
+]
+],
+"Clinics and hospitals": [
+[
+"Healthway Medical Centre",
+"0.69KM"
+],
+[
+"PICTON MEDICAL CENTRE",
+"1.06KM"
+],
+[
+"Mediview Clinic and Surgery",
+"1.25KM"
+]
+]
+},
+"address_full": "D11 Newton / Novena • 8, 8A, 10, 10A, 12, 12A Chancery Road\n14, 16 Dyson Road",
+"psf_from": null,
+"plans_count": 1,
 "developer": "Sustained Land",
 "units": 8,
 "top": "Q1 of 2028",
 "top_year": 2028,
 "image": "",
-"gallery": []
+"gallery": [
+"images/p/145503347-1.jpg",
+"images/p/145503347-2.jpg",
+"images/p/145503347-3.jpg",
+"images/p/145503347-4.jpg"
+],
+"plan": "images/p/145503347-plan.jpg"
 },
 {
 "id": "52114376",
@@ -1804,12 +2720,93 @@
 "beds": "",
 "type": "Landed",
 "tenure": "Freehold",
+"description": "A prestigious project by ‘Best Boutique Developer’ and ‘Best Lifestyle\nDeveloper’ Aurum Land, Anagram Homes is grounded in a legacy of award-winning design and quality. As a wholly-owned subsidiary of Woh Hup, a construction giant with almost a century of industry experience, Aurum Land also draws on our parent’s longstanding reputation for building excellence.\n\nWith this solid foundation, Anagram Homes offers a bespoke experience beyond the ordinary, promising a seamless, quality-driven journey for the refined homeowner.",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Buona Vista (EW21|CC22)",
+"0.88KM"
+],
+[
+"Holland Village (CC21)",
+"0.94KM"
+],
+[
+"Buona Vista (CC22|EW21)",
+"1.02KM"
+],
+[
+"Dover (EW22)",
+"1.21KM"
+]
+],
+"Schools": [
+[
+"PCS GHIM MOH CENTRE",
+"0.32KM"
+],
+[
+"BETWEEN TWO TREES PRESCHOOL",
+"0.34KM"
+],
+[
+"THE LITTLE SKOOL-HOUSE INTERNATIONAL PTE LTD",
+"0.39KM"
+],
+[
+"Henry Park Primary School",
+"0.50KM"
+],
+[
+"MY FIRST SKOOL",
+"0.62KM"
+]
+],
+"Supermarkets": [
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.39KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.83KM"
+],
+[
+"SHENG SIONG SUPERMARKET PTE LTD",
+"0.88KM"
+]
+],
+"Clinics and hospitals": [
+[
+"HEALTHLINK FAMILY CLINIC & SURGERY",
+"0.61KM"
+],
+[
+"Northeast Medical Group",
+"0.87KM"
+],
+[
+"ARCADIA CLINIC",
+"1.21KM"
+]
+]
+},
+"address_full": "D10 Tanglin / Holland / Bukit Timah • 1 & 1A Tan Boon Chong Road",
+"psf_from": null,
+"plans_count": 1,
 "developer": "Aurum Land (Private) Limited",
 "units": 2,
 "top": "Q4 of 2027",
 "top_year": 2027,
 "image": "",
-"gallery": []
+"gallery": [
+"images/p/145503348-1.jpg",
+"images/p/145503348-2.jpg",
+"images/p/145503348-3.jpg",
+"images/p/145503348-4.jpg"
+],
+"plan": "images/p/145503348-plan.jpg"
 },
 {
 "id": "69692558",
@@ -4567,12 +5564,81 @@
 "beds": "",
 "type": "Landed",
 "tenure": "Freehold",
+"description": "Discover an exquisite collection of three freehold villas that go beyond offering a sanctuary of peace and tranquillity within the reserves of Bukit Timah greenery. Designed by the renowned and award-winning architecture firm RT+Q, Villas @ Greenbank Park exemplifies a masterpiece that seamlessly integrates modern luxury and timeless elegance.\n\nLiving at the Villas @ Greenbank Park promises a location of exclusivity and privilege, with residents enjoying a relaxed environment of privacy and prestige like no other. By choosing a road less travelled, you can revel in a world of modern luxury and experience a lifestyle that is truly more rewarding.",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Turf City (CR14)",
+"0.94KM"
+],
+[
+"King Albert Park (DT6|CR15)",
+"1.62KM"
+],
+[
+"King Albert Park (CR15|DT16)",
+"1.63KM"
+],
+[
+"Beauty World (DT5)",
+"1.70KM"
+]
+],
+"Schools": [
+[
+"Repton Schoolhouse Bukit Timah",
+"0.44KM"
+],
+[
+"Primus Schoolhouse Bukit Timah By Invictus",
+"0.44KM"
+],
+[
+"MindChamps PreSchool @ Temasek Club",
+"1.00KM"
+],
+[
+"THE GARDEN HOUSE PRESCHOOL PTE. LTD.",
+"1.00KM"
+]
+],
+"Supermarkets": [
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"1.18KM"
+],
+[
+"ALTERNATIVE SELECTION PTE. LTD.",
+"1.40KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"1.67KM"
+]
+],
+"Clinics and hospitals": [
+[
+"CHANG CLINIC",
+"1.65KM"
+]
+]
+},
+"address_full": "D21 Clementi Park / Upper Bukit Timah • 50 , 52 Greenbank Park –Semi-Detached\n54 Greenbank Park – Bungalow",
+"psf_from": null,
+"plans_count": 1,
 "developer": "TONG ENG BROTHERS PTE LTD",
 "units": 3,
 "top": "Q3 of 2026",
 "top_year": 2026,
 "image": "",
-"gallery": []
+"gallery": [
+"images/p/145503345-1.jpg",
+"images/p/145503345-2.jpg",
+"images/p/145503345-3.jpg",
+"images/p/145503345-4.jpg"
+],
+"plan": "images/p/145503345-plan.jpg"
 },
 {
 "id": "111302096",
@@ -8170,12 +9236,92 @@
 "beds": "",
 "type": "Condo",
 "tenure": "99 yrs Leasehold",
+"description": "Skywaters Residences is a 99-year leasehold condominium located at 8 Shenton Way in Singapore's District 1. The development is a joint venture between Alibaba Group Holding Limited and Perennial Holdings Limited. It was formerly known as AXA Tower and was sold for S$1.68 billion in 2018. Skywaters Residences is a supertall skyscraper, with a height of 305 meters. It is the tallest residential building in Singapore.Skywaters Residences is located in the heart of Singapore's Central Business District (CBD).It's an intergrated development with direct access to Tanjong Pagar MRT.",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Tanjong Pagar (EW15)",
+"0.19KM"
+],
+[
+"Prince Edward (CC32)",
+"0.33KM"
+],
+[
+"Shenton Way (TE19)",
+"0.34KM"
+],
+[
+"Maxwell (TE18)",
+"0.59KM"
+]
+],
+"Schools": [
+[
+"LeClare @ Shenton Pte. Ltd.",
+"0.15KM"
+],
+[
+"DA LITTLE PRESCHOOL AT CECIL PRIVATE LIMITED",
+"0.34KM"
+],
+[
+"Akarui Early Years Learning Centre Pte. Ltd.",
+"0.36KM"
+],
+[
+"SUPERLAND PRE-SCHOOL (100 AM)",
+"0.48KM"
+],
+[
+"GENIUS HIVE PRE-SCHOOL PTE. LTD.",
+"0.51KM"
+]
+],
+"Supermarkets": [
+[
+"LITTLE FARMS PTE. LTD.",
+"0.26KM"
+],
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.40KM"
+],
+[
+"AP HOUSE PTE. LTD.",
+"0.43KM"
+]
+],
+"Clinics and hospitals": [
+[
+"RafflesMedical",
+"0.14KM"
+],
+[
+"Duxton Medical Clinic",
+"0.49KM"
+],
+[
+"NORTHEAST MEDICAL GROUP",
+"0.92KM"
+]
+]
+},
+"address_full": "D01 Boat Quay / Raffles Place / Marina • 8 Shenton Way",
+"psf_from": null,
+"plans_count": 0,
 "developer": "Alibaba Singapore & Perennial Holdings Private Limited",
 "units": 190,
 "top": "Q1 of 2028",
 "top_year": 2028,
 "image": "",
-"gallery": []
+"gallery": [
+"images/p/145496855-1.jpg",
+"images/p/145496855-2.jpg",
+"images/p/145496855-3.jpg",
+"images/p/145496855-4.jpg"
+]
 },
 {
 "id": "4287829",
@@ -10012,6 +11158,12 @@
 "beds": "",
 "type": "Residential",
 "tenure": "Freehold",
+"description": "A 4 Storey Conservation Building Comprising of Residential (17 units)\nand Commercial (2 shops and 2 Restaurants) at 1st Storey.",
+"unit_mix": [],
+"nearby": {},
+"address_full": "D03 Alexandra / Commonwealth • 265/267/269/271 Outram Road,",
+"psf_from": null,
+"plans_count": 0,
 "developer": "Chiu Teng Group",
 "units": 21,
 "top": "Q1 of 2019",
@@ -10029,12 +11181,86 @@
 "beds": "",
 "type": "Condo",
 "tenure": "Freehold",
+"description": "This exclusive collection features eight luxury homes , each a rare gem in the landed property landscape. Our licensed development stands out for its impressive scale, offering greater security and peace of mind in a market often defined by smaller unlicensed and unregulated projects.\n\nWith a choice of detached , semi-detached and terracee houses, experience the quintessence of exclusivity and sophistication. Flexible layouts cater to multi-generational living, balancing privacy with connection, while each space is meticulously crafted to endure and evolve across generations.",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Tanjong Katong (TE25)",
+"0.15KM"
+],
+[
+"Marine Parade (TE26)",
+"0.76KM"
+],
+[
+"Katong Park (TE24)",
+"1.31KM"
+],
+[
+"Dakota (CC8)",
+"1.43KM"
+]
+],
+"Schools": [
+[
+"SHAWS CDLC @ MOUNTBATTEN PTE. LTD.",
+"0.40KM"
+],
+[
+"SHAWS CDLC @ MOUNTBATTEN PTE LTD",
+"0.40KM"
+],
+[
+"Adventure Tree Preschool",
+"0.43KM"
+],
+[
+"GLOBAL TOTS @ MOUNTBATTEN PTE LTD",
+"0.51KM"
+]
+],
+"Supermarkets": [
+[
+"CHEE MIN KUAN, SIMON",
+"0.49KM"
+],
+[
+"JMD RETAIL PTE. LTD.",
+"0.54KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.66KM"
+]
+],
+"Clinics and hospitals": [
+[
+"RafflesMedical",
+"0.94KM"
+],
+[
+"OUR FAMILY CLINIC & SURGERY PTE LTD",
+"1.73KM"
+],
+[
+"HEALTHWISE MEDICAL CLINIC & SURGERY",
+"1.77KM"
+]
+]
+},
+"address_full": "12 Amber Road",
+"psf_from": null,
+"plans_count": 1,
 "developer": "Aurum Land",
 "units": 2,
 "top": "Q3 of 2024",
 "top_year": 2024,
 "image": "images/p/124372635.jpg",
-"gallery": []
+"gallery": [
+"images/p/124372635-1.jpg"
+],
+"plan": "images/p/124372635-plan.jpg"
 },
 {
 "id": "14324",
@@ -11968,12 +13194,86 @@
 "beds": "",
 "type": "Condo",
 "tenure": "99 yrs Leasehold",
+"description": "The Venue Shoppes is a retail podium that forms an integral part of a mixeduse development which includes The Venue Residences (266 residential units). The development comprises a total of 28 ground floor retail units (5 shops and 23 restaurants) and basement car park floor (3 levels).\n\nThe 11 restaurant and retail units within the portfolio are fully leased out and have a combined strata area of 9,537 sf, whereas the car park at basement 1 spans 10,775 sf.",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Potong Pasir (NE10)",
+"0.29KM"
+],
+[
+"Geylang Bahru (DT24)",
+"0.87KM"
+],
+[
+"Woodleigh (NE11)",
+"1.17KM"
+],
+[
+"Boon Keng (NE9)",
+"1.36KM"
+]
+],
+"Schools": [
+[
+"BRILLIANT TOTS @ HOUGANG PTE. LTD",
+"0.00KM"
+],
+[
+"BLEU CASTLE LLP",
+"0.12KM"
+],
+[
+"CAMBRIDGE @ MACPHERSON PTE LTD",
+"0.15KM"
+],
+[
+"Little Footprints Preschool Pte. Ltd.",
+"0.19KM"
+]
+],
+"Supermarkets": [
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.48KM"
+],
+[
+"HAO MART PTE. LTD.",
+"0.99KM"
+],
+[
+"TAN PAK NANG",
+"1.17KM"
+]
+],
+"Clinics and hospitals": [
+[
+"THE FAMILY PRACTICE-POTONG PASIR",
+"0.43KM"
+],
+[
+"Pariqua Clinic",
+"0.66KM"
+],
+[
+"LOW MEDICAL CLINIC",
+"0.82KM"
+]
+]
+},
+"address_full": "2 Tai Thong Crescent",
+"psf_from": null,
+"plans_count": 1,
 "developer": "Crescent View Developments Pte Ltd",
 "units": 11,
 "top": "Q1 of 2017",
 "top_year": 2017,
 "image": "images/p/17221444.jpg",
-"gallery": []
+"gallery": [
+"images/p/17221444-1.jpg"
+],
+"plan": "images/p/17221444-plan.jpg"
 },
 {
 "id": "16266",
@@ -12081,12 +13381,22 @@
 "beds": "",
 "type": "Commercial",
 "tenure": "30 yrs Leasehold",
+"description": "$59",
+"unit_mix": [],
+"nearby": {},
+"address_full": "D22 Boon Lay / Jurong / Tuas • 110 Tuas South Avenue 3",
+"psf_from": null,
+"plans_count": 0,
 "developer": "Grow-Tech Properties Pte Ltd",
 "units": 99,
 "top": "Q4 of 2016",
 "top_year": 2016,
 "image": "",
-"gallery": []
+"gallery": [
+"images/p/51109-1.jpg",
+"images/p/51109-2.jpg",
+"images/p/51109-3.jpg"
+]
 },
 {
 "id": "50082",
@@ -12449,12 +13759,77 @@
 "beds": "",
 "type": "Landed",
 "tenure": "103 yrs Leasehold",
+"description": "The word for “precious, beautiful, serene and awakening”, Alana is nothing short of what its name implies. Where modern architectural elements mingle effortlessly with rich, unspoiled landscaped textures one would naturally find on a remote Pacific island, Alana presents you with a refreshing take on luxury landed living in the heart of Sunrise Terrace.A balanced, fluid layout reminiscent of a chain of Polynesian islands, Alana’s four lifestyle clusters are unique as they are varied – each offering its own distinctive charm and appeal while accommodating a plethora of social, leisure and lifestyle activities. Everything you could desire is right here, awaiting your arrival every day.The Hawaiian word for “sun”, KALA is where you’ll find Alana’s 50-metre pool and gym. After a workout, cool off with the gentle breeze from swaying palm trees. Lounge poolside, take a dip, swim a lap or two amidst a postcard-perfect setting.",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Yio Chu Kang (NS15)",
+"1.43KM"
+]
+],
+"Schools": [
+[
+"The Grange International Preschool",
+"0.22KM"
+],
+[
+"KINDERLAND PRESCHOOL",
+"0.22KM"
+],
+[
+"KIDDIWINKIE SCHOOLHOUSE@GRANDSTAND PTE LTD",
+"0.46KM"
+],
+[
+"RAFFLES KIDZ @ YIO CHU KANG PTE. LTD.",
+"0.53KM"
+]
+],
+"Supermarkets": [
+[
+"SHENG SIONG SUPERMARKET PTE LTD",
+"1.25KM"
+],
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"1.53KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"1.92KM"
+]
+],
+"Clinics and hospitals": [
+[
+"Phoenix Medical Group",
+"1.53KM"
+],
+[
+"LEE CLINIC AND SURGERY",
+"1.69KM"
+],
+[
+"THE CHUNGKIAW FAMILY PRACTICE PTE LTD",
+"1.77KM"
+]
+]
+},
+"address_full": "98 Sunrise Terrace",
+"psf_from": null,
+"plans_count": 17,
 "developer": "Far East Organization",
 "units": 78,
 "top": "Q4 of 2018",
 "top_year": 2018,
 "image": "images/p/15940.jpg",
-"gallery": []
+"gallery": [
+"images/p/15940-1.jpg",
+"images/p/15940-2.jpg",
+"images/p/15940-3.jpg",
+"images/p/15940-4.jpg"
+],
+"plan": "images/p/15940-plan.jpg"
 },
 {
 "id": "13449",
@@ -13374,12 +14749,41 @@
 "beds": "",
 "type": "Landed",
 "tenure": "99 yrs Leasehold",
+"description": "THE GREEN COLLECTION IS THE ONLY RESIDENTIAL DEVELOPMENT IN SINGAPORE TO BE BEAUTIFULLY SITUATED RIGHT ON THE FRINGES OF A WORLD-CLASS GOLF COURSE. AN EXCLUSIVE ENCLAVE OF TWENTY METICULOUSLY CRAFTED VILLAS, EACH OFFERING 6000 SQUARE FEET OR MORE OF LIVING SPACE OVERLOOKING THE MANICURED FAIRWAYS OF THE TANJONG GOLF COURSE, ONE OF SENTOSA GOLF CLUB’S TWO INTERNATIONAL CHAMPIONSHIP COURSES. ENJOY TRULY WORLD-CLASS GOLFING AMENITIES AND UNOBSTRUCTED FAIRWAY VIEWS AMID THE SPLENDOUR OF ONE OF THE WORLD’S FINEST ADD RESSES.",
+"unit_mix": [],
+"nearby": {
+"Schools": [
+[
+"Quayside Isle Preparatory School",
+"0.91KM"
+],
+[
+"ISLANDER PRE-SCHOOL PTE LTD",
+"1.02KM"
+]
+],
+"Supermarkets": [
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.67KM"
+]
+]
+},
+"address_full": "62 Cove Drive",
+"psf_from": null,
+"plans_count": 7,
 "developer": "Green Collection Pte Ltd",
 "units": 20,
 "top": "Q4 of 2013",
 "top_year": 2013,
 "image": "images/p/16812.jpg",
-"gallery": []
+"gallery": [
+"images/p/16812-1.jpg",
+"images/p/16812-2.jpg",
+"images/p/16812-3.jpg",
+"images/p/16812-4.jpg"
+],
+"plan": "images/p/16812-plan.jpg"
 },
 {
 "id": "54413",
@@ -13391,6 +14795,77 @@
 "beds": "",
 "type": "Condo",
 "tenure": "Freehold",
+"description": "Built on elevated prime land centrally located just five minutes from Orchard Road, Singapore’s premier shopping precinct, The Ritz-Carlton Residences sets a new standard in luxury living in its unique offering of well-appointed apartments with sublime finishes, exceptional amenities and the legendary service excellence of The Ritz-Carlton Hotel.\n\nEach unit in this development features designer fittings and appliances and en suite bathrooms for all bedrooms.\n\nThis luxury condominium development has 56 apartment units and 2 penthouses.\n\nMaintenance Fee:\n$3050-$6100 (incl GST)",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Newton (NS21|DT11)",
+"0.52KM"
+],
+[
+"Orchard (NS22|TE14)",
+"0.63KM"
+],
+[
+"Newton (DT11|NS21)",
+"0.66KM"
+],
+[
+"Orchard (TE14|NS22)",
+"0.85KM"
+]
+],
+"Schools": [
+[
+"KIDDWINKIE SCHOOLHOUSE PTE. LTD.",
+"0.38KM"
+],
+[
+"MULBERRY LEARNING CENTRE CENTRAL PTE LTD",
+"0.40KM"
+],
+[
+"MINDCHAMPS PRESCHOOL @ PARAGON PTE. LIMITED",
+"0.46KM"
+],
+[
+"KIDDIWINKIE SCHOOLHOUSE PTE. LTD.",
+"0.49KM"
+]
+],
+"Supermarkets": [
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.43KM"
+],
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.49KM"
+],
+[
+"ISETAN (SINGAPORE) LIMITED?",
+"0.58KM"
+]
+],
+"Clinics and hospitals": [
+[
+"Pacific Healthcare Specialist Centre",
+"0.46KM"
+],
+[
+"RafflesMedical",
+"0.51KM"
+],
+[
+"Shenton Medical Group",
+"0.66KM"
+]
+]
+},
+"address_full": "65 Cairnhill Road",
+"psf_from": null,
+"plans_count": 0,
 "developer": "Royce Properties Pte Ltd",
 "units": 58,
 "top": "Q2 of 2013",
@@ -13756,12 +15231,21 @@
 "beds": "",
 "type": "Commercial",
 "tenure": "60 yrs Leasehold",
+"description": "Enterprise One is located beside the bustling Kaki Bukit Industrial Estate. This 5-storey ramp-up development prominently fronts Eunos Link and Kaki Bukit Avenue 1.\nDesignated for Clean and Light industries, the development is suitable for light manufacturing, warehousing and ancillary office use. Apart from standard factory units, there are also showroom units available. The modern architectural design of Enterprise One is both aesthetically pleasing yet practical, as most units are column free and have their own attached toilet. Ample facilities such as loading and unloading bays, cargo/passenger lifts and car/lorry parking lots allow businesses to operate efficiently within the development.\nA canteen with unit size of 10,409 sq ft is also available for sale in Enterprise One, which houses 12 food stalls and a drinks stall.",
+"unit_mix": [],
+"nearby": {},
+"address_full": "D14 Eunos / Geylang / Paya Lebar • 1 Kaki Bukit Road 1",
+"psf_from": null,
+"plans_count": 0,
 "developer": "Eunos Link Technology Park Ltd",
 "units": 226,
 "top": "Q4 of 2006",
 "top_year": 2006,
 "image": "",
-"gallery": []
+"gallery": [
+"images/p/50306-1.jpg",
+"images/p/50306-2.jpg"
+]
 },
 {
 "id": "50315",
@@ -13773,12 +15257,20 @@
 "beds": "",
 "type": "Commercial",
 "tenure": "60 yrs Leasehold",
+"description": "Eunos Technolink is an industrial ramp-up development with excellent location and functionality.\nWith vehicular access to every level, businesses enjoy ground floor convenience no matter which level they are located on. Each unit comes with its own private carpark / container lots and its own attached toilet.\nDesignated for Clean and Light industries, the development is suitable for light manufacturing, warehousing and ancillary office use. Apart from standard factory units, there are also AVA approved food processing units located on the 5th storey.",
+"unit_mix": [],
+"nearby": {},
+"address_full": "D14 Eunos / Geylang / Paya Lebar • 5 Kaki Bukit Road 1",
+"psf_from": null,
+"plans_count": 0,
 "developer": "Eunos Link Technology Park Ltd",
 "units": 291,
 "top": "Q4 of 2004",
 "top_year": 2004,
 "image": "",
-"gallery": []
+"gallery": [
+"images/p/50315-1.jpg"
+]
 },
 {
 "id": "50599",
@@ -13886,6 +15378,12 @@
 "beds": "",
 "type": "Residential",
 "tenure": "Freehold",
+"description": "A rare collection of only 16 luxury residences. Rising 5 stories over Carpmael Road, Carpmael Thirty-Eight is like a breath of fresh air that offers a unique experience of Peranakan inspired living. A true blue resplendent legacy amidst Singapore’s choicest acreage, offering the realization of a dream – that of experiencing the pride and pleasure of owning a truly pedigree address within the Katong enclave. A home where traditions are created for an eternity.",
+"unit_mix": [],
+"nearby": {},
+"address_full": "D27 Sembawang / Yishun • 38 Carpmael Road 429781",
+"psf_from": null,
+"plans_count": 0,
 "developer": "LWH Carpmael Pte Ltd",
 "units": 16,
 "top": "",
@@ -13903,6 +15401,12 @@
 "beds": "",
 "type": "Residential",
 "tenure": "99 yrs Leasehold",
+"description": "Far East SO/HO presents another trend setting development offering creative spatial designs that celebrate flexible spaces, excellent connectivity and strategic location for the avid urbanite. The Siena, located at Farrer Road, will define a new era of SOHO-living offering an integrated lifestyle concept where living, leisure, working and connectivity converge in one address. Nestled within the prestigious Bukit Timah residential precinct, the development is within an area of lush greenery, upmarket residential developments, quaint shophouses, great dining options and numerous good local and international schools as well as expatriate clubs.",
+"unit_mix": [],
+"nearby": {},
+"address_full": "D27 Sembawang / Yishun • 33 Tan Kim Cheng Road",
+"psf_from": null,
+"plans_count": 0,
 "developer": "Far East Soho Private Limited",
 "units": 54,
 "top": "",
@@ -13920,6 +15424,12 @@
 "beds": "",
 "type": "Residential",
 "tenure": "99 yrs Leasehold",
+"description": "$5d",
+"unit_mix": [],
+"nearby": {},
+"address_full": "D27 Sembawang / Yishun • Yishun Central 1",
+"psf_from": null,
+"plans_count": 0,
 "developer": "North Gem Development Pte Ltd",
 "units": 920,
 "top": "",
