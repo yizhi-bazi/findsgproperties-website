@@ -71,7 +71,7 @@
         <h3 style="font-size:1.1rem">Estimate the monthly instalment</h3>
         <div class="field"><label for="mm-price">Price (S$)</label><input id="mm-price" name="price" inputmode="numeric" value="1620000"></div>
         <div class="form-grid">
-          <div class="field"><label for="mm-ltv">Loan (%)</label><select id="mm-ltv" name="ltv"><option value="75" selected>75%</option><option value="55">55%</option><option value="45">45%</option></select></div>
+          <div class="field"><label for="mm-ltv">Loan (%)</label><input id="mm-ltv" name="ltv" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="75"></div>
           <div class="field"><label for="mm-years">Years</label><input id="mm-years" name="years" inputmode="numeric" value="30"></div>
         </div>
         <div class="field"><label for="mm-rate">Interest rate (% a year)</label><input id="mm-rate" name="rate" inputmode="decimal" value="2.8"></div>

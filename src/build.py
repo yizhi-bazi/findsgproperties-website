@@ -362,7 +362,7 @@ for l in LISTINGS:
         <h3 style="font-size:1.1rem">Estimate the monthly instalment</h3>
         <div class="field"><label for="mm-price">Price (S$)</label><input id="mm-price" name="price" inputmode="numeric" value="{price_val or (1000000 if l['type'] != 'hdb' else 600000)}"></div>
         <div class="form-grid">
-          <div class="field"><label for="mm-ltv">Loan (%)</label><select id="mm-ltv" name="ltv"><option value="75" selected>75%</option><option value="55">55%</option><option value="45">45%</option></select></div>
+          <div class="field"><label for="mm-ltv">Loan (%)</label><input id="mm-ltv" name="ltv" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="75"></div>
           <div class="field"><label for="mm-years">Years</label><input id="mm-years" name="years" inputmode="numeric" value="{25 if l['type'] == 'hdb' else 30}"></div>
         </div>
         <div class="field"><label for="mm-rate">Interest rate (% a year)</label><input id="mm-rate" name="rate" inputmode="decimal" value="{2.6 if l['type'] == 'hdb' else 2.8}"></div>
@@ -621,7 +621,7 @@ def launch_page(p):
         <h3 style="font-size:1.1rem">Estimate the monthly instalment</h3>
         <div class="field"><label for="mm-price">Price (S$)</label><input id="mm-price" name="price" inputmode="numeric" value="{p.get('price') or 1500000}"></div>
         <div class="form-grid">
-          <div class="field"><label for="mm-ltv">Loan (%)</label><select id="mm-ltv" name="ltv"><option value="75" selected>75%</option><option value="55">55%</option><option value="45">45%</option></select></div>
+          <div class="field"><label for="mm-ltv">Loan (%)</label><input id="mm-ltv" name="ltv" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="75"></div>
           <div class="field"><label for="mm-years">Years</label><input id="mm-years" name="years" inputmode="numeric" value="30"></div>
         </div>
         <div class="field"><label for="mm-rate">Interest rate (% a year)</label><input id="mm-rate" name="rate" inputmode="decimal" value="2.8"></div>
@@ -787,15 +787,16 @@ calc = f"""
       <div class="inputs">
         <div class="field"><label for="mg-price">Property price (S$)</label><input id="mg-price" name="price" inputmode="numeric" value="1200000"></div>
         <div class="form-grid">
-          <div class="field"><label for="mg-ltv">Loan-to-value</label><select id="mg-ltv" name="ltv"><option value="75" selected>75% (first loan)</option><option value="55">55% (tenure past 65 / long loan)</option><option value="45">45% (second loan)</option><option value="35">35% (third loan)</option></select></div>
+          <div class="field"><label for="mg-ltv">Loan-to-value (%)</label><input id="mg-ltv" name="ltv" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="75">
+            <div class="ltv-chips" role="group" aria-label="Common loan-to-value limits"><button type="button" data-ltv="75" title="First housing loan">75%</button><button type="button" data-ltv="55" title="Tenure past age 65 or a long loan">55%</button><button type="button" data-ltv="45" title="Second housing loan">45%</button><button type="button" data-ltv="35" title="Third housing loan">35%</button></div></div>
           <div class="field"><label for="mg-years">Loan tenure (years)</label><input id="mg-years" name="years" inputmode="numeric" value="30"></div>
         </div>
         <div class="field"><label for="mg-rate">Interest rate (% a year)</label><input id="mg-rate" name="rate" inputmode="decimal" value="2.8"><span class="hint">HDB concessionary loans are 2.6%. Use your bank's quote for bank loans.</span></div>
       </div>
       <div class="output" aria-live="polite">
         <div>Monthly instalment</div><div class="big" id="mg-monthly">–</div>
-        <table><tr><td>Loan amount</td><td id="mg-loan"></td></tr><tr><td>Down payment</td><td id="mg-down"></td></tr><tr><td>Of which minimum in cash (5%)</td><td id="mg-cash"></td></tr><tr><td>Total interest over the loan</td><td id="mg-interest"></td></tr></table>
-        <p class="note">For bank loans, at least 5% of the price must be paid in cash; the rest of the down payment can come from CPF. Loan limits are lower for older buyers and longer tenures.</p>
+        <table><tr><td>Loan amount</td><td id="mg-loan"></td></tr><tr><td>Down payment</td><td id="mg-down"></td></tr><tr><td>Of which minimum in cash (<span id="mg-cash-pct">5</span>%, bank loan)</td><td id="mg-cash"></td></tr><tr><td>Total interest over the loan</td><td id="mg-interest"></td></tr></table>
+        <p class="note">For bank loans, part of the down payment must be in cash: 5% of the price at 75% loan-to-value, 10% at 55%, and 25% for second and later loans (45% or less). The rest can come from CPF. Loan limits are lower for older buyers and longer tenures.</p>
       </div>
     </form>
 

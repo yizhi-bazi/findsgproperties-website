@@ -477,3 +477,6 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .calc .radio-row label:has(input:checked){border-color:var(--calc-blue);background:var(--calc-blue-tint);color:var(--calc-blue-dark)}
 .calc .radio-row input{accent-color:var(--calc-blue)}
 .calc-nav a:hover{border-color:var(--calc-blue);color:var(--calc-blue)}
+.ltv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ltv-chips button{font:inherit;font-size:.85rem;padding:4px 10px;border:1px solid #BFC7CC;border-radius:999px;background:#fff;cursor:pointer}
+.ltv-chips button:hover{border-color:var(--calc-blue);color:var(--calc-blue)}

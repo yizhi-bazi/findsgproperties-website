@@ -190,12 +190,14 @@
   var mg = $("#mortgage");
   if (mg) {
     var calcMg = function () {
-      var f = mg.elements, price = num(f.price.value), ltv = num(f.ltv.value) / 100, rate = num(f.rate.value), yrs = num(f.years.value);
+      var f = mg.elements, price = num(f.price.value), ltv = Math.min(100, Math.max(0, num(f.ltv.value))) / 100, rate = num(f.rate.value), yrs = num(f.years.value);
       var loan = price * ltv, m = instalment(loan, rate, yrs), down = price - loan;
       $("#mg-monthly").textContent = money(m);
       $("#mg-loan").textContent = money(loan);
       $("#mg-down").textContent = money(down);
-      $("#mg-cash").textContent = money(price * .05);
+      var cp = ltv >= 0.75 ? 0.05 : ltv > 0.45 ? 0.10 : 0.25;
+      if ($("#mg-cash-pct")) $("#mg-cash-pct").textContent = Math.round(cp * 100);
+      $("#mg-cash").textContent = money(Math.min(down, price * cp));
       $("#mg-interest").textContent = money(m * yrs * 12 - loan);
     };
     mg.addEventListener("input", calcMg); calcMg();
@@ -223,7 +225,7 @@
   var mini = $("#mini-mortgage");
   if (mini) {
     var calcMini = function () {
-      var f = mini.elements, price = num(f.price.value), loan = price * num(f.ltv.value) / 100;
+      var f = mini.elements, price = num(f.price.value), loan = price * Math.min(100, Math.max(0, num(f.ltv.value))) / 100;
       $("#mini-monthly").textContent = money(instalment(loan, num(f.rate.value), num(f.years.value)));
     };
     mini.addEventListener("input", calcMini); calcMini();
@@ -470,6 +472,15 @@
     tlp.addEventListener("change", calc);
     calc();
   }
+
+  /* ---------- loan-to-value quick picks ---------- */
+  $$(".ltv-chips button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var inp = b.closest(".field").querySelector("input");
+      inp.value = b.dataset.ltv;
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  });
 
   /* ---------- quick search (home) ---------- */
   var qs = $("#quick-search");
