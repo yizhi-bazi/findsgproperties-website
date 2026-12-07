@@ -459,3 +459,4 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .tl-row .when.left{transform:translateX(-100%);margin-left:-6px}
 .tl-row .bar,.tl-row .dot{z-index:1}
 .tl-ext{display:flex !important;gap:10px;align-items:center}.tl-ext label{display:inline;font-size:.95rem}
+.tl-row .when.left{color:#fff;font-weight:600;z-index:2;top:9px;line-height:16px}

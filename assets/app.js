@@ -460,7 +460,7 @@
         var mark = cls === "dot" ? '<span class="dot" style="left:' + l + '%"></span>' : '<span class="bar ' + (cls || "") + '" style="left:' + l + '%;width:' + w + '%"></span>';
         var x = l + w, left = x > 85;
         return '<div class="tl-row"><div class="lab">' + label + '</div><div class="track">' + grid + mark +
-          '<span class="when' + (left ? ' left' : '') + '" style="left:' + (left ? l : x) + '%">' + short(b) + '</span></div></div>';
+          '<span class="when' + (left ? ' left' : '') + '" style="left:' + x + '%">' + short(b) + '</span></div></div>';
       };
       chart.innerHTML = '<div class="tl-axis"><div></div><div class="track">' + ticks + '</div></div>' +
         row("OTP granted", start, start, "dot") +
