@@ -123,7 +123,9 @@ def json_after(blob, key):
 
 def near(items, n):
     seen, out = set(), []
-    for x in items or []:
+    for x in items if isinstance(items, list) else []:
+        if not isinstance(x, dict):
+            continue
         name = (x.get("name") or "").strip()
         if not name or name.lower() in seen:
             continue
@@ -140,21 +142,28 @@ def parse_extra(page_html):
     p = json_after(blob, '"project":')
     if not isinstance(p, dict):
         return {}
+    D = lambda v: v if isinstance(v, dict) else {}
+    L = lambda v: v if isinstance(v, list) else []
+    S = lambda v: v if isinstance(v, str) else ""
     units = []
-    for u in p.get("units") or []:
-        pr = (u.get("priceRange") or "").replace("$$", "$").strip()
-        units.append({"type": u.get("type", ""), "size": u.get("size", ""), "price": "" if pr in ("—", "-", "$") else pr})
-    lc = p.get("locationCategories") or {}
+    for u in L(p.get("units")):
+        if not isinstance(u, dict):
+            continue
+        pr = S(u.get("priceRange")).replace("$$", "$").strip()
+        units.append({"type": S(u.get("type")), "size": S(u.get("size")), "price": "" if pr in ("—", "-", "$") else pr})
+    lc = D(p.get("locationCategories"))
     nearby = {k: v for k, v in [("MRT / LRT", near(lc.get("mrtLrt"), 4)), ("Schools", near(lc.get("schools"), 5)),
                                 ("Supermarkets", near(lc.get("supermarkets"), 3)), ("Clinics and hospitals", near(lc.get("healthCare"), 3))] if v}
     k = blob.find('"media":[{"kind"')
-    media = json_after(blob[k:], '"media":') if k >= 0 else []
-    photos = [m["url"] for m in media if isinstance(m, dict) and m.get("kind") == "image" and m.get("url")]
-    plans = [u for u in (p.get("planImages") or []) if isinstance(u, str)]
-    psf = (p.get("unitSummary") or {}).get("minPsf")
-    return {"description": (p.get("description") or "").strip()[:2500], "unit_mix": units, "nearby": nearby,
-            "address_full": (p.get("locationAddress") or "").title(), "psf_from": round(psf) if psf else None,
-            "plans_count": p.get("planImagesCount") or len(plans),
+    media = L(json_after(blob[k:], '"media":')) if k >= 0 else []
+    photos = [m["url"] for m in media if isinstance(m, dict) and m.get("kind") == "image" and isinstance(m.get("url"), str) and m["url"].startswith("http")]
+    plans = [u for u in L(p.get("planImages")) if isinstance(u, str) and u.startswith("http")]
+    psf = D(p.get("unitSummary")).get("minPsf")
+    psf = psf if isinstance(psf, (int, float)) else None
+    pc = p.get("planImagesCount")
+    return {"description": S(p.get("description")).strip()[:2500], "unit_mix": units, "nearby": nearby,
+            "address_full": S(p.get("locationAddress")).title(), "psf_from": round(psf) if psf else None,
+            "plans_count": pc if isinstance(pc, int) else len(plans),
             "_photos": photos[:GALLERY_MAX + 1], "_plan": plans[0] if plans else ""}
 
 
