@@ -453,13 +453,14 @@
       var end = spans.reduce(function (m, x) { return x.b > m ? x.b : m; }, start);
       var total = Math.max(1, (end - start) / 864e5);
       var pct = function (d) { return ((d - start) / 864e5) / total * 100; };
-      var ticks = "", m = new Date(start.getFullYear(), start.getMonth() + 1, 1);
-      while (m <= end) { ticks += '<span class="tick" style="left:' + pct(m) + '%">' + m.toLocaleDateString("en-SG", { month: "short" }) + '</span>'; m.setMonth(m.getMonth() + 1); }
+      var ticks = "", grid = "", m = new Date(start.getFullYear(), start.getMonth() + 1, 1);
+      while (m <= end) { ticks += '<span class="tick" style="left:' + pct(m) + '%">' + m.toLocaleDateString("en-SG", { month: "short" }) + '</span>'; grid += '<span class="gl" style="left:' + pct(m) + '%"></span>'; m.setMonth(m.getMonth() + 1); }
       var row = function (label, a, b, cls) {
         var l = pct(a), w = Math.max(0, pct(b) - l);
         var mark = cls === "dot" ? '<span class="dot" style="left:' + l + '%"></span>' : '<span class="bar ' + (cls || "") + '" style="left:' + l + '%;width:' + w + '%"></span>';
-        return '<div class="tl-row"><div class="lab">' + label + '</div><div class="track">' + mark +
-          '<span class="when" style="left:' + Math.min(96, Math.max(4, l + w)) + '%">' + short(b) + '</span></div></div>';
+        var x = l + w, left = x > 85;
+        return '<div class="tl-row"><div class="lab">' + label + '</div><div class="track">' + grid + mark +
+          '<span class="when' + (left ? ' left' : '') + '" style="left:' + (left ? l : x) + '%">' + short(b) + '</span></div></div>';
       };
       chart.innerHTML = '<div class="tl-axis"><div></div><div class="track">' + ticks + '</div></div>' +
         row("OTP granted", start, start, "dot") +

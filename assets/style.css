@@ -449,3 +449,12 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .tl-row .dot{position:absolute;top:9px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:2px solid #fff;transform:translateX(-50%)}
 .tl-row .when{position:absolute;top:-2px;font-size:.78rem;white-space:nowrap;color:var(--ink-2);transform:translateX(-50%)}
 @media (max-width:700px){.tl-axis,.tl-row{grid-template-columns:110px 1fr}.tl-row .when{display:none}}
+.tl-start input[type=date]{width:auto;max-width:220px}
+.tl-ext{display:inline-flex !important;width:auto}
+.tl-ext input[type=checkbox]{width:18px;height:18px;margin:0;flex:none}
+.tl-chart{font-size:.92rem}
+.tl-row .track{background:none}
+.tl-row .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--concrete)}
+.tl-row .when{top:8px;transform:none;margin-left:6px}
+.tl-row .when.left{transform:translateX(-100%);margin-left:-6px}
+.tl-row .bar,.tl-row .dot{z-index:1}
