@@ -558,3 +558,7 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .feo-photo.none span{font-weight:700;font-size:1.3rem;color:var(--green)}
 .p-amber-house img{object-position:right center}
 .p-one-leonie-residences{background:#0f1a2b}.p-one-leonie-residences img{object-fit:contain}
+.listings-hero{background:linear-gradient(90deg,rgba(9,20,34,.80) 0%,rgba(9,20,34,.55) 50%,rgba(9,20,34,.10) 100%),url(../images/listings-hero.jpg) center 62%/cover no-repeat;color:#fff;padding:96px 0 88px}
+.listings-hero h1,.listings-hero p{color:#fff}
+.listings-hero p{max-width:52ch}
+@media (max-width:700px){.listings-hero{padding:64px 0 56px;background:linear-gradient(rgba(9,20,34,.68),rgba(9,20,34,.68)),url(../images/listings-hero.jpg) center/cover no-repeat}}

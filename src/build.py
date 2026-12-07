@@ -377,7 +377,7 @@ page("index.html", "Singapore HDB, Condo & Landed Homes for Sale | FindSGPropert
 
 # ---------------------------------------------------------------- listings index
 lst = f"""
-<section class="page-head"><div class="wrap"><h1>Homes for sale</h1><p>Resale HDB flats, condos and landed homes. Filter by type, district and size, and save homes to your shortlist.</p><p><a class="btn wa finder-cta" href="find-a-home.html">Tell us what you need</a></p></div></section>
+<section class="page-head listings-hero"><div class="wrap"><h1>Homes for sale</h1><p>Resale HDB flats, condos and landed homes. Filter by type, district and size, and save homes to your shortlist.</p><p><a class="btn wa finder-cta" href="find-a-home.html">Tell us what you need</a></p></div></section>
 <section class="section tight">
   <div class="wrap">
     <form class="filters" id="filters" role="search" aria-label="Filter listings">
