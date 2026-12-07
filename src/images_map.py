@@ -6,11 +6,11 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 # kind -> (regex finding the file name in any resized address, address to download a large copy)
 PATTERNS = {
     "l": (  # listing photos (Zyro store)
-        re.compile(r"https://cdn\.zyrosite\.com/(?:cdn-cgi/image/[^/\"' ]*/)?cdn-ecommerce/store_01J6GXYCS8ARC3AHWWG0GW87JZ%2Fassets%2F(?P<file>[^\"'\s?)]+)"),
+        re.compile(r"https://cdn\.zyrosite\.com/(?:cdn-cgi/image/[^/\"' ]*/)?cdn-ecommerce/store_01J6GXYCS8ARC3AHWWG0GW87JZ%2Fassets%2F(?P<file>[^\"'\s?]+)"),
         "https://cdn.zyrosite.com/cdn-cgi/image/w=1600,q=82/cdn-ecommerce/store_01J6GXYCS8ARC3AHWWG0GW87JZ%2Fassets%2F{file}",
     ),
     "a": (  # site images (logo, projects, promotions)
-        re.compile(r"https://assets\.zyrosite\.com/(?:cdn-cgi/image/[^/\"' ]*/)?AGB4W899NVTZpZX7/(?P<file>[^\"'\s?)]+)"),
+        re.compile(r"https://assets\.zyrosite\.com/(?:cdn-cgi/image/[^/\"' ]*/)?AGB4W899NVTZpZX7/(?P<file>[^\"'\s?]+)"),
         "https://assets.zyrosite.com/cdn-cgi/image/w=1400,q=82/AGB4W899NVTZpZX7/{file}",
     ),
 }
