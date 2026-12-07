@@ -1204,8 +1204,12 @@ def news_topic(t):
             return k
     return "general"
 
+NEWS_PHOTOS = {"hdb": ("hdb", "Galen Crout"), "record": ("record", "Amos Lee"), "town": ("hdb", "Galen Crout"), "school": ("school", "Bing Hui Yau"),
+               "land": ("land", "Chris Mok"), "condo": ("condo", "Eduard Galitskiy"), "money": ("money", "Joshua Ang"), "general": ("general", "Tareq Ismail")}
 def news_thumb(t):
-    return f'<img class="news-art" src="images/news/{news_topic(t)}.svg" alt="" width="320" height="200" loading="lazy">'
+    f, who = NEWS_PHOTOS[news_topic(t)]
+    return (f'<figure class="news-photo"><img src="images/news/{f}.jpg" alt="" width="900" height="560" loading="lazy">'
+            f'<figcaption>Photo: {who} / Unsplash</figcaption></figure>')
 
 news_items = "".join(f"""<article class="news-item">
   <div>{news_thumb(n['title'])}<time datetime="{n['date']}">{datetime.fromisoformat(n['date']).strftime('%-d %b %Y')}</time><span class="src">{e(n['source'])}</span></div>
@@ -1228,7 +1232,7 @@ latest_items = "".join(f"""<article class="news-item">
   <p class="small" style="margin:6px 0 0">Reference: <a href="{e(n['url'])}" target="_blank" rel="noopener">{e(n['source'])}</a></p></div></article>""" for n in (load_news("published.json") or []))
 news_items = latest_items + news_items
 news = f"""
-<section class="page-head"><div class="wrap"><h1>Property news</h1><p>Short summaries of Singapore property news, with links to the full articles.</p></div></section>
+<section class="page-head news-hero"><div class="wrap"><h1>Property news</h1><p>Short summaries of Singapore property news, with links to the full articles.</p></div><span class="hero-credit">Photo: Unsplash</span></section>
 <section class="section tight"><div class="wrap narrow" style="max-width:960px">{news_items}</div></section>
 {contact_section('', 'Want news like this on WhatsApp?', "Message us and we'll send you short market updates when something affects buyers or sellers.")}
 """
