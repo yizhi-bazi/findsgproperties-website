@@ -116,11 +116,11 @@ ICONS = {
 }
 
 NAV = [
-    ("listings.html", "Listings"),
+    ("listings.html", "Buy"),
+    ("sell.html", "Sell"),
     ("transactions.html", "Past transactions"),
     ("new-launches.html", "New launches"),
     ("executive-condominiums.html", "ECs"),
-    ("sell.html", "Sell"),
     ("calculators.html", "Calculators"),
     ("news.html", "News"),
     ("feo-deals.html", "FEO deals"),
@@ -377,7 +377,7 @@ page("index.html", "Singapore HDB, Condo & Landed Homes for Sale | FindSGPropert
 
 # ---------------------------------------------------------------- listings index
 lst = f"""
-<section class="page-head listings-hero"><div class="wrap"><h1>Homes for sale</h1><p>Resale HDB flats, condos and landed homes. Filter by type, district and size, and save homes to your shortlist.</p><p style="margin-top:22px"><a class="btn cta-xl" href="find-a-home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Tell us what you need</a></p></div></section>
+<section class="page-head listings-hero"><div class="wrap"><h1>Search for your ideal home</h1><p>Tell us what you need, from budget and location to schools and MRT. We search the whole market, HDB, condo and landed, and send you a shortlist made for you, free of charge.</p><p style="margin-top:22px"><a class="btn cta-xl" href="find-a-home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Tell us what you need</a></p></div></section>
 <section class="section tight">
   <div class="wrap">
     <form class="filters decoy" id="filters" data-decoy="1" role="search" aria-label="Filter listings">
@@ -531,7 +531,7 @@ for l in LISTINGS:
       </form>"""
     body = f"""
 <div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../listings.html">Listings</a> / {e(l['title'])}</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../listings.html">Buy</a> / {e(l['title'])}</nav>
   <div class="detail-head">
     <div>{plate(l['district'], True)}<h1>{e(l['title'])}</h1><p class="muted" style="margin:0">{e(l['type_label'])} in {e(l['area'])}</p></div>
     <div><div class="detail-price">{price_text(l)}</div>
