@@ -118,12 +118,11 @@ ICONS = {
 NAV = [
     ("listings.html", "Buy"),
     ("sell.html", "Sell"),
-    ("transactions.html", "Past transactions"),
     ("new-launches.html", "New launches"),
     ("executive-condominiums.html", "ECs"),
+    ("feo-deals.html", "FEO deals"),
     ("calculators.html", "Calculators"),
     ("news.html", "News"),
-    ("feo-deals.html", "FEO deals"),
 ]
 
 def head(title, desc, path, root, image=None, schema=None):
@@ -201,6 +200,7 @@ def footer(root, extra_js=""):
         <li><a href="{root}calculators.html#mortgage-calc">Mortgage</a></li>
         <li><a href="{root}calculators.html#afford-calc">Affordability</a></li>
         <li><a href="{root}sell.html">Sell your HDB</a></li>
+        <li><a href="{root}transactions.html">Past transactions</a></li>
         <li><a href="{root}transactions.html#towns">HDB prices by town</a></li>
         <li><a href="{root}find-a-home.html">Tell us what you need</a></li></ul></div>
       <div><h4>Contact</h4><ul>
