@@ -121,6 +121,7 @@ NAV = [
     ("new-launches.html", "New launches"),
     ("executive-condominiums.html", "ECs"),
     ("feo-deals.html", "FEO deals"),
+    ("transactions.html", "Past transactions"),
     ("calculators.html", "Calculators"),
     ("news.html", "News"),
 ]
