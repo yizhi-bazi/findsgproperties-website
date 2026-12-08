@@ -37,6 +37,7 @@ jobs:
           pip install --quiet pillow
           python -u scripts/update_launches.py
           python -u scripts/fetch_feo_images.py || echo "FEO photos step failed, continuing"
+          python -u scripts/fetch_listing_photos.py || echo "Listing photos step failed, continuing"
 
       - name: Collect news drafts
         env:

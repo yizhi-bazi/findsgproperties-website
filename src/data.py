@@ -32,6 +32,32 @@ KUULA = "https://kuula.co/share/collection/{}?logo=0&info=0&fs=1&vr=1&zoom=1&ini
 
 LISTINGS = [
     {
+        "id": "d12-whampoa-drive-walk-up",
+        "title": "Whampoa Drive walk-up apartment",
+        "district": "D12",
+        "area": "Balestier / Whampoa",
+        "type": "condo",
+        "type_label": "Walk-up apartment, 9999-year lease",
+        "beds": 2,
+        "baths": 1,
+        "sqft": 1001,
+        "price": 1400000,
+        "tenure": "9999-year lease",
+        "summary": "2-bedroom walk-up on a 9999-year lease, 1,001 sqft on Whampoa Drive, fully furnished, with a balcony and modern kitchen. A short walk to Whampoa market.",
+        "body": [
+            "A roomy 2-bedroom walk-up apartment of 1,001 sqft on Whampoa Drive. It comes fully furnished, with air-conditioning, a modern kitchen and a balcony to unwind on.",
+            "Walk-ups on very long leases like this are rare in the city fringe: no lift or condo facilities, so the maintenance costs stay low, and you get a larger space for the price than a comparable new condo. The price is negotiable.",
+            "Everyday needs are close by. Whampoa market and food centre are within walking distance, FairPrice at Shaw Plaza is about 400 m away, and Zhongshan Mall and Novena Square are a short trip for shopping.",
+        ],
+        "nearby": {
+            "MRT": ["NE9 Boon Keng", "NE8 Farrer Park", "NS19 Toa Payoh"],
+            "Shopping and food": ["Whampoa market and food centre", "FairPrice, Shaw Plaza (0.4 km)", "Zhongshan Mall (0.7 km)", "Novena Square"],
+        },
+        "images": ["whampoa-drive-01.jpg", "whampoa-drive-02.jpg", "whampoa-drive-03.jpg", "whampoa-drive-04.jpg", "whampoa-drive-05.jpg", "whampoa-drive-06.jpg", "whampoa-drive-07.jpg", "whampoa-drive-08.jpg", "whampoa-drive-09.jpg", "whampoa-drive-10.jpg", "whampoa-drive-11.jpg", "whampoa-drive-12.jpg", "whampoa-drive-13.jpg"],
+        "tour": None,
+        "video": None,
+    },
+    {
         "id": "d23-289g-bukit-batok-st-25",
         "sales": {"kind": "hdb", "town": "BUKIT BATOK", "street": "BT BATOK ST 25", "block": "289G", "flat_type": "4 ROOM"},
         "title": "289G Bukit Batok Street 25",
@@ -455,4 +481,22 @@ FEO_PHOTOS = {
     'Alba': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2F27a79ee1-4cf0-4c1b-b9bf-b4d9f3525eef__jpg?alt=media&token=eab54d8e-230c-4aa5-8033-e74fe3982ed8",
     'Cyan': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2F4c96d8a2-1bfc-482d-82b5-eca6a7c8d30e__jpg?alt=media&token=307a10c1-0cfa-407b-baff-6fe0fb2240df",
     'Silversea': "https://firebasestorage.googleapis.com/v0/b/get-senna.appspot.com/o/users%2Fr6sQunLthYbN1sDkgTGPEr6ttdJ3%2Facf6dc80-cfcb-4101-b515-2d59baf08862__jpg?alt=media&token=bcaa81f5-b872-4873-9410-9e497e2cc125",
+}
+
+
+# Photos to fetch into images/l/ on the next site build (the listing owner's own PropertyGuru photos).
+LISTING_PHOTO_SOURCES = {
+    "whampoa-drive-01.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095824.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
+    "whampoa-drive-02.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095825.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
+    "whampoa-drive-03.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095826.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
+    "whampoa-drive-04.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095827.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
+    "whampoa-drive-05.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095828.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
+    "whampoa-drive-06.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095829.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
+    "whampoa-drive-07.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095830.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
+    "whampoa-drive-08.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095832.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
+    "whampoa-drive-09.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095833.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
+    "whampoa-drive-10.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095834.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
+    "whampoa-drive-11.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095835.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
+    "whampoa-drive-12.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095836.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
+    "whampoa-drive-13.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095837.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
 }
