@@ -174,8 +174,8 @@ def header(active, root):
 """
 
 def cea_line():
-    return (f"{S['agent']} · CEA Reg. No. {S['agent_reg']} · {S['agency']} · "
-            f"Estate Agent Licence No. {S['agency_licence']}")
+    return (f"Salesperson: {S['agent']}, Salesperson Registration Number {S['agent_reg']}, tel {S['phone']} · "
+            f"Estate Agent: {S['agency']}, Estate Agent Licence Number {S['agency_licence']}")
 
 def footer(root, extra_js=""):
     return f"""</main>
@@ -377,7 +377,7 @@ page("index.html", "Singapore HDB, Condo & Landed Homes for Sale | FindSGPropert
 
 # ---------------------------------------------------------------- listings index
 lst = f"""
-<section class="page-head listings-hero"><div class="wrap"><h1>Search for your ideal home</h1><p>Tell us what you need, from budget and location to schools and MRT. We search the whole market, HDB, condo and landed, and send you a shortlist made for you, free of charge.</p><p>Every home on it comes with recent sale prices for the same block and estate, from official HDB and URA records, so you know what a fair price is before you make an offer.</p><p style="margin-top:22px"><a class="btn cta-xl" href="find-a-home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Tell us what you need</a></p></div></section>
+<section class="page-head listings-hero"><span class="hero-credit">Illustration only, not a property for sale</span><div class="wrap"><h1>Search for your ideal home</h1><p>Tell us what you need, from budget and location to schools and MRT. We search the whole market, HDB, condo and landed, and send you a shortlist made for you, free of charge.</p><p>Every home on it comes with recent sale prices for the same block and estate, from official HDB and URA records, so you know what a fair price is before you make an offer.</p><p style="margin-top:22px"><a class="btn cta-xl" href="find-a-home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Tell us what you need</a></p></div></section>
 <section class="section tight">
   <div class="wrap">
     <form class="filters decoy" id="filters" data-decoy="1" role="search" aria-label="Filter listings">
@@ -540,6 +540,7 @@ for l in LISTINGS:
       </div></div>
   </div>
   <div class="gallery">{gallery_btns}</div>
+  <p class="small muted ad-note">Photos are of the actual home. This listing is advertised with the owner's consent and is not copied from any other source.</p>
   <div class="detail-body">
     <div class="prose">
       <dl class="keyfacts">{keyfacts}</dl>
@@ -559,7 +560,7 @@ for l in LISTINGS:
             <a class="btn ghost" href="tel:{c['phone'].replace(' ', '')}">Call</a>
           </div>
           <a class="btn ghost" style="width:100%;margin-top:10px" href="{wa('Hi, I would like to book a viewing for this listing:' + chr(10) + listing_brief(l) + chr(10) + SENT_FROM + chr(10) + 'My preferred dates are: ', c['wa'])}" target="_blank" rel="noopener">Book a viewing</a>
-          <p class="cea" style="margin:14px 0 0">Salesperson: {e(c['name'])}, CEA Reg. No. {c['reg']}. Estate Agent Licence No. {S['agency_licence']}</p>
+          <p class="cea" style="margin:14px 0 0">Salesperson: {e(c['name'])}, Salesperson Registration Number {c['reg']}. Estate Agent: {S['agency']}, Estate Agent Licence Number {S['agency_licence']}</p>
         </div>
         {mini}
       </div>
@@ -639,7 +640,7 @@ def launch_card(p, this_year):
     if p.get("image"):
         photo = f'<a href="{href}" tabindex="-1" aria-hidden="true"><img src="{p["image"]}" alt="" loading="lazy"></a>'
     return f"""<article class="project launch" data-type="{e(p.get('type',''))}" data-district="{dist}" data-price="{p.get('price') or ''}" data-top="{p.get('top_year') or ''}" data-status="{status}" data-search="{e(search)}">
-  <div class="photo">{photo}{f'<span class="plate">District {int(dist[1:])}</span>' if dist[1:].isdigit() else ''}</div>
+  <div class="photo">{photo}{f'<span class="plate">District {int(dist[1:])}</span>' if dist[1:].isdigit() else ''}{'<span class="ai-tag">For illustration only</span>' if p.get("image") and status != "completed" else ''}</div>
   <div class="body">
     <span class="type-chip">{e(p.get('type') or 'Project')}</span>
     <h3 style="margin:0"><a href="{href}">{e(p['name'])}</a></h3>
@@ -742,7 +743,7 @@ def launch_page(p):
         for i, src in enumerate(shown):
             more = f'<span class="more">+{len(slides) - 5} more</span>' if i == 4 and len(slides) > 5 else ""
             gal += f'<button type="button" data-lb="{i}" aria-label="Open image {i + 1} of {len(slides)}"><img src="{root}{src}" alt="{e(name)} image {i + 1}"{lazy if i else ""}>{more}</button>'
-        gal = f'<div class="gallery g{len(shown)}">{gal}</div>'
+        gal = f'<div class="gallery g{len(shown)}">{gal}</div>' + ('<p class="small muted ad-note">Images are artist&#8217;s impressions and plans from the developer, for reference only.</p>' if not done else '<p class="small muted ad-note">Images from the developer, for reference only.</p>')
     brief = launch_brief(p)
     facts = [("Developer", p.get("developer")), ("Tenure", p.get("tenure")), ("Total units", f"{p['units']:,}" if p.get("units") else ""),
              ("Completion", top_txt), ("District", f"District {dnum}" if dnum else ""), ("Bedrooms", beds_text(p.get("beds"))),
@@ -1301,7 +1302,8 @@ def feo_card(x):
         src = f"images/feo/{slug}.jpg"
     else:
         src = x.get("photo") or FEO_PHOTOS.get(x["name"])
-    pic = (f'<div class="feo-photo p-{slug}"><img src="{src}" alt="{x["name"]}" loading="lazy" width="900" height="600"></div>' if src
+    tag = '<span class="ai-tag">Artist&#8217;s impression</span>' if x["group"] == "launch" else ''
+    pic = (f'<div class="feo-photo p-{slug}"><img src="{src}" alt="{x["name"]}" loading="lazy" width="900" height="600">{tag}</div>' if src
            else f'<div class="feo-photo none"><span>{x["name"]}</span></div>')
     return (f'<article class="feo-card" id="{slug}" data-group="{x["group"]}">{pic}<div class="feo-body">'
             f'<h3>{x["name"]}</h3><p class="feo-meta">{" | ".join(facts)}</p>'
