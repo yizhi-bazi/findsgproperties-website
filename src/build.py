@@ -983,7 +983,7 @@ page("executive-condominiums.html", "Executive Condominiums (EC) in Singapore â€
 
 # ---------------------------------------------------------------- calculators
 calc = f"""
-<section class="page-head"><div class="wrap"><h1>Property calculators</h1><p>Work out stamp duty, your monthly instalment and how much you can borrow. Estimates only: your bank and lawyer will confirm the final figures.</p></div></section>
+<section class="page-head calc-hero"><span class="hero-credit">Photo: Joshua Ang / Unsplash</span><div class="wrap"><h1>Property calculators</h1><p>Work out stamp duty, your monthly instalment and how much you can borrow. Estimates only: your bank and lawyer will confirm the final figures.</p></div></section>
 <section class="section tight">
   <div class="wrap">
     <nav class="calc-nav" aria-label="Calculators"><a href="#stamp-duty-calc">Stamp duty</a><a href="#mortgage-calc">Monthly instalment</a><a href="#afford-calc">Borrowing limit</a><a href="#proceeds-calc">Cash from selling</a><a href="#prices">Recent sale prices</a><a href="#valuation">Property valuation</a></nav>
