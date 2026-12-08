@@ -201,6 +201,7 @@ def footer(root, extra_js=""):
         <li><a href="{root}calculators.html#afford-calc">Affordability</a></li>
         <li><a href="{root}sell.html">Sell your HDB</a></li>
         <li><a href="{root}transactions.html">Past transactions</a></li>
+        <li><a href="{root}knowledge.html">Property knowledge</a></li>
         <li><a href="{root}transactions.html#towns">HDB prices by town</a></li>
         <li><a href="{root}find-a-home.html">Tell us what you need</a></li></ul></div>
       <div><h4>Contact</h4><ul>
@@ -1255,15 +1256,84 @@ latest_items = "".join(f"""<article class="news-item">
   <div>{news_thumb(n['title'])}<time datetime="{n['date']}">{fmt_day(n['date'])}</time><span class="src">{e(n['source'])}</span></div>
   <div><h2>{e(n['title'])}</h2>{f'<p>{e(n["summary"])}</p>' if n.get('summary') else ''}
   <p class="small" style="margin:6px 0 0">Reference: <a href="{e(n['url'])}" target="_blank" rel="noopener">{e(n['source'])}</a></p></div></article>""" for n in (load_news("published.json") or []))
+def kb_tabs(active, root):
+    t = [("news.html", "Articles"), ("knowledge.html", "Knowledge")]
+    return ('<nav class="kb-tabs" aria-label="News sections">' + "".join(
+        f'<a href="{root}{h}"{" aria-current=\"page\"" if h == active else ""}>{x}</a>' for h, x in t) + '</nav>')
+
 news_items = latest_items + news_items
 news = f"""
 <section class="page-head news-hero"><div class="wrap"><h1>Property news</h1><p>Short summaries of Singapore property news, with links to the full articles.</p></div><span class="hero-credit">Photo: Unsplash</span></section>
-<section class="section tight"><div class="wrap narrow" style="max-width:960px">{news_items}</div></section>
+<section class="section tight"><div class="wrap narrow" style="max-width:960px">{kb_tabs("news.html", "")}{news_items}</div></section>
 {contact_section('', 'Want news like this on WhatsApp?', "Message us and we'll send you short market updates when something affects buyers or sellers.")}
 """
 page("news.html", "Singapore Property News & Market Updates | FindSGProperties.com",
      "Short summaries of Singapore property market news on HDB resale prices, new launches, ABSD and foreign buying, with links to the full articles.",
      news, "news.html")
+
+# ---------------------------------------------------------------- knowledge guides
+import knowledge as KB
+KB_ICONS = {
+ "check": '<path d="M5 12.5l4.2 4.2L19 7"/>',
+ "steps": '<path d="M4 18h5v-5h5V8h6"/><path d="M4 18v2M20 8V6"/>',
+ "scale": '<path d="M12 4v16M5 20h14M6 8h12"/><path d="M6 8l-3 6a3 3 0 006 0zM18 8l-3 6a3 3 0 006 0z"/>',
+ "receipt": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ "cash": '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/>',
+ "key": '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
+ "bank": '<path d="M3 9l9-5 9 5M4 9h16M5 9v8M9.5 9v8M14.5 9v8M19 9v8M3 20h18"/>',
+ "chart": '<path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/>',
+ "doc": '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+ "home": '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',
+ "family": '<circle cx="8" cy="7" r="2.6"/><circle cx="16" cy="7" r="2.6"/><path d="M3.5 20v-3.5A4.5 4.5 0 018 12a4.5 4.5 0 014.5 4.5V20M11.5 20v-3.5A4.5 4.5 0 0116 12a4.5 4.5 0 014.5 4.5V20"/>',
+}
+def kb_icon(k):
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{KB_ICONS[k]}</svg>'
+
+
+def kb_grid(root, current=None, compact=False):
+    out = []
+    for gid, gname in KB.GROUPS:
+        items = [g for g in KB.GUIDES if g["group"] == gid]
+        btns = "".join(
+            f'<a class="kb-btn{" is-current" if g["slug"] == current else ""}" href="{root}knowledge/{g["slug"]}.html"'
+            f'{" aria-current=\"page\"" if g["slug"] == current else ""}>{kb_icon(g["icon"])}<span>{e(g["short"])}</span></a>'
+            for g in items)
+        out.append(f'<div class="kb-group kb-{gid}"><h2 class="kb-gh">{e(gname)}</h2><div class="kb-btns">{btns}</div></div>')
+    return f'<div class="kb-grid{" compact" if compact else ""}">' + "".join(out) + "</div>"
+
+kb_hub = f"""
+<section class="page-head news-hero kb-hero"><div class="wrap"><h1>Property knowledge</h1><p>Plain-English guides to buying and selling HDB flats in Singapore: fees, loans, the resale process, and what to expect at each step. Pick a topic.</p></div><span class="hero-credit">Photo: Unsplash</span></section>
+<section class="section tight"><div class="wrap">{kb_tabs("knowledge.html", "")}{kb_grid("")}
+<p class="small muted" style="margin-top:28px">Each guide is written in our own words from HDB, IRAS, CPF Board and MAS sources, which are linked at the end of each guide. Rules change, so each guide shows the date we last checked it. This is general information, not legal or financial advice.</p></div></section>
+{contact_section('', 'Have a question about your own case?', "Tell us your situation on WhatsApp and we'll walk you through it.")}
+"""
+page("knowledge.html", "Property Knowledge: HDB Buying & Selling Guides | FindSGProperties.com",
+     "Plain-English guides on HDB resale: fees when buying and selling, HDB loan eligibility, bank loans, HDB vs private lawyer, valuation, ethnic quotas, vacant possession and inheritance.",
+     kb_hub, "news.html")
+
+KB_PAGES = ["knowledge"]
+for g in KB.GUIDES:
+    srcs = "".join(f'<li><a href="{KB.SRC[k][1]}" target="_blank" rel="noopener">{e(KB.SRC[k][0])}</a></li>' for k in g["sources"])
+    gname = dict(KB.GROUPS)[g["group"]]
+    msg = f"Hi, I read your guide \"{g['title']}\" on findsgproperties.com and have a question:"
+    body = f"""
+<section class="page-head kb-head"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="Breadcrumb" style="padding:0 0 10px"><a href="../news.html">News</a> / <a href="../knowledge.html">Knowledge</a> / {e(gname)}</nav>
+  <h1>{e(g['title'])}</h1>
+  <p class="kb-meta">Last checked {KB.CHECKED}</p>
+</div></section>
+<section class="section tight"><div class="wrap narrow kb-article">
+  <div class="kb-short"><b>In short</b><p>{e(g['summary'])}</p></div>
+  {g['body']}
+  <div class="kb-ask"><p><b>Not sure how this applies to you?</b> Tell us your situation and we'll go through it with you.</p>
+  <a class="btn wa" href="{wa(msg)}" target="_blank" rel="noopener">Ask us on WhatsApp</a></div>
+  <h2 class="kb-src-h">Sources</h2><ul class="kb-src">{srcs}</ul>
+  <p class="small muted">Written in our own words from the sources above, last checked {KB.CHECKED}. Rules and fees change, so check the official pages before you act. This is general information, not legal or financial advice.</p>
+</div></section>
+<section class="section grey"><div class="wrap"><h2 style="margin-top:0">More topics</h2>{kb_grid("../", current=g["slug"], compact=True)}</div></section>
+"""
+    page(f"knowledge/{g['slug']}.html", f"{g['title']} | FindSGProperties.com", g["summary"][:155], body, "news.html", root="../")
+    KB_PAGES.append(f"knowledge/{g['slug']}")
 
 # ---------------------------------------------------------------- news drafts (private review page, not indexed)
 _dr = load_news("drafts.json") or {"items": []}
@@ -1489,7 +1559,7 @@ scales:{{x:{{grid:{{display:false}},ticks:{{maxTicksLimit:8}}}},y:{{grid:{{color
     TOWN_PAGES.append(f"hdb/{slug}")
 
 # ---------------------------------------------------------------- sitemap, robots, redirects
-pages = ["", "find-a-home", "listings", "transactions", "new-launches", "executive-condominiums", "calculators", "sell", "news", "feo-deals"] + [f"listings/{l['id']}" for l in LISTINGS] + LAUNCH_PAGES + TOWN_PAGES
+pages = ["", "find-a-home", "listings", "transactions", "new-launches", "executive-condominiums", "calculators", "sell", "news", "feo-deals"] + [f"listings/{l['id']}" for l in LISTINGS] + LAUNCH_PAGES + TOWN_PAGES + KB_PAGES
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f"  <url><loc>{S['url']}/{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in pages) + "</urlset>\n")
