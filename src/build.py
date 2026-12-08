@@ -2,6 +2,8 @@
 import json, os, html
 from datetime import date
 from data import *
+# Hold back a listing until its photos have been saved locally (see scripts/fetch_listing_photos.py).
+LISTINGS = [l for l in LISTINGS if not any(i in LISTING_PHOTO_SOURCES and not os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "images", "l", i)) for i in l.get("images", []))]
 import hashlib as _hl
 def _ver(f):
     try: return _hl.md5(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f),"rb").read()).hexdigest()[:8]
