@@ -34,6 +34,8 @@ SRC = {
     "iras_pt": ("IRAS: Property tax rates", "https://www.iras.gov.sg/taxes/property-tax/property-owners/property-tax-rates"),
     "mof_pt": ("MOF: Property tax rebate for owner-occupied homes in 2027", "https://www.mof.gov.sg/news-resources/newsroom/government-will-grant-one-off-property-tax-rebate-for-all-owner-occupied-residential-properties-in-2027/"),
     "mof_scc": ("MOF: S&CC and U-Save rebates, October 2026", "https://www.mof.gov.sg/news-resources/newsroom/more-than-1-million-singaporean-hdb-households-to-receive--s-cc-and-double-u-save-rebates-in-october-2026/"),
+    "hps": ("CPF Board: Home Protection Scheme", "https://www.cpf.gov.sg/member/infohub/educational-resources/protect-your-home-insurance-for-your-hdb-flat"),
+    "cpf_sd": ("CPF Board: Property fees you can pay with CPF, including stamp duty", "https://www.cpf.gov.sg/service/article/which-property-related-fees-can-i-use-my-cpf-savings-for"),
     "cpf_fees": ("CPF Board: HDB option fee and housing expenses", "https://www.cpf.gov.sg/member/infohub/educational-resources/hdb-option-fee-and-housing-expenses-you-should-know"),
     "mylegacy": ("MyLegacy: What happens to a jointly owned property", "https://ask.gov.sg/mylegacy/questions/clof41iut007n5v0xjysbo3qe"),
 }
@@ -160,36 +162,53 @@ GUIDES = [
 
 <h2>Paid after HDB accepts the application (cash or CPF)</h2>
 <table class="kb-table"><tr><th>Item</th><th>Amount</th></tr>
-<tr><td>Buyer's stamp duty</td><td>On the higher of the price or the valuation: 1% on the first $180,000, 2% on the next $180,000, 3% on the next $640,000, then 4%, 5% and 6% on higher bands. PRs buying their first resale flat also pay 5% additional buyer's stamp duty.</td></tr>
+<tr><td>Buyer's stamp duty</td><td>On the higher of the price or the valuation: 1% on the first $180,000, 2% on the next $180,000, 3% on the next $640,000, then 4%, 5% and 6% on higher bands. PRs buying their first resale flat also pay 5% additional buyer's stamp duty. It can come from CPF. With a private lawyer, you may have to pay it in cash first and claim it back from CPF later. Ask your lawyer about the deadline, as IRAS charges a penalty for late payment.</td></tr>
 <tr><td><b>Stamp duty on the mortgage</b> (only if you take a loan)</td><td><b>0.4% of the loan, capped at $500.</b> Any loan of $125,000 or more pays the full $500. No loan, no mortgage stamp duty.</td></tr>
-<tr><td>Legal fees</td><td>Depends on your lawyer. See <a href="hdb-lawyer-vs-private-lawyer.html">HDB lawyer vs a private lawyer</a>. If HDB acts for you and you take an HDB loan, there's also HDB's legal fee for the mortgage, separate from the stamp duty above.</td></tr>
+<tr><td>Legal fees</td><td>With HDB as your lawyer: a fee for the purchase, plus a fee for the mortgage if you take an HDB loan. HDB's online Legal Fees Enquiry, linked from HDB's fees page, gives the exact amounts. With a private lawyer (needed for a bank loan): the firm's fee plus GST, often about $1,500 to $3,000, and you still pay HDB a small conveyancing fee of $5 plus GST. See <a href="hdb-lawyer-vs-private-lawyer.html">HDB lawyer vs a private lawyer</a>.</td></tr>
 <tr><td>Registration fees to SLA</td><td>Title search $32, transfer $38.30, buyer's caveat $64.45. With an HDB loan, add mortgage registration $38.30 and a mortgagee's caveat $64.45.</td></tr>
 <tr><td>Initial payment</td><td>25% of the lower of price or value with an HDB loan or a 75% bank loan. With a bank loan, at least 5% must be cash.</td></tr>
 </table>
 
 <h2>At completion</h2>
 <ul>
-<li>The balance not covered by CPF, grants and the loan</li>
-<li>Your share of this year's property tax, repaid to the seller</li>
+<li>The balance not covered by CPF, grants and the loan, in cash. Private lawyers usually ask for a cashier's order a few working days before completion.</li>
+<li>Your share of this year's property tax, repaid to the seller in cash</li>
 <li>HDB fire insurance, compulsory with an HDB loan</li>
 <li>The first month of service and conservancy charges</li>
+<li>If you agreed to the seller staying on for up to 3 months, HDB's $20 admin fee for the extension of stay</li>
+</ul>
+<h2>After completion: Home Protection Scheme</h2>
+<ul>
+<li>If you use CPF to pay your monthly instalments on an HDB flat, with an HDB or a bank loan, you must be covered under CPF's <b>Home Protection Scheme (HPS)</b>, unless your own insurance qualifies you for an exemption.</li>
+<li>HPS is mortgage-reducing insurance. It pays off the loan if an owner dies, becomes terminally ill or totally and permanently disabled, up to age 65 or until the loan is paid off.</li>
+<li>The yearly premium is paid from CPF and depends on your age, loan and share of cover. Owners' cover must add up to at least 100% of the loan. CPF Board's HPS premium calculator gives your figure.</li>
 </ul>
 
 <h2>Worked example: $550,000 flat, HDB loan, HDB as lawyer</h2>
 <table class="kb-table"><tr><th>Item</th><th>Amount</th></tr>
 <tr><td>Buyer's stamp duty</td><td>$11,100</td></tr>
 <tr><td>Stamp duty on the $412,500 mortgage (0.4%, capped)</td><td>$500</td></tr>
-<tr><td>HDB legal fee for the purchase (incl. GST)</td><td>about $560</td></tr>
-<tr><td>HDB legal fee for the mortgage (incl. GST)</td><td>about $426</td></tr>
+<tr><td>HDB legal fee for the purchase (incl. GST)</td><td>about $561</td></tr>
+<tr><td>HDB legal fee for the mortgage (incl. GST)</td><td>about $639</td></tr>
 <tr><td>SLA registration and caveats</td><td>$237.50</td></tr>
 <tr><td>HDB miscellaneous fee</td><td>$16.35</td></tr>
 <tr><td>Request for Value and application fee</td><td>$200</td></tr>
-<tr><td><b>Total fees and duties</b></td><td><b>about $13,040</b></td></tr>
+<tr><td><b>Total fees and duties</b></td><td><b>about $13,250</b></td></tr>
 <tr><td>Initial payment (25%), cash or CPF</td><td>$137,500</td></tr>
 </table>
-<p class="small muted">Assumes the valuation equals the price, a Singapore citizen buyer and a 75% loan. Your own figures depend on your price, loan and lawyer.</p>
+<p class="small muted">Assumes the valuation equals the price, a Singapore citizen buyer and a 75% loan. Not included: fire insurance, HPS premiums, and property tax and S&amp;CC from completion. Your own figures depend on your price, loan and lawyer.</p>
+<h2>Same flat with a bank loan and a private lawyer</h2>
+<table class="kb-table"><tr><th>Item</th><th>Amount</th></tr>
+<tr><td>Buyer's stamp duty</td><td>$11,100</td></tr>
+<tr><td>Stamp duty on the mortgage</td><td>$500</td></tr>
+<tr><td>Private lawyer's fee, plus GST</td><td>about $1,500 to $3,000, set by the firm</td></tr>
+<tr><td>Paid to HDB: conveyancing fee, caveats, title search</td><td>about $166 ($5.45 + $128.90 + $32)</td></tr>
+<tr><td>Request for Value and application fee</td><td>$200</td></tr>
+<tr><td>Cash downpayment (at least 5%)</td><td>$27,500 in cash, with the other 20% from cash or CPF</td></tr>
+</table>
+<p class="small muted">The bank sometimes subsidises the lawyer's fee and may claw it back if you redeem the loan early. HDB's fire insurance is compulsory only with an HDB loan. With a bank loan, check whether the bank requires its own fire insurance.</p>
 """,
- "sources": ["financing", "buy_approval", "buy_completion", "iras_sd"]},
+ "sources": ["financing", "buy_approval", "buy_completion", "extension", "iras_sd", "cpf_sd", "hps", "cpf_fees"]},
 
 # ---------------------------------------------------------------- selling
 {"slug": "what-it-costs-to-sell-an-hdb-flat", "group": "sell", "icon": "cash",
@@ -368,7 +387,10 @@ GUIDES = [
 </ul>
 
 <h2>HDB's fees for buyers</h2>
-<p>Charged on the price, plus GST: 13.50 cents per $100 on the first $30,000, 10.80 cents on the next $30,000, and 9 cents on the rest. The same scale applies to the HDB loan amount for the mortgage. On a $550,000 flat with a $412,500 HDB loan, that's about $560 for the purchase and $426 for the mortgage, including GST.</p>
+<p><b>For the purchase</b>: charged on the price, plus GST. 13.50 cents per $100 on the first $30,000, 10.80 cents on the next $30,000, and 9 cents on the rest.</p>
+<p><b>For the HDB mortgage</b>: charged on the loan amount. Because HDB acts both for you (the mortgagor) and for itself as the lender (the mortgagee), the mortgage fee works out to about one and a half times the purchase scale.</p>
+<p>On a $550,000 flat with a $412,500 HDB loan, that's about $561 for the purchase and $639 for the mortgage, including GST. HDB's online Legal Fees Enquiry gives your exact figures.</p>
+<p>With a bank loan, the bank's own lawyers handle the mortgage and charge separately, so check with your bank.</p>
 <p>Registration and caveat fees to SLA are payable whichever lawyer you use. See <a href="what-it-costs-to-buy-an-hdb-flat.html">what it costs to buy an HDB flat</a>.</p>
 
 <h2>HDB's fees for sellers</h2>
