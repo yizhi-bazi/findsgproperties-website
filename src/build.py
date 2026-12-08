@@ -377,7 +377,7 @@ page("index.html", "Singapore HDB, Condo & Landed Homes for Sale | FindSGPropert
 
 # ---------------------------------------------------------------- listings index
 lst = f"""
-<section class="page-head listings-hero"><div class="wrap"><h1>Search for your ideal home</h1><p>Tell us what you need, from budget and location to schools and MRT. We search the whole market, HDB, condo and landed, and send you a shortlist made for you, free of charge.</p><p style="margin-top:22px"><a class="btn cta-xl" href="find-a-home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Tell us what you need</a></p></div></section>
+<section class="page-head listings-hero"><div class="wrap"><h1>Search for your ideal home</h1><p>Tell us what you need, from budget and location to schools and MRT. We search the whole market, HDB, condo and landed, and send you a shortlist made for you, free of charge.</p><p>Every home on it comes with recent sale prices for the same block and estate, from official HDB and URA records, so you know what a fair price is before you make an offer.</p><p style="margin-top:22px"><a class="btn cta-xl" href="find-a-home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Tell us what you need</a></p></div></section>
 <section class="section tight">
   <div class="wrap">
     <form class="filters decoy" id="filters" data-decoy="1" role="search" aria-label="Filter listings">
