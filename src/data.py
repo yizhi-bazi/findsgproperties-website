@@ -45,7 +45,8 @@ LISTINGS = [
         "tenure": "9999-year lease",
         "summary": "2-bedroom walk-up on a 9999-year lease, 1,001 sqft on Whampoa Drive, fully furnished, with a balcony and modern kitchen. A short walk to Whampoa market.",
         "body": [
-            "A roomy 2-bedroom walk-up apartment of 1,001 sqft on Whampoa Drive. It comes fully furnished, with air-conditioning, a modern kitchen and a balcony to unwind on.",
+            "A roomy 2-bedroom walk-up apartment of 1,001 sqft on Whampoa Drive, recently renovated and fully furnished. The living and dining areas have large marble-look floor tiles, and the bedrooms have dark wood-look flooring, ceiling fans and air-conditioning.",
+            "The master bedroom opens through full-height glass sliding doors onto a leafy balcony facing the street. The second bedroom has a full wall of built-in wardrobes. The kitchen has been redone with wood-finish cabinets and a separate laundry area, with a back door to a sheltered rear yard.",
             "Walk-ups on very long leases like this are rare in the city fringe: no lift or condo facilities, so the maintenance costs stay low, and you get a larger space for the price than a comparable new condo. The price is negotiable.",
             "Everyday needs are close by. Whampoa market and food centre are within walking distance, FairPrice at Shaw Plaza is about 400 m away, and Zhongshan Mall and Novena Square are a short trip for shopping.",
         ],
@@ -486,17 +487,4 @@ FEO_PHOTOS = {
 
 # Photos to fetch into images/l/ on the next site build (the listing owner's own PropertyGuru photos).
 LISTING_PHOTO_SOURCES = {
-    "whampoa-drive-01.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095824.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
-    "whampoa-drive-02.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095825.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
-    "whampoa-drive-03.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095826.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
-    "whampoa-drive-04.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095827.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
-    "whampoa-drive-05.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095828.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
-    "whampoa-drive-06.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095829.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
-    "whampoa-drive-07.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095830.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
-    "whampoa-drive-08.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095832.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
-    "whampoa-drive-09.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095833.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
-    "whampoa-drive-10.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095834.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
-    "whampoa-drive-11.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095835.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
-    "whampoa-drive-12.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095836.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
-    "whampoa-drive-13.jpg": "https://sg1-cdn.pgimgs.com/listing/500156990/UPHO.160095837.V800/Whampoa-drive-Balestier-Toa-Payoh-Singapore.jpg",
 }
