@@ -630,3 +630,10 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .kb-src-h{font-size:1.1rem!important}
 .kb-src{font-size:.95rem}
 @media (max-width:700px){.kb-table{font-size:.92rem}.kb-article{font-size:1.02rem}}
+.tx-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tx-find{position:relative;display:flex;align-items:center}
+.tx-find svg{position:absolute;left:11px;width:17px;height:17px;color:var(--muted);pointer-events:none}
+.tx-find input{width:270px;padding:8px 12px 8px 34px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.tx-find input:focus{outline:2px solid var(--ink);outline-offset:1px}
+@media (max-width:700px){.tx-tools{width:100%}.tx-find,.tx-find input{width:100%}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}

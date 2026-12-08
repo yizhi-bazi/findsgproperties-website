@@ -228,6 +228,32 @@
   }
 
 
+  /* ---------- word filter for the list ---------- */
+  var ABBR = { bukit: "bt", avenue: "ave", street: "st", road: "rd", central: "ctrl", north: "nth", south: "sth", upper: "upp", jalan: "jln", lorong: "lor", crescent: "cres", drive: "dr", place: "pl", terrace: "ter", block: "", blk: "" };
+  function listQuery() {
+    var v = ($("#tx-q") && $("#tx-q").value || "").trim().toLowerCase();
+    return v.split(/\s+/).map(function (w) { return ABBR.hasOwnProperty(w) ? ABBR[w] : w; }).filter(Boolean);
+  }
+  var streetsP = null;
+  function hdbStreets() { return streetsP || (streetsP = getJson(DATA + "hdb/streets.json").catch(function () { streetsP = null; return {}; })); }
+  // Turns typed words into exact data.gov.sg filters: matching street names and/or block numbers.
+  function hdbWordFilter(town, words) {
+    if (!words.length) return Promise.resolve({});
+    return hdbStreets().then(function (byTown) {
+      var all = town ? (byTown[town] || []) : [].concat.apply([], Object.keys(byTown).map(function (t) { return byTown[t]; }));
+      var match = function (ws) { return all.filter(function (st) { var toks = st.toLowerCase().split(" "); return ws.every(function (w) { return toks.some(function (t) { return t === w || (isNaN(w) && t.indexOf(w) === 0); }); }); }); };
+      var streets = match(words);
+      if (streets.length) return { street_name: streets.slice(0, 60) };
+      var firstWord = words.findIndex(function (w) { return /^[a-z]/.test(w); });
+      var isBlk = function (w, i) { return /^\d{1,4}[a-z]$/.test(w) || (/^\d{1,4}$/.test(w) && (firstWord < 0 || i < firstWord)); };
+      var blk = words.filter(isBlk), rest = words.filter(function (w, i) { return !isBlk(w, i); });
+      var out = {};
+      if (blk.length) out.block = [].concat.apply([], blk.map(function (b) { b = b.toUpperCase(); return /\d$/.test(b) ? [b].concat("ABCDEFGH".split("").map(function (c) { return b + c; })) : [b]; }));
+      if (rest.length) { var st2 = match(rest); out.street_name = st2.length ? st2.slice(0, 60) : ["__none__"]; }
+      if (!blk.length && !rest.length) out.street_name = ["__none__"];
+      return out;
+    });
+  }
   /* ---------- paged transaction list ---------- */
   var listCache = {};
   function pteList(base) {
@@ -250,16 +276,19 @@
     if (st.kind === "hdb") {
       var f = {}; if (st.base.town) f.town = st.base.town; if (st.base.flat_type) f.flat_type = st.base.flat_type;
       var srt = sort === "new" ? "month desc" : "resale_price " + (sort === "high" ? "desc" : "asc");
-      req = dgsGet("limit=" + PAGE + "&offset=" + st.page * PAGE + "&sort=" + encodeURIComponent(srt) + "&filters=" + encodeURIComponent(JSON.stringify(f)))
+      var words = listQuery();
+      req = hdbWordFilter(st.base.town, words).then(function (wf) { Object.keys(wf).forEach(function (k) { f[k] = wf[k]; });
+        return dgsGet("limit=" + PAGE + "&offset=" + st.page * PAGE + "&sort=" + encodeURIComponent(srt) + "&filters=" + encodeURIComponent(JSON.stringify(f))); })
         .then(function (r) { return { total: r.total, records: r.records.map(function (x) { return { month: x.month, block: x.block, streetName: x.street_name, flatType: x.flat_type, storeyRange: x.storey_range, flatModel: x.flat_model, remainingLease: x.remaining_lease, floorAreaSqm: parseFloat(x.floor_area_sqm), resalePrice: parseFloat(x.resale_price) }; }), since: "since Jan 2017" }; })
         .catch(function (err) {
           console.warn("[FSP] data.gov.sg list failed, using stored data", err);
           var sb = sort === "new" ? "sort_by=month&sort_dir=desc" : "sort_by=resale_price&sort_dir=" + (sort === "high" ? "desc" : "asc");
-          return getJson(API + "/hdb/transactions?limit=" + PAGE + "&offset=" + st.page * PAGE + "&" + sb + "&" + qs(st.base));
+          return getJson(API + "/hdb/transactions?limit=" + PAGE + "&offset=" + st.page * PAGE + "&" + sb + "&" + qs(st.base) + (words.length ? "&q=" + encodeURIComponent(words.join(" ")) : ""));
         });
     } else {
       req = pteList(st.base).then(function (all) {
-        var rows = all.slice();
+        var words = listQuery();
+        var rows = words.length ? all.filter(function (r) { var hay = (r.project + " " + r.street + " d" + r.district).toLowerCase(); return words.every(function (w) { return hay.indexOf(w) > -1; }); }) : all.slice();
         if (sort !== "new") rows.sort(function (a, b) { return sort === "high" ? b.priceSgd - a.priceSgd : a.priceSgd - b.priceSgd; });
         return { total: rows.length, records: rows.slice(st.page * PAGE, (st.page + 1) * PAGE), since: st.base.district ? "" : "(latest 3,000 shown for all districts)" };
       }).catch(function (err) {
@@ -279,7 +308,7 @@
           recs.map(function (r) { var many = (r.noOfUnits || 1) > 1; return [monthLabel(r.contractMonth), title(r.project) + (many ? " (" + r.noOfUnits + " units)" : ""), title(r.street), "D" + r.district, r.propertyType, SALE[r.typeOfSale] || "", r.floorRange || "–", String(r.tenure || "").replace(" lease commencing from", " from"), Math.round(r.areaSqm * SQM).toLocaleString("en-SG") + " sqft", money(r.priceSgd), many ? "–" : money(r.psfSgd)]; }));
       }
       var a = total ? st.page * PAGE + 1 : 0, b = Math.min(total, (st.page + 1) * PAGE);
-      $("#tx-count").textContent = total ? "Showing " + a.toLocaleString("en-SG") + "–" + b.toLocaleString("en-SG") + " of " + total.toLocaleString("en-SG") + " transactions" + (j.since ? " " + j.since : "") : "No transactions match these filters";
+      $("#tx-count").textContent = total ? "Showing " + a.toLocaleString("en-SG") + "–" + b.toLocaleString("en-SG") + " of " + total.toLocaleString("en-SG") + " transactions" + (j.since ? " " + j.since : "") : (listQuery().length ? "No transactions match \u201c" + $("#tx-q").value.trim() + "\u201d with these filters" : "No transactions match these filters");
       $("#tx-prev").disabled = st.page === 0;
       $("#tx-next").disabled = b >= total;
     }).catch(function (err) { if (seq === listSeq) { console.warn("[FSP] list failed", err); $("#tx-table").innerHTML = '<p class="notice">The list couldn\'t be loaded just now. Please try again.</p>'; } });
@@ -287,6 +316,8 @@
   $("#tx-prev").addEventListener("click", function () { if (listState && listState.page > 0) { listState.page--; loadList(); $("#tx-list").scrollIntoView({ block: "start" }); } });
   $("#tx-next").addEventListener("click", function () { if (listState) { listState.page++; loadList(); $("#tx-list").scrollIntoView({ block: "start" }); } });
   $("#tx-sort").addEventListener("change", function () { if (listState) { listState.page = 0; loadList(); } });
+  var qTimer;
+  $("#tx-q").addEventListener("input", function () { clearTimeout(qTimer); qTimer = setTimeout(function () { if (listState) { listState.page = 0; loadList(); } }, 350); });
 
   function load() { (market === "hdb" ? loadHdb : loadPte)(); }
 

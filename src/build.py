@@ -1454,7 +1454,8 @@ tx = f"""
       <div class="tx-card"><h2 id="tx-break-title">By flat type</h2><div class="tx-chart" style="height:260px"><canvas id="tx-break" aria-label="Breakdown chart" role="img"></canvas></div></div>
       <div class="tx-card" id="tx-list">
         <div class="tx-card-head"><h2>All transactions</h2>
-          <div class="tx-sort"><label for="tx-sort">Sort by</label><select id="tx-sort"><option value="new">Newest first</option><option value="high">Highest price</option><option value="low">Lowest price</option></select></div></div>
+          <div class="tx-tools"><div class="tx-find"><label for="tx-q" class="sr-only">Filter by block, street or project</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="tx-q" placeholder="Filter: block, street or project" autocomplete="off"></div>
+          <div class="tx-sort"><label for="tx-sort">Sort by</label><select id="tx-sort"><option value="new">Newest first</option><option value="high">Highest price</option><option value="low">Lowest price</option></select></div></div></div>
         <div class="scroll" id="tx-table"></div>
         <div class="tx-pager"><span id="tx-count" aria-live="polite"></span>
           <div class="btn-row"><button type="button" class="btn ghost small" id="tx-prev">Previous</button><button type="button" class="btn ghost small" id="tx-next">Next</button></div></div>
