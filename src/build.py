@@ -311,13 +311,13 @@ home = f"""
     <div>
       <h1>Find your next home in Singapore.</h1>
       <p class="lede">HDB flats, condos and landed homes, with the stamp duty, loan and eligibility numbers worked out before you view.</p>
-      <form class="quick-search" id="quick-search" action="listings.html" role="search" aria-label="Search listings">
+      <form class="quick-search" id="quick-search" action="find-a-home.html" data-decoy="1" role="search" aria-label="Search listings">
         <div><label for="qs-type">Type</label><select id="qs-type" name="type"><option value="">Any</option><option value="hdb">HDB</option><option value="condo">Condo</option><option value="landed">Landed</option></select></div>
         <div><label for="qs-dist">District</label><select id="qs-dist" name="district"><option value="">Any</option>{dist_opts}</select></div>
         <div><label for="qs-beds">Bedrooms</label><select id="qs-beds" name="beds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
         <button class="btn red" type="submit">Search homes</button>
       </form>
-      <p style="margin:14px 0 0"><a class="btn wa finder-cta" href="find-a-home.html">Tell us what you need</a></p>
+      <p style="margin:18px 0 0"><a class="btn cta-xl" href="find-a-home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Tell us what you need</a></p>
     </div>
     <div class="hero-photo">
       <img src="images/hero-family.png" onerror="this.onerror=null;this.src='https://files2.heygen.ai/gen_os/generated_images/e61c2e90543c432fa2782276b37242cb/17074362f3f34a338e4c3bdd3742230f.png?Expires=1797175789&Signature=AEWZDduV4tA3KMGjlMg~wGEqyer8beg7ochsLiJ2afpRrXxPXapHET8mw6E0SNeG1Dj9o9ZqseKHnruTEqJVG4SrWdEHlOuYGOFhoGNYwA1cn9OAgATPvI-cELxQKBWI8WEks4IEeW68-n9QobWBnjkvQQru0lmC2oikNNENS1CVQ4veNFzjcj9Vsemeg4JmWA6PElUyk8Vin0Ll24WC0hcpycHwvzCWZg1Gpee2tryoytxVIdtgr6NvucbKYccTmYZHjWGkhbP2Qqh1-HL6fucHB6liPSOcS-wqt6jB3S~ixirAo-SBD1UvWmeob-HhFA8uMrWmvYAxYVcgRb8q-g__&Key-Pair-Id=K3H8X2ML80PLF9'" alt="A Singaporean family of four laughing over a board game in their living room" width="1024" height="768">
@@ -377,15 +377,16 @@ page("index.html", "Singapore HDB, Condo & Landed Homes for Sale | FindSGPropert
 
 # ---------------------------------------------------------------- listings index
 lst = f"""
-<section class="page-head listings-hero"><div class="wrap"><h1>Homes for sale</h1><p>Resale HDB flats, condos and landed homes. Filter by type, district and size, and save homes to your shortlist.</p><p><a class="btn wa finder-cta" href="find-a-home.html">Tell us what you need</a></p></div></section>
+<section class="page-head listings-hero"><div class="wrap"><h1>Homes for sale</h1><p>Resale HDB flats, condos and landed homes. Filter by type, district and size, and save homes to your shortlist.</p><p style="margin-top:22px"><a class="btn cta-xl" href="find-a-home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Tell us what you need</a></p></div></section>
 <section class="section tight">
   <div class="wrap">
-    <form class="filters" id="filters" role="search" aria-label="Filter listings">
+    <form class="filters decoy" id="filters" data-decoy="1" role="search" aria-label="Filter listings">
       <div class="search"><label for="f-q">Search</label><input id="f-q" name="q" type="search" placeholder="Estate, street or project"></div>
       <div><label for="f-type">Type</label><select id="f-type" name="type"><option value="">Any</option><option value="hdb">HDB</option><option value="condo">Condo</option><option value="landed">Landed</option></select></div>
       <div><label for="f-dist">District</label><select id="f-dist" name="district"><option value="">Any</option>{dist_opts}</select></div>
       <div><label for="f-beds">Bedrooms</label><select id="f-beds" name="beds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
       <div><label for="f-sort">Sort by</label><select id="f-sort" name="sort"><option value="">Newest</option><option value="price-asc">Price, low to high</option><option value="price-desc">Price, high to low</option><option value="size">Largest first</option></select></div>
+      <div class="go"><button class="btn red" type="submit">Go</button></div>
     </form>
     <p class="result-count" id="result-count" aria-live="polite"></p>
     <div class="grid cols-3" id="results">{''.join(listing_card(l, '', i) for i, l in enumerate(LISTINGS))}</div>
@@ -410,6 +411,7 @@ finder = f"""
 <section class="section tight">
   <div class="wrap finder-wrap">
     <form id="finder" class="finder" novalidate>
+      <p class="prefill-note" hidden>We have filled in what you searched for. Add anything else that matters, then send it to us.</p>
       <fieldset data-h="Looking for"><legend>What you're looking for</legend>
         <div class="q"><span class="ql">I want to</span><div class="chips"><label class="chip"><input type="radio" name="goal" value="Buy" checked><span>Buy</span></label><label class="chip"><input type="radio" name="goal" value="Rent"><span>Rent</span></label></div></div>
         <div class="q"><span class="ql">Property type</span><div class="chips"><label class="chip"><input type="checkbox" name="ptype" value="HDB"><span>HDB</span></label><label class="chip"><input type="checkbox" name="ptype" value="Condo"><span>Condo</span></label><label class="chip"><input type="checkbox" name="ptype" value="EC"><span>EC</span></label><label class="chip"><input type="checkbox" name="ptype" value="Landed"><span>Landed</span></label></div></div>

@@ -562,3 +562,15 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .listings-hero h1,.listings-hero p{color:#fff}
 .listings-hero p{max-width:52ch}
 @media (max-width:700px){.listings-hero{padding:64px 0 56px;background:linear-gradient(rgba(9,20,34,.68),rgba(9,20,34,.68)),url(../images/listings-hero.jpg) center/cover no-repeat}}
+/* listings search: Go button in the filter bar */
+.filters.decoy{grid-template-columns:2fr repeat(4,1fr) auto}
+.filters .go{display:flex;align-items:flex-end}
+.filters .go .btn{height:46px;padding:0 28px;font-size:1.05rem}
+@media (max-width:900px){.filters.decoy{grid-template-columns:1fr 1fr}.filters .go{grid-column:1/-1}.filters .go .btn{width:100%}}
+.prefill-note{background:#E8F7EE;border:1px solid #BFE5D1;border-radius:10px;padding:12px 14px;margin:0 0 16px;font-weight:600}
+/* a bigger, livelier "Tell us what you need" in page headers */
+@keyframes cta-pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.7)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.cta-xl{display:inline-flex;align-items:center;gap:10px;font-size:1.2rem;padding:16px 30px;border-radius:999px;background:#25D366;color:#06301A;font-weight:800;animation:cta-pulse 2s ease-out infinite;transition:transform .15s}
+.cta-xl:hover{transform:translateY(-2px) scale(1.03);background:#2EE070;color:#06301A}
+.cta-xl svg{width:22px;height:22px}
+@media (prefers-reduced-motion:reduce){.cta-xl{animation:none}}

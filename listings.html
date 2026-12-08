@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=23bf795c">
+<link rel="stylesheet" href="assets/style.css?v=5da5be41">
 
 </head>
 <body>
@@ -35,15 +35,16 @@
 </header>
 <main id="main">
 
-<section class="page-head listings-hero"><div class="wrap"><h1>Homes for sale</h1><p>Resale HDB flats, condos and landed homes. Filter by type, district and size, and save homes to your shortlist.</p><p><a class="btn wa finder-cta" href="find-a-home.html">Tell us what you need</a></p></div></section>
+<section class="page-head listings-hero"><div class="wrap"><h1>Homes for sale</h1><p>Resale HDB flats, condos and landed homes. Filter by type, district and size, and save homes to your shortlist.</p><p style="margin-top:22px"><a class="btn cta-xl" href="find-a-home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Tell us what you need</a></p></div></section>
 <section class="section tight">
   <div class="wrap">
-    <form class="filters" id="filters" role="search" aria-label="Filter listings">
+    <form class="filters decoy" id="filters" data-decoy="1" role="search" aria-label="Filter listings">
       <div class="search"><label for="f-q">Search</label><input id="f-q" name="q" type="search" placeholder="Estate, street or project"></div>
       <div><label for="f-type">Type</label><select id="f-type" name="type"><option value="">Any</option><option value="hdb">HDB</option><option value="condo">Condo</option><option value="landed">Landed</option></select></div>
       <div><label for="f-dist">District</label><select id="f-dist" name="district"><option value="">Any</option><option value="D03">D03 Outram</option><option value="D05">D05 Clementi</option><option value="D10">D10 Bukit Timah</option><option value="D18">D18 Pasir Ris</option><option value="D19">D19 Punggol</option><option value="D22">D22 Jurong West</option><option value="D23">D23 Bukit Batok</option></select></div>
       <div><label for="f-beds">Bedrooms</label><select id="f-beds" name="beds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
       <div><label for="f-sort">Sort by</label><select id="f-sort" name="sort"><option value="">Newest</option><option value="price-asc">Price, low to high</option><option value="price-desc">Price, high to low</option><option value="size">Largest first</option></select></div>
+      <div class="go"><button class="btn red" type="submit">Go</button></div>
     </form>
     <p class="result-count" id="result-count" aria-live="polite"></p>
     <div class="grid cols-3" id="results"><article class="listing-card" data-type="hdb" data-region="D23" data-beds="3" data-price="538888" data-size="1087" data-order="0" data-search="289g bukit batok street 25 bukit batok d23 hdb 4-room (model a)">
@@ -206,7 +207,7 @@
   <footer><a id="send-shortlist" class="btn wa" style="width:100%" target="_blank" rel="noopener" href="#" hidden>Send shortlist to us</a></footer>
 </aside>
 <script src="assets/listings.js"></script>
-<script src="assets/app.js?v=3ccef242"></script>
+<script src="assets/app.js?v=b4d0072f"></script>
 
 </body>
 </html>

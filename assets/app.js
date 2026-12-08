@@ -80,6 +80,18 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { openDrawer(false); closeLb(); } });
   renderShortlist();
 
+  /* ---------- search boxes that lead to the requirements form ---------- */
+  function goFinder(form) {
+    var p = new URLSearchParams(), el = form.elements;
+    if (el.q && el.q.value.trim()) p.set("q", el.q.value.trim());
+    if (el.type && el.type.value) p.set("type", el.type.value);
+    if (el.district && el.district.value) p.set("district", el.district.options[el.district.selectedIndex].text);
+    if (el.beds && el.beds.value) p.set("beds", el.beds.value);
+    location.href = "find-a-home.html" + (p.toString() ? "?" + p.toString() : "");
+  }
+  var qsForm = $("#quick-search");
+  if (qsForm && qsForm.dataset.decoy) qsForm.addEventListener("submit", function (e) { e.preventDefault(); goFinder(qsForm); });
+
   /* ---------- listing filters ---------- */
   var filters = $("#filters");
   if (filters) {
@@ -105,8 +117,15 @@
       $("#result-count").textContent = shown + (shown === 1 ? " home" : " homes") + " match";
       $("#no-results").hidden = shown > 0;
     };
-    filters.addEventListener("input", run);
-    filters.addEventListener("submit", function (e) { e.preventDefault(); run(); });
+    if (filters.dataset.decoy) {
+      // For now the search sends people to the requirements form, carrying what they picked.
+      ["q", "type", "district", "beds"].forEach(function (k) { if (filters.elements[k]) filters.elements[k].value = ""; });
+      filters.elements.sort.addEventListener("change", run);
+      filters.addEventListener("submit", function (e) { e.preventDefault(); goFinder(filters); });
+    } else {
+      filters.addEventListener("input", run);
+      filters.addEventListener("submit", function (e) { e.preventDefault(); run(); });
+    }
     $("#clear-filters") && $("#clear-filters").addEventListener("click", function () { filters.reset(); run(); });
     run();
   }
@@ -567,6 +586,17 @@
       if (k === "lease" && num(v)) return num(v) + " years";
       return v;
     };
+    (function () {
+      var p = new URLSearchParams(location.search), used = false;
+      var tick = function (name, val) { $$('input[name="' + name + '"]', finder).forEach(function (i) { if (i.value === val) { i.checked = true; used = true; } }); };
+      var T = { hdb: "HDB", condo: "Condo", landed: "Landed", ec: "EC" };
+      if (p.get("type") && T[p.get("type")]) tick("ptype", T[p.get("type")]);
+      var b = parseInt(p.get("beds"), 10);
+      if (b) ["1", "2", "3", "4", "5+"].forEach(function (v) { if (parseInt(v, 10) >= b) tick("beds", v); });
+      var where = [p.get("district"), p.get("q")].filter(Boolean).join(", ");
+      if (where && finder.elements.towns) { finder.elements.towns.value = where; used = true; }
+      if (used) { var n = $(".prefill-note", finder); if (n) n.hidden = false; }
+    })();
     finder.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!finder.reportValidity()) return;
