@@ -114,7 +114,7 @@
         if (sort === "size") return num(b.dataset.size) - num(a.dataset.size);
         return num(a.dataset.order) - num(b.dataset.order);
       }).forEach(function (c) { box.appendChild(c); });
-      $("#result-count").textContent = shown + (shown === 1 ? " home" : " homes") + " match";
+      $("#result-count").textContent = shown + (shown === 1 ? " home" : " homes") + (filters.dataset.decoy ? " for sale now" : " match");
       $("#no-results").hidden = shown > 0;
     };
     if (filters.dataset.decoy) {
