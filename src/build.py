@@ -159,7 +159,7 @@ def head(title, desc, path, root, image=None, schema=None):
 def header(active, root):
     links = "".join(
         f'<a href="{root}{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
-    return f"""<div class="strip">No agent fees for buyers of new or resale private homes. <a href="{wa('Hi, I saw the no agent fee offer on FindSGProperties.com.')}" target="_blank" rel="noopener">Ask us on WhatsApp</a></div>
+    return f"""<div class="strip">No agent fees for private property buyers. <a href="{wa('Hi, I saw the no agent fee offer for private property buyers on FindSGProperties.com.')}" target="_blank" rel="noopener">Ask us on WhatsApp</a></div>
 <header class="site-header">
   <div class="wrap" style="position:relative">
     <a class="brand" href="{root}index.html" aria-label="FindSGProperties.com home"><img src="{LOGO}" alt="" width="44" height="44"><span>FindSG<b>Properties</b></span></a>
@@ -444,6 +444,7 @@ finder = f"""
       </fieldset>
       <fieldset><legend>Timing and money</legend>
         <div class="q"><span class="ql">When do you need to move?</span><div class="chips"><label class="chip"><input type="radio" name="when" value="Within 3 months"><span>Within 3 months</span></label><label class="chip"><input type="radio" name="when" value="3 to 6 months"><span>3 to 6 months</span></label><label class="chip"><input type="radio" name="when" value="6 to 12 months"><span>6 to 12 months</span></label><label class="chip"><input type="radio" name="when" value="Just exploring"><span>Just exploring</span></label></div></div>
+        <div class="q"><span class="ql">Sellers often ask to stay on for up to 3 months after completion while their next home is ready. Are you open to this?</span><div class="chips"><label class="chip"><input type="radio" name="extension" value="Yes"><span>Yes</span></label><label class="chip"><input type="radio" name="extension" value="Maybe, depends on the home"><span>Maybe, depends on the home</span></label><label class="chip"><input type="radio" name="extension" value="No, I need to move in at completion"><span>No, I need to move in at completion</span></label></div></div>
         <div class="q"><span class="ql">How you'll pay</span><div class="chips"><label class="chip"><input type="checkbox" name="pay" value="HDB loan"><span>HDB loan</span></label><label class="chip"><input type="checkbox" name="pay" value="Bank loan"><span>Bank loan</span></label><label class="chip"><input type="checkbox" name="pay" value="CPF"><span>CPF</span></label><label class="chip"><input type="checkbox" name="pay" value="Cash"><span>Cash</span></label></div></div>
         <div class="q"><span class="ql">Ready to go</span><div class="chips"><label class="chip"><input type="checkbox" name="ready" value="I have an HFE letter"><span>I have an HFE letter</span></label><label class="chip"><input type="checkbox" name="ready" value="I have a bank loan approval (IPA)"><span>I have a bank loan approval (IPA)</span></label><label class="chip"><input type="checkbox" name="ready" value="I need to sell my current home first"><span>I need to sell my current home first</span></label></div></div>
       </fieldset>

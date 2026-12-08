@@ -578,7 +578,7 @@
   if (finder) {
     var FL = { goal: "Want to", ptype: "Property type", flat: "HDB flat type", beds: "Bedrooms", region: "Regions", towns: "Towns / districts",
       near: "Near", mrt: "Walk to MRT", schools: "Schools", bmin: "Budget from", bmax: "Budget up to", size: "Min size", lease: "Min remaining lease",
-      age: "Building age", tenure: "Tenure", floor: "Floor", must: "Must-haves", other: "Other needs", when: "Move by", pay: "Paying with",
+      age: "Building age", tenure: "Tenure", floor: "Floor", must: "Must-haves", other: "Other needs", when: "Move by", extension: "OK with seller staying up to 3 months", pay: "Paying with",
       ready: "Status", name: "Name", phone: "Mobile", call: "Best time to call" };
     var fmtVal = function (k, v) {
       if ((k === "bmin" || k === "bmax") && num(v)) return money(num(v));
