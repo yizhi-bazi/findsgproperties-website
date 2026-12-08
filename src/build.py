@@ -456,7 +456,7 @@ finder = f"""
         <div class="q"><span class="ql">Best time to call</span><div class="chips"><label class="chip"><input type="radio" name="call" value="Weekday daytime"><span>Weekday daytime</span></label><label class="chip"><input type="radio" name="call" value="Weekday evening"><span>Weekday evening</span></label><label class="chip"><input type="radio" name="call" value="Weekend"><span>Weekend</span></label></div></div>
       </fieldset>
       <div class="finder-send">
-        <button class="btn wa" type="submit">{ICONS['wa'].replace('<svg', '<svg width="20" height="20" style="fill:#fff"')} Send my requirements on WhatsApp</button>
+        <button class="btn wa" type="submit">{ICONS['wa'].replace('<svg', '<svg width="20" height="20" style="fill:#fff"')} Let's Go!</button>
         <p class="small muted" style="margin:10px 0 0">Opens WhatsApp with everything filled in. Nothing is sent until you press send there. By sending, you agree to us contacting you about homes that match.</p>
       </div>
     </form>
