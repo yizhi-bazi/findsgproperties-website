@@ -1577,13 +1577,35 @@ scales:{{x:{{grid:{{display:false}},ticks:{{maxTicksLimit:8}}}},y:{{grid:{{color
     TOWN_PAGES.append(f"hdb/{slug}")
 
 # ---------------------------------------------------------------- admin (team only, not linked or indexed)
-ADMIN_LINKS = [
-    ("Private home prices since 2006", "Our full sale history for all 28 districts: district trends, every project's price history, 5- and 10-year changes. Opens in Claude and needs our sign-in.", "https://claude.ai/artifact/TQ5PzLPXukaKFBNhvPYUri"),
-    ("News drafts", "Review draft articles before they go on the News page.", "news-drafts.html"),
-    ("Website files on GitHub", "Where the site lives. Changes publish automatically.", "https://github.com/yizhi-bazi/findsgproperties-website"),
+ADMIN_GROUPS = [
+    ("Our tools", "Private to us: these open in Claude and need our own sign-in.", [
+        ("Team desk", "Log enquiries from the website and track each HDB deal against its deadlines.", "https://claude.ai/artifact/53mS3ZBudH9yp7YzK8aXsf"),
+        ("Private home prices since 2006", "Every district and project since 2006, with 5- and 10-year changes. Print a one-project client report from here.", "https://claude.ai/artifact/TQ5PzLPXukaKFBNhvPYUri"),
+        ("News drafts", "Review draft articles before they go on the News page.", "news-drafts.html"),
+        ("Website files on GitHub", "Where the site lives. Changes publish automatically.", "https://github.com/yizhi-bazi/findsgproperties-website"),
+    ]),
+    ("Agent links", "Official sites we use on every deal.", [
+        ("HDB", "Resale portal, flat eligibility and HDB loan checks.", "https://www.hdb.gov.sg/"),
+        ("IRAS stamp duty", "BSD, ABSD and SSD rates, and paying stamp duty.", "https://www.iras.gov.sg/taxes/stamp-duty"),
+        ("CEA", "Public register of salespersons and the advertising guidelines.", "https://www.cea.gov.sg/"),
+        ("URA property market", "Private property prices, rentals and supply.", "https://www.ura.gov.sg/Corporate/Property"),
+        ("Developer sales portal", "Residential sales from the agent portal.", "https://agentportal.linkbio.co/"),
+    ]),
+    ("On our website", "Public pages, handy to open with a client.", [
+        ("Past transactions", "HDB resale prices and private home sales.", "transactions.html"),
+        ("Calculators", "Stamp duty, monthly instalment and how much a client can borrow.", "calculators.html"),
+        ("Tell us what you need", "The buyer's requirements form.", "find-a-home.html"),
+        ("Sell your HDB", "Valuation and the selling timeline.", "sell.html"),
+        ("Property knowledge", "Guides on fees, loans, valuation and the resale process.", "knowledge.html"),
+        ("Buy", "Our listings.", "listings.html"),
+    ]),
 ]
-admin_body = '<section class="page-head"><div class="wrap"><h1>Team tools</h1><p>Shortcuts for our team. This page isn\'t linked from the site or shown in search results, and the tools it links to need your own sign-in.</p></div></section><section class="section tight"><div class="wrap"><div class="admin-grid">' + "".join(
-    f'<a class="admin-card" href="{u}"{" target=\"_blank\" rel=\"noopener\"" if u.startswith("http") else ""}><h2>{e(t)}</h2><p>{e(d)}</p></a>' for t, d, u in ADMIN_LINKS) + '</div><p class="small muted" style="margin-top:18px">The 2006 to 2026 sale history comes from agency exports, so it stays in Claude for our own research and is never put on this website.</p></div></section>'
+def _admin_card(t, d, u):
+    ext = ' target="_blank" rel="noopener"' if u.startswith("http") else ""
+    return f'<a class="admin-card" href="{u}"{ext}><h3>{e(t)}</h3><p>{e(d)}</p></a>'
+admin_body = ('<section class="page-head"><div class="wrap"><h1>Team tools</h1><p>Shortcuts for our team. This page isn\'t linked from the site or shown in search results, and our tools need our own sign-in.</p></div></section><section class="section tight"><div class="wrap">'
+    + "".join(f'<div class="admin-group"><h2>{e(g)}</h2><p class="small muted">{e(gd)}</p><div class="admin-grid">' + "".join(_admin_card(*x) for x in items) + '</div></div>' for g, gd, items in ADMIN_GROUPS)
+    + '<p class="small muted" style="margin-top:18px">The 2006 to 2026 sale history comes from agency exports, so it stays in Claude for our own research and is never put on this website.</p></div></section>')
 page("admin.html", "Team tools | FindSGProperties.com", "Team tools.", admin_body)
 _f = os.path.join(OUT, "admin.html")
 with open(_f, encoding="utf-8") as fh:
