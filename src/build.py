@@ -348,6 +348,18 @@ home = f"""
   </div>
 </section>
 
+<section class="section about" id="about">
+  <div class="wrap about-grid">
+    <img class="about-photo" src="images/team.jpg" alt="The FindSGProperties.com team" width="1460" height="668" loading="lazy">
+    <div>
+      <h2>About us</h2>
+      <p>We're a small team of property salespeople who help Singapore families buy and sell HDB flats, condos and landed homes.</p>
+      <p>We start with the numbers: recent sale prices from official HDB and URA records, the full costs of buying or selling, and what you can borrow. That way, every decision you make is an informed one.</p>
+      <p style="margin-top:18px"><a class="btn" href="#contact">Talk to us</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="section ink">
   <div class="wrap">
     <div class="section-head"><div><h2>Work out the numbers first</h2><p>Free calculators that use current IRAS stamp duty rates and MAS loan rules.</p></div></div>
