@@ -1611,7 +1611,67 @@ def _admin_card(t, d, u):
 admin_body = ('<section class="page-head admin-hero"><div class="wrap"><p class="admin-kicker">FindSGProperties.com · team only</p><h1>Team tools</h1><p>Shortcuts for our team. This page isn\'t linked from the site or shown in search results, and our tools need our own sign-in.</p></div></section><section class="section tight"><div class="wrap">'
     + "".join(f'<div class="admin-group g{gi}"><h2><span class="admin-ico" aria-hidden="true">{ADMIN_ICONS[gi]}</span>{e(g)}</h2><p class="small muted">{e(gd)}</p><div class="admin-grid">' + "".join(_admin_card(*x) for x in items) + '</div></div>' for gi, (g, gd, items) in enumerate(ADMIN_GROUPS))
     + '<p class="small muted" style="margin-top:18px">The 2006 to 2026 sale history comes from agency exports, so it stays in Claude for our own research and is never put on this website.</p></div></section>')
-page("admin.html", "Team tools | FindSGProperties.com", "Team tools.", admin_body)
+# The tools list is encrypted with the team password (PBKDF2 + AES-GCM), so it isn't in the page source.
+# The password comes from the ADMIN_PASSWORD GitHub secret (or env var); without it the committed src/admin_enc.json is reused.
+_enc_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "admin_enc.json")
+if os.environ.get("ADMIN_PASSWORD"):
+    import base64 as _b64, secrets as _sec
+    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC as _KDF
+    from cryptography.hazmat.primitives import hashes as _hashes
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM as _GCM
+    _salt, _iv = _hl.sha256(b'findsgproperties-team-login').digest()[:16], _sec.token_bytes(12)  # fixed salt: a remembered device stays signed in until the password changes
+    _key = _KDF(algorithm=_hashes.SHA256(), length=32, salt=_salt, iterations=310000).derive(os.environ["ADMIN_PASSWORD"].encode())
+    _ct = _GCM(_key).encrypt(_iv, admin_body.encode(), None)
+    with open(_enc_path, "w") as fh:
+        json.dump({"salt": _b64.b64encode(_salt).decode(), "iv": _b64.b64encode(_iv).decode(), "ct": _b64.b64encode(_ct).decode(), "iter": 310000}, fh)
+with open(_enc_path) as fh:
+    _enc = fh.read().strip()
+admin_login = ('<section class="page-head admin-hero"><div class="wrap"><p class="admin-kicker">FindSGProperties.com · team only</p><h1>Team login</h1><p>Sign in to open our team tools.</p></div></section>'
+    '<section class="section tight"><div class="wrap"><form class="admin-login" id="admin-login" autocomplete="on">'
+    '<input type="text" name="username" value="team" autocomplete="username" hidden>'
+    '<label for="admin-pw">Password</label><input id="admin-pw" type="password" name="password" autocomplete="current-password" required>'
+    '<label class="admin-remember"><input type="checkbox" id="admin-remember"> Keep me signed in on this device</label>'
+    '<button class="btn" type="submit">Sign in</button><p class="admin-err" id="admin-err" role="alert" hidden>That password isn\'t right. Please try again.</p></form>'
+    '<div id="admin-content" hidden></div><p class="small muted" id="admin-out-wrap" hidden><button type="button" class="linklike" id="admin-out">Sign out</button></p></div></section>'
+    f'<script type="application/json" id="admin-enc">{_enc}</script>'
+    """<script>
+(function(){
+  const enc = JSON.parse(document.getElementById('admin-enc').textContent);
+  const b = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const KEY = 'fsgp-admin-key';
+  async function keyFrom(pw){
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({name:'PBKDF2', salt:b(enc.salt), iterations:enc.iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, true, ['decrypt']);
+  }
+  async function open(key, remember){
+    const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b(enc.iv)}, key, b(enc.ct));
+    const box = document.getElementById('admin-content');
+    box.innerHTML = new TextDecoder().decode(pt); box.hidden = false;
+    document.querySelector('.admin-hero').hidden = true;
+    document.getElementById('admin-login').hidden = true;
+    document.getElementById('admin-out-wrap').hidden = false;
+    const raw = await crypto.subtle.exportKey('raw', key);
+    const s = btoa(String.fromCharCode(...new Uint8Array(raw)));
+    try { sessionStorage.setItem(KEY, s); if (remember) localStorage.setItem(KEY, s); } catch(e){}
+  }
+  async function stored(){
+    let s = null; try { s = sessionStorage.getItem(KEY) || localStorage.getItem(KEY); } catch(e){}
+    if (!s) return;
+    try { const k = await crypto.subtle.importKey('raw', b(s), 'AES-GCM', true, ['decrypt']); await open(k, false); } catch(e){ try{sessionStorage.removeItem(KEY);localStorage.removeItem(KEY);}catch(_){} }
+  }
+  document.getElementById('admin-login').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const err = document.getElementById('admin-err'); err.hidden = true;
+    const btn = ev.target.querySelector('button'); btn.disabled = true; btn.textContent = 'Signing in...';
+    try { await open(await keyFrom(document.getElementById('admin-pw').value), document.getElementById('admin-remember').checked); }
+    catch(e){ err.hidden = false; }
+    btn.disabled = false; btn.textContent = 'Sign in';
+  });
+  document.getElementById('admin-out').addEventListener('click', () => { try{sessionStorage.removeItem(KEY);localStorage.removeItem(KEY);}catch(e){} location.reload(); });
+  stored();
+})();
+</script>""")
+page("admin.html", "Team login | FindSGProperties.com", "Team login.", admin_login)
 _f = os.path.join(OUT, "admin.html")
 with open(_f, encoding="utf-8") as fh:
     _h = fh.read()

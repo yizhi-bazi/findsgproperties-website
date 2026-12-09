@@ -670,3 +670,15 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .admin-go{color:#8a94a3;font-weight:400;transition:transform .15s,color .15s}
 .admin-card:hover .admin-go{color:#d62828;transform:translateX(3px)}
 .admin-group.g0 .admin-card{background:linear-gradient(180deg,#f4f6fa,#fff)}
+
+.admin-login{max-width:420px;margin:10px auto 30px;padding:28px;border:1px solid #dfe4ea;border-top:4px solid #d62828;border-radius:14px;background:#fff;box-shadow:0 12px 32px rgba(10,30,60,.1);display:flex;flex-direction:column;gap:10px}
+.admin-login label{font-weight:600;font-size:.95rem}
+.admin-login input[type=password]{font:inherit;padding:11px 12px;border:1px solid #c9d1dc;border-radius:10px}
+.admin-login input[type=password]:focus{outline:2px solid #2c3d5c;outline-offset:1px}
+.admin-login .admin-remember{font-weight:400;display:flex;gap:8px;align-items:center;color:#556070}
+.admin-login .btn{margin-top:6px}
+.admin-err{color:#c0262d;margin:0;font-size:.92rem}
+.linklike{background:none;border:0;padding:0;font:inherit;color:#2c3d5c;text-decoration:underline;cursor:pointer}
+#admin-content .admin-hero{margin-bottom:0}
+.admin-login .admin-remember input{width:auto;margin:0;flex:none}
+.admin-login .admin-remember{justify-content:flex-start}
