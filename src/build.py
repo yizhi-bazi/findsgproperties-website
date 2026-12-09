@@ -1453,7 +1453,7 @@ tx = f"""
         <div><label for="tp-type">Property type</label><select id="tp-type" name="propertyType"><option value="">All types</option><option>Apartment</option><option>Condominium</option><option>Executive Condominium</option><option>Terrace</option><option>Semi-detached</option><option>Detached</option><option>Strata Terrace</option><option>Strata Semi-detached</option></select></div>
         <div><label for="tp-sale">Sale type</label><select id="tp-sale" name="typeOfSale"><option value="">All sales</option><option value="1">New sale</option><option value="2">Sub-sale</option><option value="3">Resale</option></select></div>
         <div><label for="tp-years">Period</label><select id="tp-years" name="years"><option value="1">Last 1 year</option><option value="3">Last 3 years</option><option value="5" selected>Last 5 years</option></select></div>
-        <p class="tx-older">Showing the last 5 years. For older sales, <a href="{wa("Hi, I'd like to see older sale prices for: ")}" target="_blank" rel="noopener">contact us</a>.</p>
+        <p class="tx-older">Showing the last 5 years. For older transactions, <a href="{wa("Hi, I'd like to see older transactions for: ")}" target="_blank" rel="noopener">contact us</a>.</p>
       </form>
 
       <div class="tx-stats" id="tx-stats" aria-live="polite"></div>
