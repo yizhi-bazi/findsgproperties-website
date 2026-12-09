@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /news-drafts.html
+Disallow: /admin.html
 
 Sitemap: https://findsgproperties.com/sitemap.xml

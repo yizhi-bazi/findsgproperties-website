@@ -1453,6 +1453,7 @@ tx = f"""
         <div><label for="tp-type">Property type</label><select id="tp-type" name="propertyType"><option value="">All types</option><option>Apartment</option><option>Condominium</option><option>Executive Condominium</option><option>Terrace</option><option>Semi-detached</option><option>Detached</option><option>Strata Terrace</option><option>Strata Semi-detached</option></select></div>
         <div><label for="tp-sale">Sale type</label><select id="tp-sale" name="typeOfSale"><option value="">All sales</option><option value="1">New sale</option><option value="2">Sub-sale</option><option value="3">Resale</option></select></div>
         <div><label for="tp-years">Period</label><select id="tp-years" name="years"><option value="1">Last 1 year</option><option value="3">Last 3 years</option><option value="5" selected>Last 5 years</option></select></div>
+        <p class="tx-older">Showing private home sales from the last 5 years, from URA. <strong>Want to see how a project or district has done since 2006?</strong> Ask us and we'll take you through the full price history. <a class="btn small" href="{wa("Hi, I'd like to see the price history since 2006 for this project or district: ")}" target="_blank" rel="noopener">Ask for the full history</a></p>
       </form>
 
       <div class="tx-stats" id="tx-stats" aria-live="polite"></div>
@@ -1575,13 +1576,28 @@ scales:{{x:{{grid:{{display:false}},ticks:{{maxTicksLimit:8}}}},y:{{grid:{{color
          body, "transactions.html", root, extra_js=chart_js)
     TOWN_PAGES.append(f"hdb/{slug}")
 
+# ---------------------------------------------------------------- admin (team only, not linked or indexed)
+ADMIN_LINKS = [
+    ("Private home prices since 2006", "Our full sale history for all 28 districts: district trends, every project's price history, 5- and 10-year changes. Opens in Claude and needs our sign-in.", "https://claude.ai/artifact/TQ5PzLPXukaKFBNhvPYUri"),
+    ("News drafts", "Review draft articles before they go on the News page.", "news-drafts.html"),
+    ("Website files on GitHub", "Where the site lives. Changes publish automatically.", "https://github.com/yizhi-bazi/findsgproperties-website"),
+]
+admin_body = '<section class="page-head"><div class="wrap"><h1>Team tools</h1><p>Shortcuts for our team. This page isn\'t linked from the site or shown in search results, and the tools it links to need your own sign-in.</p></div></section><section class="section tight"><div class="wrap"><div class="admin-grid">' + "".join(
+    f'<a class="admin-card" href="{u}"{" target=\"_blank\" rel=\"noopener\"" if u.startswith("http") else ""}><h2>{e(t)}</h2><p>{e(d)}</p></a>' for t, d, u in ADMIN_LINKS) + '</div><p class="small muted" style="margin-top:18px">The 2006 to 2026 sale history comes from agency exports, so it stays in Claude for our own research and is never put on this website.</p></div></section>'
+page("admin.html", "Team tools | FindSGProperties.com", "Team tools.", admin_body)
+_f = os.path.join(OUT, "admin.html")
+with open(_f, encoding="utf-8") as fh:
+    _h = fh.read()
+with open(_f, "w", encoding="utf-8") as fh:
+    fh.write(_h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,nofollow">', 1))
+
 # ---------------------------------------------------------------- sitemap, robots, redirects
 pages = ["", "find-a-home", "listings", "transactions", "new-launches", "executive-condominiums", "calculators", "sell", "news", "feo-deals"] + [f"listings/{l['id']}" for l in LISTINGS] + LAUNCH_PAGES + TOWN_PAGES + KB_PAGES
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f"  <url><loc>{S['url']}/{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in pages) + "</urlset>\n")
 with open(os.path.join(OUT, "robots.txt"), "w") as f:
-    f.write(f"User-agent: *\nAllow: /\nDisallow: /news-drafts.html\n\nSitemap: {S['url']}/sitemap.xml\n")
+    f.write(f"User-agent: *\nAllow: /\nDisallow: /news-drafts.html\nDisallow: /admin.html\n\nSitemap: {S['url']}/sitemap.xml\n")
 
 redirects = {
     "new-properties": "new-launches", "project-spotlight": "new-launches", "resale-listings": "listings",
