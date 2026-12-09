@@ -655,3 +655,18 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .admin-group>h2{font-size:1.35rem;margin:0 0 2px}
 .admin-group>p{margin:0 0 14px}
 .admin-card p{margin:0;color:#556070;font-size:.95rem}
+
+.admin-hero{background:linear-gradient(135deg,#1b2433 0%,#2c3d5c 100%);color:#fff;position:relative}
+.admin-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#d62828,#e9b949)}
+.admin-hero h1{color:#fff}.admin-hero p{color:rgba(255,255,255,.85)}
+.admin-kicker{font-size:.9rem;margin:0 0 6px;color:rgba(255,255,255,.7)!important}
+.admin-group>h2{display:flex;align-items:center;gap:12px}
+.admin-ico{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;color:#fff;flex:none}
+.admin-ico svg{width:20px;height:20px}
+.admin-group.g0 .admin-ico{background:#1b2433}.admin-group.g1 .admin-ico{background:#0f7b6c}.admin-group.g2 .admin-ico{background:#d62828}
+.admin-card{border-top:4px solid #1b2433;position:relative}
+.admin-group.g1 .admin-card{border-top-color:#0f7b6c}.admin-group.g2 .admin-card{border-top-color:#d62828}
+.admin-card h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.admin-go{color:#8a94a3;font-weight:400;transition:transform .15s,color .15s}
+.admin-card:hover .admin-go{color:#d62828;transform:translateX(3px)}
+.admin-group.g0 .admin-card{background:linear-gradient(180deg,#f4f6fa,#fff)}

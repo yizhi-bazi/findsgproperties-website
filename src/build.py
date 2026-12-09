@@ -1600,11 +1600,16 @@ ADMIN_GROUPS = [
         ("Buy", "Our listings.", "listings.html"),
     ]),
 ]
+ADMIN_ICONS = [
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
+]
 def _admin_card(t, d, u):
     ext = ' target="_blank" rel="noopener"' if u.startswith("http") else ""
-    return f'<a class="admin-card" href="{u}"{ext}><h3>{e(t)}</h3><p>{e(d)}</p></a>'
-admin_body = ('<section class="page-head"><div class="wrap"><h1>Team tools</h1><p>Shortcuts for our team. This page isn\'t linked from the site or shown in search results, and our tools need our own sign-in.</p></div></section><section class="section tight"><div class="wrap">'
-    + "".join(f'<div class="admin-group"><h2>{e(g)}</h2><p class="small muted">{e(gd)}</p><div class="admin-grid">' + "".join(_admin_card(*x) for x in items) + '</div></div>' for g, gd, items in ADMIN_GROUPS)
+    return f'<a class="admin-card" href="{u}"{ext}><h3>{e(t)}<span class="admin-go" aria-hidden="true">{"↗" if ext else "›"}</span></h3><p>{e(d)}</p></a>'
+admin_body = ('<section class="page-head admin-hero"><div class="wrap"><p class="admin-kicker">FindSGProperties.com · team only</p><h1>Team tools</h1><p>Shortcuts for our team. This page isn\'t linked from the site or shown in search results, and our tools need our own sign-in.</p></div></section><section class="section tight"><div class="wrap">'
+    + "".join(f'<div class="admin-group g{gi}"><h2><span class="admin-ico" aria-hidden="true">{ADMIN_ICONS[gi]}</span>{e(g)}</h2><p class="small muted">{e(gd)}</p><div class="admin-grid">' + "".join(_admin_card(*x) for x in items) + '</div></div>' for gi, (g, gd, items) in enumerate(ADMIN_GROUPS))
     + '<p class="small muted" style="margin-top:18px">The 2006 to 2026 sale history comes from agency exports, so it stays in Claude for our own research and is never put on this website.</p></div></section>')
 page("admin.html", "Team tools | FindSGProperties.com", "Team tools.", admin_body)
 _f = os.path.join(OUT, "admin.html")
