@@ -354,7 +354,8 @@ home = f"""
     <div>
       <h2>About us</h2>
       <p>Our team brings more than 20 years of experience across residential, commercial and industrial property in Singapore, from HDB flats and condos to landed homes, shophouses and factories.</p>
-      <p>We're honest about prices, quick to reply and with you from the first viewing to the day you get your keys. We start with the numbers: recent sale prices from official HDB and URA records, the full costs of buying or selling, and what you can borrow. That way, every decision you make is an informed one.</p>
+      <p>We're honest, quick to reply and with you from the first viewing to the day you get your keys. We advise you on prices, financing and timing, and we guide you through every step so you can make the right decision with confidence.</p>
+      <blockquote class="about-quote">"A home is more than a property. It's where your family grows, where you rest and where life's best moments happen. That's why we treat every move as if it were our own."</blockquote>
       <p style="margin-top:18px"><a class="btn" href="#contact">Talk to us</a></p>
     </div>
   </div>

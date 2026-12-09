@@ -643,3 +643,4 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .about h2{margin:0 0 12px}
 .about p{margin:0 0 10px;line-height:1.6}
 @media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:22px}}
+.about-quote{margin:16px 0 4px;padding:4px 0 4px 16px;border-left:3px solid #d62828;font-style:italic;font-size:1.05rem;line-height:1.6;color:#33415c}
