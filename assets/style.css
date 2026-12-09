@@ -638,9 +638,9 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 @media (max-width:700px){.tx-tools{width:100%}.tx-find,.tx-find input{width:100%}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
 
-.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center}
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-areas:"photo text" "quote text";column-gap:44px;row-gap:0;align-items:start}.about-photo{grid-area:photo}.about-text{grid-area:text}.about-quote{grid-area:quote}
 .about-photo{width:100%;height:auto;border-radius:14px;box-shadow:0 12px 32px rgba(10,30,60,.14)}
 .about h2{margin:0 0 12px}
 .about p{margin:0 0 10px;line-height:1.6}
-@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:22px}}
-.about-quote{margin:16px 0 4px;padding:4px 0 4px 16px;border-left:3px solid #d62828;font-style:italic;font-size:1.05rem;line-height:1.6;color:#33415c}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;grid-template-areas:"photo" "text" "quote";row-gap:22px}.about-quote{margin-top:0}}
+.about-quote{margin:22px 0 0;padding:4px 0 4px 16px;border-left:3px solid #d62828;font-style:italic;font-size:1.05rem;line-height:1.6;color:#33415c}

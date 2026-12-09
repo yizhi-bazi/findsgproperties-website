@@ -351,13 +351,13 @@ home = f"""
 <section class="section about" id="about">
   <div class="wrap about-grid">
     <img class="about-photo" src="images/team.jpg" alt="The FindSGProperties.com team" width="1460" height="668" loading="lazy">
-    <div>
+    <div class="about-text">
       <h2>About us</h2>
       <p>Our team brings more than 20 years of experience across residential, commercial and industrial property in Singapore, from HDB flats and condos to landed homes, shophouses and factories.</p>
       <p>We're honest, quick to reply and with you from the first viewing to the day you get your keys. We advise you on prices, financing and timing, and we guide you through every step so you can make the right decision with confidence.</p>
-      <blockquote class="about-quote">"A home is more than a property. It's where your family grows, where you rest and where life's best moments happen. That's why we treat every move as if it were our own."</blockquote>
       <p style="margin-top:18px"><a class="btn" href="#contact">Talk to us</a></p>
     </div>
+    <blockquote class="about-quote">"A home is more than a property. It's where your family grows, where you rest and where life's best moments happen. That's why we treat every move as if it were our own."</blockquote>
   </div>
 </section>
 
