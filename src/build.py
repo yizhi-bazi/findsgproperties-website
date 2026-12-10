@@ -1582,7 +1582,7 @@ scales:{{x:{{grid:{{display:false}},ticks:{{maxTicksLimit:8}}}},y:{{grid:{{color
 ADMIN_GROUPS = [
     ("Our tools", "Private to us: these open in Claude and need our own sign-in.", [
         ("Team desk", "Log enquiries from the website and track each HDB deal against its deadlines.", "https://claude.ai/artifact/53mS3ZBudH9yp7YzK8aXsf"),
-        ("Private home prices since 2006", "Every district and project since 2006, with 5- and 10-year changes. Print a one-project client report from here.", "https://claude.ai/artifact/TQ5PzLPXukaKFBNhvPYUri"),
+        ("Private home prices since 2006", "Our full private sale history, 2006 to now: every district and project, with 5- and 10-year changes. Print a one-project client report from here.", "https://claude.ai/artifact/TQ5PzLPXukaKFBNhvPYUri"),
         ("News drafts", "Review draft articles before they go on the News page.", "news-drafts.html"),
         ("Website files on GitHub", "Where the site lives. Changes publish automatically.", "https://github.com/yizhi-bazi/findsgproperties-website"),
     ]),
@@ -1594,7 +1594,7 @@ ADMIN_GROUPS = [
         ("Developer sales portal", "Residential sales from the agent portal.", "https://agentportal.linkbio.co/"),
     ]),
     ("On our website", "Public pages, handy to open with a client.", [
-        ("Past transactions", "HDB resale prices and private home sales.", "transactions.html"),
+        ("Past transactions (public)", "What visitors see: HDB resale prices since 1990 and private home sales for the last 5 years only. For private sales since 2006, use Private home prices since 2006 above.", "transactions.html"),
         ("Calculators", "Stamp duty, monthly instalment and how much a client can borrow.", "calculators.html"),
         ("Tell us what you need", "The buyer's requirements form.", "find-a-home.html"),
         ("Sell your HDB", "Valuation and the selling timeline.", "sell.html"),
