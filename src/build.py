@@ -214,7 +214,7 @@ def footer(root, extra_js=""):
     </div>
     <div class="legal">
       <span>{e(cea_line())}</span>
-      <span>© {date.today().year} FindSGProperties.com</span>
+      <span class="copy-line">© {date.today().year} FindSGProperties.com</span>
     </div>
   </div>
 </footer>
