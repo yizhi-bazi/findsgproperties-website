@@ -129,6 +129,56 @@ def dgs_fetch(resource, filters=None):
     return out
 
 
+BAND = 50000          # price bands of S$50,000
+BAND_MAX = 40         # band 40 = S$2,000,000 and above
+BAND_FROM = 2015      # price-band history starts in 2015
+
+
+def band_of(price):
+    return min(int(price // BAND), BAND_MAX)
+
+
+def update_bands(records, refresh):
+    """Sales counts by S$50k price band: per town, flat type and month (sparse).
+    data/hdb/bands/<town>.json = {"band": 50000, "max": 40, "months": {month: {flat_type: {band: n}}}}
+    A first run (no bands/ALL.json yet) downloads 2015 onwards; later runs redo only the refresh months."""
+    first = read("hdb/bands/ALL.json") is None
+    if first:
+        log("HDB bands: first run, downloading 2015 onwards")
+        records = []
+        for rid in HDB_DATASETS[-2:]:
+            part = dgs_fetch(rid)
+            log(f"  {rid}: {len(part):,} records")
+            records.extend(part)
+        refresh = None
+    counts = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: defaultdict(int))))  # town -> month -> ft -> band
+    for r in records:
+        try:
+            price = float(r["resale_price"])
+        except (KeyError, ValueError, TypeError):
+            continue
+        m = r.get("month", "")
+        if m[:4] < str(BAND_FROM):
+            continue
+        ft = r["flat_type"].replace("MULTI GENERATION", "MULTI-GENERATION")
+        b = str(band_of(price))
+        for t in (r["town"], "ALL"):
+            for f in (ft, "ALL"):
+                counts[t][m][f][b] += 1
+    towns = sorted(set(counts) | set((read("hdb/index.json") or {}).get("towns", [])) | {"ALL"})
+    for town in towns:
+        key = town_key(town)
+        old = None if first else read(f"hdb/bands/{key}.json")
+        months = {}
+        if old:
+            months = {m: v for m, v in old["months"].items() if refresh is None or m not in refresh}
+        for m, fts in counts.get(town, {}).items():
+            months[m] = {f: dict(sorted(bs.items(), key=lambda x: int(x[0]))) for f, bs in sorted(fts.items())}
+        if months:
+            write(f"hdb/bands/{key}.json", {"town": town, "band": BAND, "max": BAND_MAX, "months": dict(sorted(months.items()))})
+    log(f"HDB bands: wrote {len(towns)} town files")
+
+
 def update_hdb():
     existing = read("hdb/ALL.json")
     if existing:
@@ -189,6 +239,10 @@ def update_hdb():
             streets[r["town"]].add(r["street_name"])
     write("hdb/streets.json", {t: sorted(v) for t, v in sorted(streets.items())})
     log(f"HDB: wrote {len(towns)} town files")
+    try:
+        update_bands(records, refresh)
+    except Exception as e:  # price bands are extra; never block the main update
+        log(f"HDB bands: failed ({e})")
 
 
 # --------------------------------------------------------------------------- URA

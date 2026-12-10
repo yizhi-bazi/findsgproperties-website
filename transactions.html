@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=3181e7e5">
+<link rel="stylesheet" href="assets/style.css?v=de6cf5ed">
 
 </head>
 <body>
@@ -81,6 +81,33 @@
     </div>
   </div>
 </section>
+<section class="section" id="price-bands">
+  <div class="wrap">
+    <div class="section-head"><div><h2>How many HDB flats sold in a price range?</h2><p>Count resale flats sold within any price range, for any year since 2015. Try the million-dollar flats.</p></div></div>
+    <form class="panel bands-form" id="bands-form" aria-label="Price range filters">
+      <div class="bands-grid">
+        <div class="field"><label for="bd-year">Year</label><select id="bd-year" name="year"></select></div>
+        <div class="field"><label for="bd-town">Town</label><select id="bd-town" name="town"><option value="">All towns</option><option value="ANG MO KIO">Ang Mo Kio</option><option value="BEDOK">Bedok</option><option value="BISHAN">Bishan</option><option value="BUKIT BATOK">Bukit Batok</option><option value="BUKIT MERAH">Bukit Merah</option><option value="BUKIT PANJANG">Bukit Panjang</option><option value="BUKIT TIMAH">Bukit Timah</option><option value="CENTRAL AREA">Central Area</option><option value="CHOA CHU KANG">Choa Chu Kang</option><option value="CLEMENTI">Clementi</option><option value="GEYLANG">Geylang</option><option value="HOUGANG">Hougang</option><option value="JURONG EAST">Jurong East</option><option value="JURONG WEST">Jurong West</option><option value="KALLANG/WHAMPOA">Kallang/Whampoa</option><option value="MARINE PARADE">Marine Parade</option><option value="PASIR RIS">Pasir Ris</option><option value="PUNGGOL">Punggol</option><option value="QUEENSTOWN">Queenstown</option><option value="SEMBAWANG">Sembawang</option><option value="SENGKANG">Sengkang</option><option value="SERANGOON">Serangoon</option><option value="TAMPINES">Tampines</option><option value="TOA PAYOH">Toa Payoh</option><option value="WOODLANDS">Woodlands</option><option value="YISHUN">Yishun</option></select></div>
+        <div class="field"><label for="bd-type">Flat type</label><select id="bd-type" name="flat_type"><option value="">All flat types</option><option>2 ROOM</option><option>3 ROOM</option><option>4 ROOM</option><option>5 ROOM</option><option>EXECUTIVE</option></select></div>
+        <div class="field"><label for="bd-min">From</label><select id="bd-min" name="min"><option value="0">S$0</option><option value="50000">S$50k</option><option value="100000">S$100k</option><option value="150000">S$150k</option><option value="200000">S$200k</option><option value="250000">S$250k</option><option value="300000">S$300k</option><option value="350000">S$350k</option><option value="400000">S$400k</option><option value="450000">S$450k</option><option value="500000">S$500k</option><option value="550000">S$550k</option><option value="600000">S$600k</option><option value="650000">S$650k</option><option value="700000">S$700k</option><option value="750000">S$750k</option><option value="800000">S$800k</option><option value="850000">S$850k</option><option value="900000">S$900k</option><option value="950000">S$950k</option><option value="1000000">S$1M</option><option value="1050000">S$1.05M</option><option value="1100000">S$1.1M</option><option value="1150000">S$1.15M</option><option value="1200000">S$1.2M</option><option value="1250000">S$1.25M</option><option value="1300000">S$1.3M</option><option value="1350000">S$1.35M</option><option value="1400000">S$1.4M</option><option value="1450000">S$1.45M</option><option value="1500000">S$1.5M</option><option value="1550000">S$1.55M</option><option value="1600000">S$1.6M</option><option value="1650000">S$1.65M</option><option value="1700000">S$1.7M</option><option value="1750000">S$1.75M</option><option value="1800000">S$1.8M</option><option value="1850000">S$1.85M</option><option value="1900000">S$1.9M</option><option value="1950000">S$1.95M</option><option value="2000000">S$2M</option></select></div>
+        <div class="field"><label for="bd-max">To</label><select id="bd-max" name="max"><option value="50000">S$50k</option><option value="100000">S$100k</option><option value="150000">S$150k</option><option value="200000">S$200k</option><option value="250000">S$250k</option><option value="300000">S$300k</option><option value="350000">S$350k</option><option value="400000">S$400k</option><option value="450000">S$450k</option><option value="500000">S$500k</option><option value="550000">S$550k</option><option value="600000">S$600k</option><option value="650000">S$650k</option><option value="700000">S$700k</option><option value="750000">S$750k</option><option value="800000">S$800k</option><option value="850000">S$850k</option><option value="900000">S$900k</option><option value="950000">S$950k</option><option value="1000000">S$1M</option><option value="1050000">S$1.05M</option><option value="1100000">S$1.1M</option><option value="1150000">S$1.15M</option><option value="1200000">S$1.2M</option><option value="1250000">S$1.25M</option><option value="1300000">S$1.3M</option><option value="1350000">S$1.35M</option><option value="1400000">S$1.4M</option><option value="1450000">S$1.45M</option><option value="1500000">S$1.5M</option><option value="1550000">S$1.55M</option><option value="1600000">S$1.6M</option><option value="1650000">S$1.65M</option><option value="1700000">S$1.7M</option><option value="1750000">S$1.75M</option><option value="1800000">S$1.8M</option><option value="1850000">S$1.85M</option><option value="1900000">S$1.9M</option><option value="1950000">S$1.95M</option><option value="2000000">S$2M</option><option value="" selected>No limit</option></select></div>
+      </div>
+      <div class="bands-presets" role="group" aria-label="Quick ranges">
+        <button type="button" class="chip on" data-min="1000000" data-max="">S$1M and above</button>
+        <button type="button" class="chip" data-min="1500000" data-max="">S$1.5M and above</button>
+        <button type="button" class="chip" data-min="500000" data-max="1000000">S$500k to S$1M</button>
+        <button type="button" class="chip" data-min="0" data-max="500000">Under S$500k</button>
+      </div>
+    </form>
+    <div class="bands-out" id="bands-out" aria-live="polite"><p class="muted">Loading sales by price...</p></div>
+    <div class="tx-grid bands-charts" id="bands-charts" hidden>
+      <div class="tx-card"><h3 id="bd-month-title">Sales each month</h3><div class="tx-chart"><canvas id="bd-month" role="img" aria-label="Sales in the price range each month"></canvas></div></div>
+      <div class="tx-card" id="bd-towns-card"><h3 id="bd-towns-title">Top towns</h3><div class="tx-chart" style="height:320px"><canvas id="bd-towns" role="img" aria-label="Towns with the most sales in the price range"></canvas></div></div>
+    </div>
+    <p class="small muted">Source: HDB resale flat prices (data.gov.sg), counted by the month of registration. Prices are grouped in steps of S$50,000. Updated every night.</p>
+  </div>
+</section>
+
 <section class="section grey" id="block-search">
   <div class="wrap">
     <div class="section-head"><div><h2>What did my neighbours sell for?</h2><p>Look up every recent HDB resale on your street. Add your block number to highlight the sales in your own block.</p></div></div>
@@ -174,6 +201,6 @@
 </aside>
 <script src="assets/listings.js"></script>
 <script src="assets/app.js?v=76fdc2cf"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script><script src="assets/transactions.js?v=e10c72ff"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script><script src="assets/transactions.js?v=e10c72ff"></script><script src="assets/bands.js?v=44934648"></script>
 </body>
 </html>
