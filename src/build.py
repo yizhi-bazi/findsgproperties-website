@@ -1581,8 +1581,8 @@ scales:{{x:{{grid:{{display:false}},ticks:{{maxTicksLimit:8}}}},y:{{grid:{{color
 # ---------------------------------------------------------------- admin (team only, not linked or indexed)
 ADMIN_GROUPS = [
     ("Our tools", "Private to us: these open in Claude and need our own sign-in.", [
-        ("Team desk", "Log enquiries from the website and track each HDB deal against its deadlines.", "https://claude.ai/artifact/53mS3ZBudH9yp7YzK8aXsf"),
-        ("Private home prices since 2006", "Our full private sale history, 2006 to now: every district and project, with 5- and 10-year changes. Print a one-project client report from here.", "https://claude.ai/artifact/TQ5PzLPXukaKFBNhvPYUri"),
+        ("Team desk", "Log enquiries from the website and track each HDB deal against its deadlines.", "https://claude.ai/artifact/53mS3ZBudH9yp7YzK8aXsf", True),
+        ("Private home prices since 2006", "Our full private sale history, 2006 to now: every district and project, with 5- and 10-year changes. Print a one-project client report from here.", "https://claude.ai/artifact/TQ5PzLPXukaKFBNhvPYUri", True),
         ("News drafts", "Review draft articles before they go on the News page.", "news-drafts.html"),
         ("Website files on GitHub", "Where the site lives. Changes publish automatically.", "https://github.com/yizhi-bazi/findsgproperties-website"),
     ]),
@@ -1607,8 +1607,11 @@ ADMIN_ICONS = [
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
 ]
-def _admin_card(t, d, u):
+_LOCK = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+def _admin_card(t, d, u, secret=False):
     ext = ' target="_blank" rel="noopener"' if u.startswith("http") else ""
+    if secret:
+        return f'<a class="admin-card secret" href="{u}"{ext}><span class="admin-conf">{_LOCK} Confidential</span><h3>{e(t)}<span class="admin-go" aria-hidden="true">↗</span></h3><p>{e(d)}</p></a>'
     return f'<a class="admin-card" href="{u}"{ext}><h3>{e(t)}<span class="admin-go" aria-hidden="true">{"↗" if ext else "›"}</span></h3><p>{e(d)}</p></a>'
 admin_body = ('<section class="page-head admin-hero"><div class="wrap"><p class="admin-kicker">FindSGProperties.com · team only</p><h1>Team tools</h1><p>Shortcuts for our team. This page isn\'t linked from the site or shown in search results, and our tools need our own sign-in.</p></div></section><section class="section tight"><div class="wrap">'
     + "".join(f'<div class="admin-group g{gi}"><h2><span class="admin-ico" aria-hidden="true">{ADMIN_ICONS[gi]}</span>{e(g)}</h2><p class="small muted">{e(gd)}</p><div class="admin-grid">' + "".join(_admin_card(*x) for x in items) + '</div></div>' for gi, (g, gd, items) in enumerate(ADMIN_GROUPS))

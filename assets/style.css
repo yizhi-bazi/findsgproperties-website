@@ -697,3 +697,5 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .bands-charts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:820px){.bands-charts{grid-template-columns:1fr}.bands-stat strong{font-size:2.4rem}}
 .copy-line{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.admin-conf{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;letter-spacing:.02em;color:#b42318;background:#fdecea;border:1px solid #f5c2bd;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.admin-group.g0 .admin-card.secret{border-top-color:#d62828}
