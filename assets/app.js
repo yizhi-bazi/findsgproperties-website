@@ -630,12 +630,12 @@
   });
 })();
 
-/* Team shortcut: tap the © line in the footer 5 times within 3 seconds to open the team login. */
+/* Team shortcut: tap the © line in the footer 3 times within 3 seconds to open the team login. */
 (function () {
   var el = document.querySelector(".copy-line"); if (!el) return;
   var taps = 0, timer = null;
   el.addEventListener("click", function () {
     taps++; clearTimeout(timer); timer = setTimeout(function () { taps = 0; }, 3000);
-    if (taps >= 5) { taps = 0; location.href = (document.documentElement.getAttribute("data-root") || "") + "admin.html"; }
+    if (taps >= 3) { taps = 0; location.href = (document.documentElement.getAttribute("data-root") || "") + "admin.html"; }
   });
 })();
