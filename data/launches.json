@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-09",
+"updated": "2026-12-10",
 "projects": [
 {
 "id": "52114380",
@@ -172,7 +172,7 @@
 },
 "address_full": "D19 Hougang / Punggol / Sengkang",
 "psf_from": null,
-"plans_count": 0,
+"plans_count": 1,
 "developer": "Sing Holdings / Sunway Development",
 "units": 1055,
 "top": "Q4 of 2029",
@@ -183,7 +183,8 @@
 "images/p/52114375-2.jpg",
 "images/p/52114375-3.jpg",
 "images/p/52114375-4.jpg"
-]
+],
+"plan": "images/p/52114375-plan.jpg"
 },
 {
 "id": "52114381",
@@ -272,8 +273,8 @@
 "plans_count": 0,
 "developer": "CDL",
 "units": 295,
-"top": "Q4 of 2029",
-"top_year": 2029,
+"top": "Q2 of 2030",
+"top_year": 2030,
 "image": "images/p/52114381.jpg",
 "gallery": [
 "images/p/52114381-1.jpg",
@@ -815,6 +816,100 @@
 ]
 },
 {
+"id": "152336000",
+"name": "Bedok Rise Residences",
+"price": null,
+"district": "D16",
+"area": "Bedok / Upper East Coast",
+"address": "Bedok Rise",
+"beds": "",
+"type": "Condo",
+"tenure": "99 yrs Leasehold",
+"description": "",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Tanah Merah (EW4)",
+"0.15KM"
+],
+[
+"Bedok South (TE30)",
+"1.29KM"
+],
+[
+"Sungei Bedok (DT37|TE31)",
+"1.47KM"
+],
+[
+"Bayshore (TE29)",
+"1.68KM"
+]
+],
+"Schools": [
+[
+"White Lodge Preschool GPR",
+"0.26KM"
+],
+[
+"Bedok View Secondary School",
+"0.40KM"
+],
+[
+"BLOSSOM CREATIVE CENTRE LLP",
+"0.41KM"
+],
+[
+"JEET'S LITTLE LEARNERS (BEDOK) PTE. LTD.",
+"0.48KM"
+],
+[
+"Bedok South Secondary School",
+"0.50KM"
+]
+],
+"Supermarkets": [
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.59KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.62KM"
+],
+[
+"HAO MART PTE. LTD.",
+"0.85KM"
+]
+],
+"Clinics and hospitals": [
+[
+"Access Medical Bedok South",
+"0.71KM"
+],
+[
+"Famicare Bedok Clinic",
+"0.86KM"
+],
+[
+"STERLING FAMILY CLINIC",
+"1.03KM"
+]
+]
+},
+"address_full": "D16 Bedok / Upper East Coast • Bedok Rise",
+"psf_from": null,
+"plans_count": 0,
+"developer": "Allgreen Properties Limited",
+"units": 380,
+"top": "Q1 of 2029",
+"top_year": 2029,
+"image": "",
+"gallery": [
+"images/p/152336000-1.jpg"
+]
+},
+{
 "id": "52114382",
 "name": "Wynwood Grand",
 "price": null,
@@ -923,8 +1018,8 @@
 "plans_count": 17,
 "developer": "CDL",
 "units": 430,
-"top": "Q4 of 2029",
-"top_year": 2029,
+"top": "Q2 of 2030",
+"top_year": 2030,
 "image": "images/p/52114382.jpg",
 "gallery": [
 "images/p/52114382-1.jpg",
@@ -11050,7 +11145,7 @@
 "MRT / LRT": [
 [
 "Eunos (EW7)",
-"0.74KM"
+"0.76KM"
 ],
 [
 "Paya Lebar (EW8|CC9)",
@@ -11058,11 +11153,11 @@
 ],
 [
 "Marine Parade (TE26)",
-"1.25KM"
+"1.24KM"
 ],
 [
 "Dakota (CC8)",
-"1.47KM"
+"1.45KM"
 ]
 ],
 "Schools": [
@@ -11076,43 +11171,43 @@
 ],
 [
 "THE KIDS’ INN JOOCHIAT PTE LTD",
-"0.30KM"
+"0.29KM"
 ],
 [
 "Pu Hui Kindergarten",
-"0.30KM"
+"0.31KM"
 ]
 ],
 "Supermarkets": [
 [
 "THE FOODSPREE PTE LTD",
-"0.19KM"
+"0.17KM"
 ],
 [
 "NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.38KM"
+"0.37KM"
 ],
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.41KM"
+"0.40KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "RafflesMedical",
-"1.00KM"
+"0.99KM"
 ],
 [
 "SIGLAP CLINIC PTE LTD",
-"1.23KM"
+"1.24KM"
 ],
 [
 "HEALTHWAY MEDICAL CLINIC",
-"1.56KM"
+"1.58KM"
 ]
 ]
 },
-"address_full": "46 Joo Chiat Place",
+"address_full": "40 Joo Chiat Place",
 "psf_from": 2188,
 "plans_count": 32,
 "developer": "K16 PLACE PTE LTD",
