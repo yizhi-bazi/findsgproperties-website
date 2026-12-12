@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-11",
+"updated": "2026-12-12",
 "projects": [
 {
 "id": "52114374",
@@ -9310,127 +9310,6 @@
 "plan": "images/p/3743504-plan.jpg"
 },
 {
-"id": "4287831",
-"name": "Ardor Residence",
-"price": 2158000,
-"district": "D15",
-"area": "East Coast / Marine Parade",
-"address": "Haig Road",
-"beds": "2,3,4",
-"type": "Condo",
-"tenure": "Freehold",
-"description": "Proposed residential flat development comprising 1 Block of 5-Storey Building (Total :35 units), swimming pool and communal facilities on lot 99846V MK 25 at Haig Road.",
-"unit_mix": [
-{
-"type": "2 Bedroom + Study",
-"size": "861-893 sqft",
-"price": "$2,158,000 - $2,293,000"
-},
-{
-"type": "3 Bedroom",
-"size": "980 sqft",
-"price": "$2,415,000 - $2,534,000"
-},
-{
-"type": "3 Bedroom Deluxe",
-"size": "1,023 sqft",
-"price": "$2,518,000 - $2,603,000"
-},
-{
-"type": "3 Bedroom Premium",
-"size": "1,044-1,249 sqft",
-"price": "$2,505,000 - $2,785,000"
-},
-{
-"type": "4 Bedroom",
-"size": "1,292-1,507 sqft",
-"price": "$3,267,000 - $3,471,000"
-},
-{
-"type": "4 Bedroom + Study",
-"size": "1,518-1,776 sqft",
-"price": "$3,790,000 - $4,219,000"
-}
-],
-"nearby": {
-"MRT / LRT": [
-[
-"Marine Parade (TE26)",
-"0.73KM"
-],
-[
-"Tanjong Katong (TE25)",
-"0.85KM"
-],
-[
-"Dakota (CC8)",
-"1.18KM"
-],
-[
-"Paya Lebar (CC9|EW8)",
-"1.44KM"
-]
-],
-"Schools": [
-[
-"Tanjong Katong Primary School",
-"0.16KM"
-],
-[
-"St. Hilda's Church Kindergarten",
-"0.21KM"
-],
-[
-"ZEE JUNIORS",
-"0.31KM"
-]
-],
-"Supermarkets": [
-[
-"FOODIE MARKET PLACE PTE. LTD.",
-"0.37KM"
-],
-[
-"JMD RETAIL PTE. LTD.",
-"0.43KM"
-],
-[
-"CHEE MIN KUAN, SIMON",
-"0.45KM"
-]
-],
-"Clinics and hospitals": [
-[
-"RafflesMedical",
-"0.64KM"
-],
-[
-"SIGLAP CLINIC PTE LTD",
-"1.41KM"
-],
-[
-"FAMILY MEDICINE CLINIC",
-"1.62KM"
-]
-]
-},
-"address_full": "181 Haig Road",
-"psf_from": 2181,
-"plans_count": 12,
-"developer": "Nanshan Group",
-"units": 35,
-"top": "Q2 of 2027",
-"top_year": 2027,
-"image": "images/p/4287831.jpg",
-"gallery": [
-"images/p/4287831-1.jpg",
-"images/p/4287831-2.jpg",
-"images/p/4287831-3.jpg",
-"images/p/4287831-4.jpg"
-],
-"plan": "images/p/4287831-plan.jpg"
-},
-{
 "id": "4287834",
 "name": "Lentoria",
 "price": 1198000,
@@ -11156,53 +11035,53 @@
 "MRT / LRT": [
 [
 "Yew Tee (NS5)",
-"1.43KM"
+"1.45KM"
 ]
 ],
 "Schools": [
 [
 "PCF Sparkletots Preschool @ Yew Tee Blk 690D (KN",
-"0.70KM"
+"0.72KM"
 ],
 [
 "PCF Sparkletots Preschool @ Yew Tee Blk 690D (KN)",
-"0.70KM"
+"0.72KM"
 ],
 [
 "ACEKIDZ @ WORK PTE. LTD.",
-"0.71KM"
+"0.75KM"
 ],
 [
 "CREATIVELAND CHILDCARE AND DEVELOPMENT CENTRE@CRESCENT PTE LTD",
-"0.93KM"
+"0.99KM"
 ]
 ],
 "Supermarkets": [
 [
 "BISMILLAH MINIMART PTE. LTD.",
-"0.22KM"
+"0.18KM"
 ],
 [
 "SADIA MINIMART PTE LTD",
-"0.40KM"
+"0.36KM"
 ],
 [
 "NTUC FAIRPRICE CO-OPERATIVE LTD",
-"1.47KM"
+"1.48KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "TEMASEK MEDICAL CENTRE",
-"1.42KM"
+"1.44KM"
 ],
 [
 "RafflesMedical",
-"1.55KM"
+"1.57KM"
 ],
 [
 "Healthmark Family Medicine Clinic",
-"1.68KM"
+"1.70KM"
 ]
 ]
 },
@@ -11894,33 +11773,33 @@
 "MRT / LRT": [
 [
 "Eunos (EW7)",
-"0.77KM"
+"0.74KM"
 ],
 [
 "Paya Lebar (EW8|CC9)",
-"1.03KM"
+"1.06KM"
 ],
 [
 "Marine Parade (TE26)",
-"1.26KM"
+"1.25KM"
 ],
 [
 "Dakota (CC8)",
-"1.43KM"
+"1.47KM"
 ]
 ],
 "Schools": [
 [
 "Haig Girls' School",
+"0.23KM"
+],
+[
+"Children's Vineyard Kindergarten",
 "0.26KM"
 ],
 [
 "THE KIDS’ INN JOOCHIAT PTE LTD",
-"0.26KM"
-],
-[
-"Children's Vineyard Kindergarten",
-"0.29KM"
+"0.30KM"
 ],
 [
 "Pu Hui Kindergarten",
@@ -11930,11 +11809,11 @@
 "Supermarkets": [
 [
 "THE FOODSPREE PTE LTD",
-"0.15KM"
+"0.19KM"
 ],
 [
 "NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.35KM"
+"0.38KM"
 ],
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
@@ -11948,15 +11827,15 @@
 ],
 [
 "SIGLAP CLINIC PTE LTD",
-"1.27KM"
+"1.23KM"
 ],
 [
 "HEALTHWAY MEDICAL CLINIC",
-"1.59KM"
+"1.56KM"
 ]
 ]
 },
-"address_full": "30 Joo Chiat Place",
+"address_full": "46 Joo Chiat Place",
 "psf_from": 2188,
 "plans_count": 32,
 "developer": "K16 PLACE PTE LTD",
@@ -12998,50 +12877,70 @@
 "nearby": {
 "MRT / LRT": [
 [
-"Upper Thomson (TE8)",
-"1.43KM"
+"Beauty World (DT5)",
+"0.88KM"
 ],
 [
-"Bright Hill (CR13|TE7)",
-"1.88KM"
+"Maju (CR16)",
+"1.41KM"
+],
+[
+"Hume (DT4)",
+"1.58KM"
+],
+[
+"King Albert Park (DT6|CR15)",
+"1.74KM"
 ]
 ],
 "Schools": [
 [
-"P&J Montessori Kindergarten Pte Ltd",
-"0.92KM"
+"PARIPOSA PTE LTD",
+"0.08KM"
 ],
 [
-"P & J Kindergarten",
-"0.92KM"
+"MAPLEBEAR LEARNING LADDER PTE LTD",
+"0.19KM"
 ],
 [
-"CHERRYBROOK PRESCHOOL THOMSON PTE. LTD.",
-"1.07KM"
+"RED SCHOOLHOUSE@TOH TUCK PTE LTD",
+"0.23KM"
 ],
 [
-"MODERN MONTESSORI PRESCHOOL CENTRE",
-"1.44KM"
+"Bukit Timah Primary School",
+"0.32KM"
+],
+[
+"BAMBINI CHILDCARE LLP",
+"0.37KM"
 ]
 ],
 "Supermarkets": [
 [
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"1.27KM"
+"LOTTE MART PTE. LTD.",
+"0.67KM"
 ],
 [
-"SHENG SIONG SUPERMARKET PTE LTD",
-"1.80KM"
+"SEOUL BUTCHERY PTE. LTD.",
+"0.75KM"
+],
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.93KM"
 ]
 ],
 "Clinics and hospitals": [
 [
-"L & L FAMILY MEDICINE CLINIC",
-"1.84KM"
+"BUKIT TIMAH NAM SANG  CLINIC",
+"0.55KM"
 ],
 [
-"HEALTHCARE FAMILY CLINIC & SURGERY",
-"1.94KM"
+"Hisemainn Medical Clinic (Bukit Batok)",
+"1.10KM"
+],
+[
+"CHANG CLINIC",
+"1.15KM"
 ]
 ]
 },
@@ -13643,30 +13542,26 @@
 "nearby": {
 "MRT / LRT": [
 [
-"Woodlands (TE2|NS9)",
-"0.15KM"
+"Woodlands (NS9|TE2)",
+"0.23KM"
 ],
 [
 "Woodlands South (TE3)",
-"1.16KM"
+"1.18KM"
 ],
 [
 "Marsiling (NS8)",
-"1.42KM"
+"1.28KM"
 ],
 [
 "Woodlands North (TE1)",
-"1.49KM"
+"1.57KM"
 ]
 ],
 "Schools": [
 [
-"KINDERLAND PRESCHOOL",
-"0.08KM"
-],
-[
 "SUPERLAND PRE-SCHOOL (BT) PTE. LTD.",
-"0.15KM"
+"0.00KM"
 ],
 [
 "PCF Sparkletots Preschool @ Woodgrove Blk 364 (KN)",
@@ -13675,34 +13570,38 @@
 [
 "PCF Sparkletots Preschool @ Woodgrove Blk 364 (KN",
 "0.17KM"
+],
+[
+"KINDERLAND PRESCHOOL",
+"0.18KM"
 ]
 ],
 "Supermarkets": [
 [
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.05KM"
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.14KM"
 ],
 [
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.10KM"
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.14KM"
 ],
 [
 "SHENG SIONG SUPERMARKET PTE LTD",
-"0.78KM"
+"0.64KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "RafflesMedical",
-"0.08KM"
+"0.16KM"
 ],
 [
 "Shenton Medical Group",
-"0.19KM"
+"0.23KM"
 ],
 [
 "ROYAL MEDICAL CENTRE",
-"0.56KM"
+"0.51KM"
 ]
 ]
 },
