@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-12",
+"updated": "2026-12-13",
 "projects": [
 {
 "id": "52114374",
@@ -813,7 +813,8 @@
 "top_year": 2030,
 "image": "",
 "gallery": [
-"images/p/150091020-1.jpg"
+"images/p/150091020-1.jpg",
+"images/p/150091020-2.jpg"
 ]
 },
 {
@@ -1596,19 +1597,19 @@
 "MRT / LRT": [
 [
 "King Albert Park (CR15|DT16)",
-"0.90KM"
+"0.96KM"
 ],
 [
 "Sixth Avenue (DT7)",
-"1.09KM"
+"1.04KM"
 ],
 [
 "Maju (CR16)",
-"1.40KM"
+"1.46KM"
 ],
 [
 "Turf City (CR14)",
-"1.44KM"
+"1.47KM"
 ]
 ],
 "Schools": [
@@ -1617,44 +1618,44 @@
 "0.58KM"
 ],
 [
-"SUPERLAND PRE-SCHOOL (BT2) PTE LTD",
-"0.59KM"
+"PAT'S SCHOOLHOUSE PTE LTD",
+"0.60KM"
 ],
 [
-"PAT'S SCHOOLHOUSE PTE LTD",
-"0.65KM"
+"SUPERLAND PRE-SCHOOL (BT2) PTE LTD",
+"0.62KM"
 ]
 ],
 "Supermarkets": [
 [
-"ALTERNATIVE SELECTION PTE. LTD.",
-"0.94KM"
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.93KM"
 ],
 [
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.97KM"
+"ALTERNATIVE SELECTION PTE. LTD.",
+"0.98KM"
 ],
 [
 "LAURELS FOODS SUPPLIERS PTE LTD",
-"1.27KM"
+"1.28KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "RafflesMedical",
-"0.89KM"
+"0.86KM"
 ],
 [
 "ARCADIA CLINIC",
-"1.27KM"
+"1.29KM"
 ],
 [
 "CHANG CLINIC",
-"1.53KM"
+"1.59KM"
 ]
 ]
 },
-"address_full": "52 Holland Link",
+"address_full": "32 Holland Link",
 "psf_from": 2851,
 "plans_count": 32,
 "developer": "Sim Lian Group",
@@ -12602,7 +12603,7 @@
 "psf_from": null,
 "plans_count": 0,
 "developer": "CDL / Hong Realty",
-"units": 315,
+"units": 380,
 "top": "Q4 of 2025",
 "top_year": 2025,
 "image": "",
@@ -13542,26 +13543,30 @@
 "nearby": {
 "MRT / LRT": [
 [
-"Woodlands (NS9|TE2)",
-"0.23KM"
+"Woodlands (TE2|NS9)",
+"0.15KM"
 ],
 [
 "Woodlands South (TE3)",
-"1.18KM"
+"1.16KM"
 ],
 [
 "Marsiling (NS8)",
-"1.28KM"
+"1.42KM"
 ],
 [
 "Woodlands North (TE1)",
-"1.57KM"
+"1.49KM"
 ]
 ],
 "Schools": [
 [
+"KINDERLAND PRESCHOOL",
+"0.08KM"
+],
+[
 "SUPERLAND PRE-SCHOOL (BT) PTE. LTD.",
-"0.00KM"
+"0.15KM"
 ],
 [
 "PCF Sparkletots Preschool @ Woodgrove Blk 364 (KN)",
@@ -13570,38 +13575,34 @@
 [
 "PCF Sparkletots Preschool @ Woodgrove Blk 364 (KN",
 "0.17KM"
-],
-[
-"KINDERLAND PRESCHOOL",
-"0.18KM"
 ]
 ],
 "Supermarkets": [
 [
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.14KM"
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.05KM"
 ],
 [
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.14KM"
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.10KM"
 ],
 [
 "SHENG SIONG SUPERMARKET PTE LTD",
-"0.64KM"
+"0.78KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "RafflesMedical",
-"0.16KM"
+"0.08KM"
 ],
 [
 "Shenton Medical Group",
-"0.23KM"
+"0.19KM"
 ],
 [
 "ROYAL MEDICAL CENTRE",
-"0.51KM"
+"0.56KM"
 ]
 ]
 },
@@ -14595,7 +14596,7 @@
 "psf_from": null,
 "plans_count": 0,
 "developer": "Kingsford Property Development Pte Ltd",
-"units": 740,
+"units": 745,
 "top": "Q4 of 2018",
 "top_year": 2018,
 "image": "",
