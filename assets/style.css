@@ -764,3 +764,4 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .val-comps .num{text-align:right;font-variant-numeric:tabular-nums}
 .val-comps td small{display:block;color:#6b7684;font-size:.8rem}
 .val-comps tbody tr:nth-child(even){background:#f7f8fa}
+.val-hero .val-factors{font-size:.8rem;line-height:1.55;opacity:.75;max-width:620px;margin-top:10px}

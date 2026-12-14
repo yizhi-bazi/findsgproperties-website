@@ -1512,6 +1512,7 @@ val_body = f"""<section class="page-head val-hero"><div class="wrap">
   <p class="crumbs"><a href="index.html">Home</a> / <a href="sell.html">Sell</a> / Estimate your HDB flat</p>
   <h1>What's my HDB flat worth?</h1>
   <p>A free estimate from recent resale prices in your block, street and town, adjusted for today's market, your storey, size, remaining lease and flat model.</p>
+  <p class="val-factors">How it's worked out: we use HDB resale records from the last 3 years to measure what each factor adds to or takes off a flat's price. The factors are town, block and street, flat type, floor area, storey, remaining lease and flat model. We then adjust for this month's market level and recent price trend in your town. Condition, view, corner unit and noise are optional, and you choose them.</p>
 </div></section>
 <section class="section tight"><div class="wrap val-grid">
   <form class="panel val-form" id="val-form" autocomplete="off" data-wanum="{S['wa']}">
