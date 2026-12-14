@@ -28,8 +28,8 @@
   fetch(ROOT + "model.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (m) {
     model = m;
     var a = m.accuracy && m.accuracy.ALL;
-    if (a) $("val-acc-intro").textContent = "How close is it? Tested on " + a.n.toLocaleString("en-SG") + " real resales in " + m.accuracy.tested_months.map(monthName).join(", ") +
-      ", using only data from before each sale: half were within " + a.median_abs_pct + "% of the estimate, and " + a.within_10_pct + "% were within 10%.";
+    if (a) $("val-acc-intro").textContent = "How close is it? We tested this on " + a.n.toLocaleString("en-SG") + " recent HDB sales. Half of our estimates were within " +
+      Math.round(a.median_abs_pct) + "% of the actual price, and about " + Math.round(a.within_10_pct / 10) + " in 10 were within 10%.";
   }).catch(function () { out.innerHTML = '<div class="panel"><p class="notice">The estimator is being prepared and will be ready after tonight\'s data update.</p></div>'; });
 
   $("v-town").addEventListener("change", function () {
