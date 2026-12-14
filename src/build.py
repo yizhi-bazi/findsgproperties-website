@@ -1508,7 +1508,8 @@ tx = f"""
 
 # ---------------------------------------------------------------- HDB estimated value (public)
 _val_towns = "".join(f'<option value="{e(t)}">{e(t.title())}</option>' for t in json.load(open(os.path.join(OUT, "data", "hdb", "index.json")))["towns"]) if os.path.exists(os.path.join(OUT, "data", "hdb", "index.json")) else ""
-val_body = f"""<section class="page-head val-hero"><div class="wrap">
+val_body = f"""<div class="val-print-head" aria-hidden="true"><div><strong>FindSGProperties.com</strong><span>HDB flat value estimate</span></div><div><span id="vp-for"></span><span id="vp-date"></span></div></div>
+<section class="page-head val-hero"><div class="wrap">
   <p class="crumbs"><a href="index.html">Home</a> / <a href="sell.html">Sell</a> / Estimate your HDB flat</p>
   <h1>What's my HDB flat worth?</h1>
   <p>A free estimate from recent resale prices in your block, street and town, adjusted for today's market, your storey, size, remaining lease and flat model.</p>
@@ -1553,7 +1554,7 @@ val_body = f"""<section class="page-head val-hero"><div class="wrap">
     <div class="val-estate-chart"><canvas id="val-trend" role="img" aria-label="Monthly median resale price and price per square foot over the last 5 years"></canvas></div></div>
   <div id="val-block-slot"></div>
 </div></section>
-<section class="section tight"><div class="wrap"><p class="small muted val-disclaimer">This is an estimate for guidance only, worked out by computer from HDB's public resale records (data.gov.sg). It is not a valuation. The value used for your HDB loan and CPF comes from the HDB-assigned valuer after the Option to Purchase is granted, and it can differ from this estimate. Interior condition, exact facing and view, and current buyer demand can all move the final price.</p></div></section>"""
+<section class="section tight"><div class="wrap"><p class="small muted val-disclaimer">This is an estimate for guidance only, worked out by computer from HDB's public resale records (data.gov.sg). It is not a valuation. The value used for your HDB loan and CPF comes from the HDB-assigned valuer after the Option to Purchase is granted, and it can differ from this estimate. Interior condition, exact facing and view, and current buyer demand can all move the final price.</p><p class="small muted val-print-cea">{e(cea_line())}</p></div></section>"""
 page("hdb-valuation.html", "What's My HDB Flat Worth? Free HDB Resale Estimate | FindSGProperties.com",
      "Free estimate of your HDB flat's resale value, from recent sales in your block and town, adjusted for today's market, storey, size and remaining lease.",
      val_body, "sell.html", extra_js='<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script><script src="assets/valuation.js?v='+_ver("assets/valuation.js")+'"></script>')
@@ -1636,7 +1637,7 @@ ADMIN_GROUPS = [
     ("Our tools", "Private to us: these open in Claude and need our own sign-in.", [
         ("Team desk", "Log enquiries from the website and track each HDB deal against its deadlines.", "https://claude.ai/artifact/53mS3ZBudH9yp7YzK8aXsf", True),
         ("Private home prices since 2006", "Our full private sale history, 2006 to now: every district and project, with 5- and 10-year changes. Print a one-project client report from here.", "https://claude.ai/artifact/TQ5PzLPXukaKFBNhvPYUri", True),
-        ("HDB flat estimator", "Estimate a flat's value from recent resales, with block sales, the estate's 5-year trend and comparable sales. It's public but not linked anywhere on the site yet.", "hdb-valuation.html"),
+        ("HDB flat estimator", "Work out a flat's value for a client, then print it or save it as a PDF report. Includes block sales, the estate's 5-year trend and comparable sales.", "hdb-valuation.html"),
         ("News drafts", "Review draft articles before they go on the News page.", "news-drafts.html"),
         ("Website files on GitHub", "Where the site lives. Changes publish automatically.", "https://github.com/yizhi-bazi/findsgproperties-website"),
     ]),

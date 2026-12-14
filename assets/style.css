@@ -765,3 +765,36 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .val-comps td small{display:block;color:#6b7684;font-size:.8rem}
 .val-comps tbody tr:nth-child(even){background:#f7f8fa}
 .val-hero .val-factors{font-size:.8rem;line-height:1.55;opacity:.75;max-width:620px;margin-top:10px}
+.val-print-head,.val-print-cea{display:none}
+.val-printbar{margin-top:16px;padding-top:14px;border-top:1px solid #e6e9eb}
+.val-printbar label{display:block;font-size:.8rem;color:#556070;margin-bottom:6px}
+.val-printbar>div{display:flex;gap:8px;flex-wrap:wrap}
+.val-printbar input{flex:1;min-width:160px;padding:9px 12px;border:1px solid #cfd5db;border-radius:8px;font:inherit}
+@media print{
+  @page{size:A4;margin:14mm}
+  body.val-page{background:#fff}
+  .val-page .strip,.val-page .site-header,.val-page .site-footer,.val-page .wa-float,.val-page .val-form,.val-page .val-wa,.val-page .val-printbar,.val-page .crumbs,.val-page .val-hero h1,.val-page #val-acc-intro,.val-page .skip{display:none!important}
+  .val-page .val-print-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1b2433;padding-bottom:8px;margin-bottom:10px}
+  .val-page .val-print-head div{display:flex;flex-direction:column;gap:2px}
+  .val-page .val-print-head div:last-child{text-align:right;font-size:.85rem;color:#444}
+  .val-page .val-print-head strong{font-size:1.15rem}
+  .val-page .val-print-cea{display:block;margin-top:8px}
+  .val-page .val-hero{background:none!important;color:#1b2433;padding:0!important}
+  .val-page .val-hero::after{display:none}
+  .val-page .val-hero p{color:#1b2433;font-size:.8rem;margin:0 0 4px;max-width:none}
+  .val-page .val-hero .val-factors{opacity:1;color:#556070}
+  .val-page .section{padding:8px 0!important;background:#fff!important}
+  .val-page .val-grid{display:block}
+  .val-page .panel{box-shadow:none;border:1px solid #d9dee3;margin-bottom:10px;padding:14px 16px}
+  .val-page .val-result,.val-page .val-estate,.val-page .val-compsbox,.val-page .vb-chart{break-inside:avoid}
+  .val-page .vb-h{break-after:avoid}
+  .val-page .val-comps td{padding:4px 10px}
+  .val-page .val-comps th{padding:4px 10px}
+  .val-page .val-comps tr{break-inside:avoid}
+  .val-page .val-block.vb-empty{display:none}
+  .val-page .val-estate-chart{height:260px!important}
+  .val-page .val-disclaimer,.val-page .val-print-cea{font-size:.72rem}
+  .val-page .vb-tablewrap{display:none}
+  .val-page canvas{max-width:100%!important;height:auto!important}
+  .val-page *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

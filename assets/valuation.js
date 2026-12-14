@@ -1,5 +1,6 @@
 /* HDB estimated value. Model and comparable sales are built nightly by scripts/hdb_valuation.py. */
 (function () {
+  document.body.classList.add("val-page");
   var form = document.getElementById("val-form"), out = document.getElementById("val-out");
   if (!form || !out) return;
   var ROOT = (document.documentElement.getAttribute("data-root") || "") + "data/hdb/val/";
@@ -115,7 +116,8 @@
       (ask ? '<p class="val-ask">' + (ask > hi ? "The price of " + money(ask) + " is <strong>above</strong> the likely range, by about " + k(ask - est) + " over the estimate. A buyer may need to pay that much in cash over valuation (COV) if HDB's valuer comes in near the estimate." : ask < lo ? "The price of " + money(ask) + " is <strong>below</strong> the likely range, about " + k(est - ask) + " under the estimate." : "The price of " + money(ask) + " is <strong>within</strong> the likely range.") + "</p>" : "") +
       '<table class="val-why"><tbody>' + rows.map(function (r) { return "<tr><td>" + esc(r[0]) + '<small>' + esc(r[2]) + "</small></td><td>" + (r[1] == null ? "" : '<span class="' + (r[1] >= 0 ? "up" : "down") + '">' + pct(r[1]) + "</span>") + "</td></tr>"; }).join("") + "</tbody></table>" +
       '<p class="small muted">Prices for ' + esc(title(ft)) + " flats have moved " + pct(trend12) + " over the 12 months to " + monthName(last) + ". Data up to " + monthName(last) + ".</p>" +
-      '<a class="btn" href="https://wa.me/' + form.getAttribute("data-wanum") + "?text=" + encodeURIComponent(waText) + '" target="_blank" rel="noopener">Ask us for a proper price review</a></div>';
+      '<a class="btn val-wa" href="https://wa.me/' + form.getAttribute("data-wanum") + "?text=" + encodeURIComponent(waText) + '" target="_blank" rel="noopener">Ask us for a proper price review</a>' +
+      '<div class="val-printbar"><label for="vp-name">Prepared for (optional)</label><div><input id="vp-name" type="text" placeholder="Client\'s name"><button type="button" class="btn ghost" id="vp-print">Print or save as PDF</button></div></div></div>';
     out.insertAdjacentHTML("beforeend", '<div class="panel val-compsbox"><h2>Recent sales used for comparison</h2><div class="tx-tablewrap"><table class="tx-table val-comps"><thead><tr><th>Month</th><th>Block</th><th>Storey</th><th class="num">Size (sqm)</th><th class="num">Sold for</th><th class="num">At today\'s prices</th></tr></thead><tbody id="val-comps"></tbody></table></div><p class="small muted">"At today\'s prices" adjusts each sale for how the market has moved since.</p></div>');
     $("val-block-slot").innerHTML = ('<div class="panel val-block" id="val-block"><h2>Past sales in Block ' + esc(blockAddr[0]) + " " + esc(title(blockAddr[1])) + '</h2>' +
       '<p class="small muted" id="vb-sub">Loading the last 5 years of resales in this block...</p>' +
@@ -125,6 +127,12 @@
       '<div class="tx-tablewrap vb-tablewrap"><table class="tx-table vb-table"><thead><tr><th>Month</th><th>Flat type</th><th>Storey</th><th>Size</th><th>Model</th><th>Price</th><th>psf</th></tr></thead><tbody id="vb-rows"></tbody></table></div></div>');
     blockHistory(town.town, blockAddr[0], blockAddr[1], ft);
     drawMore(ft, b, storey, area, levelNow);
+    $("vp-print").addEventListener("click", function () {
+      var n = $("vp-name").value.trim();
+      $("vp-for").textContent = n ? "Prepared for " + n : "";
+      $("vp-date").textContent = new Date().toLocaleDateString("en-SG", { day: "numeric", month: "long", year: "numeric" });
+      window.print();
+    });
     if (window.innerWidth < 880) out.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
@@ -138,7 +146,7 @@
         if (!j.success) throw new Error("data.gov.sg");
         var rows = j.result.records.filter(function (r) { return r.month >= from; });
         var sub = $("vb-sub"); if (!sub) return;
-        if (!rows.length) { sub.textContent = "No resales recorded in this block in the last 5 years."; return; }
+        if (!rows.length) { $("val-block").classList.add("vb-empty"); sub.textContent = "No resales recorded in this block in the last 5 years."; return; }
         var sel = rows.filter(function (r) { return r.flat_type === ft; });
         var med = function (a) { a = a.slice().sort(function (x, y) { return x - y; }); return a.length ? a[Math.floor(a.length / 2)] : null; };
         var firstY = +from.slice(0, 4), lastY = +model.asof.slice(0, 4);
