@@ -758,3 +758,9 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 #val-block-slot .vb-chart{height:320px}
 @media(max-width:700px){.val-estate-chart{height:320px}}
 #val-block-slot .vb-table{width:100%}#val-block-slot .vb-tablewrap{max-height:420px}
+.val-comps{width:100%;border-collapse:collapse;font-size:.92rem}
+.val-comps th{text-align:left;font-size:.8rem;color:#556070;font-weight:600;padding:8px 12px;border-bottom:2px solid #1b2433;white-space:nowrap}
+.val-comps td{padding:9px 12px;border-bottom:1px solid #e6e9eb;vertical-align:top;white-space:nowrap}
+.val-comps .num{text-align:right;font-variant-numeric:tabular-nums}
+.val-comps td small{display:block;color:#6b7684;font-size:.8rem}
+.val-comps tbody tr:nth-child(even){background:#f7f8fa}

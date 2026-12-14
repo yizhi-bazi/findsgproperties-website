@@ -116,7 +116,7 @@
       '<table class="val-why"><tbody>' + rows.map(function (r) { return "<tr><td>" + esc(r[0]) + '<small>' + esc(r[2]) + "</small></td><td>" + (r[1] == null ? "" : '<span class="' + (r[1] >= 0 ? "up" : "down") + '">' + pct(r[1]) + "</span>") + "</td></tr>"; }).join("") + "</tbody></table>" +
       '<p class="small muted">Prices for ' + esc(title(ft)) + " flats have moved " + pct(trend12) + " over the 12 months to " + monthName(last) + ". Data up to " + monthName(last) + ".</p>" +
       '<a class="btn" href="https://wa.me/' + form.getAttribute("data-wanum") + "?text=" + encodeURIComponent(waText) + '" target="_blank" rel="noopener">Ask us for a proper price review</a></div>';
-    out.insertAdjacentHTML("beforeend", '<div class="panel val-compsbox"><h2>Recent sales used for comparison</h2><div class="tx-tablewrap"><table class="tx-table val-comps"><thead><tr><th>Month</th><th>Block</th><th>Storey</th><th>Size</th><th>Sold for</th><th>At today\'s prices</th></tr></thead><tbody id="val-comps"></tbody></table></div><p class="small muted">"At today\'s prices" adjusts each sale for how the market has moved since. Sizes in sqm.</p></div>');
+    out.insertAdjacentHTML("beforeend", '<div class="panel val-compsbox"><h2>Recent sales used for comparison</h2><div class="tx-tablewrap"><table class="tx-table val-comps"><thead><tr><th>Month</th><th>Block</th><th>Storey</th><th class="num">Size (sqm)</th><th class="num">Sold for</th><th class="num">At today\'s prices</th></tr></thead><tbody id="val-comps"></tbody></table></div><p class="small muted">"At today\'s prices" adjusts each sale for how the market has moved since.</p></div>');
     $("val-block-slot").innerHTML = ('<div class="panel val-block" id="val-block"><h2>Past sales in Block ' + esc(blockAddr[0]) + " " + esc(title(blockAddr[1])) + '</h2>' +
       '<p class="small muted" id="vb-sub">Loading the last 5 years of resales in this block...</p>' +
       '<div class="vb-legend" id="vb-legend" hidden><span><i class="dot sel"></i>' + esc(title(ft)) + '</span><span><i class="line"></i>Yearly median</span><span><i class="dot oth"></i>Other flat types</span></div>' +
@@ -213,7 +213,7 @@
     }).sort(function (a, b) { return a.score - b.score; }).slice(0, 10).map(function (o) { return o.c; });
     $("val-comps").innerHTML = comps.length ? comps.map(function (c) {
       var me = m.month[c[0]]; var adj = me == null ? c[8] : c[8] * Math.exp(levelNow - me);
-      return "<tr><td>" + monthName(c[0]) + "</td><td>" + esc(c[1]) + " " + esc(title(c[2])) + "</td><td>" + parseInt(c[4], 10) + " to " + parseInt(c[4].split(" TO ")[1], 10) + "</td><td>" + c[5] + "</td><td>" + money(c[8]) + "</td><td>" + money(adj) + "</td></tr>";
+      return "<tr><td>" + monthName(c[0]) + "</td><td><strong>" + esc(c[1]) + "</strong><small>" + esc(title(c[2])) + "</small></td><td>" + parseInt(c[4], 10) + " to " + parseInt(c[4].split(" TO ")[1], 10) + '</td><td class="num">' + c[5] + '</td><td class="num">' + money(c[8]) + '</td><td class="num"><strong>' + money(adj) + "</strong></td></tr>";
     }).join("") : '<tr><td colspan="6">No recent sales of this flat type nearby.</td></tr>';
   }
 })();
