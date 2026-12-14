@@ -47,7 +47,7 @@ LISTINGS = [
         "body": [
             "A roomy 2-bedroom walk-up apartment of 1,001 sqft on Whampoa Drive, recently renovated and fully furnished. The living and dining areas have large marble-look floor tiles, and the bedrooms have dark wood-look flooring, ceiling fans and air-conditioning.",
             "The master bedroom opens through full-height glass sliding doors onto a leafy balcony facing the street. The second bedroom has a full wall of built-in wardrobes. The kitchen has been redone with wood-finish cabinets and a separate laundry area, with a back door to a sheltered rear yard.",
-            "Walk-ups on very long leases like this are rare in the city fringe: no lift or condo facilities, so the maintenance costs stay low, and you get a larger space for the price than a comparable new condo. The price is negotiable.",
+            "As a walk-up, it has no lift or condo facilities, so the maintenance costs stay low, and you get a larger space for the price than a comparable new condo. The price is negotiable.",
             "Everyday needs are close by. Whampoa market and food centre are within walking distance, FairPrice at Shaw Plaza is about 400 m away, and Zhongshan Mall and Novena Square are a short trip for shopping.",
         ],
         "nearby": {
@@ -166,9 +166,9 @@ LISTINGS = [
         "beds": 4, "baths": None, "sqft": 1345, "price": 725000,
         "floor": "High floor",
         "tenure": "99-year HDB lease",
-        "summary": "Rare high-floor 4-bedroom flat, breezy, near the upcoming Pasir Ris East MRT.",
+        "summary": "High-floor 4-bedroom flat, breezy, near the upcoming Pasir Ris East MRT.",
         "body": [
-            "A rare high-floor 4-bedroom flat of 125 sqm (1,345 sqft). The home is windy and bright, and the upcoming Pasir Ris East station on the Cross Island Line is about 300 m away.",
+            "A high-floor 4-bedroom flat of 125 sqm (1,345 sqft). The home is windy and bright, and the upcoming Pasir Ris East station on the Cross Island Line is about 300 m away.",
         ],
         "nearby": {
             "MRT": ["CR4 Pasir Ris East, under construction (about 0.3 km)"],

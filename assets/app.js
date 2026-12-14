@@ -357,11 +357,11 @@
       html += '<div class="notice" role="note"><p class="small" style="margin:0"><strong>This is not a valuation.</strong> It is simple arithmetic: the median price psf ' + period + ' multiplied by this home\'s size, which comes to about ' + money(Math.round(est / 1000) * 1000) + '. A home\'s actual value depends on its floor, facing, condition, remaining lease and the buyers in the market at the time. For a valuation, ask a licensed valuer or check with your bank.</p></div>';
     }
     if (sameBlock) html += '<p class="small muted">Highlighted rows are in the same block.</p>';
-    html += '<div class="scroll"><table class="sales-table"><thead><tr><th>Month</th><th>' + (opts.kind === "hdb" ? "Address" : "Project") + '</th><th>Floor</th><th>Type</th><th class="num">Size</th><th class="num">Price</th><th class="num">psf</th></tr></thead><tbody>' +
+    html += '<div class="scroll"><table class="sales-table"><thead><tr><th>Month</th><th>' + (opts.kind === "hdb" ? "Address" : "Project") + '</th><th>Type</th><th class="num">Size</th><th class="num">Price</th><th class="num">psf</th></tr></thead><tbody>' +
       rows.slice(0, opts.max || 12).map(function (r) {
-        return '<tr' + (hl(r) ? ' class="hl"' : "") + '><td>' + esc(monthLabel(r.month)) + '</td><td>' + esc(r.where) + '</td><td>' + esc(r.floor) + '</td><td>' + esc(r.type) + '</td><td class="num">' + r.sqft.toLocaleString("en-SG") + ' sqft</td><td class="num">' + money(r.price) + '</td><td class="num">' + money(r.psf) + '</td></tr>';
+        return '<tr' + (hl(r) ? ' class="hl"' : "") + '><td>' + esc(monthLabel(r.month)) + '</td><td>' + esc(r.where) + '</td><td>' + esc(r.type) + '</td><td class="num">' + r.sqft.toLocaleString("en-SG") + ' sqft</td><td class="num">' + money(r.price) + '</td><td class="num">' + money(r.psf) + '</td></tr>';
       }).join("") + '</tbody></table></div>' +
-      '<p class="small muted" style="margin-top:8px">Source: ' + (opts.kind === "hdb" ? "HDB resale prices, data.gov.sg" : "URA private residential transactions (caveats lodged)") + '. Updated as the agencies publish.</p>';
+      '<p class="small muted" style="margin-top:8px">Source: ' + (opts.kind === "hdb" ? "Housing & Development Board (HDB) resale flat prices, retrieved from data.gov.sg, the Singapore Government\'s official open data portal (Singapore Open Data Licence version 1.0)" : "Urban Redevelopment Authority (URA) private residential transactions (caveats lodged), retrieved from URA\'s official data service") + '. Updated as the agencies publish.</p>';
     out.innerHTML = html;
   }
   function failSales(out, kind, err) {

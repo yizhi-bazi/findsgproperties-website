@@ -819,3 +819,4 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .faq-item summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:1.3rem;color:#556070}
 .faq-item[open] summary::after{content:"–"}
 .faq-item p{margin:0 0 16px;color:#3a4550}
+.data-src{color:#9aa5b1;font-size:.8rem;margin:24px 0 0;max-width:none}

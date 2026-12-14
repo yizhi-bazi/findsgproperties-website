@@ -43,10 +43,13 @@ NAMES = {"www.businesstimes.com.sg": "The Business Times", "businesstimes.com.sg
 LISTING_TITLE = re.compile(r"\| (HDB )?Block Details|for sale|for rent|\d{6}\b.*\|", re.I)
 
 
+# CEA: no unit addresses or floor levels of transacted properties, so stories about one specific sale are left out
+ONE_SALE = re.compile(r"\b(?:blk|block)\s*\d+|#\d+-\d+|\b(?:high|low|mid|top|ground)[- ]floor\b|\b\d+(?:st|nd|rd|th)[- ](?:storey|floor)\b|\bpenthouse\b.*\bsold\b", re.I)
+
 def wanted(it):
     text = it["title"] + " " + it.get("desc", "")
     return (GOOD_SOURCES.search(it["source"]) and SG.search(text) and TOPIC.search(text)
-            and not LISTING_TITLE.search(it["title"]))
+            and not LISTING_TITLE.search(it["title"]) and not ONE_SALE.search(text))
 
 
 def get(url, timeout=25):
@@ -91,7 +94,7 @@ def summarise(item, api_key):
         "You write for FindSGProperties.com, a Singapore property website for home buyers and sellers. "
         "Write a 2 to 3 sentence summary of this news story for the site's News page, in plain British English, "
         "in your own words. Use only the facts in the headline and description below. Do not add numbers, dates, "
-        "names or rules that aren't there. If they don't give enough to summarise accurately, reply with exactly SKIP.\n\n"
+        "names or rules that aren't there. Never mention a block number, unit number or floor level of a flat or home that was sold. If they don't give enough to summarise accurately, reply with exactly SKIP.\n\n"
         f"Headline: {item['title']}\nSource: {item['source']}\nDescription: {item.get('desc') or '(none)'}"
     )
     body = json.dumps({"model": MODEL, "max_tokens": 300, "messages": [{"role": "user", "content": prompt}]}).encode()

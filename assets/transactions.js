@@ -301,11 +301,11 @@
       if (seq !== listSeq) return;
       var total = j.total || 0, recs = j.records || [];
       if (st.kind === "hdb") {
-        table([{ t: "Month" }, { t: "Address" }, { t: "Type" }, { t: "Floor" }, { t: "Model" }, { t: "Lease left" }, { t: "Size", num: true }, { t: "Price", num: true }, { t: "psf", num: true }],
-          recs.map(function (r) { var sqft = r.floorAreaSqm * SQM; return [monthLabel(r.month), "Blk " + r.block + " " + title(r.streetName), title(r.flatType), r.storeyRange.replace(" TO ", "–"), r.flatModel || "", String(r.remainingLease || "").replace(/ years?/, "y").replace(/ months?/, "m"), Math.round(sqft).toLocaleString("en-SG") + " sqft", money(r.resalePrice), money(r.resalePrice / sqft)]; }));
+        table([{ t: "Month" }, { t: "Address" }, { t: "Type" }, { t: "Model" }, { t: "Lease left" }, { t: "Size", num: true }, { t: "Price", num: true }, { t: "psf", num: true }],
+          recs.map(function (r) { var sqft = r.floorAreaSqm * SQM; return [monthLabel(r.month), "Blk " + r.block + " " + title(r.streetName), title(r.flatType), r.flatModel || "", String(r.remainingLease || "").replace(/ years?/, "y").replace(/ months?/, "m"), Math.round(sqft).toLocaleString("en-SG") + " sqft", money(r.resalePrice), money(r.resalePrice / sqft)]; }));
       } else {
-        table([{ t: "Month" }, { t: "Project" }, { t: "Street" }, { t: "District" }, { t: "Type" }, { t: "Sale" }, { t: "Floor" }, { t: "Tenure" }, { t: "Size", num: true }, { t: "Price", num: true }, { t: "psf", num: true }],
-          recs.map(function (r) { var many = (r.noOfUnits || 1) > 1; return [monthLabel(r.contractMonth), title(r.project) + (many ? " (" + r.noOfUnits + " units)" : ""), title(r.street), "D" + r.district, r.propertyType, SALE[r.typeOfSale] || "", r.floorRange || "–", String(r.tenure || "").replace(" lease commencing from", " from"), Math.round(r.areaSqm * SQM).toLocaleString("en-SG") + " sqft", money(r.priceSgd), many ? "–" : money(r.psfSgd)]; }));
+        table([{ t: "Month" }, { t: "Project" }, { t: "Street" }, { t: "District" }, { t: "Type" }, { t: "Sale" }, { t: "Tenure" }, { t: "Size", num: true }, { t: "Price", num: true }, { t: "psf", num: true }],
+          recs.map(function (r) { var many = (r.noOfUnits || 1) > 1; return [monthLabel(r.contractMonth), title(r.project) + (many ? " (" + r.noOfUnits + " units)" : ""), title(r.street), "D" + r.district, r.propertyType, SALE[r.typeOfSale] || "", String(r.tenure || "").replace(" lease commencing from", " from"), Math.round(r.areaSqm * SQM).toLocaleString("en-SG") + " sqft", money(r.priceSgd), many ? "–" : money(r.psfSgd)]; }));
       }
       var a = total ? st.page * PAGE + 1 : 0, b = Math.min(total, (st.page + 1) * PAGE);
       $("#tx-count").textContent = total ? "Showing " + a.toLocaleString("en-SG") + "–" + b.toLocaleString("en-SG") + " of " + total.toLocaleString("en-SG") + " transactions" + (j.since ? " " + j.since : "") : (listQuery().length ? "No transactions match \u201c" + $("#tx-q").value.trim() + "\u201d with these filters" : "No transactions match these filters");
