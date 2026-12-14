@@ -103,7 +103,7 @@
     var waText = "Hi, I used your HDB estimator for " + label + " (" + title(town.town) + "). It estimated about " + k(est) + " (" + k(lo) + " to " + k(hi) + "). I'd like a proper price review. (Sent from findsgproperties.com, HDB estimate page)";
     var rows = [
       ["Today's market, " + title(ft) + " in " + title(town.town), null, "Starting point from recent sales and the market index"],
-      ["Your block's own sales", Math.exp(blockEff) - 1, b.n ? "Based on " + b.n + " resales in your block" : "No recent sales in your block"],
+      ["Your block and street", Math.exp(blockEff) - 1, b.n ? "Based on " + b.n + " resales in your block and recent sales along your street" : "Based on recent sales along your street"],
       ["Storey " + parseInt(storey, 10) + " to " + parseInt(storey.split(" TO ")[1], 10), storeyEff, "Compared with a mid-floor flat (storey 7 to 9)"],
       [title(town.town) + "'s recent direction", Math.exp(drift) - 1, "How the last 6 months compare with the wider market"],
       ["Your adjustments", userAdj, "Condition, view, corner unit and noise"]

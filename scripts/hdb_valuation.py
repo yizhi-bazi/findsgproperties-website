@@ -20,6 +20,7 @@ KNOTS = [50, 60, 70, 80, 90]          # remaining-lease hinge points (years)
 TRAIN_MONTHS = 36
 TEST_MONTHS = 3
 BLOCK_K = 6        # shrinkage: a block needs ~6 sales before its own premium counts in full
+STREET_K = 15      # shrinkage for a street's premium over the town (blocks with few sales lean on their street)
 DRIFT_K = 40       # shrinkage for a town's recent drift
 DRIFT_MONTHS = 6
 COMPS_MONTHS = 24
@@ -145,11 +146,17 @@ def predict_log(m, row, rem, block_eff=0.0, drift=0.0, level=None):
 def block_and_drift(rows_by_ft, models, resid_by_ft, months):
     """Block premium = shrunk mean residual of that block's sales (all flat types).
     Town drift = shrunk mean residual (after block premium) over the last few months, per flat type."""
-    acc = defaultdict(list)
+    acc, sacc = defaultdict(list), defaultdict(list)
     for ft, rows in rows_by_ft.items():
         for r, e in zip(rows, resid_by_ft[ft]):
             acc[(r["town"], r["block"], r["street"])].append(e)
-    blocks = {k: (sum(v) / (len(v) + BLOCK_K), len(v)) for k, v in acc.items()}
+            sacc[(r["town"], r["street"])].append(e)
+    street = {k: sum(v) / (len(v) + STREET_K) for k, v in sacc.items()}
+    # block premium = street premium + the block's own difference from its street (each shrunk towards zero)
+    blocks = {}
+    for k, v in acc.items():
+        s0 = street[(k[0], k[2])]
+        blocks[k] = (s0 + sum(e - s0 for e in v) / (len(v) + BLOCK_K), len(v))
     recent = set(months[-DRIFT_MONTHS:])
     dacc = defaultdict(list)
     for ft, rows in rows_by_ft.items():
