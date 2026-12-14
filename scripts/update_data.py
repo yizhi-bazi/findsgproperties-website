@@ -255,7 +255,7 @@ def update_valuation():
     latest = (read("hdb/ALL.json") or {}).get("months", [""])[-1]
     if not latest:
         return
-    months = hv.month_list(latest, hv.TRAIN_MONTHS + hv.TEST_MONTHS)
+    months = hv.month_list(latest, max(hv.TRAIN_MONTHS + hv.TEST_MONTHS, hv.TREND_MONTHS))
     records = []
     for i in range(0, len(months), 6):
         part = dgs_fetch(HDB_LATEST, {"month": months[i:i + 6]})

@@ -116,7 +116,8 @@
       '<table class="val-why"><tbody>' + rows.map(function (r) { return "<tr><td>" + esc(r[0]) + '<small>' + esc(r[2]) + "</small></td><td>" + (r[1] == null ? "" : '<span class="' + (r[1] >= 0 ? "up" : "down") + '">' + pct(r[1]) + "</span>") + "</td></tr>"; }).join("") + "</tbody></table>" +
       '<p class="small muted">Prices for ' + esc(title(ft)) + " flats have moved " + pct(trend12) + " over the 12 months to " + monthName(last) + ". Data up to " + monthName(last) + ".</p>" +
       '<a class="btn" href="https://wa.me/' + form.getAttribute("data-wanum") + "?text=" + encodeURIComponent(waText) + '" target="_blank" rel="noopener">Ask us for a proper price review</a></div>';
-    out.insertAdjacentHTML("beforeend", '<div class="panel val-block" id="val-block"><h2>Past sales in Block ' + esc(blockAddr[0]) + " " + esc(title(blockAddr[1])) + '</h2>' +
+    out.insertAdjacentHTML("beforeend", '<div class="panel val-compsbox"><h2>Recent sales used for comparison</h2><div class="tx-tablewrap"><table class="tx-table val-comps"><thead><tr><th>Month</th><th>Block</th><th>Storey</th><th>Size</th><th>Sold for</th><th>At today\'s prices</th></tr></thead><tbody id="val-comps"></tbody></table></div><p class="small muted">"At today\'s prices" adjusts each sale for how the market has moved since. Sizes in sqm.</p></div>');
+    $("val-block-slot").innerHTML = ('<div class="panel val-block" id="val-block"><h2>Past sales in Block ' + esc(blockAddr[0]) + " " + esc(title(blockAddr[1])) + '</h2>' +
       '<p class="small muted" id="vb-sub">Loading the last 5 years of resales in this block...</p>' +
       '<div class="vb-legend" id="vb-legend" hidden><span><i class="dot sel"></i>' + esc(title(ft)) + '</span><span><i class="line"></i>Yearly median</span><span><i class="dot oth"></i>Other flat types</span></div>' +
       '<h3 class="vb-h">Sale prices</h3><div class="vb-chart"><canvas id="vb-canvas" role="img" aria-label="Resale prices in this block over the last 5 years"></canvas></div>' +
@@ -182,15 +183,29 @@
   function drawMore(ft, b, storey, area, levelNow) {
     var m = model.fts[ft], months = model.months, sec = $("val-more");
     sec.hidden = false;
-    $("val-trend-title").textContent = "Market trend, " + title(ft) + " flats (all towns)";
-    var base = m.month[months[0]];
+    var tr = (town.trend && (town.trend[ft] || town.trend.ALL)) || [], tm = town.trend_months || [];
+    $("val-trend-title").textContent = title(town.town) + ", " + title(ft) + " flats: monthly resale prices, last 5 years";
+    var prices = tr.map(function (x) { return x[1]; }), psfs = tr.map(function (x) { return x[2]; });
+    var firstI = psfs.findIndex(function (v) { return v; }), lastI = psfs.length - 1 - psfs.slice().reverse().findIndex(function (v) { return v; });
+    var yoy = null;
+    if (tm.length >= 24) { var avg = function (a) { a = a.filter(function (v) { return v; }); return a.length ? a.reduce(function (p, c) { return p + c; }, 0) / a.length : null; };
+      var nowA = avg(psfs.slice(-6)), thenA = avg(psfs.slice(-18, -12)); if (nowA && thenA) yoy = nowA / thenA - 1; }
+    $("val-trend-note").textContent = "Each bar is the median price of " + title(ft) + " flats sold in " + title(town.town) + " that month; the line is their median price per sq ft." +
+      (yoy != null ? " Over the last 6 months the median psf is " + pct(yoy) + " on the same period a year earlier." : "");
     if (chart) chart.destroy();
-    chart = new Chart($("val-trend"), { type: "line",
-      data: { labels: months.map(function (x) { return new Date(x + "-01T00:00:00").toLocaleDateString("en-SG", { month: "short", year: "2-digit" }); }),
-        datasets: [{ data: months.map(function (x) { return +((Math.exp(m.month[x] - base) - 1) * 100).toFixed(1); }), borderColor: RED, backgroundColor: RED, pointRadius: 0, borderWidth: 2, tension: 0 }] },
-      options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false }, tooltip: { backgroundColor: INK, displayColors: false, callbacks: { label: function (c) { return (c.parsed.y > 0 ? "+" : "") + c.parsed.y + "% since " + monthName(months[0]); } } } },
-        scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } }, y: { grid: { color: GRID }, ticks: { callback: function (v) { return (v > 0 ? "+" : "") + v + "%"; } } } } } });
-    $("val-trend-note").textContent = "Same-quality flats compared month by month, so the line shows market movement, not a change in the mix of flats sold.";
+    chart = new Chart($("val-trend"), {
+      data: { labels: tm.map(function (x) { return new Date(x + "-01T00:00:00").toLocaleDateString("en-SG", { month: "short", year: "2-digit" }); }),
+        datasets: [
+          { type: "line", label: "Median psf", data: psfs, yAxisID: "y1", borderColor: RED, backgroundColor: RED, borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 4, spanGaps: true, tension: 0, order: 0 },
+          { type: "bar", label: "Median price", data: prices, yAxisID: "y", backgroundColor: "rgba(27,36,51,.28)", hoverBackgroundColor: "rgba(27,36,51,.5)", borderRadius: 2, categoryPercentage: 0.9, barPercentage: 0.95, order: 1 }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
+        plugins: { legend: { display: false }, tooltip: { backgroundColor: INK, displayColors: false, callbacks: {
+          title: function (c) { return monthName(tm[c[0].dataIndex]); },
+          label: function (c) { return c.dataset.type === "bar" ? "Median price " + (c.parsed.y ? money(c.parsed.y) : "no sales") : "Median psf " + (c.parsed.y ? money(c.parsed.y) : "-"); },
+          afterBody: function (c) { var n = tr[c[0].dataIndex] && tr[c[0].dataIndex][0]; return n ? n + " sale" + (n === 1 ? "" : "s") : ""; } } } },
+        scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 12, autoSkip: true } },
+          y: { position: "left", grid: { color: GRID }, title: { display: true, text: "Median price" }, ticks: { callback: function (v) { return "S$" + Math.round(v / 1000) + "k"; } } },
+          y1: { position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "Median psf" }, ticks: { callback: function (v) { return "S$" + Math.round(v); } } } } } });
     var parts = $("v-block").value.split("|"), s = storeyMid(storey);
     var comps = town.comps.filter(function (c) { return c[3] === ft; }).map(function (c) {
       var score = (c[1] === parts[0] && c[2] === parts[1] ? 0 : c[2] === parts[1] ? 40 : 100) + Math.abs(storeyMid(c[4]) - s) * 1.5 + Math.abs(c[5] - area) * 0.8 + (months.length - months.indexOf(c[0])) * 1.2;

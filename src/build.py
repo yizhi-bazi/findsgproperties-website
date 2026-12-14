@@ -1547,10 +1547,10 @@ val_body = f"""<section class="page-head val-hero"><div class="wrap">
   </div>
 </div></section>
 <section class="section grey" id="val-more" hidden><div class="wrap">
-  <div class="tx-grid val-charts">
-    <div class="tx-card"><h3 id="val-trend-title">Market trend</h3><div class="tx-chart"><canvas id="val-trend" role="img" aria-label="Price index for this flat type over the last 3 years"></canvas></div><p class="small muted" id="val-trend-note"></p></div>
-    <div class="tx-card"><h3>Recent sales used for comparison</h3><div class="tx-tablewrap"><table class="tx-table val-comps"><thead><tr><th>Month</th><th>Block</th><th>Storey</th><th>Size</th><th>Sold for</th><th>At today's prices</th></tr></thead><tbody id="val-comps"></tbody></table></div><p class="small muted">"At today's prices" adjusts each sale for how the market has moved since. Sizes in sqm.</p></div>
-  </div>
+  <div class="tx-card val-estate"><h3 id="val-trend-title">Estate trend</h3><p class="small muted" id="val-trend-note"></p>
+    <div class="val-legend"><span><i class="bar"></i>Median transaction price (left axis)</span><span><i class="line"></i>Median price per sq ft (right axis)</span></div>
+    <div class="val-estate-chart"><canvas id="val-trend" role="img" aria-label="Monthly median resale price and price per square foot over the last 5 years"></canvas></div></div>
+  <div id="val-block-slot"></div>
 </div></section>
 <section class="section tight"><div class="wrap"><p class="small muted val-disclaimer">This is an estimate for guidance only, worked out by computer from HDB's public resale records (data.gov.sg). It is not a valuation. The value used for your HDB loan and CPF comes from the HDB-assigned valuer after the Option to Purchase is granted, and it can differ from this estimate. Interior condition, exact facing and view, and current buyer demand can all move the final price.</p></div></section>"""
 page("hdb-valuation.html", "What's My HDB Flat Worth? Free HDB Resale Estimate | FindSGProperties.com",

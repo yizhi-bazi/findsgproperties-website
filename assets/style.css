@@ -746,3 +746,15 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .vb-psfnote{margin:0 0 6px}
 .vb-chart{height:260px}
 .vb-table{font-size:.9rem}.vb-table th{position:sticky;top:0;background:#fff}
+.val-compsbox{margin-top:18px}.val-compsbox h2{font-size:1.25rem;margin:0 0 8px}
+.val-estate{padding:22px 24px}
+.val-estate h3{margin:0 0 4px;font-size:1.2rem}
+.val-legend{display:flex;flex-wrap:wrap;gap:18px;font-size:.88rem;color:#556070;margin:6px 0 8px}
+.val-legend span{display:inline-flex;align-items:center;gap:7px}
+.val-legend .bar{width:12px;height:12px;border-radius:2px;background:rgba(27,36,51,.35);display:inline-block}
+.val-legend .line{width:18px;height:3px;border-radius:2px;background:#C81E1E;display:inline-block}
+.val-estate-chart{position:relative;height:400px}
+#val-block-slot .val-block{margin-top:22px}
+#val-block-slot .vb-chart{height:320px}
+@media(max-width:700px){.val-estate-chart{height:320px}}
+#val-block-slot .vb-table{width:100%}#val-block-slot .vb-tablewrap{max-height:420px}

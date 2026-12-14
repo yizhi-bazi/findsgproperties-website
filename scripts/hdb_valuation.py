@@ -23,6 +23,7 @@ BLOCK_K = 6        # shrinkage: a block needs ~6 sales before its own premium co
 DRIFT_K = 40       # shrinkage for a town's recent drift
 DRIFT_MONTHS = 6
 COMPS_MONTHS = 24
+TREND_MONTHS = 60   # estate chart: monthly median price and psf over 5 years
 RIDGE = 1e-3
 
 
@@ -226,6 +227,21 @@ def build(records, write, log, town_key):
     by_town = defaultdict(list)
     for r in rows:
         by_town[r["town"]].append(r)
+    trend_months = month_list(latest, TREND_MONTHS)
+    tm_set = set(trend_months)
+    def med(a):
+        a = sorted(a)
+        return a[len(a) // 2] if a else None
+    def monthly(trs):
+        acc = defaultdict(lambda: defaultdict(lambda: ([], [])))
+        for r in trs:
+            if r["month"] in tm_set:
+                for f in (r["ft"], "ALL"):
+                    acc[f][r["month"]][0].append(r["price"]); acc[f][r["month"]][1].append(r["price"] / (r["area"] * 10.7639))
+        out = {}
+        for f, mm in acc.items():
+            out[f] = [[len(mm[m][0]), round(med(mm[m][0])), round(med(mm[m][1]))] if m in mm else [0, None, None] for m in trend_months]
+        return out
     for town, trs in by_town.items():
         info = defaultdict(lambda: {"lcd": Counter(), "ft": defaultdict(lambda: {"area": [], "model": Counter(), "storeys": Counter()})})
         for r in trs:
@@ -246,6 +262,9 @@ def build(records, write, log, town_key):
             "town_eff": {ft: round(m["town"].get(town, 0.0), 4) for ft, m in models.items() if town in m["town"]},
             "drift": {ft: round(drift.get((town, ft), 0.0), 4) for ft in models},
             "blocks": blk,
+            "trend_months": trend_months,
+            "trend_fields": ["sales", "median_price", "median_psf"],
+            "trend": monthly(trs),
             "comp_fields": ["month", "block", "street", "flat_type", "storey", "area_sqm", "flat_model", "lease_start", "price"],
             "comps": comps,
         })
