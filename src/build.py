@@ -1508,7 +1508,7 @@ tx = f"""
 
 # ---------------------------------------------------------------- HDB estimated value (public)
 _val_towns = "".join(f'<option value="{e(t)}">{e(t.title())}</option>' for t in json.load(open(os.path.join(OUT, "data", "hdb", "index.json")))["towns"]) if os.path.exists(os.path.join(OUT, "data", "hdb", "index.json")) else ""
-val_body = f"""<div class="val-print-head" aria-hidden="true"><div><strong>FindSGProperties.com</strong><span>HDB flat value estimate</span></div><div><span id="vp-for"></span><span id="vp-date"></span></div></div>
+val_body = f"""<div class="val-print-head" aria-hidden="true"><div class="vp-brand"><img src="{LOGO}" alt="" width="52" height="52"><div><strong>FindSG<b>Properties</b>.com</strong><span>HDB flat value estimate</span></div></div><div><span id="vp-for"></span><span id="vp-date"></span></div></div>
 <section class="page-head val-hero"><div class="wrap">
   <p class="crumbs"><a href="index.html">Home</a> / <a href="sell.html">Sell</a> / Estimate your HDB flat</p>
   <h1>What's my HDB flat worth?</h1>
