@@ -125,6 +125,8 @@
       '<div class="vb-legend" id="vb-legend" hidden><span><i class="dot sel"></i>' + esc(title(ft)) + ' sales in this block</span><span><i class="line"></i>Block yearly median</span><span id="vb-cmpleg" hidden><i class="line cmp"></i><span id="vb-cmpname"></span></span></div>' +
       '<h3 class="vb-h">Sale prices</h3><div class="vb-chart"><canvas id="vb-canvas" role="img" aria-label="Resale prices in this block over the last 5 years"></canvas></div>' +
       '<h3 class="vb-h">Price per sq ft</h3><p class="small muted vb-psfnote" id="vb-psfnote"></p><div class="vb-chart"><canvas id="vb-psf" role="img" aria-label="Price per square foot of each resale in this block, with the yearly median"></canvas></div>' +
+      '<div class="vb-streets" id="vb-streets" hidden><h3 class="vb-h" id="vb-streets-title"></h3><p class="small muted">Median price and price per sq ft of the same flat type on each street with 3 or more sales. Click a street to draw it on the charts above.</p>' +
+      '<div class="tx-tablewrap"><table class="val-comps vb-st-table"><thead><tr><th>Street</th><th class="num">Sales</th><th class="num">Median price</th><th class="num">Median psf</th><th class="num">vs estate</th></tr></thead><tbody id="vb-streets-rows"></tbody></table></div></div>' +
       '<div class="tx-tablewrap vb-tablewrap"><table class="tx-table vb-table"><thead><tr><th>Month</th><th>Flat type</th><th>Storey</th><th>Size</th><th>Model</th><th>Price</th><th>psf</th></tr></thead><tbody id="vb-rows"></tbody></table></div></div>');
     blockHistory(town.town, blockAddr[0], blockAddr[1], ft);
     drawMore(ft, b, storey, area, levelNow);
@@ -207,11 +209,34 @@
       (dec ? o("dec:" + dec, T + " flats completed in the " + dec + " (same era as this block)") + o("sgdec:" + dec, "Flats across Singapore completed in the " + dec) : "") + "</optgroup>");
     var decs = Object.keys(g.dec || {}).sort();
     if (decs.length) opts.push('<optgroup label="By completion year, in ' + esc(T) + '">' + decs.map(function (d) { return o("dec:" + d, "Completed in the " + d); }).join("") + "</optgroup>");
+    var streets = Object.keys(g.street || {}).filter(function (k) { return k !== st.street && g.street[k].some(function (a) { return a[0] >= 3; }); }).sort();
+    if (streets.length) opts.push('<optgroup label="Other streets in ' + esc(T) + '">' + streets.map(function (k) { return o("st:" + k, "All blocks on " + title(k)); }).join("") + "</optgroup>");
     var towns = Array.prototype.slice.call($("v-town").options).filter(function (x) { return x.value && x.value !== town.town; });
     opts.push('<optgroup label="Other estates">' + o("sg", "All of Singapore") + towns.map(function (x) { return o("t:" + x.value, x.textContent); }).join("") + "</optgroup>");
     var sel = $("vb-cmp"); sel.innerHTML = opts.join(""); sel.value = "town";
     box.hidden = false;
     sel.onchange = applyCompare; applyCompare();
+    streetTable(g, T);
+  }
+  function streetTable(g, T) {
+    var box = $("vb-streets"); if (!box || !g.street) return;
+    var yrs = town.years, k = yrs.length - 1;
+    // latest year with enough sales across the estate
+    while (k > 0 && Object.keys(g.street).reduce(function (n, s) { return n + ((g.street[s][k] || [0])[0] || 0); }, 0) < 20) k--;
+    var rows = Object.keys(g.street).map(function (s) { var a = g.street[s][k] || [0]; return { s: s, n: a[0], p: a[1], psf: a[2] }; })
+      .filter(function (r) { return r.n >= 3 || r.s === cmpState.street; })
+      .sort(function (a, b) { return (b.psf || 0) - (a.psf || 0); });
+    if (!rows.length) { box.hidden = true; return; }
+    var all = g.all[k] || [0];
+    box.hidden = false;
+    $("vb-streets-title").textContent = "Compare streets in " + T + ", " + title(cmpState.ft) + " flats sold in " + yrs[k];
+    $("vb-streets-rows").innerHTML = rows.map(function (r) {
+      var d = all[2] && r.psf ? r.psf / all[2] - 1 : null;
+      return '<tr class="' + (r.s === cmpState.street ? "sel" : "") + '" data-st="' + esc(r.s) + '"><td>' + esc(title(r.s)) + (r.s === cmpState.street ? " <small>(this block's street)</small>" : "") + '</td><td class="num">' + r.n + '</td><td class="num">' + (r.p ? money(r.p) : "-") + '</td><td class="num">' + (r.psf ? money(r.psf) : "-") + '</td><td class="num">' + (d == null ? "-" : (d >= 0 ? "+" : "") + Math.round(d * 100) + "%") + "</td></tr>";
+    }).join("") + '<tr class="tot"><td>All of ' + esc(T) + '</td><td class="num">' + all[0] + '</td><td class="num">' + (all[1] ? money(all[1]) : "-") + '</td><td class="num">' + (all[2] ? money(all[2]) : "-") + '</td><td class="num">-</td></tr>';
+    Array.prototype.forEach.call($("vb-streets-rows").querySelectorAll("tr[data-st]"), function (tr) {
+      tr.addEventListener("click", function () { var sv = tr.getAttribute("data-st"); $("vb-cmp").value = sv === cmpState.street ? "street" : "st:" + sv; applyCompare(); $("vb-compare").scrollIntoView({ behavior: "smooth", block: "center" }); });
+    });
   }
   function applyCompare() {
     var st = cmpState, v = $("vb-cmp").value, FT = title(st.ft), T = title(town.town);
@@ -242,6 +267,7 @@
     var g = town.groups[st.ft];
     if (v === "town") return done(town.years, g.all, "All of " + T);
     if (v === "street") return done(town.years, (g.street || {})[st.street], "All blocks on " + title(st.street));
+    if (v.indexOf("st:") === 0) return done(town.years, (g.street || {})[v.slice(3)], "All blocks on " + title(v.slice(3)));
     if (v.indexOf("dec:") === 0) return done(town.years, g.dec[v.slice(4)], T + " flats completed in the " + v.slice(4));
     var label = v === "sg" ? "All of Singapore" : v.indexOf("sgdec:") === 0 ? "Flats across Singapore completed in the " + v.slice(6) : title(v.slice(2));
     $("vb-cmpnote").textContent = "Loading...";
