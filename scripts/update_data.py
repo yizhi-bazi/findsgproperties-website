@@ -249,19 +249,60 @@ def update_hdb():
         log(f"HDB valuation: failed ({e})")
 
 
+HDB_OLD = [  # older HDB resale datasets on data.gov.sg (same columns; before Mar 2012 the month is the approval date)
+    ("2000-01", "2012-02", "d_43f493c6c50d54243cc1eab0df142d6a"),
+    ("2012-03", "2014-12", "d_2d5ff9ea31397b66239f245f57751537"),
+    ("2015-01", "2016-12", "d_ea9ed51da2787afaf8e51f827c304208"),
+]
+
+
+def months_between(a, b):
+    out, y, m = [], int(a[:4]), int(a[5:7])
+    while f"{y:04d}-{m:02d}" <= b:
+        out.append(f"{y:04d}-{m:02d}")
+        m += 1
+        if m > 12:
+            y, m = y + 1, 1
+    return out
+
+
+def hdb_history(hv):
+    """Chart summaries for years before 2017. These never change, so they're built once and kept."""
+    hist = read("hdb/val/hist.json")
+    if hist and hist.get("months") and hist["months"][0] <= hv.HIST_FROM:
+        return hist
+    months = months_between(hv.HIST_FROM, "2016-12")
+    records = []
+    for lo, hi, res in HDB_OLD:
+        want = [m for m in months if lo <= m <= hi]
+        for i in range(0, len(want), 6):
+            records.extend(dgs_fetch(res, {"month": want[i:i + 6]}))
+    rows = hv.clean(records)
+    log(f"HDB valuation: built history summary from {len(rows):,} older resales ({months[0]} to {months[-1]})")
+    hist = hv.aggregate(rows, months)
+    write("hdb/val/hist.json", hist)
+    return hist
+
+
 def update_valuation():
-    """Fit the HDB estimated-value model on the last 39 months of resales (see hdb_valuation.py)."""
+    """Fit the HDB estimated-value model on the last 39 months of resales (see hdb_valuation.py),
+    and write chart data from Jan 2017 (plus the cached summary for the years before)."""
     import hdb_valuation as hv
     latest = (read("hdb/ALL.json") or {}).get("months", [""])[-1]
     if not latest:
         return
-    months = hv.month_list(latest, max(hv.TRAIN_MONTHS + hv.TEST_MONTHS, hv.TREND_MONTHS))
+    months = months_between(min(hv.CURRENT_FROM, hv.month_list(latest, hv.TRAIN_MONTHS + hv.TEST_MONTHS)[0]), latest)
     records = []
     for i in range(0, len(months), 6):
         part = dgs_fetch(HDB_LATEST, {"month": months[i:i + 6]})
         records.extend(part)
     log(f"HDB valuation: {len(records):,} records for {months[0]} to {months[-1]}")
-    hv.build(records, write, log, town_key)
+    try:
+        hist = hdb_history(hv)
+    except Exception as ex:  # charts just start at 2017 if the older data can't be fetched
+        log(f"HDB valuation: history summary skipped ({ex})")
+        hist = None
+    hv.build(records, write, log, town_key, hist)
 
 
 # --------------------------------------------------------------------------- URA

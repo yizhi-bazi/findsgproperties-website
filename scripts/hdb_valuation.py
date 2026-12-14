@@ -24,7 +24,8 @@ STREET_K = 15      # shrinkage for a street's premium over the town (blocks with
 DRIFT_K = 40       # shrinkage for a town's recent drift
 DRIFT_MONTHS = 6
 COMPS_MONTHS = 24
-TREND_MONTHS = 60   # estate chart: monthly median price and psf over 5 years
+CURRENT_FROM = "2017-01"   # nightly fetch from the current HDB dataset (Jan 2017 onwards)
+HIST_FROM = "2007-01"      # older years come from the cached summary (data/hdb/val/hist.json)
 RIDGE = 1e-3
 
 
@@ -215,7 +216,94 @@ def backtest(rows, latest):
     return out
 
 
-def build(records, write, log, town_key):
+# ---------------------------------------------------------------- chart aggregates (monthly trend + yearly groups)
+def _med(a):
+    a = sorted(a)
+    return a[len(a) // 2] if a else None
+
+
+def _decade(lcd):
+    return f"{(int(lcd) // 10) * 10}s"
+
+
+def aggregate(rows, trend_months):
+    """Monthly medians per town and flat type, and yearly medians per town/flat type for the whole town,
+    each completion decade and each street, plus Singapore-wide groups. Rows outside trend_months are ignored."""
+    tm_set = set(trend_months)
+    years = sorted({int(m[:4]) for m in trend_months})
+    def stat(rs):
+        return [len(rs), round(_med([r["price"] for r in rs])), round(_med([r["price"] / (r["area"] * 10.7639) for r in rs]))]
+    def yearly(rs):
+        by = defaultdict(list)
+        for r in rs:
+            by[int(r["month"][:4])].append(r)
+        return [stat(by[y]) if by.get(y) else [0, None, None] for y in years]
+    def groups(trs, with_street):
+        g = defaultdict(lambda: defaultdict(list))
+        for r in trs:
+            g[r["ft"]]["all"].append(r)
+            g[r["ft"]]["dec:" + _decade(r["lcd"])].append(r)
+            if with_street:
+                g[r["ft"]]["st:" + r["street"]].append(r)
+        out = {}
+        for ft, kk in g.items():
+            o = {"all": yearly(kk["all"]), "dec": {}}
+            if with_street:
+                o["street"] = {}
+            for key, rs in kk.items():
+                if key.startswith("dec:"):
+                    o["dec"][key[4:]] = yearly(rs)
+                elif key.startswith("st:"):
+                    o["street"][key[3:]] = yearly(rs)
+            out[ft] = o
+        return out
+    rows = [r for r in rows if r["month"] in tm_set]
+    by_town = defaultdict(list)
+    for r in rows:
+        by_town[r["town"]].append(r)
+    towns = {}
+    for town, trs in by_town.items():
+        mm = defaultdict(lambda: defaultdict(list))
+        for r in trs:
+            mm[r["ft"]][r["month"]].append(r); mm["ALL"][r["month"]].append(r)
+        trend = {f: [stat(d[m]) if d.get(m) else [0, None, None] for m in trend_months] for f, d in mm.items()}
+        towns[town] = {"trend": trend, "groups": groups(trs, True)}
+    return {"months": list(trend_months), "years": years, "towns": towns, "sg": groups(rows, False)}
+
+
+def merge_hist(old, cur):
+    """Put older aggregates (whole years before cur) in front of the current ones."""
+    om = [m for m in old["months"] if m < cur["months"][0]]
+    oy = [y for y in old["years"] if y < cur["years"][0]]
+    ki, kj = len(om), len(oy)
+    zm, zy = [[0, None, None]] * ki, [[0, None, None]] * kj
+    def cat_years(o_arr, c_arr):
+        return (o_arr[:kj] if o_arr else zy) + (c_arr if c_arr is not None else [[0, None, None]] * len(cur["years"]))
+    def cat_groups(og, cg, with_street):
+        out = {}
+        for ft in set(og) | set(cg):
+            o, c = og.get(ft, {}), cg.get(ft, {})
+            g = {"all": cat_years(o.get("all"), c.get("all")), "dec": {}}
+            for d in set(o.get("dec", {})) | set(c.get("dec", {})):
+                g["dec"][d] = cat_years(o.get("dec", {}).get(d), c.get("dec", {}).get(d))
+            if with_street:
+                g["street"] = {}
+                for st_ in set(o.get("street", {})) | set(c.get("street", {})):
+                    g["street"][st_] = cat_years(o.get("street", {}).get(st_), c.get("street", {}).get(st_))
+            out[ft] = g
+        return out
+    towns = {}
+    for town in set(old["towns"]) | set(cur["towns"]):
+        o, c = old["towns"].get(town, {}), cur["towns"].get(town, {})
+        tr = {}
+        for f in set(o.get("trend", {})) | set(c.get("trend", {})):
+            tr[f] = (o.get("trend", {}).get(f, zm)[:ki] if f in o.get("trend", {}) else zm) + c.get("trend", {}).get(f, [[0, None, None]] * len(cur["months"]))
+        towns[town] = {"trend": tr, "groups": cat_groups(o.get("groups", {}), c.get("groups", {}), True)}
+    return {"months": om + cur["months"], "years": oy + cur["years"], "towns": towns,
+            "sg": cat_groups(old.get("sg", {}), cur["sg"], False)}
+
+
+def build(records, write, log, town_key, hist=None):
     rows = clean(records)
     if not rows:
         log("HDB valuation: no rows")
@@ -234,54 +322,15 @@ def build(records, write, log, town_key):
     by_town = defaultdict(list)
     for r in rows:
         by_town[r["town"]].append(r)
-    trend_months = month_list(latest, TREND_MONTHS)
-    tm_set = set(trend_months)
-    def med(a):
-        a = sorted(a)
-        return a[len(a) // 2] if a else None
-    def monthly(trs):
-        acc = defaultdict(lambda: defaultdict(lambda: ([], [])))
-        for r in trs:
-            if r["month"] in tm_set:
-                for f in (r["ft"], "ALL"):
-                    acc[f][r["month"]][0].append(r["price"]); acc[f][r["month"]][1].append(r["price"] / (r["area"] * 10.7639))
-        out = {}
-        for f, mm in acc.items():
-            out[f] = [[len(mm[m][0]), round(med(mm[m][0])), round(med(mm[m][1]))] if m in mm else [0, None, None] for m in trend_months]
-        return out
-    years = sorted({int(m[:4]) for m in trend_months})
-    def decade(lcd):
-        return f"{(int(lcd) // 10) * 10}s"
-    def yearly(rs):
-        acc = defaultdict(lambda: ([], []))
-        for r in rs:
-            y = int(r["month"][:4])
-            acc[y][0].append(r["price"]); acc[y][1].append(r["price"] / (r["area"] * 10.7639))
-        return [[len(acc[y][0]), round(med(acc[y][0])), round(med(acc[y][1]))] if y in acc else [0, None, None] for y in years]
-    def groups(trs, with_street):
-        g = defaultdict(lambda: defaultdict(list))
-        for r in trs:
-            if r["month"] not in tm_set:
-                continue
-            ft = r["ft"]
-            g[ft]["all"].append(r)
-            g[ft]["dec:" + decade(r["lcd"])].append(r)
-            if with_street:
-                g[ft]["st:" + r["street"]].append(r)
-        out = {}
-        for ft, kk in g.items():
-            o = {"all": yearly(kk["all"]), "dec": {}, "street": {}}
-            for key, rs in kk.items():
-                if key.startswith("dec:"):
-                    o["dec"][key[4:]] = yearly(rs)
-                elif key.startswith("st:"):
-                    o["street"][key[3:]] = yearly(rs)
-            if not with_street:
-                del o["street"]
-            out[ft] = o
-        return out
+    first = min(r["month"] for r in rows)
+    n_months = (int(latest[:4]) - int(first[:4])) * 12 + int(latest[5:7]) - int(first[5:7]) + 1
+    trend_months = month_list(latest, max(n_months, 1))
+    cur = aggregate(rows, trend_months)
+    if hist and hist.get("months"):
+        cur = merge_hist(hist, cur)
+    trend_months, years = cur["months"], cur["years"]
     write("hdb/val/SG.json", {"asof": latest, "years": years, "fields": ["sales", "median_price", "median_psf"],
-                              "groups": groups(rows, False)})
+                              "groups": cur["sg"]})
     for town, trs in by_town.items():
         info = defaultdict(lambda: {"lcd": Counter(), "ft": defaultdict(lambda: {"area": [], "model": Counter(), "storeys": Counter()})})
         for r in trs:
@@ -305,9 +354,9 @@ def build(records, write, log, town_key):
             "blocks": blk,
             "trend_months": trend_months,
             "trend_fields": ["sales", "median_price", "median_psf"],
-            "trend": monthly(trs),
+            "trend": cur["towns"].get(town, {}).get("trend", {}),
             "years": years,
-            "groups": groups(trs, True),
+            "groups": cur["towns"].get(town, {}).get("groups", {}),
             "comp_fields": ["month", "block", "street", "flat_type", "-", "area_sqm", "flat_model", "lease_start", "price"],
             "comps": comps,
         })

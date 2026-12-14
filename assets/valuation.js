@@ -120,10 +120,10 @@
       '<div class="val-printbar"><label for="vp-name">Prepared for (optional)</label><div><input id="vp-name" type="text" placeholder="Client\'s name"><button type="button" class="btn ghost" id="vp-print">Print or save as PDF</button></div></div></div>';
     out.insertAdjacentHTML("beforeend", '<div class="panel val-compsbox"><h2>Recent sales used for comparison</h2><div class="tx-tablewrap"><table class="tx-table val-comps"><thead><tr><th>Month</th><th>Block</th><th class="num">Size (sqm)</th><th class="num">Sold for</th><th class="num">At today\'s prices</th></tr></thead><tbody id="val-comps"></tbody></table></div><p class="small muted">"At today\'s prices" adjusts each sale for how the market has moved since.</p></div>');
     $("val-block-slot").innerHTML = ('<div class="panel val-block" id="val-block"><h2>Past sales in Block ' + esc(blockAddr[0]) + " " + esc(title(blockAddr[1])) + '</h2>' +
-      '<p class="small muted" id="vb-sub">Loading the last 5 years of resales in this block...</p>' +
+      '<p class="small muted" id="vb-sub">Loading past resales in this block...</p>' +
       '<div class="vb-compare" id="vb-compare" hidden><label for="vb-cmp">Compare this block with</label><select id="vb-cmp"></select><p class="small muted" id="vb-cmpnote"></p></div>' +
       '<div class="vb-legend" id="vb-legend" hidden><span><i class="dot sel"></i>' + esc(title(ft)) + ' sales in this block</span><span><i class="line"></i>Block yearly median</span><span id="vb-cmpleg" hidden><i class="line cmp"></i><span id="vb-cmpname"></span></span></div>' +
-      '<h3 class="vb-h">Sale prices</h3><div class="vb-chart"><canvas id="vb-canvas" role="img" aria-label="Resale prices in this block over the last 5 years"></canvas></div>' +
+      '<h3 class="vb-h">Sale prices</h3><div class="vb-chart"><canvas id="vb-canvas" role="img" aria-label="Resale prices in this block"></canvas></div>' +
       '<h3 class="vb-h">Price per sq ft</h3><p class="small muted vb-psfnote" id="vb-psfnote"></p><div class="vb-chart"><canvas id="vb-psf" role="img" aria-label="Price per square foot of each resale in this block, with the yearly median"></canvas></div>' +
       '<div class="vb-streets" id="vb-streets" hidden><h3 class="vb-h" id="vb-streets-title"></h3><p class="small muted">Median price and price per sq ft of the same flat type on each street with 3 or more sales. Click a street to draw it on the charts above.</p>' +
       '<div class="tx-tablewrap"><table class="val-comps vb-st-table"><thead><tr><th>Street</th><th class="num">Sales</th><th class="num">Median price</th><th class="num">Median psf</th><th class="num">vs estate</th></tr></thead><tbody id="vb-streets-rows"></tbody></table></div></div>' +
@@ -140,23 +140,56 @@
   });
 
   var DGS = "https://data.gov.sg/api/action/datastore_search?resource_id=" + ((window.FSP && window.FSP.hdb) || "d_8b84c4ee58e3cfc0ece0d773c8ca6abc");
-  var bchart = null;
+  var bchart = null, YEARS = 5, blockData = null, estateFt = null;
+  function yearsLabel(n) { return n === 1 ? "12 months" : n + " years"; }
+  function windowStart() {   // first month shown, e.g. "2022-01" for 5 years to Dec 2026
+    var y = parseInt(model.asof.slice(0, 4), 10) - YEARS, m = parseInt(model.asof.slice(5, 7), 10) + 1;
+    if (m > 12) { m = 1; y++; }
+    return y + "-" + (m < 10 ? "0" : "") + m;
+  }
   function blockHistory(townName, blk, street, ft) {
-    var from = (parseInt(model.asof.slice(0, 4), 10) - 5) + model.asof.slice(4);
     var f = { town: townName, block: blk, street_name: street };
     fetch(DGS + "&limit=1000&sort=" + encodeURIComponent("month desc") + "&filters=" + encodeURIComponent(JSON.stringify(f)))
       .then(function (r) { return r.json(); }).then(function (j) {
         if (!j.success) throw new Error("data.gov.sg");
-        var rows = j.result.records.filter(function (r) { return r.month >= from; });
+        blockData = { rows: j.result.records, ft: ft, blk: blk, street: street, f: f, old: false };
+        renderBlock();
+      }).catch(function () { var sub = $("vb-sub"); if (sub) sub.textContent = "Past sales couldn't load just now. Please try again in a moment."; });
+  }
+  // older HDB datasets on data.gov.sg (fetched only when a range before 2017 is picked)
+  var HDB_OLD = ["d_ea9ed51da2787afaf8e51f827c304208", "d_2d5ff9ea31397b66239f245f57751537", "d_43f493c6c50d54243cc1eab0df142d6a"];
+  function loadOldBlock() {
+    var bd = blockData; bd.old = "loading";
+    var sub = $("vb-sub"); if (sub) sub.textContent = "Loading older resales in this block...";
+    Promise.all(HDB_OLD.map(function (res) {
+      return fetch("https://data.gov.sg/api/action/datastore_search?resource_id=" + res + "&limit=1000&filters=" + encodeURIComponent(JSON.stringify(bd.f)))
+        .then(function (r) { return r.json(); }).then(function (j) { return j.success ? j.result.records : []; }).catch(function () { return []; });
+    })).then(function (parts) {
+      if (blockData !== bd) return;
+      parts.forEach(function (p) { bd.rows = bd.rows.concat(p); });
+      bd.rows.sort(function (a, b) { return a.month < b.month ? 1 : a.month > b.month ? -1 : 0; });
+      bd.old = true; renderBlock();
+    });
+  }
+  function renderBlock() {
+    if (!blockData) return;
+    if (windowStart() < "2017-01" && !blockData.old) return loadOldBlock();
+    if (blockData.old === "loading") return;
+    var ft = blockData.ft, blk = blockData.blk, street = blockData.street;
+    var from = windowStart();
+    var firstX = +from.slice(0, 4) + (+from.slice(5, 7) - 1) / 12;
+        var rows = blockData.rows.filter(function (r) { return r.month >= from; });
         var sub = $("vb-sub"); if (!sub) return;
-        if (!rows.length) { $("val-block").classList.add("vb-empty"); sub.textContent = "No resales recorded in this block in the last 5 years."; return; }
+        $("val-block").classList.remove("vb-empty");
+        if (!rows.length) { sub.textContent = "No resales recorded in this block in the last " + yearsLabel(YEARS) + ". Try a longer range."; ["vb-legend", "vb-compare", "vb-streets"].forEach(function (id) { if ($(id)) $(id).hidden = true; }); if (bchart) { bchart.destroy(); bchart = null; } if (window._vbPsf) { window._vbPsf.destroy(); window._vbPsf = null; } $("vb-rows").innerHTML = ""; $("vb-psfnote").textContent = ""; return; }
         var sel = rows.filter(function (r) { return r.flat_type === ft; });
         var med = function (a) { a = a.slice().sort(function (x, y) { return x - y; }); return a.length ? a[Math.floor(a.length / 2)] : null; };
         var firstY = +from.slice(0, 4), lastY = +model.asof.slice(0, 4);
+        var midX = function (y) { return Math.max(y + 0.5, (firstX + y + 1) / 2); };
         var yearly = [];
-        for (var y = firstY; y <= lastY; y++) { var v = med(sel.filter(function (r) { return +r.month.slice(0, 4) === y; }).map(function (r) { return +r.resale_price; })); if (v) yearly.push({ x: y + 0.5, y: v }); }
+        for (var y = firstY; y <= lastY; y++) { var v = med(sel.filter(function (r) { return +r.month.slice(0, 4) === y; }).map(function (r) { return +r.resale_price; })); if (v) yearly.push({ x: midX(y), y: v }); }
         var chg = yearly.length > 1 ? yearly[yearly.length - 1].y / yearly[0].y - 1 : null;
-        sub.textContent = rows.length + " resale" + (rows.length === 1 ? "" : "s") + " since " + monthName(from) + ", " + sel.length + " of them " + title(ft) + " flats." +
+        sub.textContent = (from < "2012-03" ? "Before March 2012, HDB's records use the month a resale was approved, not registered. " : "") + rows.length + " resale" + (rows.length === 1 ? "" : "s") + " in the last " + yearsLabel(YEARS) + " (since " + monthName(from) + "), " + sel.length + " of them " + title(ft) + " flats." +
           (chg != null ? " The yearly median " + title(ft) + " price moved " + pct(chg) + " from " + Math.floor(yearly[0].x) + " to " + Math.floor(yearly[yearly.length - 1].x) + "." : "");
         $("vb-legend").hidden = false;
         var pt = function (r) { var m = r.month; return { x: +m.slice(0, 4) + (+m.slice(5, 7) - 0.5) / 12, y: +r.resale_price, r: r }; };
@@ -166,11 +199,11 @@
             { label: title(ft), data: sel.map(pt), backgroundColor: RED, pointRadius: 4.5, pointHoverRadius: 6, order: 1 }] },
           options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false },
               tooltip: { backgroundColor: INK, displayColors: false, callbacks: { label: function (c) { var r = c.raw.r; if (c.raw.g) return c.raw.g + ": median " + money(c.parsed.y) + " (" + c.raw.n + " sales)"; if (!r) return "Block median " + money(c.parsed.y); return [monthName(r.month) + ": " + money(+r.resale_price), title(r.flat_type) + ", storey " + parseInt(r.storey_range, 10) + " to " + parseInt(r.storey_range.split(" TO ")[1], 10) + ", " + r.floor_area_sqm + " sqm"]; } } } },
-            scales: { x: { type: "linear", min: firstY, max: lastY + 1, grid: { color: GRID }, ticks: { stepSize: 1, callback: function (v) { return Number.isInteger(v) ? v : ""; } } },
+            scales: { x: { type: "linear", min: firstX, max: lastY + 1, grid: { color: GRID }, ticks: { stepSize: 1, callback: function (v) { return Number.isInteger(v) ? v : ""; } } },
               y: { grid: { color: GRID }, ticks: { callback: function (v) { return "S$" + Math.round(v / 1000) + "k"; } } } } } });
         var psfOf = function (r) { return +r.resale_price / (+r.floor_area_sqm * 10.7639); };
         var psfYear = [];
-        for (var yy = firstY; yy <= lastY; yy++) { var pv = med(sel.filter(function (r) { return +r.month.slice(0, 4) === yy; }).map(psfOf)); if (pv) psfYear.push({ x: yy + 0.5, y: pv }); }
+        for (var yy = firstY; yy <= lastY; yy++) { var pv = med(sel.filter(function (r) { return +r.month.slice(0, 4) === yy; }).map(psfOf)); if (pv) psfYear.push({ x: midX(yy), y: pv }); }
         var pchg = psfYear.length > 1 ? psfYear[psfYear.length - 1].y / psfYear[0].y - 1 : null;
         $("vb-psfnote").textContent = title(ft) + " sales in this block. Price per sq ft lets you compare flats of different sizes." + (pchg != null ? " The yearly median moved from " + money(psfYear[0].y) + " psf in " + Math.floor(psfYear[0].x) + " to " + money(psfYear[psfYear.length - 1].y) + " psf in " + Math.floor(psfYear[psfYear.length - 1].x) + " (" + pct(pchg) + ")." : "");
         var ppt = function (r) { var m = r.month; return { x: +m.slice(0, 4) + (+m.slice(5, 7) - 0.5) / 12, y: psfOf(r), r: r }; };
@@ -180,15 +213,14 @@
             { label: title(ft), data: sel.map(ppt), backgroundColor: RED, pointRadius: 4.5, pointHoverRadius: 6, order: 1 }] },
           options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false },
               tooltip: { backgroundColor: INK, displayColors: false, callbacks: { label: function (c) { var r = c.raw.r; if (c.raw.g) return c.raw.g + ": median " + money(c.parsed.y) + " psf (" + c.raw.n + " sales)"; if (!r) return "Block median " + money(c.parsed.y) + " psf"; return [monthName(r.month) + ": " + money(c.parsed.y) + " psf", title(r.flat_type) + ", " + money(+r.resale_price)]; } } } },
-            scales: { x: { type: "linear", min: firstY, max: lastY + 1, grid: { color: GRID }, ticks: { stepSize: 1, callback: function (v) { return Number.isInteger(v) ? v : ""; } } },
+            scales: { x: { type: "linear", min: firstX, max: lastY + 1, grid: { color: GRID }, ticks: { stepSize: 1, callback: function (v) { return Number.isInteger(v) ? v : ""; } } },
               y: { grid: { color: GRID }, ticks: { callback: function (v) { return "S$" + Math.round(v); } } } } } });
-        cmpState = { ft: ft, blk: blk, street: street, lcd: (block() || {}).lcd, yearly: yearly, psfYear: psfYear };
+        cmpState = { ft: ft, blk: blk, street: street, lcd: (block() || {}).lcd, yearly: yearly, psfYear: psfYear, firstY: firstY, firstX: firstX, midX: midX };
         setupCompare();
         $("vb-rows").innerHTML = rows.map(function (r) {
           var psf = +r.resale_price / (+r.floor_area_sqm * 10.7639);
           return '<tr class="' + (r.flat_type === ft ? "sel" : "") + '"><td>' + monthName(r.month) + "</td><td>" + esc(title(r.flat_type)) + "</td><td>" + parseInt(r.storey_range, 10) + " to " + parseInt(r.storey_range.split(" TO ")[1], 10) + "</td><td>" + esc(r.floor_area_sqm) + " sqm</td><td>" + esc(r.flat_model) + "</td><td>" + money(+r.resale_price) + "</td><td>" + money(psf) + "</td></tr>";
         }).join("");
-      }).catch(function () { var sub = $("vb-sub"); if (sub) sub.textContent = "Past sales couldn't load just now. Please try again in a moment."; });
   }
 
   // ---- compare the block with another group of flats (same flat type)
@@ -213,7 +245,8 @@
     if (streets.length) opts.push('<optgroup label="Other streets in ' + esc(T) + '">' + streets.map(function (k) { return o("st:" + k, "All blocks on " + title(k)); }).join("") + "</optgroup>");
     var towns = Array.prototype.slice.call($("v-town").options).filter(function (x) { return x.value && x.value !== town.town; });
     opts.push('<optgroup label="Other estates">' + o("sg", "All of Singapore") + towns.map(function (x) { return o("t:" + x.value, x.textContent); }).join("") + "</optgroup>");
-    var sel = $("vb-cmp"); sel.innerHTML = opts.join(""); sel.value = "town";
+    var sel = $("vb-cmp"), prev = sel.value; sel.innerHTML = opts.join(""); sel.value = "town";
+    if (prev && sel.querySelector('option[value="' + prev.replace(/"/g, "") + '"]')) sel.value = prev;
     box.hidden = false;
     sel.onchange = applyCompare; applyCompare();
     streetTable(g, T);
@@ -246,7 +279,7 @@
         ch.data.datasets = ch.data.datasets.filter(function (d) { return !d.cmp; });
         if (arr) {
           var pts = [];
-          years.forEach(function (y, k) { var a = arr[k]; if (a && a[0] >= 3) pts.push({ x: y + 0.5, y: a[i ? 2 : 1], g: name, n: a[0] }); });
+          years.forEach(function (y, k) { var a = arr[k]; if (y >= st.firstY && a && a[0] >= 3) pts.push({ x: st.midX(y), y: a[i ? 2 : 1], g: name, n: a[0] }); });
           ch.data.datasets.push({ cmp: true, label: name, type: "line", data: pts, borderColor: BLUE, backgroundColor: BLUE, borderWidth: 2, borderDash: [6, 4], pointRadius: 3, tension: 0, order: -1 });
         }
         ch.update();
@@ -262,10 +295,10 @@
         } else note = "Not enough sales in the same years to compare.";
       }
       if (arr) {
-        var tot = 0, last = 0, ly = years[years.length - 1];
-        arr.forEach(function (a, i) { var c = (a && a[0]) || 0; tot += c; if (i === years.length - 1) last = c; });
+        var tot = 0, last = 0, ly = years[years.length - 1], fy = null;
+        arr.forEach(function (a, i) { if (years[i] < st.firstY) return; if (fy == null) fy = years[i]; var c = (a && a[0]) || 0; tot += c; if (i === years.length - 1) last = c; });
         note = "Compared with " + tot.toLocaleString("en-SG") + " " + FT + " sale" + (tot === 1 ? "" : "s") + " in " + (/^(All|Flats) /.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name) +
-          " from " + years[0] + " to " + ly + " (" + last.toLocaleString("en-SG") + " in " + ly + "). " + note;
+          (fy != null && fy < ly ? " from " + fy + " to " + ly + " (" + last.toLocaleString("en-SG") + " in " + ly + "). " : " in " + ly + ". ") + note;
       }
       $("vb-cmpnote").textContent = note;
     };
@@ -289,13 +322,33 @@
   function drawMore(ft, b, storey, area, levelNow) {
     var m = model.fts[ft], months = model.months, sec = $("val-more");
     sec.hidden = false;
-    var tr = (town.trend && (town.trend[ft] || town.trend.ALL)) || [], tm = town.trend_months || [];
-    $("val-trend-title").textContent = title(town.town) + ", " + title(ft) + " flats: monthly resale prices, last 5 years";
+    estateFt = ft;
+    if (!$("val-range")) {
+      $("val-more").querySelector(".wrap").insertAdjacentHTML("afterbegin", '<div class="val-range" id="val-range" role="group" aria-label="Years shown on the charts"><span>Charts show the last</span>' +
+        [1, 3, 5, 10, 15, 20].map(function (n) { return '<button type="button" class="chip' + (n === YEARS ? " on" : "") + '" data-y="' + n + '">' + yearsLabel(n) + "</button>"; }).join("") + "</div>");
+      Array.prototype.forEach.call($("val-range").querySelectorAll("button"), function (bt) {
+        bt.addEventListener("click", function () {
+          YEARS = +bt.getAttribute("data-y");
+          Array.prototype.forEach.call($("val-range").querySelectorAll("button"), function (x) { x.classList.toggle("on", x === bt); });
+          renderEstate(); renderBlock();
+        });
+      });
+    }
+    renderEstate();
+    compsTable(ft, area, levelNow);
+  }
+  function renderEstate() {
+    var ft = estateFt;
+    var trAll = (town.trend && (town.trend[ft] || town.trend.ALL)) || [], tmAll = town.trend_months || [];
+    var cut = Math.max(0, tmAll.length - YEARS * 12), tr = trAll.slice(cut), tm = tmAll.slice(cut);
+    var shown = tm.length >= YEARS * 12 ? yearsLabel(YEARS) : (tm.length >= 12 ? Math.round(tm.length / 12) + " years (all we have)" : tm.length + " months");
+    $("val-trend-title").textContent = title(town.town) + ", " + title(ft) + " flats: monthly resale prices, last " + shown;
     var prices = tr.map(function (x) { return x[1]; }), psfs = tr.map(function (x) { return x[2]; });
+    var psfAll = trAll.map(function (x) { return x[2]; });
     var firstI = psfs.findIndex(function (v) { return v; }), lastI = psfs.length - 1 - psfs.slice().reverse().findIndex(function (v) { return v; });
     var yoy = null;
-    if (tm.length >= 24) { var avg = function (a) { a = a.filter(function (v) { return v; }); return a.length ? a.reduce(function (p, c) { return p + c; }, 0) / a.length : null; };
-      var nowA = avg(psfs.slice(-6)), thenA = avg(psfs.slice(-18, -12)); if (nowA && thenA) yoy = nowA / thenA - 1; }
+    if (tmAll.length >= 24) { var avg = function (a) { a = a.filter(function (v) { return v; }); return a.length ? a.reduce(function (p, c) { return p + c; }, 0) / a.length : null; };
+      var nowA = avg(psfAll.slice(-6)), thenA = avg(psfAll.slice(-18, -12)); if (nowA && thenA) yoy = nowA / thenA - 1; }
     $("val-trend-note").textContent = "Each bar is the median price of " + title(ft) + " flats sold in " + title(town.town) + " that month; the line is their median price per sq ft." +
       (yoy != null ? " Over the last 6 months the median psf is " + pct(yoy) + " on the same period a year earlier." : "");
     if (chart) chart.destroy();
@@ -312,6 +365,9 @@
         scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 12, autoSkip: true } },
           y: { position: "left", grid: { color: GRID }, title: { display: true, text: "Median price" }, ticks: { callback: function (v) { return "S$" + Math.round(v / 1000) + "k"; } } },
           y1: { position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "Median psf" }, ticks: { callback: function (v) { return "S$" + Math.round(v); } } } } } });
+  }
+  function compsTable(ft, area, levelNow) {
+    var m = model.fts[ft], months = model.months;
     var parts = $("v-block").value.split("|");
     var comps = town.comps.filter(function (c) { return c[3] === ft; }).map(function (c) {
       var score = (c[1] === parts[0] && c[2] === parts[1] ? 0 : c[2] === parts[1] ? 40 : 100) + Math.abs(c[5] - area) * 0.8 + (months.length - months.indexOf(c[0])) * 1.2;
