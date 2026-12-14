@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-13",
+"updated": "2026-12-14",
 "projects": [
 {
 "id": "52114374",
@@ -1597,19 +1597,19 @@
 "MRT / LRT": [
 [
 "King Albert Park (CR15|DT16)",
-"0.96KM"
+"0.90KM"
 ],
 [
 "Sixth Avenue (DT7)",
-"1.04KM"
+"1.09KM"
 ],
 [
 "Maju (CR16)",
-"1.46KM"
+"1.40KM"
 ],
 [
 "Turf City (CR14)",
-"1.47KM"
+"1.44KM"
 ]
 ],
 "Schools": [
@@ -1618,44 +1618,44 @@
 "0.58KM"
 ],
 [
-"PAT'S SCHOOLHOUSE PTE LTD",
-"0.60KM"
+"SUPERLAND PRE-SCHOOL (BT2) PTE LTD",
+"0.59KM"
 ],
 [
-"SUPERLAND PRE-SCHOOL (BT2) PTE LTD",
-"0.62KM"
+"PAT'S SCHOOLHOUSE PTE LTD",
+"0.65KM"
 ]
 ],
 "Supermarkets": [
 [
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.93KM"
+"ALTERNATIVE SELECTION PTE. LTD.",
+"0.94KM"
 ],
 [
-"ALTERNATIVE SELECTION PTE. LTD.",
-"0.98KM"
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.97KM"
 ],
 [
 "LAURELS FOODS SUPPLIERS PTE LTD",
-"1.28KM"
+"1.27KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "RafflesMedical",
-"0.86KM"
+"0.89KM"
 ],
 [
 "ARCADIA CLINIC",
-"1.29KM"
+"1.27KM"
 ],
 [
 "CHANG CLINIC",
-"1.59KM"
+"1.53KM"
 ]
 ]
 },
-"address_full": "32 Holland Link",
+"address_full": "52 Holland Link",
 "psf_from": 2851,
 "plans_count": 32,
 "developer": "Sim Lian Group",
@@ -7363,7 +7363,7 @@
 ]
 ]
 },
-"address_full": "815 Upper East Coast Road",
+"address_full": "811 Upper East Coast Road",
 "psf_from": 2353,
 "plans_count": 30,
 "developer": "ROXY PACIFIC HOLDINGS",
@@ -12182,7 +12182,7 @@
 "district": "D06",
 "area": "City Hall / Clarke Quay",
 "address": "Clarke Quay",
-"beds": "studio,1,2,3,4,5",
+"beds": "1,2,3,4,5",
 "type": "Condo",
 "tenure": "99 yrs Leasehold",
 "description": "Proposed Mixed-Use Development Comprising 1 Block 48-Storey and 1 Block 24-Storey Residential Flats (Total 696 units)\nwith clubhouse, swimming pool & communal facilities, 1 Block 21-Storey Hotel (477 guestrooms) and 1 Block 20-Storey Hotel\n(192 guestrooms), 2-Storey Commercial Podium and 4 levels basement car park with commercial at basement 1",
@@ -14925,7 +14925,7 @@
 "district": "D23",
 "area": "Dairy Farm / Bukit Panjang / Choa Chu Kang",
 "address": "Jelebu Road",
-"beds": "studio,1,2,3,4",
+"beds": "1,2,3,4,5",
 "type": "Condo",
 "tenure": "99 yrs Leasehold",
 "description": "Description: Proposed new mixed development comprising 2 basement carparks with retail, integrated bus interchange, residential flat development comprising 1 block of 22-storey and 2 blocks of 23-storey residential apartments with 4-storey podium comprising 2-storey carparks with ancilliary facilities on Lot (S) 01665M MK 14 at Petir Road / Jelebu Road\nProperty Address\n​\n\n8 Jelebu Road Singapore 677671\n10 Jelebu Road Singapore 677672\n12 Jelebu Road Singapore 677673\n\n\nLand Area: 204, 000 sqft (approx.)\nTenure: 99 years commencing from 4 January 2013\nExpected TOP Date: 30 September 2018\nExpected Legal Completion Date: 30 September 2021\nNo. of Car Park Lots: 546 lots + 4 Handicap Lots (Level 3 & 4)\n\n\nMaintenance Fee:",
@@ -15348,7 +15348,7 @@
 "district": "D06",
 "area": "City Hall / Clarke Quay",
 "address": "Stamford Road",
-"beds": "studio,3",
+"beds": "3,4",
 "type": "Condo",
 "tenure": "99 yrs Leasehold",
 "description": "1. Zoned Commercial cum Residential exclusive 39 units + Shopping Mall , Kempinski Hotel and Capitol Theatre\n2. TOP Project , Move in Immediately\n3. 3+Study / 4+Study and 2 Penthouses with Private Pool available",
@@ -16390,7 +16390,7 @@
 "district": "D04",
 "area": "Harbourfront / Telok Blangah",
 "address": "Cove Drive",
-"beds": "studio,3,4,5",
+"beds": "3,4,5",
 "type": "Condo",
 "tenure": "99 yrs Leasehold",
 "description": "Condominium development with 2 blocks of 6-storey with attic residential flats with basement carpark and full recreational facilities",
