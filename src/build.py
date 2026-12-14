@@ -1,5 +1,5 @@
 """Builds the static FindSGProperties.com site into ../site from data.py."""
-import json, os, html
+import json, os, html, re
 from datetime import date
 from data import *
 # Hold back a listing until its photos have been saved locally (see scripts/fetch_listing_photos.py).
@@ -128,10 +128,48 @@ NAV = [
     ("news.html", "News"),
 ]
 
+BRAND_SUFFIX = " | FindSGProperties.com"
+SECTIONS = {"hdb": ("transactions", "Past transactions"), "new-launches": ("new-launches", "New launches"),
+            "listings": ("listings", "Buy"), "knowledge": ("knowledge", "Property knowledge")}
+
+def seo_title(t):
+    t = " ".join(t.split())
+    if len(t) > 60 and t.endswith(BRAND_SUFFIX):   # Google cuts titles at about 60 characters: drop the brand first
+        t = t[:-len(BRAND_SUFFIX)]
+    return t
+
+def seo_desc(d):
+    d = " ".join((d or "").split())
+    if len(d) <= 160:
+        return d
+    cut = d[:160]
+    end = max(cut.rfind(". "), cut.rfind("? "), cut.rfind("! "))
+    if end >= 90:
+        return cut[:end + 1]
+    return cut[:157].rsplit(" ", 1)[0].rstrip(",;:–-") + "…"
+
+def crumbs_schema(title, path):
+    slug = path.replace(".html", "")
+    if slug in ("index", "404"):
+        return None
+    name = " ".join(title.split()).replace(BRAND_SUFFIX, "")
+    for sep in (" – ", " | ", ": "):
+        name = name.split(sep)[0]
+    items = [("FindSGProperties.com", S["url"] + "/")]
+    sec = SECTIONS.get(slug.split("/")[0]) if "/" in slug else None
+    if sec:
+        items.append((sec[1], f"{S['url']}/{sec[0]}"))
+    items.append((name, f"{S['url']}/{slug}"))
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+
 def head(title, desc, path, root, image=None, schema=None):
+    full_title = " ".join(title.split())
+    title, desc = seo_title(title), seo_desc(desc)
+    bc = crumbs_schema(full_title, path)
     canon = S["url"] + "/" + (path.replace(".html", "") if path != "index.html" else "")
     img = image or asset("findsgproperties-logo-banner-A0xwLQQpWai4pWVk.png", 1200)
-    sch = f'<script type="application/ld+json">{json.dumps(schema)}</script>' if schema else ""
+    sch = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in (schema, bc) if x)
     return f"""<!DOCTYPE html>
 <html lang="en-SG" data-root="{root}">
 <head>
@@ -142,7 +180,8 @@ def head(title, desc, path, root, image=None, schema=None):
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FindSGProperties.com">
-<meta property="og:title" content="{e(title)}">
+<meta property="og:title" content="{e(full_title.replace(BRAND_SUFFIX, ""))}">
+<meta property="og:locale" content="en_SG">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="{img}">
@@ -390,7 +429,7 @@ home = f"""
 """
 page("index.html", "Singapore HDB, Condo & Landed Homes for Sale | FindSGProperties.com",
      "Browse HDB, condo and landed homes for sale in Singapore, new launches with no buyer agent fees, and free stamp duty, mortgage and EC eligibility calculators.",
-     home, "index.html", schema=AGENT_SCHEMA)
+     home, "index.html", schema=[AGENT_SCHEMA, {"@context": "https://schema.org", "@type": "WebSite", "name": "FindSGProperties.com", "url": S["url"] + "/"}])
 
 # ---------------------------------------------------------------- listings index
 lst = f"""
@@ -597,7 +636,12 @@ for l in LISTINGS:
               "address": {"@type": "PostalAddress", "addressLocality": l["area"], "addressCountry": "SG"}}
     if l.get("beds"): schema["numberOfRooms"] = l["beds"]
     if l.get("sqft"): schema["floorSize"] = {"@type": "QuantitativeValue", "value": l["sqft"], "unitCode": "FTK"}
-    title = f"{l['title']}, {l['district']} {l['area']} – {l['type_label']} for Sale | FindSGProperties.com"
+    _loc = l['district'] if l['area'].lower().startswith("district") else f"{l['district']} {l['area']}"
+    _what = l['title'] + (f", {l['type_label'].split(' (')[0]}" if l.get('type') == "hdb" and "hdb" not in l['title'].lower() else "")
+    title = f"{_what} for Sale ({_loc})"
+    if len(title) > 60:
+        title = f"{_what} for Sale ({l['district']})"
+    title += " | FindSGProperties.com"
     page(f"listings/{lid}.html", title, l["summary"], body, "listings.html", root, ecom(l["images"][0], 1200), schema)
 
 
@@ -742,9 +786,10 @@ def near_li(a, b):
     name = a.title() if a.isupper() else a
     return f'<li>{e(name)} <span class="muted">{e(b.replace("KM", " km"))}</span></li>'
 
+_re_gls = re.compile(r"\bGls\b")
 def launch_page(p):
     root = "../"
-    name, dist = p["name"], p.get("district", "")
+    name, dist = _re_gls.sub("GLS", p["name"]), p.get("district", "")
     dnum = int(dist[1:]) if dist[1:].isdigit() else None
     this_year = date.today().year
     done = bool(p.get("top_year") and p["top_year"] < this_year)
@@ -865,7 +910,7 @@ def launch_page(p):
         schema["image"] = [S["url"] + "/" + x for x in photos[:5]]
     if p.get("units"):
         schema["numberOfAccommodationUnits"] = p["units"]
-    page(f"new-launches/{p['slug']}.html", f"{name}{f' (District {dnum})' if dnum else ''} – Prices, Unit Types & Site Plan | FindSGProperties.com",
+    page(f"new-launches/{p['slug']}.html", f"{name}{f' (D{dnum})' if dnum else ''} – Prices & Site Plan | FindSGProperties.com",
          desc_meta[:300], body, "new-launches.html", root, (S["url"] + "/" + photos[0]) if photos else None, schema)
 
 _ld = load_launches()
@@ -994,7 +1039,7 @@ ec = f"""
 </section>
 {contact_section('', 'Talk to us about ECs', "We'll check your eligibility in detail and walk you through the grants and payment schemes.")}
 """
-page("executive-condominiums.html", "Executive Condominiums (EC) in Singapore – Eligibility Checker & Launches | FindSGProperties.com",
+page("executive-condominiums.html", "Singapore ECs: New Launches & Eligibility Checker | FindSGProperties.com",
      "Check if you can buy an executive condominium in 6 questions. EC income ceiling, grants, deferred payment and the latest EC launches in Singapore.",
      ec, "executive-condominiums.html", extra_js='<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script><script src="assets/ec.js?v='+V_EC+'"></script>')
 
@@ -1752,6 +1797,10 @@ redirects = {
 }
 for l in LISTINGS:
     redirects[l.get("old_slug") or l["id"]] = f"listings/{l['id']}"
+# launch pages for projects that have left the data feed: send visitors to the launches list
+for _x in os.listdir(os.path.join(OUT, "new-launches")):
+    if _x.endswith(".html") and f"new-launches/{_x[:-5]}" not in LAUNCH_PAGES:
+        redirects[f"new-launches/{_x[:-5]}"] = "new-launches"
 with open(os.path.join(OUT, ".htaccess"), "w") as f:
     f.write("# Apache / Hostinger: clean URLs and redirects from the old site's addresses\nRewriteEngine On\n\n")
     for old, new in redirects.items():
@@ -1760,7 +1809,7 @@ with open(os.path.join(OUT, ".htaccess"), "w") as f:
             "RewriteCond %{REQUEST_FILENAME}.html -f\nRewriteRule ^(.+?)/?$ $1.html [L]\n\nErrorDocument 404 /404.html\n")
 # Redirect pages for the old site's addresses (GitHub Pages has no .htaccess)
 for old, new in redirects.items():
-    target = new + ".html"
+    target = f"{S['url']}/{new}"
     with open(os.path.join(OUT, old + ".html"), "w") as f:
         f.write(f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title>
 <link rel="canonical" href="{S['url']}/{new}"><meta name="robots" content="noindex">
