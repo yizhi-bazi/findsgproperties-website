@@ -242,6 +242,39 @@ def build(records, write, log, town_key):
         for f, mm in acc.items():
             out[f] = [[len(mm[m][0]), round(med(mm[m][0])), round(med(mm[m][1]))] if m in mm else [0, None, None] for m in trend_months]
         return out
+    years = sorted({int(m[:4]) for m in trend_months})
+    def decade(lcd):
+        return f"{(int(lcd) // 10) * 10}s"
+    def yearly(rs):
+        acc = defaultdict(lambda: ([], []))
+        for r in rs:
+            y = int(r["month"][:4])
+            acc[y][0].append(r["price"]); acc[y][1].append(r["price"] / (r["area"] * 10.7639))
+        return [[len(acc[y][0]), round(med(acc[y][0])), round(med(acc[y][1]))] if y in acc else [0, None, None] for y in years]
+    def groups(trs, with_street):
+        g = defaultdict(lambda: defaultdict(list))
+        for r in trs:
+            if r["month"] not in tm_set:
+                continue
+            ft = r["ft"]
+            g[ft]["all"].append(r)
+            g[ft]["dec:" + decade(r["lcd"])].append(r)
+            if with_street:
+                g[ft]["st:" + r["street"]].append(r)
+        out = {}
+        for ft, kk in g.items():
+            o = {"all": yearly(kk["all"]), "dec": {}, "street": {}}
+            for key, rs in kk.items():
+                if key.startswith("dec:"):
+                    o["dec"][key[4:]] = yearly(rs)
+                elif key.startswith("st:"):
+                    o["street"][key[3:]] = yearly(rs)
+            if not with_street:
+                del o["street"]
+            out[ft] = o
+        return out
+    write("hdb/val/SG.json", {"asof": latest, "years": years, "fields": ["sales", "median_price", "median_psf"],
+                              "groups": groups(rows, False)})
     for town, trs in by_town.items():
         info = defaultdict(lambda: {"lcd": Counter(), "ft": defaultdict(lambda: {"area": [], "model": Counter(), "storeys": Counter()})})
         for r in trs:
@@ -265,6 +298,8 @@ def build(records, write, log, town_key):
             "trend_months": trend_months,
             "trend_fields": ["sales", "median_price", "median_psf"],
             "trend": monthly(trs),
+            "years": years,
+            "groups": groups(trs, True),
             "comp_fields": ["month", "block", "street", "flat_type", "storey", "area_sqm", "flat_model", "lease_start", "price"],
             "comps": comps,
         })
