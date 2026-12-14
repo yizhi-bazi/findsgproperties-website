@@ -30,11 +30,13 @@ jobs:
       - name: Fetch latest HDB and URA data
         env:
           URA_ACCESS_KEY: ${{ secrets.URA_ACCESS_KEY }}
-        run: python -u scripts/update_data.py
+        run: |
+          pip install --quiet numpy
+          python -u scripts/update_data.py
 
       - name: Fetch new launch projects
         run: |
-          pip install --quiet pillow cryptography
+          pip install --quiet pillow cryptography numpy
           python -u scripts/update_launches.py
           python -u scripts/fetch_feo_images.py || echo "FEO photos step failed, continuing"
           python -u scripts/fetch_listing_photos.py || echo "Listing photos step failed, continuing"

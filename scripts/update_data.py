@@ -243,6 +243,25 @@ def update_hdb():
         update_bands(records, refresh)
     except Exception as e:  # price bands are extra; never block the main update
         log(f"HDB bands: failed ({e})")
+    try:
+        update_valuation()
+    except Exception as e:  # the estimator is extra; never block the main update
+        log(f"HDB valuation: failed ({e})")
+
+
+def update_valuation():
+    """Fit the HDB estimated-value model on the last 39 months of resales (see hdb_valuation.py)."""
+    import hdb_valuation as hv
+    latest = (read("hdb/ALL.json") or {}).get("months", [""])[-1]
+    if not latest:
+        return
+    months = hv.month_list(latest, hv.TRAIN_MONTHS + hv.TEST_MONTHS)
+    records = []
+    for i in range(0, len(months), 6):
+        part = dgs_fetch(HDB_LATEST, {"month": months[i:i + 6]})
+        records.extend(part)
+    log(f"HDB valuation: {len(records):,} records for {months[0]} to {months[-1]}")
+    hv.build(records, write, log, town_key)
 
 
 # --------------------------------------------------------------------------- URA

@@ -1505,6 +1505,58 @@ tx = f"""
 </section>
 {contact_section('', 'Want a price report for your home?', "Tell us the address and we'll send you recent comparable sales and a suggested price range.")}
 """
+
+# ---------------------------------------------------------------- HDB estimated value (public)
+_val_towns = "".join(f'<option value="{e(t)}">{e(t.title())}</option>' for t in json.load(open(os.path.join(OUT, "data", "hdb", "index.json")))["towns"]) if os.path.exists(os.path.join(OUT, "data", "hdb", "index.json")) else ""
+val_body = f"""<section class="page-head val-hero"><div class="wrap">
+  <p class="crumbs"><a href="index.html">Home</a> / <a href="sell.html">Sell</a> / Estimate your HDB flat</p>
+  <h1>What's my HDB flat worth?</h1>
+  <p>A free estimate from recent resale prices in your block, street and town, adjusted for today's market, your storey, size, remaining lease and flat model.</p>
+</div></section>
+<section class="section tight"><div class="wrap val-grid">
+  <form class="panel val-form" id="val-form" autocomplete="off" data-wanum="{S['wa']}">
+    <h2>Your flat</h2>
+    <div class="field"><label for="v-town">Town</label><select id="v-town" required><option value="">Choose a town</option>{_val_towns}</select></div>
+    <div class="field"><label for="v-street">Street</label><select id="v-street" required disabled><option value="">Choose a town first</option></select></div>
+    <div class="field"><label for="v-block">Block</label><select id="v-block" required disabled><option value="">Choose a street first</option></select></div>
+    <div class="field"><label for="v-type">Flat type</label><select id="v-type" required disabled><option value="">Choose a block first</option></select></div>
+    <div class="val-two">
+      <div class="field"><label for="v-storey">Storey</label><select id="v-storey" required disabled></select></div>
+      <div class="field"><label for="v-area">Floor area (sqm)</label><input id="v-area" type="number" min="25" max="300" step="1" required disabled><small id="v-sqft" class="muted"></small></div>
+    </div>
+    <div class="field"><label for="v-model">Flat model</label><select id="v-model" disabled></select><small id="v-lease" class="muted"></small></div>
+    <h3>About the unit</h3>
+    <p class="small muted">Optional. These can't be seen in the sales records, so they're small adjustments you choose.</p>
+    <div class="val-two">
+      <div class="field"><label for="v-cond">Condition</label><select id="v-cond"><option value="-0.03">Original, needs work</option><option value="0" selected>Average</option><option value="0.015">Well kept or partly renovated</option><option value="0.03">Recently fully renovated</option></select></div>
+      <div class="field"><label for="v-view">View and facing</label><select id="v-view"><option value="-0.02">Facing another block closely</option><option value="0" selected>Normal</option><option value="0.015">Unblocked view</option><option value="0.03">Park, water or city view</option></select></div>
+    </div>
+    <div class="val-checks">
+      <label><input type="checkbox" id="v-corner" value="0.01"> Corner unit</label>
+      <label><input type="checkbox" id="v-noise" value="-0.02"> Next to a highway, MRT track or busy road</label>
+    </div>
+    <div class="field"><label for="v-ask">Asking or offered price (optional)</label><input id="v-ask" type="number" min="0" step="1000" placeholder="e.g. 650000"><small class="muted">We'll show how it compares with the estimate.</small></div>
+    <button class="btn" type="submit">Estimate my flat</button>
+  </form>
+  <div class="val-out" id="val-out" aria-live="polite">
+    <div class="panel val-intro"><h2>How it works</h2>
+      <ol class="val-steps"><li><strong>Recent sales.</strong> We start from resale prices over the last 3 years in your town, giving extra weight to your own block's sales.</li>
+      <li><strong>Today's market.</strong> Each sale is brought up to today's prices using a monthly price index, including your town's recent direction.</li>
+      <li><strong>Your flat.</strong> We adjust for storey, floor area, remaining lease and flat model, then for the details you choose.</li></ol>
+      <p class="small muted" id="val-acc-intro"></p></div>
+  </div>
+</div></section>
+<section class="section grey" id="val-more" hidden><div class="wrap">
+  <div class="tx-grid val-charts">
+    <div class="tx-card"><h3 id="val-trend-title">Market trend</h3><div class="tx-chart"><canvas id="val-trend" role="img" aria-label="Price index for this flat type over the last 3 years"></canvas></div><p class="small muted" id="val-trend-note"></p></div>
+    <div class="tx-card"><h3>Recent sales used for comparison</h3><div class="tx-tablewrap"><table class="tx-table val-comps"><thead><tr><th>Month</th><th>Block</th><th>Storey</th><th>Size</th><th>Sold for</th><th>At today's prices</th></tr></thead><tbody id="val-comps"></tbody></table></div><p class="small muted">"At today's prices" adjusts each sale for how the market has moved since. Sizes in sqm.</p></div>
+  </div>
+</div></section>
+<section class="section tight"><div class="wrap"><p class="small muted val-disclaimer">This is an estimate for guidance only, worked out by computer from HDB's public resale records (data.gov.sg). It is not a valuation. The value used for your HDB loan and CPF comes from the HDB-assigned valuer after the Option to Purchase is granted, and it can differ from this estimate. Interior condition, exact facing and view, and current buyer demand can all move the final price.</p></div></section>"""
+page("hdb-valuation.html", "What's My HDB Flat Worth? Free HDB Resale Estimate | FindSGProperties.com",
+     "Free estimate of your HDB flat's resale value, from recent sales in your block and town, adjusted for today's market, storey, size and remaining lease.",
+     val_body, "sell.html", extra_js='<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script><script src="assets/valuation.js?v='+_ver("assets/valuation.js")+'"></script>')
+
 page("transactions.html", "Past HDB & Private Property Transactions in Singapore | FindSGProperties.com",
      "Chart past HDB resale and private property transaction prices in Singapore by town, district, flat type and property type.",
      tx, "transactions.html", extra_js='<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script><script src="assets/transactions.js?v='+V_TX+'"></script><script src="assets/bands.js?v='+_ver("assets/bands.js")+'"></script>')
