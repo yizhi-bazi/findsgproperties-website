@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /news-drafts.html
 Disallow: /admin.html
+Disallow: /hdb-valuation.html
 
 Sitemap: https://findsgproperties.com/sitemap.xml

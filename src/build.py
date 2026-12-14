@@ -1555,7 +1555,7 @@ tx = f"""
 _val_towns = "".join(f'<option value="{e(t)}">{e(t.title())}</option>' for t in json.load(open(os.path.join(OUT, "data", "hdb", "index.json")))["towns"]) if os.path.exists(os.path.join(OUT, "data", "hdb", "index.json")) else ""
 val_body = f"""<div class="val-print-head" aria-hidden="true"><div class="vp-brand"><img src="{LOGO}" alt="" width="52" height="52"><div><strong>FindSG<b>Properties</b>.com</strong><span>HDB flat value estimate</span></div></div><div><span id="vp-for"></span><span id="vp-date"></span></div></div>
 <section class="page-head val-hero"><div class="wrap">
-  <p class="crumbs"><a href="index.html">Home</a> / <a href="sell.html">Sell</a> / Estimate your HDB flat</p>
+  <p class="crumbs"><a href="admin.html">Team tools</a> / HDB flat estimator</p>
   <h1>What's my HDB flat worth?</h1>
   <p>A free estimate from recent resale prices in your block, street and town, adjusted for today's market, your storey, size, remaining lease and flat model.</p>
   <p class="val-factors">How it's worked out: we use HDB resale records from the last 3 years to measure what each factor adds to or takes off a flat's price. The factors are town, block and street, flat type, floor area, storey, remaining lease and flat model. We then adjust for this month's market level and recent price trend in your town. Condition, view, corner unit and noise are optional, and you choose them.</p>
@@ -1600,10 +1600,6 @@ val_body = f"""<div class="val-print-head" aria-hidden="true"><div class="vp-bra
   <div id="val-block-slot"></div>
 </div></section>
 <section class="section tight"><div class="wrap"><p class="small muted val-disclaimer">This is an estimate for guidance only, worked out by computer from HDB's public resale records (data.gov.sg). It is not a valuation. The value used for your HDB loan and CPF comes from the HDB-assigned valuer after the Option to Purchase is granted, and it can differ from this estimate. Interior condition, exact facing and view, and current buyer demand can all move the final price.</p><p class="small muted val-print-cea">{e(cea_line())}</p></div></section>"""
-page("hdb-valuation.html", "What's My HDB Flat Worth? Free HDB Resale Estimate | FindSGProperties.com",
-     "Free estimate of your HDB flat's resale value, from recent sales in your block and town, adjusted for today's market, storey, size and remaining lease.",
-     val_body, "sell.html", extra_js='<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script><script src="assets/valuation.js?v='+_ver("assets/valuation.js")+'"></script>')
-
 page("transactions.html", "Past HDB & Private Property Transactions in Singapore | FindSGProperties.com",
      "Chart past HDB resale and private property transaction prices in Singapore by town, district, flat type and property type.",
      tx, "transactions.html", extra_js='<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script><script src="assets/transactions.js?v='+V_TX+'"></script><script src="assets/bands.js?v='+_ver("assets/bands.js")+'"></script>')
@@ -1742,7 +1738,7 @@ ADMIN_GROUPS = [
     ("Our tools", "Private to us: these open in Claude and need our own sign-in.", [
         ("Team desk", "Log enquiries from the website and track each HDB deal against its deadlines.", "https://claude.ai/artifact/53mS3ZBudH9yp7YzK8aXsf", True),
         ("Private home prices since 2006", "Our full private sale history, 2006 to now: every district and project, with 5- and 10-year changes. Print a one-project client report from here.", "https://claude.ai/artifact/TQ5PzLPXukaKFBNhvPYUri", True),
-        ("HDB flat estimator", "Work out a flat's value for a client, then print it or save it as a PDF report. Includes block sales, the estate's 5-year trend and comparable sales.", "hdb-valuation.html"),
+        ("HDB flat estimator", "Work out a flat's value for a client, then print it or save it as a PDF report. Includes block sales, the estate's 5-year trend and comparable sales.", "hdb-valuation.html", True),
         ("News drafts", "Review draft articles before they go on the News page.", "news-drafts.html"),
         ("Website files on GitHub", "Where the site lives. Changes publish automatically.", "https://github.com/yizhi-bazi/findsgproperties-website"),
     ]),
@@ -1843,13 +1839,60 @@ with open(_f, encoding="utf-8") as fh:
 with open(_f, "w", encoding="utf-8") as fh:
     fh.write(_h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,nofollow">', 1))
 
+# ---------------------------------------------------------------- HDB estimator (team only: opens with the admin password)
+val_gate = ('<section class="page-head admin-hero" id="val-gate-hero"><div class="wrap"><p class="admin-kicker">FindSGProperties.com · team only</p><h1>HDB flat estimator</h1><p>Sign in with the team password to use the estimator.</p></div></section>'
+    '<section class="section tight" id="val-gate"><div class="wrap"><form class="admin-login" id="val-login" autocomplete="on">'
+    '<input type="text" name="username" value="team" autocomplete="username" hidden>'
+    '<label for="val-pw">Password</label><input id="val-pw" type="password" name="password" autocomplete="current-password" required>'
+    '<label class="admin-remember"><input type="checkbox" id="val-remember"> Keep me signed in on this device</label>'
+    '<button class="btn" type="submit">Sign in</button><p class="admin-err" id="val-err" role="alert" hidden>That password isn\'t right. Please try again.</p></form></div></section>'
+    f'<div id="val-app" hidden>{val_body}</div>'
+    f'<script type="application/json" id="admin-enc">{_enc}</script>'
+    """<script>
+(function(){
+  const enc = JSON.parse(document.getElementById('admin-enc').textContent);
+  const b = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const KEY = 'fsgp-admin-key';
+  async function check(key, remember){
+    await crypto.subtle.decrypt({name:'AES-GCM', iv:b(enc.iv)}, key, b(enc.ct));
+    const raw = await crypto.subtle.exportKey('raw', key), s = btoa(String.fromCharCode(...new Uint8Array(raw)));
+    try { sessionStorage.setItem(KEY, s); if (remember) localStorage.setItem(KEY, s); } catch(e){}
+    document.getElementById('val-gate').remove(); document.getElementById('val-gate-hero').remove();
+    document.getElementById('val-app').hidden = false;
+    const sc = document.createElement('script'); sc.src = 'assets/valuation.js?v=__VALVER__'; document.body.appendChild(sc);
+  }
+  (async function(){
+    let s = null; try { s = sessionStorage.getItem(KEY) || localStorage.getItem(KEY); } catch(e){}
+    if (s) { try { await check(await crypto.subtle.importKey('raw', b(s), 'AES-GCM', true, ['decrypt']), false); return; } catch(e){} }
+  })();
+  document.getElementById('val-login').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const err = document.getElementById('val-err'); err.hidden = true;
+    const btn = ev.target.querySelector('button'); btn.disabled = true; btn.textContent = 'Signing in...';
+    try {
+      const pw = document.getElementById('val-pw').value;
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b(enc.salt), iterations:enc.iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, true, ['decrypt']);
+      await check(key, document.getElementById('val-remember').checked);
+    } catch(e){ err.hidden = false; btn.disabled = false; btn.textContent = 'Sign in'; }
+  });
+})();
+</script>""".replace("__VALVER__", _ver("assets/valuation.js")))
+page("hdb-valuation.html", "HDB flat estimator (team) | FindSGProperties.com", "Team tool.", val_gate, "sell.html",
+     extra_js='<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>')
+_f = os.path.join(OUT, "hdb-valuation.html")
+with open(_f, encoding="utf-8") as fh:
+    _h = fh.read()
+with open(_f, "w", encoding="utf-8") as fh:
+    fh.write(_h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,nofollow">', 1))
+
 # ---------------------------------------------------------------- sitemap, robots, redirects
 pages = ["", "find-a-home", "listings", "transactions", "new-launches", "executive-condominiums", "calculators", "sell", "news", "feo-deals"] + [f"listings/{l['id']}" for l in LISTINGS] + LAUNCH_PAGES + TOWN_PAGES + KB_PAGES
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f"  <url><loc>{S['url']}/{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in pages) + "</urlset>\n")
 with open(os.path.join(OUT, "robots.txt"), "w") as f:
-    f.write(f"User-agent: *\nAllow: /\nDisallow: /news-drafts.html\nDisallow: /admin.html\n\nSitemap: {S['url']}/sitemap.xml\n")
+    f.write(f"User-agent: *\nAllow: /\nDisallow: /news-drafts.html\nDisallow: /admin.html\nDisallow: /hdb-valuation.html\n\nSitemap: {S['url']}/sitemap.xml\n")
 
 redirects = {
     "new-properties": "new-launches", "project-spotlight": "new-launches", "resale-listings": "listings",
