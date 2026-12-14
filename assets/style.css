@@ -812,3 +812,10 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
   .val-page .vp-brand strong b{color:#C81E1E}
 }
 @media print{.val-page .vp-brand div{text-align:left}}
+.faq{border-top:1px solid #e6e9eb;margin-top:14px}
+.faq-item{border-bottom:1px solid #e6e9eb}
+.faq-item summary{cursor:pointer;list-style:none;padding:14px 32px 14px 0;font-weight:600;position:relative}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:1.3rem;color:#556070}
+.faq-item[open] summary::after{content:"–"}
+.faq-item p{margin:0 0 16px;color:#3a4550}

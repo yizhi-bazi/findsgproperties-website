@@ -1671,10 +1671,70 @@ scales:{{x:{{grid:{{display:false}},ticks:{{maxTicksLimit:8}}}},y:{{grid:{{color
 {mine_html}
 {contact_section(root, f"Buying or selling in {name}?", "Tell us what you're looking for, or the address of the flat you're selling, and we'll send you comparable sales.")}
 """
+    # ---- questions and answers (plain facts AI tools and search engines can quote)
+    faq = []
+    yr = int(_v["to"][:4])
+    try:
+        _bd = json.load(open(os.path.join(OUT, "data", "hdb", "bands", _t.replace("/", "-").replace(" ", "_") + ".json"), encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        _bd = None
+    def _band_counts(ft):
+        c = {}
+        if not _bd:
+            return c
+        for m, v in _bd["months"].items():
+            if _v["from"] <= m <= _v["to"]:
+                for k, n in v.get(ft, {}).items():
+                    c[int(k)] = c.get(int(k), 0) + n
+        return c
+    def _pct(c, q):
+        tot = sum(c.values()); run = 0
+        for k in sorted(c):
+            run += c[k]
+            if run >= q * tot:
+                return k
+    def _k(v):
+        return f"S${v / 1000:g} million" if v >= 1000 else f"S${v:,}k"
+    _between = period.replace(" to ", " and ")
+    for ft in ("3 ROOM", "4 ROOM", "5 ROOM", "EXECUTIVE"):
+        x = ty.get(ft)
+        if not x or x["n"] < 10:
+            continue
+        ftl = ft.lower().replace(" room", "-room")
+        art = "an" if ftl[0] in "aeiou" else "a"
+        a = f"The average {ftl} HDB resale price in {name} was S${round(x['avg']):,} between {_between}, across {x['n']:,} sales."
+        bc = _band_counts(ft)
+        if sum(bc.values()) >= 10:
+            lo, hi = _pct(bc, 0.1), _pct(bc, 0.9)
+            a += f" Most sold for between {_k(lo * 50)} and {_k((hi + 1) * 50)}, depending on size, storey and remaining lease."
+        if x["chg"] is not None:
+            a += f" That's {'up' if x['chg'] >= 0 else 'down'} {abs(x['chg']):.1f}% on the 12 months before."
+        faq.append((f"How much is {art} {ftl} HDB flat in {name} in {yr}?", a))
+    if allv["chg"] is not None:
+        faq.append((f"Are HDB resale prices in {name} going up?",
+                    f"Between {_between}, the average HDB resale price in {name} was S${round(allv['avg']):,}, "
+                    f"{'up' if allv['chg'] >= 0 else 'down'} {abs(allv['chg']):.1f}% on the 12 months before. "
+                    "Part of that change can come from a different mix of flat sizes being sold, so compare the same flat type."))
+    mil = _band_counts("ALL")
+    if mil:
+        nm = sum(n for k, n in mil.items() if k >= 20)
+        faq.append((f"How many million-dollar HDB flats were sold in {name}?",
+                    f"{nm:,} HDB flat{'s' if nm != 1 else ''} in {name} resold for S$1 million or more between {_between}." if nm else
+                    f"None. No HDB flat in {name} resold for S$1 million or more between {_between}."))
+    faq.append((f"What is my HDB flat in {name} worth?",
+                f"It depends mostly on recent sales in your own block and street, your storey, floor area and remaining lease. "
+                f"Look up your block's past sales on our past transactions page, or send us your address and we'll send you comparable sales and a price range."))
+    faq_html = "".join(f'<details class="faq-item"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
+    faq_schema = {"@context": "https://schema.org", "@type": "FAQPage",
+                  "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+    body = body.replace(contact_section(root, f"Buying or selling in {name}?", "Tell us what you're looking for, or the address of the flat you're selling, and we'll send you comparable sales."),
+                        f'<section class="section"><div class="wrap narrow"><h2>{e(name)} HDB prices: common questions</h2><div class="faq">{faq_html}</div>'
+                        f'<p class="small muted">Figures from HDB resale records on data.gov.sg, updated nightly.</p></div></section>' +
+                        contact_section(root, f"Buying or selling in {name}?", "Tell us what you're looking for, or the address of the flat you're selling, and we'll send you comparable sales."), 1)
     slug = town_slug(_t)
     page(f"hdb/{slug}.html", f"{name} HDB Resale Prices {date.today().year}: Latest Sales and Trends | FindSGProperties.com",
          f"{name} HDB resale prices: {allv['n']:,} resales in the last 12 months, averaging S${round(allv['avg']):,}. Prices by flat type, 5-year trend and the latest sales.",
-         body, "transactions.html", root, extra_js=chart_js)
+         body, "transactions.html", root, schema=faq_schema, extra_js=chart_js)
     TOWN_PAGES.append(f"hdb/{slug}")
 
 # ---------------------------------------------------------------- admin (team only, not linked or indexed)
@@ -1815,4 +1875,44 @@ for old, new in redirects.items():
 <link rel="canonical" href="{S['url']}/{new}"><meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url={target}"></head>
 <body><p>This page has moved to <a href="{target}">{S['url']}/{new}</a>.</p></body></html>""")
+# ---------------------------------------------------------------- llms.txt (a plain summary of the site for AI tools)
+def _meta(path):
+    try:
+        h = open(os.path.join(OUT, path), encoding="utf-8").read()
+    except FileNotFoundError:
+        return None, None
+    t = re.search(r"<title>(.*?)</title>", h, re.S); d = re.search(r'<meta name="description" content="(.*?)">', h, re.S)
+    un = lambda x: html.unescape(x.group(1)).replace(BRAND_SUFFIX, "").strip() if x else ""
+    return un(t), un(d)
+def _lines(paths):
+    out = []
+    for pth in paths:
+        t, d = _meta(pth)
+        if t:
+            out.append(f"- [{t}]({S['url']}/{'' if pth == 'index.html' else pth.replace('.html', '')}): {d}")
+    return "\n".join(out)
+_kb = sorted(f"knowledge/{x}" for x in os.listdir(os.path.join(OUT, "knowledge")) if x.endswith(".html"))
+with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
+    f.write(f"""# FindSGProperties.com
+
+> A Singapore property website run by a team of CEA-registered property salespeople with more than 20 years of experience in residential, commercial and industrial property. It lists HDB flats, condos and landed homes for sale, tracks new launch condos (no agent fees for buyers), and publishes HDB and private home transaction data, updated nightly from official sources (HDB resale records on data.gov.sg and URA).
+
+Prices are in Singapore dollars (S$). HDB town figures cover the latest 12 complete months of resales. Private home transactions on the public site cover the last 5 years. For a price review of a specific home, contact the team on WhatsApp at {S['phone']} or by email at {S['email']}.
+
+## Main pages
+{_lines(["index.html", "listings.html", "find-a-home.html", "new-launches.html", "executive-condominiums.html", "transactions.html", "sell.html", "calculators.html", "knowledge.html"])}
+
+## HDB resale prices by town
+{_lines([p + ".html" for p in TOWN_PAGES])}
+
+## Guides
+{_lines(_kb)}
+
+## Homes for sale
+{_lines([p + ".html" for p in LISTING_PAGES] if "LISTING_PAGES" in globals() else [f"listings/{l['id']}.html" for l in LISTINGS])}
+
+## Optional
+- [New launch projects]({S['url']}/new-launches): {len(LAUNCH_PAGES)} project pages with prices, unit types and site plans.
+- [Sitemap]({S['url']}/sitemap.xml)
+""")
 print("built", len(pages), "pages")
