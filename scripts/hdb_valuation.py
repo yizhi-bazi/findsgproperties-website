@@ -288,7 +288,8 @@ def build(records, write, log, town_key):
             blk[f"{bk}|{st}"] = {"eff": round(eff, 4), "n": n, "lcd": b["lcd"].most_common(1)[0][0],
                                  "ft": {ft: {"area": sorted(v["area"])[len(v["area"]) // 2], "model": v["model"].most_common(1)[0][0],
                                              "storeys": sorted(v["storeys"])} for ft, v in b["ft"].items()}}
-        comps = sorted(([r["month"], r["block"], r["street"], r["ft"], r["storey"], r["area"], r["model"], r["lcd"], int(r["price"])]
+        # CEA: floor levels of transacted flats are not published, so the storey is left blank
+        comps = sorted(([r["month"], r["block"], r["street"], r["ft"], "", r["area"], r["model"], r["lcd"], int(r["price"])]
                         for r in trs if r["month"] in comp_months), key=lambda x: x[0], reverse=True)
         write(f"hdb/val/{town_key(town)}.json", {
             "town": town, "asof": latest,
@@ -300,7 +301,7 @@ def build(records, write, log, town_key):
             "trend": monthly(trs),
             "years": years,
             "groups": groups(trs, True),
-            "comp_fields": ["month", "block", "street", "flat_type", "storey", "area_sqm", "flat_model", "lease_start", "price"],
+            "comp_fields": ["month", "block", "street", "flat_type", "-", "area_sqm", "flat_model", "lease_start", "price"],
             "comps": comps,
         })
     log(f"HDB valuation: wrote model and {len(by_town)} town files (as of {latest})")

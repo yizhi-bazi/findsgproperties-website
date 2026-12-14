@@ -118,7 +118,7 @@
       '<p class="small muted">Prices for ' + esc(title(ft)) + " flats have moved " + pct(trend12) + " over the 12 months to " + monthName(last) + ". Data up to " + monthName(last) + ".</p>" +
       '<a class="btn val-wa" href="https://wa.me/' + form.getAttribute("data-wanum") + "?text=" + encodeURIComponent(waText) + '" target="_blank" rel="noopener">Ask us for a proper price review</a>' +
       '<div class="val-printbar"><label for="vp-name">Prepared for (optional)</label><div><input id="vp-name" type="text" placeholder="Client\'s name"><button type="button" class="btn ghost" id="vp-print">Print or save as PDF</button></div></div></div>';
-    out.insertAdjacentHTML("beforeend", '<div class="panel val-compsbox"><h2>Recent sales used for comparison</h2><div class="tx-tablewrap"><table class="tx-table val-comps"><thead><tr><th>Month</th><th>Block</th><th>Storey</th><th class="num">Size (sqm)</th><th class="num">Sold for</th><th class="num">At today\'s prices</th></tr></thead><tbody id="val-comps"></tbody></table></div><p class="small muted">"At today\'s prices" adjusts each sale for how the market has moved since.</p></div>');
+    out.insertAdjacentHTML("beforeend", '<div class="panel val-compsbox"><h2>Recent sales used for comparison</h2><div class="tx-tablewrap"><table class="tx-table val-comps"><thead><tr><th>Month</th><th>Block</th><th class="num">Size (sqm)</th><th class="num">Sold for</th><th class="num">At today\'s prices</th></tr></thead><tbody id="val-comps"></tbody></table></div><p class="small muted">"At today\'s prices" adjusts each sale for how the market has moved since.</p></div>');
     $("val-block-slot").innerHTML = ('<div class="panel val-block" id="val-block"><h2>Past sales in Block ' + esc(blockAddr[0]) + " " + esc(title(blockAddr[1])) + '</h2>' +
       '<p class="small muted" id="vb-sub">Loading the last 5 years of resales in this block...</p>' +
       '<div class="vb-compare" id="vb-compare" hidden><label for="vb-cmp">Compare this block with</label><select id="vb-cmp"></select><p class="small muted" id="vb-cmpnote"></p></div>' +
@@ -280,14 +280,14 @@
         scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 12, autoSkip: true } },
           y: { position: "left", grid: { color: GRID }, title: { display: true, text: "Median price" }, ticks: { callback: function (v) { return "S$" + Math.round(v / 1000) + "k"; } } },
           y1: { position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "Median psf" }, ticks: { callback: function (v) { return "S$" + Math.round(v); } } } } } });
-    var parts = $("v-block").value.split("|"), s = storeyMid(storey);
+    var parts = $("v-block").value.split("|");
     var comps = town.comps.filter(function (c) { return c[3] === ft; }).map(function (c) {
-      var score = (c[1] === parts[0] && c[2] === parts[1] ? 0 : c[2] === parts[1] ? 40 : 100) + Math.abs(storeyMid(c[4]) - s) * 1.5 + Math.abs(c[5] - area) * 0.8 + (months.length - months.indexOf(c[0])) * 1.2;
+      var score = (c[1] === parts[0] && c[2] === parts[1] ? 0 : c[2] === parts[1] ? 40 : 100) + Math.abs(c[5] - area) * 0.8 + (months.length - months.indexOf(c[0])) * 1.2;
       return { c: c, score: score };
     }).sort(function (a, b) { return a.score - b.score; }).slice(0, 10).map(function (o) { return o.c; });
     $("val-comps").innerHTML = comps.length ? comps.map(function (c) {
       var me = m.month[c[0]]; var adj = me == null ? c[8] : c[8] * Math.exp(levelNow - me);
-      return "<tr><td>" + monthName(c[0]) + "</td><td><strong>" + esc(c[1]) + "</strong><small>" + esc(title(c[2])) + "</small></td><td>" + parseInt(c[4], 10) + " to " + parseInt(c[4].split(" TO ")[1], 10) + '</td><td class="num">' + c[5] + '</td><td class="num">' + money(c[8]) + '</td><td class="num"><strong>' + money(adj) + "</strong></td></tr>";
-    }).join("") : '<tr><td colspan="6">No recent sales of this flat type nearby.</td></tr>';
+      return "<tr><td>" + monthName(c[0]) + "</td><td><strong>" + esc(c[1]) + "</strong><small>" + esc(title(c[2])) + "</small></td><td class=\"num\">" + c[5] + '</td><td class="num">' + money(c[8]) + '</td><td class="num"><strong>' + money(adj) + "</strong></td></tr>";
+    }).join("") : '<tr><td colspan="5">No recent sales of this flat type nearby.</td></tr>';
   }
 })();
