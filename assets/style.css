@@ -729,3 +729,20 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .val-comps td,.val-comps th{white-space:nowrap}
 .val-disclaimer{max-width:900px}
 @media(max-width:880px){.val-grid,.val-charts{grid-template-columns:1fr}.val-big{font-size:2.4rem}}
+.val-block{margin-top:18px}
+.val-block h2{margin:0 0 4px}
+.vb-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.88rem;color:#556070;margin:8px 0 4px}
+.vb-legend span{display:inline-flex;align-items:center;gap:6px}
+.vb-legend .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.vb-legend .dot.sel{background:#C81E1E}.vb-legend .dot.oth{background:rgba(107,124,143,.6)}
+.vb-legend .line{width:16px;height:3px;background:#17202A;display:inline-block;border-radius:2px}
+.vb-chart{position:relative;height:300px;margin-bottom:14px}
+.vb-tablewrap{max-height:360px;overflow:auto}
+.vb-table td,.vb-table th{white-space:nowrap}
+.vb-table tr.sel td{background:#fdf1f1}
+.vb-table tr.sel td:first-child{box-shadow:inset 3px 0 0 #C81E1E}
+.val-block h2{font-size:1.4rem}
+.vb-h{font-size:1.05rem;margin:14px 0 4px}
+.vb-psfnote{margin:0 0 6px}
+.vb-chart{height:260px}
+.vb-table{font-size:.9rem}.vb-table th{position:sticky;top:0;background:#fff}
