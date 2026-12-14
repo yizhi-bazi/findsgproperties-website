@@ -261,6 +261,12 @@
           note = "In " + yy + ", " + FT + " flats in this block sold for a median of " + money(mine[i].y) + " psf, against " + money(other) + " psf for " + (/^(All|Flats) /.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name) + ": " + (Math.abs(d) < 0.02 ? "about the same." : Math.round(Math.abs(d) * 100) + "% " + (d > 0 ? "higher." : "lower."));
         } else note = "Not enough sales in the same years to compare.";
       }
+      if (arr) {
+        var tot = 0, last = 0, ly = years[years.length - 1];
+        arr.forEach(function (a, i) { var c = (a && a[0]) || 0; tot += c; if (i === years.length - 1) last = c; });
+        note = "Compared with " + tot.toLocaleString("en-SG") + " " + FT + " sale" + (tot === 1 ? "" : "s") + " in " + (/^(All|Flats) /.test(name) ? name.charAt(0).toLowerCase() + name.slice(1) : name) +
+          " from " + years[0] + " to " + ly + " (" + last.toLocaleString("en-SG") + " in " + ly + "). " + note;
+      }
       $("vb-cmpnote").textContent = note;
     };
     if (!v) return done(null, null, "");
