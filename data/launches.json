@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-14",
+"updated": "2026-12-15",
 "projects": [
 {
 "id": "52114374",
@@ -5132,29 +5132,29 @@
 "MRT / LRT": [
 [
 "Springleaf (TE4)",
-"0.29KM"
+"0.31KM"
 ]
 ],
 "Schools": [
 [
 "Maplebear Little Campus Pte Ltd",
-"0.79KM"
+"0.81KM"
 ],
 [
 "Mindchamps Preschool @ The Brooks II Pte Limited",
-"0.88KM"
+"0.89KM"
 ],
 [
 "CHERIE HEARTS @ UPPER THOMSON PTE. LTD.",
-"1.46KM"
+"1.47KM"
 ],
 [
 "SUNNY BUNNY MONTESSORI PTE. LTD.",
-"1.51KM"
+"1.52KM"
 ]
 ]
 },
-"address_full": "821 Upper Thomson Road",
+"address_full": "815 Upper Thomson Road",
 "psf_from": 2006,
 "plans_count": 34,
 "developer": "GuocoLand /\nHong Leong Holdings",
@@ -7363,7 +7363,7 @@
 ]
 ]
 },
-"address_full": "811 Upper East Coast Road",
+"address_full": "815 Upper East Coast Road",
 "psf_from": 2353,
 "plans_count": 30,
 "developer": "ROXY PACIFIC HOLDINGS",
@@ -8836,18 +8836,18 @@
 "address_full": "D13 Macpherson / Potong Pasir • 7,9 Harrison Road",
 "psf_from": 1720,
 "plans_count": 1,
-"developer": "Powermatics Data Systems Ltd",
-"units": 42,
-"top": "Q1 of 2027",
-"top_year": 2027,
-"image": "",
 "gallery": [
 "images/p/145511707-1.jpg",
 "images/p/145511707-2.jpg",
 "images/p/145511707-3.jpg",
 "images/p/145511707-4.jpg"
 ],
-"plan": "images/p/145511707-plan.jpg"
+"plan": "images/p/145511707-plan.jpg",
+"developer": "Powermatics Data Systems Ltd",
+"units": 42,
+"top": "Q1 of 2027",
+"top_year": 2027,
+"image": ""
 },
 {
 "id": "2876196",
@@ -13543,30 +13543,26 @@
 "nearby": {
 "MRT / LRT": [
 [
-"Woodlands (TE2|NS9)",
-"0.15KM"
+"Woodlands (NS9|TE2)",
+"0.23KM"
 ],
 [
 "Woodlands South (TE3)",
-"1.16KM"
+"1.18KM"
 ],
 [
 "Marsiling (NS8)",
-"1.42KM"
+"1.28KM"
 ],
 [
 "Woodlands North (TE1)",
-"1.49KM"
+"1.57KM"
 ]
 ],
 "Schools": [
 [
-"KINDERLAND PRESCHOOL",
-"0.08KM"
-],
-[
 "SUPERLAND PRE-SCHOOL (BT) PTE. LTD.",
-"0.15KM"
+"0.00KM"
 ],
 [
 "PCF Sparkletots Preschool @ Woodgrove Blk 364 (KN)",
@@ -13575,34 +13571,38 @@
 [
 "PCF Sparkletots Preschool @ Woodgrove Blk 364 (KN",
 "0.17KM"
+],
+[
+"KINDERLAND PRESCHOOL",
+"0.18KM"
 ]
 ],
 "Supermarkets": [
 [
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.05KM"
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.14KM"
 ],
 [
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.10KM"
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.14KM"
 ],
 [
 "SHENG SIONG SUPERMARKET PTE LTD",
-"0.78KM"
+"0.64KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "RafflesMedical",
-"0.08KM"
+"0.16KM"
 ],
 [
 "Shenton Medical Group",
-"0.19KM"
+"0.23KM"
 ],
 [
 "ROYAL MEDICAL CENTRE",
-"0.56KM"
+"0.51KM"
 ]
 ]
 },

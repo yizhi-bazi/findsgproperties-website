@@ -1,6 +1,18 @@
 {
- "next": 170,
+ "next": 172,
  "items": [
+  {
+   "title": "Singapore new private home sales down 77% month on month in November as launches dry up",
+   "link": "https://www.businesstimes.com.sg/property/singapore-new-private-home-sales-down-77-month-month-november-launches-dry",
+   "source": "The Business Times",
+   "ts": 1797312273.0,
+   "desc": "Developers sell 388 units with October launches continuing to support demand",
+   "n": 171,
+   "id": "4b35485ed3",
+   "date": "2026-12-15",
+   "summary": "",
+   "status": "draft"
+  },
   {
    "title": "Million-Dollar HDB Flats Hit A Record In 2026, Even As Prices Dip Elsewhere",
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5lOVoxYXpsVHNkT0VXYjVhckpOck9KOWxZY01iZ1VELWMwRW1fR29MRjlsalN3WkFlbWNwM1NrdHV1RHgzNUVvNERrUG5mLTZWWHExb2N1d2ZrcWRsUUpIOHFEeFk3QW5BWDJObDJ3?oc=5",
@@ -105,6 +117,18 @@
    "desc": "",
    "n": 163,
    "id": "963fd1eace",
+   "date": "2026-12-11",
+   "summary": "",
+   "status": "draft"
+  },
+  {
+   "title": "Wynwood Grand to set price benchmark for last batch of ECs under old rules - Singapore Property News",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxONnRFaVh4ZFlpdEpncTJhTG16bDJwcWRzVmVHcHdwbG0tRHlLOHNNdk10ZTdwNkFMYmduVUlHU19oUjI5M0RmMTBsLXlHRkpEeEZCTWt3dE5NcWxZanhzb1lVZVNzNzR4TXYyTFZXQmRRU1BjeEtCcGRQSGxON1o0Vk9XOWROZnYxVmYyaEFISWZMSU43QXU3aUZlSVRDVFhTMWgzbA?oc=5",
+   "source": "EdgeProp Singapore",
+   "ts": 1796950800.0,
+   "desc": "",
+   "n": 170,
+   "id": "6b80bc41b9",
    "date": "2026-12-11",
    "summary": "",
    "status": "draft"
@@ -410,5 +434,5 @@
    "status": "draft"
   }
  ],
- "updated": "2026-12-14"
+ "updated": "2026-12-15"
 }
