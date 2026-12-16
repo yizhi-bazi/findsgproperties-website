@@ -18,7 +18,7 @@ Prices are in Singapore dollars (S$). HDB town figures cover the latest 12 compl
 ## HDB resale prices by town
 - [Ang Mo Kio HDB Resale Prices 2026: Latest Sales and Trends](https://findsgproperties.com/hdb/ang-mo-kio): Ang Mo Kio HDB resale prices: 903 resales in the last 12 months, averaging S$638,436. Prices by flat type, 5-year trend and the latest sales.
 - [Bedok HDB Resale Prices 2026: Latest Sales and Trends](https://findsgproperties.com/hdb/bedok): Bedok HDB resale prices: 1,403 resales in the last 12 months, averaging S$638,310. Prices by flat type, 5-year trend and the latest sales.
-- [Bishan HDB Resale Prices 2026: Latest Sales and Trends](https://findsgproperties.com/hdb/bishan): Bishan HDB resale prices: 453 resales in the last 12 months, averaging S$877,935. Prices by flat type, 5-year trend and the latest sales.
+- [Bishan HDB Resale Prices 2026: Latest Sales and Trends](https://findsgproperties.com/hdb/bishan): Bishan HDB resale prices: 452 resales in the last 12 months, averaging S$879,086. Prices by flat type, 5-year trend and the latest sales.
 - [Bukit Batok HDB Resale Prices 2026: Latest Sales and Trends](https://findsgproperties.com/hdb/bukit-batok): Bukit Batok HDB resale prices: 1,415 resales in the last 12 months, averaging S$617,080. Prices by flat type, 5-year trend and the latest sales.
 - [Bukit Merah HDB Resale Prices 2026: Latest Sales and Trends](https://findsgproperties.com/hdb/bukit-merah): Bukit Merah HDB resale prices: 961 resales in the last 12 months, averaging S$774,688. Prices by flat type, 5-year trend and the latest sales.
 - [Bukit Panjang HDB Resale Prices 2026: Latest Sales and Trends](https://findsgproperties.com/hdb/bukit-panjang): Bukit Panjang HDB resale prices: 820 resales in the last 12 months, averaging S$631,531. Prices by flat type, 5-year trend and the latest sales.
@@ -69,5 +69,5 @@ Prices are in Singapore dollars (S$). HDB town figures cover the latest 12 compl
 - [Clavon for Sale (D05 Clementi)](https://findsgproperties.com/listings/d05-clavon-2-bedroom): 2-bedroom sub-sale unit in Clementi with infinity pool, sky lounge and childcare on site.
 
 ## Optional
-- [New launch projects](https://findsgproperties.com/new-launches): 156 project pages with prices, unit types and site plans.
+- [New launch projects](https://findsgproperties.com/new-launches): 155 project pages with prices, unit types and site plans.
 - [Sitemap](https://findsgproperties.com/sitemap.xml)

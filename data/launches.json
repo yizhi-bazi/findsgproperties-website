@@ -1,7 +1,105 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-15",
+"updated": "2026-12-16",
 "projects": [
+{
+"id": "52114381",
+"name": "Solano Grand",
+"price": null,
+"district": "D23",
+"area": "Dairy Farm / Bukit Panjang / Choa Chu Kang",
+"address": "",
+"beds": "",
+"type": "Condo",
+"tenure": "99 yrs Leasehold",
+"description": "",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Jelapang (BP12)",
+"0.38KM"
+],
+[
+"Senja (BP13)",
+"0.74KM"
+],
+[
+"Segar (BP11)",
+"0.82KM"
+],
+[
+"Ten Mile Junction (BP14)",
+"1.04KM"
+]
+],
+"Schools": [
+[
+"MY FIRST SKOOL",
+"0.27KM"
+],
+[
+"West Spring Secondary School",
+"0.30KM"
+],
+[
+"Zhenghua Secondary School",
+"0.37KM"
+],
+[
+"ICHIBAN MONTESSORI KIDDIE KOLLEGE PTE. LTD.",
+"0.39KM"
+],
+[
+"PCF Sparkletots Preschool @ Zhenghua Blk 620 (KN)",
+"0.40KM"
+]
+],
+"Supermarkets": [
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.53KM"
+],
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.62KM"
+],
+[
+"SHENG SIONG SUPERMARKET PTE LTD",
+"0.81KM"
+]
+],
+"Clinics and hospitals": [
+[
+"My Family Clinic (Senja)",
+"0.52KM"
+],
+[
+"BUKIT PANJANG FAMILY CLINIC",
+"0.62KM"
+],
+[
+"Chin Medical Clinic",
+"0.62KM"
+]
+]
+},
+"address_full": "D23 Dairy Farm / Bukit Panjang / Choa Chu Kang",
+"psf_from": null,
+"plans_count": 1,
+"developer": "CDL",
+"units": 295,
+"top": "Q2 of 2030",
+"top_year": 2030,
+"image": "images/p/52114381.jpg",
+"gallery": [
+"images/p/52114381-1.jpg",
+"images/p/52114381-2.jpg",
+"images/p/52114381-3.jpg",
+"images/p/52114381-4.jpg"
+],
+"plan": "images/p/52114381-plan.jpg"
+},
 {
 "id": "52114374",
 "name": "Chencharu Central Residences",
@@ -274,104 +372,6 @@
 "images/p/52114375-4.jpg"
 ],
 "plan": "images/p/52114375-plan.jpg"
-},
-{
-"id": "52114381",
-"name": "Solano Grand",
-"price": null,
-"district": "D23",
-"area": "Dairy Farm / Bukit Panjang / Choa Chu Kang",
-"address": "",
-"beds": "",
-"type": "Condo",
-"tenure": "99 yrs Leasehold",
-"description": "",
-"unit_mix": [],
-"nearby": {
-"MRT / LRT": [
-[
-"Jelapang (BP12)",
-"0.38KM"
-],
-[
-"Senja (BP13)",
-"0.74KM"
-],
-[
-"Segar (BP11)",
-"0.82KM"
-],
-[
-"Ten Mile Junction (BP14)",
-"1.04KM"
-]
-],
-"Schools": [
-[
-"MY FIRST SKOOL",
-"0.27KM"
-],
-[
-"West Spring Secondary School",
-"0.30KM"
-],
-[
-"Zhenghua Secondary School",
-"0.37KM"
-],
-[
-"ICHIBAN MONTESSORI KIDDIE KOLLEGE PTE. LTD.",
-"0.39KM"
-],
-[
-"PCF Sparkletots Preschool @ Zhenghua Blk 620 (KN)",
-"0.40KM"
-]
-],
-"Supermarkets": [
-[
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.53KM"
-],
-[
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.62KM"
-],
-[
-"SHENG SIONG SUPERMARKET PTE LTD",
-"0.81KM"
-]
-],
-"Clinics and hospitals": [
-[
-"My Family Clinic (Senja)",
-"0.52KM"
-],
-[
-"BUKIT PANJANG FAMILY CLINIC",
-"0.62KM"
-],
-[
-"Chin Medical Clinic",
-"0.62KM"
-]
-]
-},
-"address_full": "D23 Dairy Farm / Bukit Panjang / Choa Chu Kang",
-"psf_from": null,
-"plans_count": 1,
-"developer": "CDL",
-"units": 295,
-"top": "Q2 of 2030",
-"top_year": 2030,
-"image": "images/p/52114381.jpg",
-"gallery": [
-"images/p/52114381-1.jpg",
-"images/p/52114381-2.jpg",
-"images/p/52114381-3.jpg",
-"images/p/52114381-4.jpg"
-],
-"plan": "images/p/52114381-plan.jpg"
 },
 {
 "id": "136346015",
@@ -5132,29 +5132,29 @@
 "MRT / LRT": [
 [
 "Springleaf (TE4)",
-"0.31KM"
+"0.29KM"
 ]
 ],
 "Schools": [
 [
 "Maplebear Little Campus Pte Ltd",
-"0.81KM"
+"0.79KM"
 ],
 [
 "Mindchamps Preschool @ The Brooks II Pte Limited",
-"0.89KM"
+"0.88KM"
 ],
 [
 "CHERIE HEARTS @ UPPER THOMSON PTE. LTD.",
-"1.47KM"
+"1.46KM"
 ],
 [
 "SUNNY BUNNY MONTESSORI PTE. LTD.",
-"1.52KM"
+"1.51KM"
 ]
 ]
 },
-"address_full": "815 Upper Thomson Road",
+"address_full": "821 Upper Thomson Road",
 "psf_from": 2006,
 "plans_count": 34,
 "developer": "GuocoLand /\nHong Leong Holdings",
@@ -8743,111 +8743,6 @@
 "images/p/50338531-4.jpg"
 ],
 "plan": "images/p/50338531-plan.jpg"
-},
-{
-"id": "145511707",
-"name": "Harrison Food Factory",
-"price": 2998166,
-"district": "D13",
-"area": "Macpherson / Potong Pasir",
-"address": "7,9 Harrison Road",
-"beds": "studio",
-"type": "Commercial",
-"tenure": "Freehold",
-"description": "Harrison Food Building is conveniently located near both private and public transport modes, ensuring fast and easy access.\n\nSingapore’s two main expressways are just a short drive away, providing seamless connections to the entire island. For commuters, Tai Seng MRT is just a stone’s throw from Harrison Food and only one or two stops from major MRT interchanges, offering unparalleled accessibility.\n\nHarrison Food issituated next to the vibrant Paya Lebar area, home to Singapore’s largest Air Force base. The base's relocation by 2030 will pave the way for more housing and businesses, further establishing this area as a hub of\nmodern convenience.",
-"unit_mix": [
-{
-"type": "Canteen",
-"size": "3,422 sqft",
-"price": "$8,605,525 - $8,605,525"
-},
-{
-"type": "Factory",
-"size": "1,700-2,572 sqft",
-"price": "$2,998,166 - $4,996,697"
-}
-],
-"nearby": {
-"MRT / LRT": [
-[
-"Tai Seng (CC11)",
-"0.42KM"
-],
-[
-"Mattar (DT25)",
-"0.91KM"
-],
-[
-"Bartley (CC12)",
-"0.95KM"
-],
-[
-"MacPherson (DT26|CC10)",
-"1.08KM"
-]
-],
-"Schools": [
-[
-"Little Paddington Preschool Bartley",
-"0.27KM"
-],
-[
-"BRAINY BEE JUNIOR EDUCATION PTE. LTD.",
-"0.31KM"
-],
-[
-"Hi-5 House Of Learning (HOL) Preschool@Joo Seng Pte. Ltd.",
-"0.37KM"
-],
-[
-"MAPLEBEAR LEARNING SCHOOLHOUSE PTE LTD",
-"0.41KM"
-]
-],
-"Supermarkets": [
-[
-"SARATHI STORES PTE LTD",
-"0.37KM"
-],
-[
-"SIVAMANI MINIMART PTE LTD",
-"0.45KM"
-],
-[
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.49KM"
-]
-],
-"Clinics and hospitals": [
-[
-"TAI SENG CLINIC",
-"0.32KM"
-],
-[
-"HEALTHLINK MEDICAL CLINIC & SURGERY",
-"0.55KM"
-],
-[
-"CHIN CHOO CLINIC",
-"0.69KM"
-]
-]
-},
-"address_full": "D13 Macpherson / Potong Pasir • 7,9 Harrison Road",
-"psf_from": 1720,
-"plans_count": 1,
-"gallery": [
-"images/p/145511707-1.jpg",
-"images/p/145511707-2.jpg",
-"images/p/145511707-3.jpg",
-"images/p/145511707-4.jpg"
-],
-"plan": "images/p/145511707-plan.jpg",
-"developer": "Powermatics Data Systems Ltd",
-"units": 42,
-"top": "Q1 of 2027",
-"top_year": 2027,
-"image": ""
 },
 {
 "id": "2876196",

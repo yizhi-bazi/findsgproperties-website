@@ -17,6 +17,7 @@ Redirect 301 /d10-royalgreen-condominium /listings/d10-royalgreen-condominium
 Redirect 301 /latest-singapore-property-listings /listings/d10-freehold-detached-house
 Redirect 301 /latest-singapore-property-listings-2 /listings/d05-425-clementi-ave-1-hdb
 Redirect 301 /latest-property-listings-singapore /listings/d05-clavon-2-bedroom
+Redirect 301 /new-launches/harrison-food-factory /new-launches
 Redirect 301 /new-launches/ardor-residence /new-launches
 
 # Serve /page as /page.html
