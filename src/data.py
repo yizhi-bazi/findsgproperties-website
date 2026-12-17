@@ -488,3 +488,26 @@ FEO_PHOTOS = {
 # Photos to fetch into images/l/ on the next site build (the listing owner's own PropertyGuru photos).
 LISTING_PHOTO_SOURCES = {
 }
+
+# ---------------------------------------------------------------- upcoming launches (target dates)
+# Target dates as planned by developers and reported in launch calendars; they can change.
+# "when" sorts the calendar; "preview"/"booking" are shown as written. Update as dates are confirmed.
+UPCOMING_CHECKED = "17 Dec 2026"
+UPCOMING = [
+    {"name": "Wynwood Grand", "ec": True, "when": "2026-12", "preview": "11 to 27 Dec 2026 (e-applications)", "booking": "16 Jan 2027"},
+    {"name": "Solano Grand", "ec": True, "when": "2027-01", "preview": "Jan 2027", "booking": "Feb 2027"},
+    {"name": "Chencharu Central Residences", "when": "2027-01", "preview": "16 Jan 2027", "booking": "30 Jan 2027"},
+    {"name": "One Chuan Grove", "when": "2027-02", "preview": "13 Feb 2027", "booking": "27 Feb 2027"},
+    {"name": "Lentor Signature", "when": "2027-02", "preview": "Feb 2027", "booking": "Feb to Mar 2027"},
+    {"name": "The River Opus", "when": "2027-02", "preview": "End Feb 2027", "booking": "Q1 2027"},
+    {"name": "Fablewoode Residences", "ec": True, "when": "2027-02", "preview": "Feb 2027, after Chinese New Year", "booking": ""},
+    {"name": "Dorset Gardens", "when": "2027-03", "preview": "", "booking": "Q1 2027"},
+    {"name": "Telok Blangah Road GLS", "when": "2027-03", "preview": "", "booking": "Q1 2027"},
+    {"name": "Impressions At Dairy Farm", "when": "2027-05", "preview": "", "booking": "Q2 2027"},
+    {"name": "North Park Central", "when": "2027-05", "preview": "", "booking": "Q2 2027"},
+    {"name": "Dover Drive GLS", "when": "2027-05", "preview": "", "booking": "Q2 2027"},
+    {"name": "Tanjong Rhu Road GLS", "when": "2027-05", "preview": "", "booking": "Q2 2027"},
+    {"name": "Bedok Rise Residences", "when": "2027-07", "preview": "", "booking": "Q2 to Q3 2027"},
+    {"name": "Hougang Central GLS", "when": "2027-09", "preview": "", "booking": "2H 2027"},
+    {"name": "Kallang Close GLS", "when": "2027-09", "preview": "", "booking": "2H 2027"},
+]

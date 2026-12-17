@@ -102,8 +102,8 @@
 
     // latest transactions
     var latest = sel.slice().sort(function (a, b) { return a.month < b.month ? 1 : -1; }).slice(0, 25);
-    $("#ec-table").innerHTML = latest.length ? '<table class="sales-table"><thead><tr><th>Month</th><th>Project</th><th>District</th><th>Floor</th><th>Size</th><th>Price</th><th>psf</th></tr></thead><tbody>' +
-      latest.map(function (r) { return "<tr><td>" + label(r.month) + "</td><td>" + esc(title(r.project)) + "</td><td>" + (+r.district) + "</td><td>" + esc(r.floor) + "</td><td>" + r.sqft.toLocaleString("en-SG") + " sqft</td><td>" + money(r.price) + "</td><td>" + money(r.psf) + "</td></tr>"; }).join("") +
+    $("#ec-table").innerHTML = latest.length ? '<table class="sales-table"><thead><tr><th>Month</th><th>Project</th><th>District</th><th>Size</th><th>Price</th><th>psf</th></tr></thead><tbody>' +
+      latest.map(function (r) { return "<tr><td>" + label(r.month) + "</td><td>" + esc(title(r.project)) + "</td><td>" + (+r.district) + "</td><td>" + r.sqft.toLocaleString("en-SG") + " sqft</td><td>" + money(r.price) + "</td><td>" + money(r.psf) + "</td></tr>"; }).join("") +
       "</tbody></table>" : '<p class="muted">No resales found.</p>';
   }
 

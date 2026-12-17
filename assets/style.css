@@ -830,3 +830,21 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 @media print{.val-page .val-range{display:none}}
 .val-range .chip{cursor:pointer;font:inherit;border:1px solid #cfd6df;background:#fff;color:#1b2433;border-radius:999px;padding:7px 14px;font-size:.92rem}
 .val-range .chip.on{background:#1b2433;border-color:#1b2433;color:#fff}
+.review-band{background:#1b2433;color:#fff;padding:26px 0}
+.review-band .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap}
+.review-band h2{color:#fff;margin:0 0 4px;font-size:1.4rem}
+.review-band p{margin:0;color:#d5dbe3;max-width:640px}
+.review-form h3{margin-top:0}
+.keydates{border:2px solid #C81E1E;border-radius:12px;padding:16px 20px;margin:0 0 24px;background:#fff8f8}
+.keydates h2{margin:0 0 10px;font-size:1.25rem}
+.keydates dl,.up-dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 20px;margin:0 0 8px}
+.keydates dt,.up-dates dt{font-size:.8rem;color:#556070;font-weight:600}
+.keydates dd,.up-dates dd{margin:2px 0 0;font-weight:700}
+.up-month{margin:34px 0 14px;font-size:1.35rem;border-bottom:2px solid #1b2433;padding-bottom:6px}
+.up-list{display:grid;gap:16px}
+.up-card{display:grid;grid-template-columns:220px 1fr;gap:20px;background:#fff;border:1px solid #e1e5ea;border-radius:12px;padding:14px;align-items:start}
+.up-card img,.up-noimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#eef1f4}
+.up-card h3{margin:2px 0 4px;font-size:1.2rem}
+.up-card h3 a{color:inherit}
+.up-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+@media (max-width:640px){.up-card{grid-template-columns:1fr}}

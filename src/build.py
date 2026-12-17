@@ -1,5 +1,6 @@
 """Builds the static FindSGProperties.com site into ../site from data.py."""
 import json, os, html, re
+from collections import defaultdict
 from datetime import date
 from data import *
 # Hold back a listing until its photos have been saved locally (see scripts/fetch_listing_photos.py).
@@ -330,7 +331,7 @@ def contact_section(root, heading="Questions about a property?", intro="Tell us 
         <div class="field"><label for="c-phone">Mobile number</label><input id="c-phone" name="phone" data-label="Mobile" type="tel" autocomplete="tel" inputmode="tel"></div>
       </div>
       <div class="field"><label for="c-want">I'm looking to</label>
-        <select id="c-want" name="want" data-label="Looking to"><option>Buy a resale home</option><option>Buy a new launch</option><option>Buy an EC</option><option>Sell my home</option><option>Rent out my home</option><option>Get a valuation</option></select></div>
+        <select id="c-want" name="want" data-label="Looking to"><option>Buy a resale home</option><option>Buy a new launch</option><option>Buy an EC</option><option>Sell my home</option><option>Rent out my home</option><option>Get a price review</option></select></div>
       <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="msg" data-label="Message" required placeholder="Area, budget, number of rooms, timeline…"></textarea></div>
       <button class="btn wa" type="submit">{ICONS['wa'].replace('<svg', '<svg width="20" height="20" style="fill:#fff"')} Send on WhatsApp</button>
       <p class="small muted" style="margin:10px 0 0">Opens WhatsApp with your message filled in. Nothing is sent until you press send there.</p>
@@ -377,6 +378,10 @@ home = f"""
     </div>
   </div>
 </section>
+<section class="review-band"><div class="wrap">
+  <div><h2>Thinking of selling?</h2><p>Get a free price review of your home: recent sales in your block and street, a likely price range and a printed report, usually within a day.</p></div>
+  <a class="btn red" href="sell.html#price-review">Get a free price review</a>
+</div></section>
 
 <section class="section">
   <div class="wrap">
@@ -392,7 +397,7 @@ home = f"""
     <div class="services">
       <a class="service" href="new-launches.html"><img src="{asset('skywaters-residences-AQEpn1lvKqTj8bRr.png', 900)}" alt="" loading="lazy"><div><h3>New launches</h3><p>Developer prices with no agent fees for buyers, plus showflat bookings.</p></div></a>
       <a class="service" href="listings.html"><img src="{asset('living-room-1-YX4bp5RRkQSe1kqY.jpeg', 700)}" alt="" loading="lazy"><div><h3>HDB and private resale</h3><p>Photos, 360° tours and nearby schools for every listing.</p></div></a>
-      <a class="service" href="sell.html"><img src="{asset('1x1_calculating_financial_budget_for-dOq4oxQ29LsLEyny.png', 700)}" alt="" loading="lazy"><div><h3>Selling your home</h3><p>A free estimated valuation and a step-by-step HDB resale timeline.</p></div></a>
+      <a class="service" href="sell.html"><img src="{asset('1x1_calculating_financial_budget_for-dOq4oxQ29LsLEyny.png', 700)}" alt="" loading="lazy"><div><h3>Selling your home</h3><p>A free price review and a step-by-step HDB resale timeline.</p></div></a>
     </div>
   </div>
 </section>
@@ -758,7 +763,7 @@ def project_card(p):
       <a class="btn small" href="{ERA.format(p['slug'])}" target="_blank" rel="noopener">Prices and floor plans</a></div></article>"""
 
 nl = f"""
-<section class="page-head"><div class="wrap"><h1>New launches</h1><p>Buy direct at developer prices. As a buyer, you pay no agent fees, and we'll send you the latest price list, floor plans and showflat slots.</p></div></section>
+<section class="page-head"><div class="wrap"><h1>New launches</h1><p>Buy direct at developer prices. As a buyer, you pay no agent fees, and we'll send you the latest price list, floor plans and showflat slots.</p><p style="margin-top:16px"><a class="btn red" href="upcoming-launches.html">See upcoming launch dates</a></p></div></section>
 <section class="section tight">
   <div class="wrap">
     {launches_html()}
@@ -797,6 +802,43 @@ def near_li(a, b):
     return f'<li>{e(name)} <span class="muted">{e(b.replace("KM", " km"))}</span></li>'
 
 _re_gls = re.compile(r"\bGls\b")
+UP_BY = {u["name"].lower(): u for u in UPCOMING}
+PRIVATE_TYPES = ("Condominium", "Apartment")
+
+def ura_district_stats(dnum, ec):
+    """Last 12 months of private sales in a district from URA's caveat records (data/ura/t, written nightly)."""
+    try:
+        with open(os.path.join(OUT, "data", "ura", "t", f"{dnum:02d}.json"), encoding="utf-8") as fh:
+            rows = json.load(fh)["rows"]
+    except (FileNotFoundError, ValueError, KeyError):
+        return None
+    if not rows:
+        return None
+    last = max(r[0] for r in rows)
+    y, m = int(last[:4]) - 1, int(last[5:7]) + 1
+    if m > 12:
+        y, m = y + 1, 1
+    start = f"{y}-{m:02d}"
+    types = ("Executive Condominium",) if ec else PRIVATE_TYPES
+    rs = [r for r in rows if r[0] >= start and r[4] in types and r[10] == 1 and r[8] > 0]
+    def med(a):
+        a = sorted(a)
+        return a[len(a) // 2] if a else None
+    psf = lambda r: r[9] / (r[8] * 10.7639)
+    out = {"start": start, "end": last}
+    for key, code in (("new", "1"), ("resale", "3")):
+        sub = [r for r in rs if str(r[5]) == code]
+        out[key] = (len(sub), med([psf(r) for r in sub]), med([r[9] for r in sub]))
+    proj = defaultdict(list)
+    for r in rs:
+        if str(r[5]) == "1":
+            proj[r[1]].append(psf(r))
+    out["projects"] = sorted(((k, len(v), med(v)) for k, v in proj.items() if len(v) >= 5), key=lambda x: -x[1])[:6]
+    return out
+
+def month_label(m):
+    return date(int(m[:4]), int(m[5:7]), 1).strftime("%b %Y")
+
 def launch_page(p):
     root = "../"
     name, dist = _re_gls.sub("GLS", p["name"]), p.get("district", "")
@@ -854,11 +896,36 @@ def launch_page(p):
     if nb:
         nearby = "<h2>What's nearby</h2><div class='nearby'>" + "".join(
             f"<div><h3>{e(k)}</h3><ul>{''.join(near_li(a, b) for a, b in v)}</ul></div>" for k, v in nb.items()) + "</div>"
+    up = UP_BY.get(name.lower())
+    is_ec = bool(up and up.get("ec")) or "executive" in (p.get("type") or "").lower()
+    keydates = ""
+    if up:
+        rows_ = [("Target preview", up.get("preview")), ("Target booking day" if up.get("preview") else "Target launch", up.get("booking"))]
+        keydates = ('<div class="keydates"><h2>Key dates</h2><dl>' + "".join(f"<div><dt>{a}</dt><dd>{e(b)}</dd></div>" for a, b in rows_ if b) +
+                    f'</dl><p class="small muted">Target dates are the developer\'s plans as reported in launch calendars (checked {UPCOMING_CHECKED}) and can change. '
+                    f'Register with us and we\'ll confirm the dates and send the price list as soon as it\'s out.</p>' +
+                    (f'<p class="small">This is an executive condominium (EC). <a href="{root}executive-condominiums.html">Check if you can buy one</a>.</p>' if is_ec else "") + "</div>")
     past = ""
     if dnum and p.get("type") in ("Condo", "Landed", "Residential", "Executive Condominium", "EC", "Apartment"):
-        past = f"""<h2>Past sales in District {dnum}</h2>
-      <p>See what private homes nearby have sold for, month by month, from URA's caveat records.</p>
-      <p><a class="btn ghost" href="{root}transactions.html?market=pte&amp;district={dnum:02d}">Past sales in District {dnum}</a></p>"""
+        st = ura_district_stats(dnum, is_ec)
+        kind = "executive condos" if is_ec else "condos and apartments"
+        table = ""
+        if st and (st["new"][0] or st["resale"][0]):
+            def cell(t):
+                return f'<td class="num">{t[0]:,}</td><td class="num">{"S$" + format(round(t[2]), ",") if t[2] else "-"}</td><td class="num">{"S$" + format(round(t[1]), ",") if t[1] else "-"}</td>'
+            table = (f'<p>Sales of {kind} in District {dnum} from {month_label(st["start"])} to {month_label(st["end"])}, one unit per sale:</p>'
+                     '<div class="tx-tablewrap"><table class="val-comps"><thead><tr><th></th><th class="num">Sales</th><th class="num">Median price</th><th class="num">Median psf</th></tr></thead><tbody>'
+                     f'<tr><td>New launches (from developers)</td>{cell(st["new"])}</tr><tr><td>Resales</td>{cell(st["resale"])}</tr></tbody></table></div>')
+            if st["projects"]:
+                table += ('<p style="margin-top:18px">Busiest new launches in District ' + str(dnum) + ' over the same 12 months:</p>'
+                          '<div class="tx-tablewrap"><table class="val-comps"><thead><tr><th>Project</th><th class="num">Units sold</th><th class="num">Median psf</th></tr></thead><tbody>' +
+                          "".join(f'<tr><td>{e(k.title())}</td><td class="num">{n:,}</td><td class="num">S${round(v):,}</td></tr>' for k, n, v in st["projects"]) + "</tbody></table></div>")
+            if p.get("psf_from") and st["new"][1]:
+                table += f'<p class="small">{e(name)} starts from S${p["psf_from"]:,} psf, against a median of S${round(st["new"][1]):,} psf for new launches in District {dnum}. Larger units and higher floors usually cost more per sq ft.</p>'
+            table += f'<p class="small muted">{e(SRC_URA)}</p>'
+        past = f"""<h2>What nearby homes sold for</h2>
+      {table or '<p>See what private homes nearby have sold for, month by month, from URA\'s caveat records.</p>'}
+      <p><a class="btn ghost" href="{root}transactions.html?market=pte&amp;district={dnum:02d}">All past sales in District {dnum}</a></p>"""
     price = f"From S${p['price']:,}" if p.get("price") else "Price on request"
     psf = f'<p class="small muted" style="margin:4px 0 0;text-align:right">from S${p["psf_from"]:,} psf</p>' if p.get("psf_from") and p.get("price") else ""
     sub = " in ".join(x for x in [p.get("type") or "", p.get("area", "")] if x)
@@ -884,6 +951,7 @@ def launch_page(p):
   {gal}
   <div class="detail-body">
     <div class="prose">
+      {keydates}
       <dl class="keyfacts">{keyfacts}</dl>
       {units_html}
       {about}
@@ -896,6 +964,7 @@ def launch_page(p):
         <div class="panel">
           <div class="agent"><div class="avatar" aria-hidden="true">FS</div><div><strong>FindSGProperties.com</strong><small>Usually replies within the day</small></div></div>
           <p class="small" style="margin:14px 0 0">No agent fees for buyers. We'll send the latest price list, floor plans and payment schedule.</p>
+          {f'<a class="btn red" style="width:100%;margin-top:12px" href="{wa(f"Hi, please register me for the {name} preview and send me the price list when it is out." + chr(10) + brief + chr(10) + SENT_FROM)}" target="_blank" rel="noopener">Register for the preview</a>' if up else ''}
           <a class="btn wa" style="width:100%;margin-top:12px" href="{wa(msg_pl)}" target="_blank" rel="noopener">Get price list and floor plans</a>
           <a class="btn ghost" style="width:100%;margin-top:10px" href="{wa(f'Hi, I would like to book a showflat viewing for {name}.' + chr(10) + brief + chr(10) + SENT_FROM + chr(10) + 'My preferred dates are: ')}" target="_blank" rel="noopener">Book a showflat viewing</a>
           <a class="btn ghost" style="width:100%;margin-top:10px" href="tel:{S['phone'].replace(' ', '')}">Call {S['phone']}</a>
@@ -929,6 +998,44 @@ if _ld:
     for _p in _ld.get("projects", []):
         launch_page(_p)
         LAUNCH_PAGES.append(f"new-launches/{_p['slug']}")
+
+# ---------------------------------------------------------------- upcoming launches calendar
+def upcoming_page():
+    by_name = {_re_gls.sub("GLS", x["name"]).lower(): x for x in (_ld or {}).get("projects", [])}
+    groups, order = {}, []
+    for u in sorted(UPCOMING, key=lambda u: u["when"]):
+        head = date(int(u["when"][:4]), int(u["when"][5:7]), 1).strftime("%B %Y") if u.get("preview") else u["booking"]
+        if head not in groups:
+            groups[head] = []; order.append(head)
+        groups[head].append(u)
+    def card(u):
+        pr = by_name.get(u["name"].lower(), {})
+        link = f"new-launches/{pr['slug']}.html" if pr.get("slug") else ""
+        dist = pr.get("district", "")
+        bits = [f"District {int(dist[1:])}" if dist[1:].isdigit() else "", "Executive condo (EC)" if u.get("ec") else "Condo",
+                f"{pr['units']:,} units" if pr.get("units") else "", pr.get("developer", "")]
+        img = f'<img src="{pr["image"]}" alt="" loading="lazy">' if pr.get("image") else '<div class="up-noimg" aria-hidden="true"></div>'
+        dates = "".join(f"<div><dt>{a}</dt><dd>{e(b)}</dd></div>" for a, b in
+                        [("Target preview", u.get("preview")), ("Target booking day" if u.get("preview") else "Target launch", u.get("booking"))] if b)
+        msg = f"Hi, please register me for the {u['name']} preview and send me the price list when it is out.\n{SENT_FROM}"
+        name_html = f'<a href="{link}">{e(u["name"])}</a>' if link else e(u["name"])
+        return (f'<article class="up-card">{img}<div><h3>{name_html}</h3><p class="small muted">{e(" · ".join(b for b in bits if b))}</p>'
+                f'<dl class="up-dates">{dates}</dl><p class="up-actions"><a class="btn red" href="{wa(msg)}" target="_blank" rel="noopener">Register for the preview</a>'
+                + (f' <a class="btn ghost" href="{link}">Project details</a>' if link else "") + "</p></div></article>")
+    cal = "".join(f'<h2 class="up-month">{e(h)}</h2><div class="up-list">{"".join(card(u) for u in groups[h])}</div>' for h in order)
+    body = f"""
+<section class="page-head"><div class="wrap"><p class="crumbs"><a href="index.html">Home</a> / <a href="new-launches.html">New launches</a> / Upcoming</p><h1>Upcoming new launches</h1><p>Condos and executive condos expected to open for preview in the coming months, with their target preview and booking dates. Register and we'll confirm the dates and send you the price list as soon as it's out. As a buyer, you pay no agent fees.</p></div></section>
+<section class="section tight"><div class="wrap">
+  <p class="notice small" role="note">All dates are targets: the developers' plans as reported in launch calendars, checked on {UPCOMING_CHECKED}. They can change until the developer confirms them.</p>
+  {cal}
+</div></section>
+{contact_section('', 'Ask about an upcoming launch', 'Tell us which launch you are watching, your budget and the unit size you need. We will send the price list and floor plans as soon as they are released.')}
+"""
+    page("upcoming-launches.html", "Upcoming New Launch Condos & ECs in Singapore: Target Preview Dates | FindSGProperties.com",
+         "Upcoming new launch condos and executive condos in Singapore, with target preview and booking dates. Register for previews and get price lists first. No agent fees for buyers.",
+         body, "new-launches.html")
+if _ld:
+    upcoming_page()
 
 def proceeds_html(heading_tag="h2"):
     return f"""<{heading_tag} id="proceeds-calc">How much cash will I get from selling?</{heading_tag}>
@@ -1138,20 +1245,20 @@ calc = f"""
     </div>
     <div id="valuation" class="valuation-block">
       <div><h2>What is my home worth?</h2>
-        <p>Get a free estimate from recent transactions in your block or development. We'll reply with comparable sale prices and a suggested asking range.</p>
+        <p>Get a free price review from recent transactions in your block or development. We'll send you comparable sale prices, a likely price range and a printed report.</p>
         <p>Prefer to check yourself first? Try the <a href="https://www.srx.com.sg/xvalue-pricing" target="_blank" rel="noopener">SRX X-Value estimate</a> or HDB's <a href="https://homes.hdb.gov.sg/home/calculator/sale-proceeds" target="_blank" rel="noopener">sale proceeds calculator</a>.</p>
       </div>
-      <form class="panel" data-wa="Hi, please send me a free estimated valuation for my home.">
-        <h3>Request a free estimated valuation</h3>
+      <form class="panel" data-wa="Hi, I'd like a free price review of my home.">
+        <h3>Request a free price review</h3>
         <div class="field"><label for="v-addr">Address or project name</label><input id="v-addr" name="addr" data-label="Address" required placeholder="e.g. 269B Punggol Field"></div>
         <div class="form-grid">
           <div class="field"><label for="v-type">Type</label><select id="v-type" name="type" data-label="Type"><option>HDB</option><option>Condo / EC</option><option>Landed</option></select></div>
           <div class="field"><label for="v-size">Size or flat type</label><input id="v-size" name="size" data-label="Size" placeholder="e.g. 4-room, 1,000 sqft"></div>
         </div>
         <div class="field"><label for="v-floor">Floor level</label><select id="v-floor" name="floor" data-label="Floor"><option>Low</option><option>Mid</option><option>High</option></select></div>
-        <div class="field"><label for="v-name">Your name</label><input id="v-name" name="name" data-label="Name" required autocomplete="name"></div>
+        <div class="form-grid"><div class="field"><label for="v-name">Your name</label><input id="v-name" name="name" data-label="Name" required autocomplete="name"></div><div class="field"><label for="v-phone">Mobile number</label><input id="v-phone" name="phone" data-label="Mobile" type="tel" autocomplete="tel" inputmode="tel"></div></div>
         <button class="btn wa" type="submit">Send request on WhatsApp</button>
-        <p class="small muted" style="margin:10px 0 0">This is an estimate based on recent sales nearby, not a formal valuation. For a valuation report, you need a licensed valuer or your bank.</p>
+        <p class="small muted" style="margin:10px 0 0">We only use your details to prepare and send your price review. It's an estimate from recent sales nearby, not a formal valuation. For a valuation report, you need a licensed valuer or your bank.</p>
       </form>
     </div>
   </div>
@@ -1181,7 +1288,7 @@ steps = [
     ("Complete and hand over the keys", "HDB confirms the completion date. Both parties sign at HDB (lawyers can attend for you), you hand over the keys, and the buyer pays you the pro-rated property tax."),
 ]
 sell = f"""
-<section class="page-head"><div class="wrap"><h1>Sell your HDB flat</h1><p>Sell on your own with our step-by-step guide, or let us handle it. Start with a free estimated valuation either way.</p></div></section>
+<section class="page-head"><div class="wrap"><h1>Sell your HDB flat</h1><p>Sell on your own with our step-by-step guide, or let us handle it. Start with a free price review either way.</p></div></section>
 <section class="section tight">
   <div class="wrap split" style="align-items:start">
     <div>
@@ -1191,16 +1298,24 @@ sell = f"""
       <p class="small muted">Based on HDB's guide to <a href="https://www.hdb.gov.sg/residential/selling-a-flat/overview/managing-the-sale-of-your-flat" target="_blank" rel="noopener">managing the sale of your flat</a>. Check there for the latest rules.</p>
     </div>
     <div class="sticky-card">
-      <form class="panel" data-wa="Hi, I'm thinking of selling my home. Please send me a free estimated valuation.">
-        <h3>Get a free estimated valuation</h3>
-        <p class="small muted">We'll reply with recent sale prices in your block and an estimated asking range. It's an estimate, not a formal valuation by a licensed valuer.</p>
-        <div class="field"><label for="s-addr">Block and street</label><input id="s-addr" name="addr" data-label="Address" required></div>
+      <form class="panel review-form" id="price-review" data-wa="Hi, I'd like a free price review of my home." novalidate>
+        <h3>Get a free price review</h3>
+        <p class="small muted">Tell us about your home and we'll send you a price report within a day: recent sales in your block and street, a likely price range, and how prices in your estate have moved. It's free, with no obligation to sell through us.</p>
+        <div class="field"><label for="s-addr">Block and street (or condo name)</label><input id="s-addr" name="addr" data-label="Address" required placeholder="e.g. Blk 679 Choa Chu Kang Crescent"></div>
         <div class="form-grid">
-          <div class="field"><label for="s-type">Flat type</label><select id="s-type" name="type" data-label="Flat type"><option>3-room</option><option>4-room</option><option>5-room</option><option>Executive</option><option>Condo / EC</option><option>Landed</option></select></div>
-          <div class="field"><label for="s-floor">Floor</label><select id="s-floor" name="floor" data-label="Floor"><option>Low</option><option>Mid</option><option>High</option></select></div>
+          <div class="field"><label for="s-type">Home type</label><select id="s-type" name="type" data-label="Home type"><option>2-room flat</option><option>3-room flat</option><option selected>4-room flat</option><option>5-room flat</option><option>Executive flat</option><option>Condo or EC</option><option>Landed</option></select></div>
+          <div class="field"><label for="s-floor">Floor</label><select id="s-floor" name="floor" data-label="Floor"><option>Low (1 to 5)</option><option selected>Mid (6 to 12)</option><option>High (13 and up)</option></select></div>
         </div>
-        <div class="field"><label for="s-when">When do you want to sell?</label><select id="s-when" name="when" data-label="Timeline"><option>Within 3 months</option><option>3 to 6 months</option><option>Just exploring</option></select></div>
+        <div class="form-grid">
+          <div class="field"><label for="s-size">Size (optional)</label><input id="s-size" name="size" data-label="Size" placeholder="e.g. 93 sqm or 1,000 sqft"></div>
+          <div class="field"><label for="s-when">Planning to sell</label><select id="s-when" name="when" data-label="Timeline"><option>Within 3 months</option><option>3 to 6 months</option><option>6 to 12 months</option><option>Just exploring</option></select></div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="s-name">Your name</label><input id="s-name" name="name" data-label="Name" autocomplete="name" required></div>
+          <div class="field"><label for="s-phone">Mobile number</label><input id="s-phone" name="phone" data-label="Mobile" type="tel" autocomplete="tel" inputmode="tel"></div>
+        </div>
         <button class="btn wa" type="submit" style="width:100%">Send on WhatsApp</button>
+        <p class="small muted" style="margin:10px 0 0">Opens WhatsApp with your details filled in. Nothing is sent until you press send there. We only use your details to prepare and send your price review. The review is an estimate from recent sales, not a formal valuation by a licensed valuer.</p>
         <p class="small" style="margin:12px 0 0"><a href="transactions.html#block-search">See what your neighbours sold for</a> · <a href="#proceeds-calc">Work out your cash from selling</a></p>
       </form>
       <div class="panel">
@@ -1284,8 +1399,8 @@ sell = f"""
 </section>
 {contact_section('', 'Rather have us sell it for you?', "We handle pricing, photos, 360° tours, advertising, viewings and all the HDB paperwork.")}
 """
-page("sell.html", "Sell Your HDB Flat: Step-by-Step Resale Guide & Free Valuation | FindSGProperties.com",
-     "How to sell your HDB flat yourself: eligibility, asking price, OTP, resale application and completion timeline. Get a free estimated valuation of your home.",
+page("sell.html", "Sell Your HDB Flat: Step-by-Step Guide & Free Price Review | FindSGProperties.com",
+     "How to sell your HDB flat: eligibility, asking price, OTP, resale application and completion timeline. Get a free price review with recent sales in your block.",
      sell, "sell.html")
 
 # ---------------------------------------------------------------- news
@@ -1953,7 +2068,7 @@ with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
 Prices are in Singapore dollars (S$). HDB town figures cover the latest 12 complete months of resales. Private home transactions on the public site cover the last 5 years. For a price review of a specific home, contact the team on WhatsApp at {S['phone']} or by email at {S['email']}.
 
 ## Main pages
-{_lines(["index.html", "listings.html", "find-a-home.html", "new-launches.html", "executive-condominiums.html", "transactions.html", "sell.html", "calculators.html", "knowledge.html"])}
+{_lines(["index.html", "listings.html", "find-a-home.html", "new-launches.html", "upcoming-launches.html", "executive-condominiums.html", "transactions.html", "sell.html", "calculators.html", "knowledge.html"])}
 
 ## HDB resale prices by town
 {_lines([p + ".html" for p in TOWN_PAGES])}

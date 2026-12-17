@@ -371,6 +371,8 @@ def update_ura():
                 for m in months
             ]
         write(f"ura/d/{d}.json", {"district": d, "months": months, "series": series})
+    # CEA: floor levels of transacted homes are not published, so the floor range is blanked in public files
+    rows = [r[:6] + [""] + r[7:] for r in rows]
     by_d = defaultdict(list)
     for r in rows:
         by_d[r[11]].append(r[:11])
@@ -383,7 +385,7 @@ def update_ura():
     write("ura/ec.json", {
         "names": sorted({r[1] for r in ec}),
         "fields": ["month", "project", "district", "floor", "sqft", "price"],
-        "rows": [[r[0], r[1], r[11], r[6], round(r[8] * SQM), round(r[9])] for r in ec if str(r[5]) == "3" and r[10] == 1 and r[8] > 0],
+        "rows": [[r[0], r[1], r[11], "", round(r[8] * SQM), round(r[9])] for r in ec if str(r[5]) == "3" and r[10] == 1 and r[8] > 0],
     })
     log(f"URA: {len(rows):,} transactions, {len(agg) - 1} districts")
     return True
