@@ -1443,7 +1443,7 @@ latest_items = "".join(f"""<article class="news-item">
   <div><h2>{e(n['title'])}</h2>{f'<p>{e(n["summary"])}</p>' if n.get('summary') else ''}
   <p class="small" style="margin:6px 0 0">Reference: <a href="{e(n['url'])}" target="_blank" rel="noopener">{e(n['source'])}</a></p></div></article>""" for n in (load_news("published.json") or []))
 def kb_tabs(active, root):
-    t = [("news.html", "Articles"), ("knowledge.html", "Knowledge")]
+    t = [("news.html", "Articles"), ("market-update.html", "Market updates"), ("knowledge.html", "Knowledge")]
     return ('<nav class="kb-tabs" aria-label="News sections">' + "".join(
         f'<a href="{root}{h}"{" aria-current=\"page\"" if h == active else ""}>{x}</a>' for h, x in t) + '</nav>')
 
@@ -1456,6 +1456,153 @@ news = f"""
 page("news.html", "Singapore Property News & Market Updates | FindSGProperties.com",
      "Short summaries of Singapore property market news on HDB resale prices, new launches, ABSD and foreign buying, with links to the full articles.",
      news, "news.html")
+
+# ---------------------------------------------------------------- monthly market updates (from official HDB and URA data)
+def _rd(path):
+    try:
+        with open(os.path.join(OUT, "data", path), encoding="utf-8") as fh:
+            return json.load(fh)
+    except (FileNotFoundError, ValueError):
+        return None
+
+def _mshift(m, k):
+    y, mo = int(m[:4]), int(m[5:7]) + k
+    while mo < 1:
+        y, mo = y - 1, mo + 12
+    while mo > 12:
+        y, mo = y + 1, mo - 12
+    return f"{y}-{mo:02d}"
+
+def _mname(m):
+    return date(int(m[:4]), int(m[5:7]), 1).strftime("%B %Y")
+
+def _chg(a, b):
+    if not a or not b:
+        return None
+    return a / b - 1
+
+def _pct(x, plain=False):
+    if x is None:
+        return "-"
+    v = round(x * 100, 1)
+    return ("+" if v > 0 else "") + f"{v:g}%" if not plain else f"{abs(v):g}%"
+
+def _updown(x, what):
+    if x is None:
+        return ""
+    if abs(x) < 0.005:
+        return f"{what} was about the same"
+    return f"{what} was {'up' if x > 0 else 'down'} {_pct(x, True)}"
+
+def market_updates():
+    allh = _rd("hdb/ALL.json")
+    if not allh:
+        return []
+    months = allh["months"]
+    today_m = date.today().strftime("%Y-%m")
+    complete = [m for m in months if m < today_m]
+    if not complete:
+        return []
+    report_months = complete[-12:]
+    ser = allh["series"]
+    def hdb(ft, m):
+        i = months.index(m) if m in months else -1
+        return ser.get(ft, [])[i] if i >= 0 else [0, 0]
+    towns = {}
+    for t in (_rd("hdb/index.json") or {}).get("towns", []):
+        v = _rd(f"hdb/val/{t.replace('/', '-').replace(' ', '_')}.json")
+        b = _rd(f"hdb/bands/{t.replace('/', '-').replace(' ', '_')}.json")
+        towns[t] = (v, b)
+    ura = _rd("ura/d/ALL.json")
+    pages_ = []
+    for m in report_months:
+        prev, ly = _mshift(m, -1), _mshift(m, -12)
+        n, avg = hdb("ALL", m); n_p, avg_p = hdb("ALL", prev); n_y, avg_y = hdb("ALL", ly)
+        # million-dollar flats (S$1m and above)
+        mil = sum(sum(c for k, c in (b["months"].get(m, {}).get("ALL", {}) or {}).items() if int(k) >= 20) for v, b in towns.values() if b)
+        ytd = sum(sum(sum(c for k, c in (b["months"].get(mm, {}).get("ALL", {}) or {}).items() if int(k) >= 20) for mm in b["months"] if mm[:4] == m[:4] and mm <= m) for v, b in towns.values() if b)
+        # flat types
+        ft_rows = ""
+        for ft in ("2 ROOM", "3 ROOM", "4 ROOM", "5 ROOM", "EXECUTIVE"):
+            c, a = hdb(ft, m); c_y, a_y = hdb(ft, ly)
+            if c:
+                ft_rows += f'<tr><td>{ft.title()}</td><td class="num">{c:,}</td><td class="num">S${a:,}</td><td class="num">{_pct(_chg(a, a_y))}</td></tr>'
+        # towns: sales and 4-room / 5-room medians
+        trows = []
+        for t, (v, b) in towns.items():
+            if not v or m not in v.get("trend_months", []):
+                continue
+            i = v["trend_months"].index(m)
+            a = (v["trend"].get("ALL") or [[0]])[i] if v["trend"].get("ALL") else [0]
+            f4 = (v["trend"].get("4 ROOM") or [])[i] if v["trend"].get("4 ROOM") else [0, None, None]
+            f5 = (v["trend"].get("5 ROOM") or [])[i] if v["trend"].get("5 ROOM") else [0, None, None]
+            trows.append((a[0], t, f4, f5))
+        trows.sort(key=lambda x: -x[0])
+        def mp(x):
+            return f"S${x[1]:,}" if x and x[0] and x[1] else "-"
+        def mpsf(x):
+            return f"S${x[2]:,}" if x and x[0] and x[2] else "-"
+        town_html = "".join(f'<tr><td><a href="hdb/{town_slug(t)}.html">{e(t.title())}</a></td><td class="num">{c:,}</td><td class="num">{mp(f4)}</td><td class="num">{mpsf(f4)}</td><td class="num">{mp(f5)}</td></tr>' for c, t, f4, f5 in trows if c)
+        busiest = ", ".join(t.title() for c, t, _, _ in trows[:3])
+        # private (URA caveats)
+        priv_html, priv_line = "", ""
+        if ura and m in ura.get("months", []):
+            j = ura["months"].index(m); jy = ura["months"].index(ly) if ly in ura["months"] else None
+            def us(combo, k):
+                x = ura["series"].get(combo)
+                return x[k] if x and k is not None else [0, 0, 0]
+            rows_ = []
+            for seg, label in (("ALL", "All private homes"), ("CCR", "Core Central Region (CCR)"), ("RCR", "Rest of Central Region (RCR)"), ("OCR", "Outside Central Region (OCR)")):
+                nw, rs = us(f"{seg}|ALL|1", j), us(f"{seg}|ALL|3", j)
+                rows_.append(f'<tr><td>{label}</td><td class="num">{nw[0]:,}</td><td class="num">{"S$" + format(nw[2], ",") if nw[0] else "-"}</td><td class="num">{rs[0]:,}</td><td class="num">{"S$" + format(rs[2], ",") if rs[0] else "-"}</td></tr>')
+            nw, rs = us("ALL|ALL|1", j), us("ALL|ALL|3", j)
+            rs_y = us("ALL|ALL|3", jy)
+            priv_line = (f"<li>Private homes: {nw[0]:,} new units were sold by developers at a median of S${nw[2]:,} psf, and {rs[0]:,} resales went through at a median of S${rs[2]:,} psf"
+                         + (f" ({_updown(_chg(rs[2], rs_y[2]), 'it').replace('it was ', '')} on a year earlier)" if rs_y and rs_y[0] else "") + ".</li>") if (nw[0] or rs[0]) else ""
+            priv_html = f"""<h2>Private homes</h2>
+<p>Sales by contract date, one unit per sale. Private sales are recorded when a caveat is lodged, which can take a few weeks, so the latest month is usually revised upwards later.</p>
+<div class="tx-tablewrap"><table class="val-comps"><thead><tr><th>Region</th><th class="num">New sales</th><th class="num">New sale median psf</th><th class="num">Resales</th><th class="num">Resale median psf</th></tr></thead><tbody>{''.join(rows_)}</tbody></table></div>
+<p class="small muted">{e(SRC_URA)}</p>"""
+        title = f"Singapore Property Market Update: {_mname(m)}"
+        intro = [f"<li>HDB resales: {n:,} flats changed hands in {_mname(m)}" + (f". {_updown(_chg(n, n_p), 'That')} on {_mname(prev)}" if n_p else "") + (f", and {_updown(_chg(n, n_y), 'it').replace('it was ', '')} on {_mname(ly)}" if n_y else "") + ".</li>",
+                 f"<li>The average HDB resale price was S${avg:,}" + (f", {_updown(_chg(avg, avg_y), 'it').replace('it was ', '')} on a year earlier" if avg_y else "") + ". Changes in the mix of flats sold also move the average, so compare the same flat type below.</li>",
+                 f"<li>{mil:,} HDB flat{'s' if mil != 1 else ''} resold for S$1 million or more ({ytd:,} so far in {m[:4]}).</li>",
+                 f"<li>The busiest estates were {busiest}.</li>" if busiest else "",
+                 priv_line]
+        body = f"""
+<section class="page-head"><div class="wrap"><p class="crumbs"><a href="index.html">Home</a> / <a href="news.html">News</a> / <a href="market-update.html">Market updates</a> / {_mname(m)}</p><h1>Property market update: {_mname(m)}</h1><p>What happened in Singapore's HDB resale and private home markets in {_mname(m)}, worked out from official HDB and URA records.</p></div></section>
+<section class="section tight"><div class="wrap narrow" style="max-width:960px">
+<h2>The month in brief</h2>
+<ul class="mu-brief">{''.join(intro)}</ul>
+<h2>HDB resale prices by flat type</h2>
+<p>Average price of flats sold in {_mname(m)}, counted by the month the resale was registered.</p>
+<div class="tx-tablewrap"><table class="val-comps"><thead><tr><th>Flat type</th><th class="num">Resales</th><th class="num">Average price</th><th class="num">vs {_mname(ly)}</th></tr></thead><tbody>{ft_rows}</tbody></table></div>
+<h2>HDB resales by estate</h2>
+<p>Median prices for the two most common large flat types. Click an estate for its full price history.</p>
+<div class="tx-tablewrap"><table class="val-comps"><thead><tr><th>Estate</th><th class="num">Resales</th><th class="num">4-room median</th><th class="num">4-room median psf</th><th class="num">5-room median</th></tr></thead><tbody>{town_html}</tbody></table></div>
+<p class="small muted">{e(SRC_HDB)}</p>
+{priv_html}
+<div class="notice" style="margin-top:28px"><p style="margin:0"><strong>Selling soon?</strong> We'll send you a free price review with recent sales in your own block and street. <a href="sell.html#price-review">Get a free price review</a>.</p></div>
+<p class="small muted" style="margin-top:18px">Figures are worked out by computer from official records and published as they are. Past prices do not guarantee future values. More months: <a href="market-update.html">all market updates</a>.</p>
+</div></section>
+{contact_section('', 'Questions about the market?', 'Ask us how these numbers affect your plans to buy or sell. We usually reply on WhatsApp within the day.')}
+"""
+        desc = f"Singapore property market in {_mname(m)}: {n:,} HDB resales at an average of S${avg:,}, {mil:,} million-dollar flats, prices by flat type and estate, and private home sales."
+        page(f"market-update/{m}.html", title + " | FindSGProperties.com", desc, body.replace('href="index.html"', 'href="../index.html"').replace('href="news.html"', 'href="../news.html"').replace('href="market-update.html"', 'href="../market-update.html"').replace('href="sell.html', 'href="../sell.html').replace('href="hdb/', 'href="../hdb/'), "news.html", "../")
+        pages_.append((m, n, avg, mil))
+    # index page
+    lst = "".join(f'<li><a href="market-update/{m}.html"><strong>{_mname(m)}</strong></a><span class="muted"> · {n:,} HDB resales, average S${avg:,}, {mil:,} million-dollar flats</span></li>' for m, n, avg, mil in reversed(pages_))
+    idx = f"""
+<section class="page-head"><div class="wrap"><h1>Monthly market updates</h1><p>A plain summary of Singapore's HDB resale and private home markets each month, worked out from official HDB and URA records. A new month is added after it ends.</p></div></section>
+<section class="section tight"><div class="wrap narrow" style="max-width:960px">{kb_tabs("market-update.html", "")}<ul class="mu-list">{lst}</ul>
+<p class="small muted">{e(SRC_BOTH)}</p></div></section>
+{contact_section('', 'Get the update on WhatsApp', "Message us and we'll send you the monthly update when it's out.")}
+"""
+    page("market-update.html", "Singapore Property Market Updates, Month by Month | FindSGProperties.com",
+         "Monthly summaries of Singapore HDB resale and private home prices from official HDB and URA records: sales, prices by flat type and estate, and million-dollar flats.", idx, "news.html")
+    return [f"market-update/{m}" for m, *_ in pages_]
+
+MARKET_PAGES = market_updates()
 
 # ---------------------------------------------------------------- knowledge guides
 import knowledge as KB
@@ -2012,7 +2159,7 @@ with open(_f, "w", encoding="utf-8") as fh:
     fh.write(_h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,nofollow">', 1))
 
 # ---------------------------------------------------------------- sitemap, robots, redirects
-pages = ["", "find-a-home", "listings", "transactions", "new-launches", "executive-condominiums", "calculators", "sell", "news", "feo-deals"] + [f"listings/{l['id']}" for l in LISTINGS] + LAUNCH_PAGES + TOWN_PAGES + KB_PAGES
+pages = ["", "find-a-home", "listings", "transactions", "new-launches", "executive-condominiums", "calculators", "sell", "news", "feo-deals"] + (["upcoming-launches"] if _ld else []) + (["market-update"] + MARKET_PAGES if MARKET_PAGES else []) + [f"listings/{l['id']}" for l in LISTINGS] + LAUNCH_PAGES + TOWN_PAGES + KB_PAGES
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f"  <url><loc>{S['url']}/{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in pages) + "</urlset>\n")
@@ -2068,7 +2215,7 @@ with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
 Prices are in Singapore dollars (S$). HDB town figures cover the latest 12 complete months of resales. Private home transactions on the public site cover the last 5 years. For a price review of a specific home, contact the team on WhatsApp at {S['phone']} or by email at {S['email']}.
 
 ## Main pages
-{_lines(["index.html", "listings.html", "find-a-home.html", "new-launches.html", "upcoming-launches.html", "executive-condominiums.html", "transactions.html", "sell.html", "calculators.html", "knowledge.html"])}
+{_lines(["index.html", "listings.html", "find-a-home.html", "new-launches.html", "upcoming-launches.html", "market-update.html", "executive-condominiums.html", "transactions.html", "sell.html", "calculators.html", "knowledge.html"])}
 
 ## HDB resale prices by town
 {_lines([p + ".html" for p in TOWN_PAGES])}

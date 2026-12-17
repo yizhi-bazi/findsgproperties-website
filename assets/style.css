@@ -848,3 +848,6 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .up-card h3 a{color:inherit}
 .up-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 @media (max-width:640px){.up-card{grid-template-columns:1fr}}
+.mu-brief li{margin:0 0 8px}
+.mu-list{list-style:none;padding:0;margin:20px 0}
+.mu-list li{padding:14px 0;border-bottom:1px solid #e6e9eb}
