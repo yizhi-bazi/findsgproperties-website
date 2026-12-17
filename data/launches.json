@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-16",
+"updated": "2026-12-17",
 "projects": [
 {
 "id": "52114381",
@@ -276,6 +276,176 @@
 ]
 },
 {
+"id": "141550799",
+"name": "Lentor Signature",
+"price": null,
+"district": "D26",
+"area": "Mandai / Upper Thomson",
+"address": "",
+"beds": "",
+"type": "Condo",
+"tenure": "99 yrs Leasehold",
+"description": "Lentor Signature - The Best of Lentor by GUOCOLAND\n🏡 Approx. 553 Units | 3 Towers | 26–27 Storeys\n🛏️ Exclusive 3 & 4 BRs Type \n🌅 Unblocked Landed & Reservoir Views\n🚇 Sheltered to Lentor MRT (TEL)\n🛍️ Next to Lentor Modern Mall\n🌳 Park Connector Right Below",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Lentor (TE5)",
+"0.49KM"
+],
+[
+"Yio Chu Kang (NS15)",
+"1.44KM"
+],
+[
+"Mayflower (TE6)",
+"1.59KM"
+]
+],
+"Schools": [
+[
+"MAPLEBEAR EXPLORERS PTE. LTD.",
+"0.42KM"
+],
+[
+"LITTLE FOOTPRINTS PRESCHOOL PTE LTD",
+"0.59KM"
+],
+[
+"SAFARI HOUSE PRESCHOOL THOMSON",
+"0.61KM"
+],
+[
+"MY FIRST SKOOL",
+"0.66KM"
+]
+],
+"Supermarkets": [
+[
+"HAO MART PTE. LTD.",
+"1.54KM"
+],
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"1.55KM"
+]
+],
+"Clinics and hospitals": [
+[
+"THE CHUNGKIAW FAMILY PRACTICE PTE LTD",
+"0.87KM"
+],
+[
+"Eterna Medical Clinic",
+"1.10KM"
+],
+[
+"TAN MEDICARE CLINIC PTE LTD",
+"1.10KM"
+]
+]
+},
+"address_full": "D26 Mandai / Upper Thomson",
+"psf_from": null,
+"plans_count": 0,
+"developer": "GuocoLand",
+"units": 553,
+"top": "Q1 of 2029",
+"top_year": 2029,
+"image": "images/p/141550799.jpg",
+"gallery": [
+"images/p/141550799-1.jpg",
+"images/p/141550799-2.jpg",
+"images/p/141550799-3.jpg"
+]
+},
+{
+"id": "146139322",
+"name": "North Park Central",
+"price": null,
+"district": "D27",
+"area": "Sembawang / Yishun",
+"address": "51 Yishun Central 1",
+"beds": "",
+"type": "Condo",
+"tenure": "99 yrs Leasehold",
+"description": "$59",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Yishun (NS13)",
+"0.17KM"
+],
+[
+"Khatib (NS14)",
+"1.45KM"
+],
+[
+"Canberra (NS12)",
+"1.64KM"
+]
+],
+"Schools": [
+[
+"APPLE TREE PLAYHOUSE PTE LTD",
+"0.22KM"
+],
+[
+"THE ORANGE ACADEMY (YISHUN) PTE LTD",
+"0.22KM"
+],
+[
+"EAGER BEAVER SCHOOLHOUSE 1 PTE. LTD.",
+"0.22KM"
+],
+[
+"SUNFLOWER PRESCHOOL @ NSE PTE. LTD.",
+"0.26KM"
+]
+],
+"Supermarkets": [
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.08KM"
+],
+[
+"SONG FISH DEALER PTE LTD",
+"0.08KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.17KM"
+]
+],
+"Clinics and hospitals": [
+[
+"Pidemco Medical Centre Pte Ltd",
+"0.38KM"
+],
+[
+"HEALTHWAY MEDICAL CLINIC",
+"0.43KM"
+],
+[
+"SHENTON FAMILY MEDICAL CLINIC (YISHUN)",
+"0.44KM"
+]
+]
+},
+"address_full": "D27 Sembawang / Yishun • 51 Yishun Central 1",
+"psf_from": null,
+"plans_count": 0,
+"developer": "Frasers Property Singapore",
+"units": 110,
+"top": "Q2 of 2026",
+"top_year": 2026,
+"image": "",
+"gallery": [
+"images/p/146139322-1.jpg"
+]
+},
+{
 "id": "52114375",
 "name": "One Chuan Grove",
 "price": null,
@@ -462,177 +632,8 @@
 "gallery": [
 "images/p/136346015-1.jpg",
 "images/p/136346015-2.jpg",
-"images/p/136346015-3.jpg"
-]
-},
-{
-"id": "141550799",
-"name": "Lentor Signature",
-"price": null,
-"district": "D26",
-"area": "Mandai / Upper Thomson",
-"address": "",
-"beds": "",
-"type": "Condo",
-"tenure": "99 yrs Leasehold",
-"description": "Lentor Signature - The Best of Lentor by GUOCOLAND\n🏡 Approx. 553 Units | 3 Towers | 26–27 Storeys\n🛏️ Exclusive 3 & 4 BRs Type \n🌅 Unblocked Landed & Reservoir Views\n🚇 Sheltered to Lentor MRT (TEL)\n🛍️ Next to Lentor Modern Mall\n🌳 Park Connector Right Below",
-"unit_mix": [],
-"nearby": {
-"MRT / LRT": [
-[
-"Lentor (TE5)",
-"0.49KM"
-],
-[
-"Yio Chu Kang (NS15)",
-"1.44KM"
-],
-[
-"Mayflower (TE6)",
-"1.59KM"
-]
-],
-"Schools": [
-[
-"MAPLEBEAR EXPLORERS PTE. LTD.",
-"0.42KM"
-],
-[
-"LITTLE FOOTPRINTS PRESCHOOL PTE LTD",
-"0.59KM"
-],
-[
-"SAFARI HOUSE PRESCHOOL THOMSON",
-"0.61KM"
-],
-[
-"MY FIRST SKOOL",
-"0.66KM"
-]
-],
-"Supermarkets": [
-[
-"HAO MART PTE. LTD.",
-"1.54KM"
-],
-[
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"1.55KM"
-]
-],
-"Clinics and hospitals": [
-[
-"THE CHUNGKIAW FAMILY PRACTICE PTE LTD",
-"0.87KM"
-],
-[
-"Eterna Medical Clinic",
-"1.10KM"
-],
-[
-"TAN MEDICARE CLINIC PTE LTD",
-"1.10KM"
-]
-]
-},
-"address_full": "D26 Mandai / Upper Thomson",
-"psf_from": null,
-"plans_count": 0,
-"developer": "GuocoLand",
-"units": 553,
-"top": "Q1 of 2029",
-"top_year": 2029,
-"image": "images/p/141550799.jpg",
-"gallery": [
-"images/p/141550799-1.jpg",
-"images/p/141550799-2.jpg",
-"images/p/141550799-3.jpg"
-]
-},
-{
-"id": "146139322",
-"name": "North Park Central",
-"price": null,
-"district": "D27",
-"area": "Sembawang / Yishun",
-"address": "51 Yishun Central 1",
-"beds": "",
-"type": "Condo",
-"tenure": "99 yrs Leasehold",
-"description": "$59",
-"unit_mix": [],
-"nearby": {
-"MRT / LRT": [
-[
-"Yishun (NS13)",
-"0.17KM"
-],
-[
-"Khatib (NS14)",
-"1.45KM"
-],
-[
-"Canberra (NS12)",
-"1.64KM"
-]
-],
-"Schools": [
-[
-"APPLE TREE PLAYHOUSE PTE LTD",
-"0.22KM"
-],
-[
-"THE ORANGE ACADEMY (YISHUN) PTE LTD",
-"0.22KM"
-],
-[
-"EAGER BEAVER SCHOOLHOUSE 1 PTE. LTD.",
-"0.22KM"
-],
-[
-"SUNFLOWER PRESCHOOL @ NSE PTE. LTD.",
-"0.26KM"
-]
-],
-"Supermarkets": [
-[
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.08KM"
-],
-[
-"SONG FISH DEALER PTE LTD",
-"0.08KM"
-],
-[
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.17KM"
-]
-],
-"Clinics and hospitals": [
-[
-"Pidemco Medical Centre Pte Ltd",
-"0.38KM"
-],
-[
-"HEALTHWAY MEDICAL CLINIC",
-"0.43KM"
-],
-[
-"SHENTON FAMILY MEDICAL CLINIC (YISHUN)",
-"0.44KM"
-]
-]
-},
-"address_full": "D27 Sembawang / Yishun • 51 Yishun Central 1",
-"psf_from": null,
-"plans_count": 0,
-"developer": "Frasers Property Singapore",
-"units": 110,
-"top": "Q2 of 2026",
-"top_year": 2026,
-"image": "",
-"gallery": [
-"images/p/146139322-1.jpg"
+"images/p/136346015-3.jpg",
+"images/p/136346015-4.jpg"
 ]
 },
 {
@@ -906,7 +907,7 @@
 "units": 380,
 "top": "Q4 of 2029",
 "top_year": 2029,
-"image": "",
+"image": "images/p/152336000.jpg",
 "gallery": [
 "images/p/152336000-1.jpg"
 ]
@@ -6928,7 +6929,7 @@
 ]
 ]
 },
-"address_full": "9 Tampines Street 62",
+"address_full": "11 Tampines Street 62",
 "psf_from": 2157,
 "plans_count": 60,
 "developer": "UOL/ SINGAPORE LAND/ CAPITALAND",
