@@ -2021,6 +2021,7 @@ ADMIN_GROUPS = [
     ("Our tools", "Private to us: these open in Claude and need our own sign-in.", [
         ("Team desk", "Log enquiries from the website and track each HDB deal against its deadlines.", "https://claude.ai/artifact/53mS3ZBudH9yp7YzK8aXsf", True),
         ("Private home prices since 2006", "Our full private sale history, 2006 to now: every district and project, with 5- and 10-year changes. Print a one-project client report from here.", "https://claude.ai/artifact/TQ5PzLPXukaKFBNhvPYUri", True),
+        ("Launch day planner", "Indicative prices for every unit of an upcoming launch, each client's ranked unit shortlist for ballot day, and live sold units for the team. Opens in Claude.", "https://claude.ai/artifact/HADajPr6uBG9b1ipmhu7PJ", True),
         ("HDB flat estimator", "Work out a flat's value for a client, then print it or save it as a PDF report. Includes block sales, the estate's 5-year trend and comparable sales.", "hdb-valuation.html", True),
         ("News drafts", "Review draft articles before they go on the News page.", "news-drafts.html"),
         ("Website files on GitHub", "Where the site lives. Changes publish automatically.", "https://github.com/yizhi-bazi/findsgproperties-website"),
