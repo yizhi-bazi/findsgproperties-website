@@ -201,7 +201,7 @@ def head(title, desc, path, root, image=None, schema=None):
 def header(active, root):
     links = "".join(
         f'<a href="{root}{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
-    return f"""<div class="strip">No agent fees for private property buyers. <a href="{wa('Hi, I saw the no agent fee offer for private property buyers on FindSGProperties.com.')}" target="_blank" rel="noopener">Ask us on WhatsApp</a></div>
+    return f"""<div class="strip mq-strip"><div class="mq"><span>No agent fees for private property buyers. <a href="{wa('Hi, I saw the no agent fee offer for private property buyers on FindSGProperties.com.')}" target="_blank" rel="noopener">Ask us on WhatsApp</a></span><span>Free shortlist from your requirements</span><span>Data from official sources: HDB and URA</span><span class="dup" aria-hidden="true"><span>No agent fees for private property buyers. <a href="{wa('Hi, I saw the no agent fee offer for private property buyers on FindSGProperties.com.')}" target="_blank" rel="noopener">Ask us on WhatsApp</a></span><span>Free shortlist from your requirements</span><span>Data from official sources: HDB and URA</span></span></div></div>
 <header class="site-header">
   <div class="wrap" style="position:relative">
     <a class="brand" href="{root}index.html" aria-label="FindSGProperties.com home"><img src="{LOGO}" alt="" width="44" height="44"><span>FindSG<b>Properties</b></span></a>
@@ -363,7 +363,7 @@ home = f"""
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1>Find your next home in Singapore.</h1>
+      <h1>Find your next<br><span class="rotw" id="rotw"><em class="on">HDB flat</em><em>private home</em><em>executive condo</em></span><br>in Singapore.</h1>
       <p class="lede">HDB flats, condos and landed homes, with the stamp duty, loan and eligibility numbers worked out before you view.</p>
       <form class="quick-search" id="quick-search" action="find-a-home.html" data-decoy="1" role="search" aria-label="Search listings">
         <div><label for="qs-type">Type</label><select id="qs-type" name="type"><option value="">Any</option><option value="hdb">HDB</option><option value="condo">Condo</option><option value="landed">Landed</option></select></div>
@@ -371,7 +371,7 @@ home = f"""
         <div><label for="qs-beds">Bedrooms</label><select id="qs-beds" name="beds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
         <button class="btn red" type="submit">Search homes</button>
       </form>
-      <p style="margin:18px 0 0"><a class="btn cta-xl" href="find-a-home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Tell us what you need</a></p>
+      <p style="margin:18px 0 0"><a class="btn cta-pro" id="cta-pro" href="find-a-home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Tell us what you need</a></p>
     </div>
     <div class="hero-photo">
       <img src="images/hero-family.png" onerror="this.onerror=null;this.src='https://files2.heygen.ai/gen_os/generated_images/e61c2e90543c432fa2782276b37242cb/17074362f3f34a338e4c3bdd3742230f.png?Expires=1797175789&Signature=AEWZDduV4tA3KMGjlMg~wGEqyer8beg7ochsLiJ2afpRrXxPXapHET8mw6E0SNeG1Dj9o9ZqseKHnruTEqJVG4SrWdEHlOuYGOFhoGNYwA1cn9OAgATPvI-cELxQKBWI8WEks4IEeW68-n9QobWBnjkvQQru0lmC2oikNNENS1CVQ4veNFzjcj9Vsemeg4JmWA6PElUyk8Vin0Ll24WC0hcpycHwvzCWZg1Gpee2tryoytxVIdtgr6NvucbKYccTmYZHjWGkhbP2Qqh1-HL6fucHB6liPSOcS-wqt6jB3S~ixirAo-SBD1UvWmeob-HhFA8uMrWmvYAxYVcgRb8q-g__&Key-Pair-Id=K3H8X2ML80PLF9'" alt="A Singaporean family of four laughing over a board game in their living room" width="1024" height="768">
@@ -418,6 +418,17 @@ home = f"""
 <section class="section ink">
   <div class="wrap">
     <div class="section-head"><div><h2>Work out the numbers first</h2><p>Free calculators that use current IRAS stamp duty rates and MAS loan rules.</p></div></div>
+    <div class="lcalc">
+      <div>
+        <label><span class="row">Loan amount <output id="lc-po"></output></span><input type="range" id="lc-p" min="100000" max="2000000" step="10000" value="600000"></label>
+        <label><span class="row">Interest rate <output id="lc-ro"></output></span><input type="range" id="lc-r" min="1" max="6" step="0.05" value="3"></label>
+        <label style="margin:0"><span class="row">Loan tenure <output id="lc-no"></output></span><input type="range" id="lc-n" min="5" max="35" step="1" value="25"></label>
+      </div>
+      <div class="lres"><div class="muted">Monthly instalment</div><div class="v" id="lc-m">S$0</div>
+        <div class="lbar"><i id="lc-b"></i></div>
+        <div class="llg"><span style="color:var(--red)">■ Principal <b id="lc-tp"></b></span><span style="color:var(--ink-2)">■ Interest <b id="lc-ti"></b></span></div>
+        <p class="small muted" style="margin:12px 0 0">Illustration only. Your bank's actual rate and terms will differ.</p></div>
+    </div>
     <div class="tools">
       <a class="tool" href="calculators.html#stamp-duty-calc"><h3>Stamp duty</h3><p>BSD and ABSD for citizens, PRs and foreigners.</p></a>
       <a class="tool" href="calculators.html#mortgage-calc"><h3>Monthly instalment</h3><p>Loan amount, monthly payment and total interest.</p></a>
@@ -763,7 +774,7 @@ def project_card(p):
       <a class="btn small" href="{ERA.format(p['slug'])}" target="_blank" rel="noopener">Prices and floor plans</a></div></article>"""
 
 nl = f"""
-<section class="page-head"><div class="wrap"><h1>New launches</h1><p>Buy direct at developer prices. As a buyer, you pay no agent fees, and we'll send you the latest price list, floor plans and showflat slots.</p><p style="margin-top:16px"><a class="btn red" href="upcoming-launches.html">See upcoming launch dates</a></p></div></section>
+<section class="page-head nl-sky"><div class="wrap"><div><h1>New launches</h1><p>Buy direct at developer prices. As a buyer, you pay no agent fees, and we'll send you the latest price list, floor plans and showflat slots.</p><p style="margin-top:16px"><a class="btn red" href="upcoming-launches.html">See upcoming launch dates</a></p></div><svg class="nlsvg" id="nlsky" viewBox="0 0 600 340" role="img" aria-label="Your next chapter starts at sunrise. Shophouses and condominiums by a reservoir with hills behind, cars and joggers passing, at sunrise"></svg></div></section>
 <section class="section tight">
   <div class="wrap">
     {launches_html()}

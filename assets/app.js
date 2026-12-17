@@ -639,3 +639,68 @@
     if (taps >= 3) { taps = 0; location.href = (document.documentElement.getAttribute("data-root") || "") + "admin.html"; }
   });
 })();
+
+
+/* Motion: rotating headline, live loan calculator (homepage) */
+{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ems=[...document.querySelectorAll('#rotw em')];let i=0;
+if(!rm&&ems.length)setInterval(()=>{const a=ems[i];i=(i+1)%ems.length;const b=ems[i];a.classList.replace('on','out');b.classList.add('on');setTimeout(()=>a.classList.remove('out'),1000)},3200);
+const $=x=>document.getElementById(x),f=n=>'S$'+Math.round(n).toLocaleString('en-SG');
+const c=()=>{const P=+$('lc-p').value,R=+$('lc-r').value,N=+$('lc-n').value,r=R/1200,n=N*12,m=r?P*r/(1-(1+r)**-n):P/n,t=m*n;
+$('lc-po').textContent=f(P);$('lc-ro').textContent=R.toFixed(2)+'%';$('lc-no').textContent=N+' years';$('lc-m').textContent=f(m);$('lc-b').style.width=(P/t*100)+'%';$('lc-tp').textContent=f(P);$('lc-ti').textContent=f(t-P)};
+const cb=$('cta-pro');if(cb&&!rm&&matchMedia('(hover:hover)').matches){cb.addEventListener('mousemove',e=>{const r=cb.getBoundingClientRect();cb.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});cb.addEventListener('mouseleave',()=>cb.style.transform='')}
+if($('lc-p')){['lc-p','lc-r','lc-n'].forEach(x=>$(x).addEventListener('input',c));c();}}
+
+/* Motion: New launches sunrise scene */
+{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,sv=document.getElementById('nlsky');
+if(sv){
+const G=250,RB=262,PB=271,SX=432,SY=78;
+// condo towers: x, width, height, night colour, day colour
+const T=[[212,46,186,'#222D37','#E9E5DC'],[264,40,120,'#2B3742','#D3DADD'],[310,46,152,'#33404B','#E4E0D6'],[506,40,104,'#2B3742','#DDE2E4'],[552,44,138,'#222D37','#E8E4DB']];
+// shophouses: day colours
+const SH=['#F2C6A0','#A8D5C2','#F5E1A4','#E8A8A8','#B8C9E8','#F2C6A0','#C9E0A8'];
+let s=`<defs><linearGradient id="nsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1621"/><stop offset="1" stop-color="#2C3E55"/></linearGradient><linearGradient id="dsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB3D5"/><stop offset=".6" stop-color="#F6C28B"/><stop offset="1" stop-color="#F3A066"/></linearGradient><linearGradient id="dw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9B48A"/><stop offset=".35" stop-color="#8DB8CF"/><stop offset="1" stop-color="#5E93B0"/></linearGradient><radialGradient id="sg"><stop offset="0" stop-color="#FFD27A" stop-opacity=".9"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient></defs>`;
+s+='<rect width="600" height="340" fill="url(#nsk)"/><rect class="dawn" width="600" height="340" fill="url(#dsk)"/><g class="stars">';
+for(let k=0;k<34;k++)s+=`<circle cx="${(k*157)%600}" cy="${(k*71)%150}" r="${k%4?1:1.6}" fill="#fff"/>`;
+s+=`</g><g class="sunr"><circle class="glow" cx="${SX}" cy="${SY}" r="110" fill="url(#sg)" opacity=".9"/><circle cx="${SX}" cy="${SY}" r="38" fill="#F28C28"/></g>`;
+s+=`<path class="face" data-d="#A9C4BA" d="M0 195 C70 160 130 170 190 145 C260 115 320 155 380 145 C440 133 500 115 560 140 C580 147 600 155 600 160 V${G} H0Z" fill="#1F2B36"/>`;
+s+=`<path class="face" data-d="#6F9E80" d="M0 215 C60 195 120 204 180 192 C250 178 300 204 370 188 C430 176 470 192 520 182 C560 174 590 186 600 190 V${G} H0Z" fill="#18232C"/>`;
+let refl='',k=0;
+// shophouse row
+for(let x=8;x<200;x+=27,k++){const h=40+(k%3)*4,y=G-h,d=SH[k%SH.length];
+ let g=`<rect class="face" data-d="${d}" x="${x}" y="${y}" width="27" height="${h}" fill="#2B3742" stroke="#1A232C" stroke-width=".6"/>`;
+ g+=`<path class="face" data-d="#B5543A" d="M${x-1} ${y} L${x+13.5} ${y-8} L${x+28} ${y}Z" fill="#1A232C"/>`;
+ for(let r=0;r<2;r++)for(let c=0;c<3;c++)g+=`<rect class="win" x="${x+4+c*7}" y="${y+5+r*11}" width="5" height="7" fill="#FFE29A"/>`;
+ g+=`<path class="face" data-d="#7A6A5A" d="M${x+5} ${G} V${G-8} a8.5 6 0 0 1 17 0 V${G}Z" fill="#141C24"/>`;
+ s+=`<g class="bld" style="animation-delay:${k*.05}s">${g}</g>`;refl+=`<rect class="face" data-d="${d}" x="${x}" y="0" width="27" height="${h*.45}" fill="#2B3742"/>`}
+T.forEach(([x,w,h,c,d],i)=>{const y=G-h;let g=`<rect class="face" data-d="${d}" x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/><rect class="face" data-d="${d}" x="${x+w*.3}" y="${y-10}" width="${w*.4}" height="10" fill="${c}"/>`;
+ for(let by=y+12;by<G-6;by+=12)g+=`<rect class="face" data-d="#9AA9B4" x="${x}" y="${by}" width="${w}" height="1.6" fill="#1A232C"/>`;
+ for(let wy=y+5;wy<G-8;wy+=12)for(let wx=x+5;wx<x+w-6;wx+=10)g+=`<rect class="win" x="${wx}" y="${wy}" width="5" height="5" fill="#FFE29A"/>`;
+ s+=`<g class="bld" style="animation-delay:${(i+4)*.08}s">${g}</g>`;refl+=`<rect class="face" data-d="${d}" x="${x}" y="0" width="${w}" height="${h*.45}" fill="${c}"/>`});
+// trees between buildings
+[205,262,306,362,400,470,500,548,596].forEach((x,i)=>s+=`<circle class="face" data-d="${i%2?'#4C8A5A':'#3F7A4F'}" cx="${x}" cy="${G-7}" r="${8+i%3*2}" fill="#14201A"/>`);
+// road
+s+=`<rect class="face" data-d="#6B7680" x="0" y="${G}" width="600" height="${RB-G}" fill="#20272E"/>`;
+for(let x=4;x<600;x+=24)s+=`<rect x="${x}" y="${(G+RB)/2-.6}" width="12" height="1.2" fill="#E8E2C9" opacity=".8"/>`;
+// cars
+const car=(c,dir,cls,y,delay)=>{const f=dir>0;return `<g class="${cls}" style="animation-delay:${delay}s"><g transform="translate(0,${y})${f?'':' scale(-1,1)'}"><rect x="0" y="-5" width="26" height="5" rx="2" fill="${c}"/><path d="M5 -5 L8 -9 H18 L21 -5Z" fill="${c}"/><path d="M8.6 -5.6 L10 -8.2 H13 V-5.6Z M14 -5.6 V-8.2 H17.6 L19.6 -5.6Z" fill="#CFE3F0"/><circle cx="6" cy="0" r="2.2" fill="#111"/><circle cx="20" cy="0" r="2.2" fill="#111"/><path class="hl" d="M26 -3.5 L44 -6 V0Z" fill="#FFE8A8" opacity=".9"/></g></g>`};
+s+=car('#D62828',1,'carR',G+5,-1)+car('#F2F2F2',1,'carR',G+5,-5.5)+car('#1F6F5C',-1,'carL',RB-1,-3)+car('#F2B134',-1,'carL',RB-1,-8.5);
+// promenade
+s+=`<rect class="face" data-d="#D9CBB0" x="0" y="${RB}" width="600" height="${PB-RB}" fill="#2B2F33"/><rect class="face" data-d="#4F8A5C" x="0" y="${PB}" width="600" height="2" fill="#14201A"/>`;
+// joggers
+const DOG='<g transform="translate(5,0)"><g class="bob"><ellipse cx="3" cy="-3.4" rx="3" ry="1.3" fill="#A8743F"/><circle cx="6.4" cy="-4.6" r="1.2" fill="#A8743F"/><path d="M6.6 -5.6 l.9 -1 l.2 1.2z" fill="#7A5230"/><path d="M.2 -3.8 q-1.2 -1.4 -1.6 -2.2" stroke="#A8743F" stroke-width=".7" fill="none"/><line class="leg" x1="1.2" y1="-2.6" x2="1.2" y2="-.2" stroke="#7A5230" stroke-width=".7"/><line class="leg b" x1="1.2" y1="-2.6" x2="1.2" y2="-.2" stroke="#7A5230" stroke-width=".7"/><line class="leg" x1="4.8" y1="-2.6" x2="4.8" y2="-.2" stroke="#7A5230" stroke-width=".7"/><line class="leg b" x1="4.8" y1="-2.6" x2="4.8" y2="-.2" stroke="#7A5230" stroke-width=".7"/></g><path d="M.4 -8.5 Q3 -6 6 -5.2" stroke="#D62828" stroke-width=".4" fill="none"/></g>';
+const jog=(shirt,cls,delay,flip,d,dog)=>`<g class="${d?'dj ':''}${cls}" style="animation-delay:${delay}s"><g transform="translate(0,${PB-1}) scale(${flip?-1.5:1.5},1.5)"><g class="bob"><circle cx="0" cy="-12.5" r="1.7" fill="#5A3A2A"/><path d="M0 -10.8 L.6 -5.5" stroke="${shirt}" stroke-width="2.4" stroke-linecap="round"/><line class="arm a" x1="0" y1="-10" x2="0" y2="-6.5" stroke="#5A3A2A" stroke-width="1"/><line class="arm" x1="0" y1="-10" x2="0" y2="-6.5" stroke="#5A3A2A" stroke-width="1"/><line class="leg" x1=".6" y1="-5.5" x2=".6" y2="-.2" stroke="#2B3742" stroke-width="1.2"/><line class="leg b" x1=".6" y1="-5.5" x2=".6" y2="-.2" stroke="#2B3742" stroke-width="1.2"/></g>${dog?DOG:''}</g></g>`;
+// one night runner; the rest join in the morning
+s+=jog('#D62828','jogR',-4,0,0)+jog('#1F9BD6','jogR',-20,0,1)+jog('#F2B134','jogL',-12,1,1)+jog('#7DC36B','jogL',-30,1,1)+jog('#E86FA8','jogR',-11,0,1,1)+jog('#F28C28','jogL',-24,1,1);
+// reservoir
+s+=`<rect x="0" y="${PB+2}" width="600" height="${340-PB-2}" fill="#152231"/><rect class="dawn" x="0" y="${PB+2}" width="600" height="${340-PB-2}" fill="url(#dw)"/>`;
+s+=`<g opacity=".2" transform="translate(0,${PB+3})">${refl}</g>`;
+s+='<g class="refl">';for(let q=0;q<6;q++){const y=PB+12+q*10,w=46-q*5;s+=`<rect class="shim" x="${SX-w/2}" y="${y}" width="${w}" height="3" rx="1.5" fill="#FFD9A0" style="transform-origin:${SX}px ${y}px;animation-delay:${q*.3}s"/>`}s+='</g>';
+s+=`<g class="tag" font-family="Hanken Grotesk,system-ui,sans-serif" font-weight="600" fill="#17202A"><text x="18" y="62" font-size="21">Your next chapter</text><text x="18" y="88" font-size="21">starts at sunrise.</text></g>`;
+sv.innerHTML=s;
+const F=[...sv.querySelectorAll('.face')],day=()=>{sv.classList.add('day');F.forEach(f=>f.style.fill=f.dataset.d)};if(rm)day();else setTimeout(day,2200);
+const W=[...sv.querySelectorAll('.win')];
+if(!rm){W.forEach(w=>Math.random()<.6&&w.classList.add('on'));
+ const on=W.filter(w=>w.classList.contains('on')).sort(()=>Math.random()-.5),keep=Math.round(on.length*.12);let n=0;
+ setTimeout(()=>{const t=setInterval(()=>{for(let m=0;m<4&&n<on.length-keep;m++)on[n++].classList.remove('on');if(n>=on.length-keep)clearInterval(t)},60)},1200)}
+else W.forEach(w=>Math.random()<.1&&w.classList.add('on'))}}
