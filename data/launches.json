@@ -1185,69 +1185,69 @@
 "MRT / LRT": [
 [
 "Upper Thomson (TE8)",
-"0.29KM"
+"0.47KM"
 ],
 [
 "Bright Hill (CR13|TE7)",
-"0.74KM"
+"0.70KM"
 ],
 [
 "Marymount (CC16)",
-"1.29KM"
+"1.48KM"
 ],
 [
 "Teck Ghee (CR12)",
-"1.68KM"
+"1.76KM"
 ]
 ],
 "Schools": [
 [
 "MODERN MONTESSORI PRESCHOOL CENTRE",
-"0.18KM"
+"0.37KM"
+],
+[
+"P&J Montessori Kindergarten Pte Ltd",
+"0.37KM"
+],
+[
+"P & J Kindergarten",
+"0.37KM"
 ],
 [
 "MAPLE BEAR ACADEMY PTE. LTD.",
-"0.31KM"
-],
-[
-"Agape Little Uni. @ Thomson Pte Ltd",
-"0.35KM"
-],
-[
-"CHERRYBROOK PRESCHOOL THOMSON PTE. LTD.",
-"0.38KM"
+"0.42KM"
 ]
 ],
 "Supermarkets": [
 [
 "NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.22KM"
+"0.36KM"
 ],
 [
 "SHENG SIONG SUPERMARKET PTE LTD",
-"0.78KM"
+"0.96KM"
 ],
 [
 "HAO MART PTE. LTD.",
-"1.83KM"
+"1.72KM"
 ]
 ],
 "Clinics and hospitals": [
 [
-"L & L FAMILY MEDICINE CLINIC",
+"HEALTHCARE FAMILY CLINIC & SURGERY",
 "0.74KM"
 ],
 [
-"HEALTHCARE FAMILY CLINIC & SURGERY",
-"0.75KM"
+"L & L FAMILY MEDICINE CLINIC",
+"0.93KM"
 ],
 [
 "ASPEN CLINIC",
-"1.55KM"
+"1.69KM"
 ]
 ]
 },
-"address_full": "9 Bright Hill Drive",
+"address_full": "5 Bright Hill Drive",
 "psf_from": 2608,
 "plans_count": 78,
 "developer": "UOL/ CapitaLand",
@@ -1789,57 +1789,61 @@
 ],
 [
 "Serangoon North (CR9)",
-"1.51KM"
+"1.36KM"
 ],
 [
 "Fernvale (SW5)",
-"1.79KM"
+"1.69KM"
 ]
 ],
 "Schools": [
 [
 "Sunflower Kinderhub Pte Ltd",
-"0.35KM"
+"0.16KM"
 ],
 [
 "IKIDS WORLD PTE. LTD.",
-"0.39KM"
+"0.42KM"
 ],
 [
-"STAR LEARNERS @ SENGKANG WEST PTE LTD",
-"0.81KM"
+"MAPLEBEAR SMART LEARNERS PTE LTD",
+"0.75KM"
 ],
 [
-"SDM-MORIAH PRESCHOOL (GREENWICH) PTE LTD",
-"0.88KM"
+"MINDCHAMPS PRESCHOOL @ BUANGKOK PTE LTD",
+"0.75KM"
+],
+[
+"WHARTON PRESCHOOL PTE. LTD.",
+"0.75KM"
 ]
 ],
 "Supermarkets": [
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.88KM"
+"0.81KM"
 ],
 [
 "SHENG SIONG SUPERMARKET PTE LTD",
-"0.95KM"
+"0.88KM"
 ],
 [
 "PRIME SUPERMARKET (1996) PTE LTD",
-"1.14KM"
+"1.00KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "Phoenix Medical Group",
-"0.88KM"
+"0.81KM"
 ],
 [
-"Well Family Clinic & Surgery",
-"1.37KM"
+"CHEN FAMILY CLINIC",
+"1.40KM"
 ],
 [
-"INTEMEDICAL 24 HOUR CLINIC",
-"1.49KM"
+"Lifelink 24Hrs Clinic & Surgery",
+"1.40KM"
 ]
 ]
 },
@@ -3962,19 +3966,19 @@
 "MRT / LRT": [
 [
 "Prince Edward (CC32)",
-"0.36KM"
+"0.37KM"
 ],
 [
 "Tanjong Pagar (EW15)",
-"0.44KM"
+"0.45KM"
 ],
 [
 "Cantonment (CC31)",
-"0.71KM"
+"0.70KM"
 ],
 [
 "Outram Park (NE3|EW16)",
-"0.87KM"
+"0.86KM"
 ]
 ],
 "Schools": [
@@ -3992,7 +3996,7 @@
 ],
 [
 "KidsCampus TPCC Pte Ltd",
-"0.41KM"
+"0.40KM"
 ],
 [
 "PCF Sparkletots Preschool @ Tanjong Pagar-Tiong Bahru Blk 1E (KN",
@@ -4006,7 +4010,7 @@
 ],
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.17KM"
+"0.18KM"
 ],
 [
 "LITTLE FARMS PTE. LTD.",
@@ -4016,7 +4020,7 @@
 "Clinics and hospitals": [
 [
 "RafflesMedical",
-"0.27KM"
+"0.28KM"
 ],
 [
 "Duxton Medical Clinic",
@@ -5692,11 +5696,11 @@
 "MRT / LRT": [
 [
 "Fort Canning (DT20)",
-"0.27KM"
+"0.25KM"
 ],
 [
 "Clarke Quay (NE5)",
-"0.68KM"
+"0.67KM"
 ],
 [
 "Chinatown (NE4|DT19)",
@@ -5704,45 +5708,45 @@
 ],
 [
 "Great World (TE15)",
-"0.87KM"
+"0.88KM"
 ]
 ],
 "Schools": [
 [
 "CAMBRIDGE CDC @ TANGLIN PTE. LTD.",
-"0.00KM"
+"0.02KM"
 ],
 [
 "SUPERLAND PRE-SCHOOL (UE SQUARE) PTE. LTD.",
-"0.13KM"
+"0.11KM"
 ],
 [
 "Mindchamps Preschool @ River Valley Pte. Ltd.",
-"0.23KM"
+"0.25KM"
 ],
 [
 "WHITE LODGE PRESCHOOL RIVER VALLEY PTE LTD",
-"0.30KM"
+"0.29KM"
 ]
 ],
 "Supermarkets": [
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.12KM"
+"0.10KM"
 ],
 [
 "MEIDI-YA SINGAPORE CO (PTE) LTD",
-"0.34KM"
+"0.33KM"
 ],
 [
 "SHENG SIONG SUPERMARKET PTE LTD",
-"0.54KM"
+"0.55KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "CHONG'S MEDICAL CENTRE",
-"0.75KM"
+"0.74KM"
 ],
 [
 "Family Medicine Clinic Chinatown",
@@ -5750,7 +5754,7 @@
 ],
 [
 "SINGAPURA CLINIC",
-"1.20KM"
+"1.18KM"
 ]
 ]
 },
@@ -8922,21 +8926,21 @@
 "Schools": [
 [
 "Quayside Isle Preparatory School",
-"0.05KM"
+"0.19KM"
 ],
 [
 "ISLANDER PRE-SCHOOL PTE LTD",
-"1.54KM"
+"1.64KM"
 ]
 ],
 "Supermarkets": [
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.05KM"
+"0.19KM"
 ]
 ]
 },
-"address_full": "9 Ocean Way",
+"address_full": "13 Ocean Way",
 "psf_from": 1620,
 "plans_count": 46,
 "developer": "CITYVIEW PLACE HOLDINGS PTE LTD",
@@ -8958,7 +8962,7 @@
 "price": 1600000,
 "district": "D05",
 "area": "Buona Vista / West Coast / Clementi New Town",
-"address": "292 Pasir Panjang Road",
+"address": "290 Pasir Panjang Road",
 "beds": "2,3,4",
 "type": "Condo",
 "tenure": "Freehold",
@@ -9065,7 +9069,7 @@
 ]
 ]
 },
-"address_full": "292 Pasir Panjang Road",
+"address_full": "290 Pasir Panjang Road",
 "psf_from": 2153,
 "plans_count": 29,
 "developer": "Hillside View Development Pte Ltd",
@@ -9921,73 +9925,73 @@
 "MRT / LRT": [
 [
 "Dakota (CC8)",
-"0.22KM"
-],
-[
-"Mountbatten (CC7)",
-"0.98KM"
+"0.29KM"
 ],
 [
 "Paya Lebar (CC9|EW8)",
-"0.99KM"
+"1.00KM"
+],
+[
+"Mountbatten (CC7)",
+"1.05KM"
 ],
 [
 "Tanjong Katong (TE25)",
-"1.25KM"
+"1.20KM"
 ]
 ],
 "Schools": [
 [
 "ZEE SCHOOLHOUSE PTE LTD",
-"0.23KM"
+"0.17KM"
 ],
 [
 "Chung Cheng High School (Main)",
-"0.38KM"
-],
-[
-"Kong Hwa School",
-"0.42KM"
-],
-[
-"Broadrick Secondary School",
-"0.49KM"
+"0.36KM"
 ],
 [
 "Tanjong Katong Girls' School",
-"0.53KM"
+"0.46KM"
+],
+[
+"SHAWS CDLC @ KATONG PRIVATE LIMITED",
+"0.47KM"
+],
+[
+"Kong Hwa School",
+"0.48KM"
 ]
 ],
 "Supermarkets": [
 [
 "FOODIE MARKET PLACE PTE. LTD.",
-"0.62KM"
-],
-[
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.70KM"
+"0.55KM"
 ],
 [
 "JMD RETAIL PTE. LTD.",
-"0.75KM"
+"0.69KM"
+],
+[
+"CHEE MIN KUAN, SIMON",
+"0.74KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "HEALTHWISE MEDICAL CLINIC & SURGERY",
-"0.70KM"
+"0.77KM"
 ],
 [
 "CHOONG'S CLINIC",
-"0.75KM"
+"0.81KM"
 ],
 [
 "CASSIA CLINIC & SURGERY",
-"0.75KM"
+"0.82KM"
 ]
 ]
 },
-"address_full": "8 Dunman Road",
+"address_full": "12 Dunman Road",
 "psf_from": 2089,
 "plans_count": 89,
 "developer": "SingHaiyi Group Ltd",
@@ -10104,15 +10108,15 @@
 ],
 [
 "Bukit Panjang (BP6|DT1)",
-"0.51KM"
+"0.50KM"
 ],
 [
 "Petir (BP7)",
-"0.55KM"
+"0.56KM"
 ],
 [
 "Pending (BP8)",
-"0.84KM"
+"0.86KM"
 ]
 ],
 "Schools": [
@@ -10122,47 +10126,47 @@
 ],
 [
 "REDPONY CENTRE CASHEW PTE. LTD.",
-"0.36KM"
-],
-[
-"AGAPE KIDS CAMPUS LLP",
-"0.36KM"
-],
-[
-"ACE@WORK CHILDCARE PTE LTD",
 "0.37KM"
 ],
 [
+"AGAPE KIDS CAMPUS LLP",
+"0.37KM"
+],
+[
+"ACE@WORK CHILDCARE PTE LTD",
+"0.40KM"
+],
+[
 "Heartyland Preschool Pte Ltd",
-"0.43KM"
+"0.42KM"
 ]
 ],
 "Supermarkets": [
 [
 "NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.56KM"
+"0.55KM"
 ],
 [
 "SHENG SIONG SUPERMARKET PTE LTD",
-"0.91KM"
+"0.90KM"
 ],
 [
 "HAO MART PTE. LTD.",
-"1.09KM"
+"1.11KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "SP CLINIC",
-"0.60KM"
+"0.61KM"
 ],
 [
 "NuHealth Medical Centre",
-"0.88KM"
+"0.87KM"
 ],
 [
-"SUNBEAM MEDICAL CLINIC",
-"1.00KM"
+"PHOENIX CLINIC & SURGERY",
+"0.98KM"
 ]
 ]
 },
@@ -10445,65 +10449,65 @@
 "MRT / LRT": [
 [
 "Pasir Panjang (CC26)",
-"0.33KM"
-],
-[
-"Haw Par Villa (CC25)",
-"1.27KM"
+"0.32KM"
 ],
 [
 "Labrador Park (CC27)",
-"1.34KM"
+"1.21KM"
+],
+[
+"Haw Par Villa (CC25)",
+"1.39KM"
 ],
 [
 "Kent Ridge (CC24)",
-"1.85KM"
+"1.97KM"
 ]
 ],
 "Schools": [
 [
-"Little Kinder Montessori @ PP LLP",
-"0.42KM"
+"LEARNING VISION @ WORK PTE LTD",
+"0.35KM"
 ],
 [
 "MAPLEBEAR EARLY ACHIEVERS PTE LTD",
-"0.47KM"
+"0.37KM"
 ],
 [
-"LEARNING VISION @ WORK PTE LTD",
-"0.47KM"
+"Little Kinder Montessori @ PP LLP",
+"0.54KM"
 ],
 [
 "JHS Montessori",
-"0.48KM"
+"0.57KM"
 ]
 ],
 "Supermarkets": [
 [
 "HONESTBEE PTE. LTD.",
-"0.60KM"
+"0.48KM"
 ],
 [
 "NTUC FAIRPRICE CO-OPERATIVE LTD",
-"1.11KM"
+"0.99KM"
 ],
 [
 "THE QUALITYMART DEPOT PTE. LTD.",
-"1.21KM"
+"1.15KM"
 ]
 ],
 "Clinics and hospitals": [
 [
+"Elyon Family Clinic And Surgery",
+"1.73KM"
+],
+[
 "RafflesMedical",
-"1.75KM"
+"1.73KM"
 ],
 [
 "TENG CLINIC",
 "1.81KM"
-],
-[
-"Elyon Family Clinic And Surgery",
-"1.85KM"
 ]
 ]
 },
@@ -11779,49 +11783,49 @@
 "MRT / LRT": [
 [
 "Yishun (NS13)",
-"1.34KM"
+"1.37KM"
 ],
 [
 "Canberra (NS12)",
-"1.95KM"
+"1.94KM"
 ]
 ],
 "Schools": [
 [
-"PICKET FENCE @ YISHUN PTE. LTD.",
-"0.25KM"
-],
-[
 "First Steps Preschool @ Yishun",
-"0.25KM"
+"0.23KM"
 ],
 [
 "LITTLE PETALS PRESCHOOL PTE. LTD.",
-"0.25KM"
+"0.23KM"
 ],
 [
 "MINDCHAMPS PRESCHOOL @ YISHUN PTE. LTD.",
-"0.25KM"
+"0.23KM"
+],
+[
+"PICKET FENCE @ YISHUN PTE. LTD.",
+"0.23KM"
 ]
 ],
 "Supermarkets": [
 [
 "SHENG SIONG SUPERMARKET PTE LTD",
-"0.50KM"
+"0.54KM"
 ],
 [
 "HAO MART PTE. LTD.",
-"0.67KM"
+"0.70KM"
 ],
 [
 "TAN KWEE ENG",
-"0.68KM"
+"0.73KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "Kong Clinic & Surgery Pte Ltd",
-"0.88KM"
+"0.89KM"
 ],
 [
 "SINCERE MEDICAL & DENTAL CLINIC",
@@ -11829,11 +11833,11 @@
 ],
 [
 "Mission Cross Family Clinic",
-"1.01KM"
+"1.06KM"
 ]
 ]
 },
-"address_full": "45 Yishun Close",
+"address_full": "41 Yishun Close",
 "psf_from": 1206,
 "plans_count": 75,
 "developer": "SING HOLDINGS (YISHUN) PTE LTD",
@@ -12409,57 +12413,57 @@
 "MRT / LRT": [
 [
 "Canberra (NS12)",
-"0.60KM"
+"0.57KM"
 ],
 [
 "Sembawang (NS11)",
-"0.86KM"
+"0.82KM"
 ]
 ],
 "Schools": [
 [
-"SPRING BUDS LEARNING CAMPUS PTE LTD",
-"0.25KM"
-],
-[
 "PCF Sparkletots Preschool @ Sembawang Central Blk 115B (CC)",
-"0.27KM"
+"0.28KM"
 ],
 [
-"E-BRIDGE PRE-SCHOOL PTE. LTD.",
+"SPRING BUDS LEARNING CAMPUS PTE LTD",
 "0.32KM"
 ],
 [
+"E-BRIDGE PRE-SCHOOL PTE. LTD.",
+"0.38KM"
+],
+[
 "MY FIRST SKOOL",
-"0.49KM"
+"0.51KM"
 ]
 ],
 "Supermarkets": [
 [
 "SHENG SIONG SUPERMARKET PTE LTD",
-"0.52KM"
+"0.59KM"
 ],
 [
 "HAO MART PTE. LTD.",
-"0.63KM"
+"0.60KM"
 ],
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.79KM"
+"0.72KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "THE CLINIQ",
-"0.28KM"
+"0.31KM"
 ],
 [
 "GREENLIFE CLINIC & SURGERY",
-"0.86KM"
+"0.82KM"
 ],
 [
 "HEALTHWAY MEDICAL CLINIC",
-"0.92KM"
+"0.87KM"
 ]
 ]
 },
@@ -14866,25 +14870,25 @@
 "MRT / LRT": [
 [
 "Khatib (NS14)",
-"1.64KM"
+"1.65KM"
 ],
 [
 "Yishun (NS13)",
-"1.89KM"
+"1.90KM"
 ]
 ],
 "Schools": [
 [
 "SWEETLANDS CHILDCARE YISHUN 458 PTE. LTD.",
-"0.33KM"
+"0.34KM"
 ],
 [
 "E-BRIDGE PRE-SCHOOL PTE. LTD.",
-"0.35KM"
+"0.36KM"
 ],
 [
 "SKOOL4KIDZ CENTRE",
-"0.39KM"
+"0.38KM"
 ],
 [
 "Northbrooks Secondary School",
@@ -14892,17 +14896,17 @@
 ],
 [
 "SUNFLOWER PRESCHOOL @ YISHUN PTE LTD",
-"0.44KM"
+"0.46KM"
 ]
 ],
 "Supermarkets": [
 [
 "SHENG SIONG SUPERMARKET PTE LTD",
-"0.51KM"
+"0.53KM"
 ],
 [
 "NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.72KM"
+"0.73KM"
 ],
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
@@ -14912,7 +14916,7 @@
 "Clinics and hospitals": [
 [
 "Platinum Medical Centre pte ltd",
-"0.35KM"
+"0.36KM"
 ],
 [
 "THE FAMILY MEDICAL CENTRE",
@@ -14920,7 +14924,7 @@
 ],
 [
 "FRONTIER MEDICAL ASSOCIATES",
-"0.98KM"
+"0.99KM"
 ]
 ]
 },
@@ -15046,25 +15050,25 @@
 "MRT / LRT": [
 [
 "Yio Chu Kang (NS15)",
-"1.44KM"
+"1.43KM"
 ]
 ],
 "Schools": [
 [
 "The Grange International Preschool",
-"0.24KM"
+"0.22KM"
 ],
 [
 "KINDERLAND PRESCHOOL",
-"0.24KM"
+"0.22KM"
 ],
 [
 "KIDDIWINKIE SCHOOLHOUSE@GRANDSTAND PTE LTD",
-"0.48KM"
+"0.46KM"
 ],
 [
 "RAFFLES KIDZ @ YIO CHU KANG PTE. LTD.",
-"0.50KM"
+"0.53KM"
 ]
 ],
 "Supermarkets": [
@@ -15074,17 +15078,17 @@
 ],
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
-"1.51KM"
+"1.53KM"
 ],
 [
 "NTUC FAIRPRICE CO-OPERATIVE LTD",
-"1.90KM"
+"1.92KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "Phoenix Medical Group",
-"1.51KM"
+"1.53KM"
 ],
 [
 "LEE CLINIC AND SURGERY",
@@ -15092,7 +15096,7 @@
 ],
 [
 "THE CHUNGKIAW FAMILY PRACTICE PTE LTD",
-"1.79KM"
+"1.77KM"
 ]
 ]
 },
@@ -16036,21 +16040,21 @@
 "Schools": [
 [
 "Quayside Isle Preparatory School",
-"0.89KM"
+"0.91KM"
 ],
 [
 "ISLANDER PRE-SCHOOL PTE LTD",
-"1.03KM"
+"1.02KM"
 ]
 ],
 "Supermarkets": [
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.65KM"
+"0.67KM"
 ]
 ]
 },
-"address_full": "56 Cove Drive",
+"address_full": "62 Cove Drive",
 "psf_from": null,
 "plans_count": 7,
 "developer": "Green Collection Pte Ltd",
@@ -16369,17 +16373,17 @@
 "Schools": [
 [
 "Quayside Isle Preparatory School",
-"0.38KM"
+"0.46KM"
 ],
 [
 "ISLANDER PRE-SCHOOL PTE LTD",
-"1.63KM"
+"1.65KM"
 ]
 ],
 "Supermarkets": [
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.38KM"
+"0.46KM"
 ]
 ]
 },
