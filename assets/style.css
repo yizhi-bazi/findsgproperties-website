@@ -911,3 +911,12 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .hl{opacity:1;transition:opacity 3s 3s}.day .hl{opacity:0}
 @media (prefers-reduced-motion:reduce){.dawn{opacity:1}.stars{opacity:0}.sunr{transform:none}}
 @media (max-width:900px){.page-head.nl-sky .wrap{grid-template-columns:1fr}}
+.launch-band{background:var(--concrete);padding:28px 0;border-bottom:1px solid var(--line)}
+.launch-band .wrap{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:20px 32px;align-items:center}
+.launch-band img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius-m)}
+.launch-band h2{margin:0 0 6px;font-size:1.5rem}
+.launch-band p{max-width:62ch}
+.lb-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+@media (max-width:700px){.launch-band .wrap{grid-template-columns:1fr}}
+.launch-offer{margin:0 0 22px}
+.launch-band .wrap.lb-solo{grid-template-columns:1fr}

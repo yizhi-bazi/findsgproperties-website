@@ -511,3 +511,35 @@ UPCOMING = [
     {"name": "Hougang Central GLS", "when": "2027-09", "preview": "", "booking": "2H 2027"},
     {"name": "Kallang Close GLS", "when": "2027-09", "preview": "", "booking": "2H 2027"},
 ]
+
+# Corrections and our own write-up for new launch pages. The nightly feed (data/launches.json) is replaced
+# every night, so edits go here: any field set below replaces the feed's value for that project.
+#   about:  our "About the project" paragraphs (replaces the feed's description)
+#   sister: a related past launch whose sales (from URA's records) are shown for comparison
+#   offer:  a short note shown after the key dates
+LAUNCH_EDITS = {
+    "The River Opus": {
+        "developer": "Frasers Property and Mitsubishi Estate",
+        "area": "River Valley",
+        "address_full": "489 to 497 River Valley Road (former Valley Point)",
+        "top": "2031 (target)",
+        "top_year": 2031,
+        "facts": [("Towers", "3, of 20 to 26 storeys"), ("Unit types", "1-bedroom + study to 5-bedroom, including 30 sky villas")],
+        # the feed's images carry the agency's watermark, so show none until we have clean ones
+        "image": None,
+        "gallery": [],
+        "about": [
+            "The River Opus is the redevelopment of Valley Point and Fraser Suites Singapore on River Valley Road, by a joint venture of Frasers Property (51%) and Mitsubishi Estate (49%). The site has a 999-year lease dating from 1877, which is unusual for a new launch this close to Orchard and the city.",
+            "Frasers Property and Mitsubishi Estate have announced about 407 homes, including sky villas, alongside a new 184-unit Fraser Suites and shops and restaurants facing the Singapore River. Valley Point and Fraser Suites are due to close on 31 March 2027.",
+            "Great World MRT on the Thomson–East Coast Line is about 800 m away, with Tiong Bahru (East–West Line) and Havelock close by, and Great World mall is next door.",
+            "Unit sizes, floor plans and prices aren't out yet. The details here are from the developer's announcements and can change.",
+        ],
+        "sister": {"name": "THE ROBERTSON OPUS", "district": 9, "label": "The Robertson Opus",
+                   "why": "Frasers Property's other 999-year launch on the Singapore River, launched in July 2025, is the closest guide to how The River Opus may be priced."},
+        "offer": "Register with us and on booking day we'll send you an estimated price for every unit that fits your budget, ranked, so you can choose quickly when your ballot number is called.",
+    },
+}
+
+# A new launch to feature on the home page until the given date (YYYY-MM-DD). Set to None to hide.
+HOME_LAUNCH = {"name": "The River Opus", "until": "2027-03-31",
+               "line": "A 999-year new launch by the Singapore River in District 10, from Frasers Property and Mitsubishi Estate. Target preview end February 2027."}

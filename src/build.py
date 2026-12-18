@@ -312,6 +312,21 @@ def listing_card(l, root, order):
   </div>
 </article>"""
 
+def home_launch_band():
+    h = HOME_LAUNCH
+    if not h or date.today().isoformat() > h.get("until", "9999"):
+        return ""
+    L = load_launches() or {}
+    p = next((x for x in L.get("projects", []) if x["name"].lower() == h["name"].lower()), None)
+    if not p:
+        return ""
+    up = UP_BY.get(p["name"].lower()) or {}
+    img = f'<img src="{p["image"]}" alt="{e(p["name"])}, artist\'s impression" loading="lazy">' if p.get("image") else ""
+    return f"""<section class="launch-band"><div class="wrap{'' if img else ' lb-solo'}">
+  {img}<div><p class="small" style="margin:0 0 4px;font-weight:700;color:var(--red)">Upcoming new launch</p><h2>{e(p["name"])}</h2><p>{e(h["line"])}</p>
+  <p class="lb-actions"><a class="btn red" href="new-launches/{p["slug"]}.html">See {e(p["name"])}</a> <a class="btn ghost" href="upcoming-launches.html">All upcoming launches</a></p></div>
+</div></section>"""
+
 def contact_section(root, heading="Questions about a property?", intro="Tell us what you're looking for, or ask about any listing. We usually reply on WhatsApp within the day."):
     return f"""<section class="section grey" id="contact">
   <div class="wrap contact-grid">
@@ -382,6 +397,7 @@ home = f"""
   <div><h2>Thinking of selling?</h2><p>Get a free price review of your home: recent sales in your block and street, a likely price range and a printed report, usually within a day.</p></div>
   <a class="btn red" href="sell.html#price-review">Get a free price review</a>
 </div></section>
+<!--HOME_LAUNCH-->
 
 <section class="section">
   <div class="wrap">
@@ -453,9 +469,6 @@ home = f"""
 </section>
 {contact_section('')}
 """
-page("index.html", "Singapore HDB, Condo & Landed Homes for Sale | FindSGProperties.com",
-     "Browse HDB, condo and landed homes for sale in Singapore, new launches with no buyer agent fees, and free stamp duty, mortgage and EC eligibility calculators.",
-     home, "index.html", schema=[AGENT_SCHEMA, {"@context": "https://schema.org", "@type": "WebSite", "name": "FindSGProperties.com", "url": S["url"] + "/"}])
 
 # ---------------------------------------------------------------- listings index
 lst = f"""
@@ -704,6 +717,7 @@ def load_launches():
             sl = f"{sl}-{p['id']}"
         used.add(sl)
         p["slug"] = sl
+        p.update(LAUNCH_EDITS.get(p["name"], {}))
     return _LAUNCHES
 
 def beds_text(b):
@@ -814,6 +828,10 @@ def near_li(a, b):
 
 _re_gls = re.compile(r"\bGls\b")
 UP_BY = {u["name"].lower(): u for u in UPCOMING}
+
+page("index.html", "Singapore HDB, Condo & Landed Homes for Sale | FindSGProperties.com",
+     "Browse HDB, condo and landed homes for sale in Singapore, new launches with no buyer agent fees, and free stamp duty, mortgage and EC eligibility calculators.",
+     home.replace("<!--HOME_LAUNCH-->", home_launch_band()), "index.html", schema=[AGENT_SCHEMA, {"@context": "https://schema.org", "@type": "WebSite", "name": "FindSGProperties.com", "url": S["url"] + "/"}])
 PRIVATE_TYPES = ("Condominium", "Apartment")
 
 def ura_district_stats(dnum, ec):
@@ -850,6 +868,50 @@ def ura_district_stats(dnum, ec):
 def month_label(m):
     return date(int(m[:4]), int(m[5:7]), 1).strftime("%b %Y")
 
+def ura_project_sales(dnum, project):
+    """New sales of one project from URA's caveat records: first month and since launch."""
+    try:
+        with open(os.path.join(OUT, "data", "ura", "t", f"{dnum:02d}.json"), encoding="utf-8") as fh:
+            rows = json.load(fh)["rows"]
+    except (FileNotFoundError, ValueError, KeyError):
+        return None
+    rs = [r for r in rows if r[1].upper() == project.upper() and str(r[5]) == "1" and r[10] == 1 and r[8] > 0]
+    if not rs:
+        return None
+    def med(a):
+        a = sorted(a)
+        return a[len(a) // 2] if a else None
+    psf = lambda r: r[9] / (r[8] * 10.7639)
+    first = min(r[0] for r in rs)
+    fm = [r for r in rs if r[0] == first]
+    last = max(r[0] for r in rows)
+    y, m = int(last[:4]) - 1, int(last[5:7]) + 1
+    if m > 12:
+        y, m = y + 1, 1
+    recent = [r for r in rs if r[0] >= f"{y}-{m:02d}"]
+    return {"first": first, "first_n": len(fm), "first_psf": med([psf(r) for r in fm]), "first_price": med([r[9] for r in fm]),
+            "all_n": len(rs), "all_psf": med([psf(r) for r in rs]), "recent_n": len(recent), "recent_psf": med([psf(r) for r in recent]),
+            "low": min(psf(r) for r in rs), "high": max(psf(r) for r in rs), "end": last}
+
+def sister_html(p, name):
+    sis = p.get("sister")
+    if not sis:
+        return ""
+    st = ura_project_sales(sis["district"], sis["name"])
+    if not st:
+        return ""
+    lab = e(sis["label"])
+    rows = [(f"Launch month ({month_label(st['first'])})", st["first_n"], st["first_psf"], st["first_price"]),
+            (f"All new sales to {month_label(st['end'])}", st["all_n"], st["all_psf"], None)]
+    if st["recent_n"]:
+        rows.append(("Last 12 months", st["recent_n"], st["recent_psf"], None))
+    body = "".join(f'<tr><td>{a}</td><td class="num">{n:,}</td><td class="num">S${round(v):,}</td><td class="num">{"S$" + format(round(pr), ",") if pr else "-"}</td></tr>' for a, n, v, pr in rows)
+    return f"""<h2>How {lab} has sold</h2>
+      <p>{e(sis["why"])}</p>
+      <div class="tx-tablewrap"><table class="val-comps"><thead><tr><th></th><th class="num">Units sold</th><th class="num">Median psf</th><th class="num">Median price</th></tr></thead><tbody>{body}</tbody></table></div>
+      <p class="small">Its new sales have ranged from S${round(st["low"]):,} to S${round(st["high"]):,} psf, depending on size, floor and facing. {e(name)} is a different site and its prices will be set by the developer at launch.</p>
+      <p class="small muted">{e(SRC_URA)}</p>"""
+
 def launch_page(p):
     root = "../"
     name, dist = _re_gls.sub("GLS", p["name"]), p.get("district", "")
@@ -874,6 +936,7 @@ def launch_page(p):
     facts = [("Developer", p.get("developer")), ("Tenure", p.get("tenure")), ("Total units", f"{p['units']:,}" if p.get("units") else ""),
              ("Completion", top_txt), ("District", f"District {dnum}" if dnum else ""), ("Bedrooms", beds_text(p.get("beds"))),
              ("Address", p.get("address_full") or p.get("address"))]
+    facts[3:3] = list(p.get("facts") or [])
     keyfacts = "".join(f"<div><dt>{a}</dt><dd>{e(str(b))}</dd></div>" for a, b in facts if b)
     um = p.get("unit_mix") or []
     units_html = ""
@@ -885,7 +948,9 @@ def launch_page(p):
       <p class="small muted">Developer prices as last listed. They change as units sell, so <a href="{wa(f'Hi, please send me the latest price list for {name}.' + chr(10) + brief + chr(10) + SENT_FROM)}" target="_blank" rel="noopener">ask us for the latest price list</a>.</p>"""
     desc = (p.get("description") or "").strip()
     about = ""
-    if desc:
+    if p.get("about"):
+        about = "<h2>About the project</h2>" + "".join(f"<p>{e(x)}</p>" for x in p["about"])
+    elif desc:
         paras = [x.strip() for x in desc.split("\n") if x.strip()]
         about = "<h2>About the project</h2>" + "".join(f"<p>{e(x)}</p>" for x in paras)
     plan = ""
@@ -963,9 +1028,11 @@ def launch_page(p):
   <div class="detail-body">
     <div class="prose">
       {keydates}
+      {f'<div class="note launch-offer"><p style="margin:0">{e(p["offer"])}</p><p style="margin:10px 0 0"><a class="btn red" href="{wa(f"Hi, I would like to register for {name}." + chr(10) + brief + chr(10) + SENT_FROM)}" target="_blank" rel="noopener">Register on WhatsApp</a></p></div>' if p.get("offer") else ""}
       <dl class="keyfacts">{keyfacts}</dl>
       {units_html}
       {about}
+      {sister_html(p, name)}
       {plan}
       {nearby}
       {past}
