@@ -170,7 +170,7 @@ def head(title, desc, path, root, image=None, schema=None):
     bc = crumbs_schema(full_title, path)
     canon = S["url"] + "/" + (path.replace(".html", "") if path != "index.html" else "")
     img = image or asset("findsgproperties-logo-banner-A0xwLQQpWai4pWVk.png", 1200)
-    sch = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in (schema, bc) if x)
+    sch = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in ((schema if isinstance(schema, list) else [schema]) + [bc]) if x)
     return f"""<!DOCTYPE html>
 <html lang="en-SG" data-root="{root}">
 <head>
@@ -1067,6 +1067,7 @@ def launch_page(p):
       {units_html}
       {about}
       {sister_html(p, name)}
+      {('<h2>' + e(name) + ': common questions</h2><div class="faq">' + "".join(f'<details class="faq-item"><summary>{e(q)}</summary><p>{e(x)}</p></details>' for q, x in p["faq"]) + '</div>' + (f'<p class="small"><a href="{root}{p["guide"]}">Read our full guide to {e(name)}</a></p>' if p.get("guide") else "")) if p.get("faq") else ""}
       {plan}
       {map_html(p, name)}
       {nearby}
@@ -1102,8 +1103,11 @@ def launch_page(p):
         schema["image"] = [S["url"] + "/" + x for x in photos[:5]]
     if p.get("units"):
         schema["numberOfAccommodationUnits"] = p["units"]
-    page(f"new-launches/{p['slug']}.html", f"{name}{f' (D{dnum})' if dnum else ''} – Prices & Site Plan | FindSGProperties.com",
-         desc_meta[:300], body, "new-launches.html", root, (S["url"] + "/" + photos[0]) if photos else None, schema)
+    if p.get("faq"):
+        schema = [schema, {"@context": "https://schema.org", "@type": "FAQPage",
+                           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}]
+    page(f"new-launches/{p['slug']}.html", p.get("seo_title") or f"{name}{f' (D{dnum})' if dnum else ''} – Prices & Site Plan | FindSGProperties.com",
+         (p.get("seo_desc") or desc_meta)[:300], body, "new-launches.html", root, (S["url"] + "/" + photos[0]) if photos else None, schema)
 
 _ld = load_launches()
 LAUNCH_PAGES = []
@@ -1748,9 +1752,9 @@ def kb_grid(root, current=None, compact=False):
     return f'<div class="kb-grid{" compact" if compact else ""}">' + "".join(out) + "</div>"
 
 kb_hub = f"""
-<section class="page-head news-hero kb-hero"><div class="wrap"><h1>Property knowledge</h1><p>Plain-English guides to buying and selling HDB flats in Singapore: fees, loans, the resale process, and what to expect at each step. Pick a topic.</p></div><span class="hero-credit">Photo: Unsplash</span></section>
+<section class="page-head news-hero kb-hero"><div class="wrap"><h1>Property knowledge</h1><p>Plain-English guides to buying and selling HDB flats in Singapore, and to upcoming new launches: fees, loans, the resale process, and what to expect at each step. Pick a topic.</p></div><span class="hero-credit">Photo: Unsplash</span></section>
 <section class="section tight"><div class="wrap">{kb_tabs("knowledge.html", "")}{kb_grid("")}
-<p class="small muted" style="margin-top:28px">Each guide is written in our own words from HDB, IRAS, CPF Board and MAS sources, which are linked at the end of each guide. Rules change, so each guide shows the date we last checked it. This is general information, not legal or financial advice.</p></div></section>
+<p class="small muted" style="margin-top:28px">Each guide is written in our own words from HDB, IRAS, CPF Board, MAS, URA and developer sources, which are linked at the end of each guide. Rules change, so each guide shows the date we last checked it. This is general information, not legal or financial advice.</p></div></section>
 {contact_section('', 'Have a question about your own case?', "Tell us your situation on WhatsApp and we'll walk you through it.")}
 """
 page("knowledge.html", "Property Knowledge: HDB Buying & Selling Guides | FindSGProperties.com",
@@ -1766,15 +1770,15 @@ for g in KB.GUIDES:
 <section class="page-head kb-head"><div class="wrap narrow">
   <nav class="crumbs" aria-label="Breadcrumb" style="padding:0 0 10px"><a href="../news.html">News</a> / <a href="../knowledge.html">Knowledge</a> / {e(gname)}</nav>
   <h1>{e(g['title'])}</h1>
-  <p class="kb-meta">Last checked {KB.CHECKED}</p>
+  <p class="kb-meta">Last checked {g.get("checked", KB.CHECKED)}</p>
 </div></section>
 <section class="section tight"><div class="wrap narrow kb-article">
   <div class="kb-short"><b>In short</b><p>{e(g['summary'])}</p></div>
-  {g['body']}
+  {g['body'].replace("{{SISTER}}", sister_html(LAUNCH_EDITS.get("The River Opus", {}), "The River Opus").replace("<h2>", "<h3>").replace("</h2>", "</h3>")) if "{{SISTER}}" in g["body"] else g['body']}
   <div class="kb-ask"><p><b>Not sure how this applies to you?</b> Tell us your situation and we'll go through it with you.</p>
   <a class="btn wa" href="{wa(msg)}" target="_blank" rel="noopener">Ask us on WhatsApp</a></div>
   <h2 class="kb-src-h">Sources</h2><ul class="kb-src">{srcs}</ul>
-  <p class="small muted">Written in our own words from the sources above, last checked {KB.CHECKED}. Rules and fees change, so check the official pages before you act. This is general information, not legal or financial advice.</p>
+  <p class="small muted">Written in our own words from the sources above, last checked {g.get("checked", KB.CHECKED)}. Rules and fees change, so check the official pages before you act. This is general information, not legal or financial advice.</p>
 </div></section>
 <section class="section grey"><div class="wrap"><h2 style="margin-top:0">More topics</h2>{kb_grid("../", current=g["slug"], compact=True)}</div></section>
 """

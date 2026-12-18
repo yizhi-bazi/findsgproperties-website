@@ -538,6 +538,18 @@ LAUNCH_EDITS = {
         ],
         "sister": {"name": "THE ROBERTSON OPUS", "district": 9, "label": "The Robertson Opus",
                    "why": "Frasers Property's other 999-year launch on the Singapore River, launched in July 2025, is the closest guide to how The River Opus may be priced."},
+        "seo_title": "The River Opus Condo (D10): 999-Year, Launch Date, Prices | FindSGProperties.com",
+        "seo_desc": "The River Opus at River Valley Road: 999-year, about 407 homes by Frasers Property and Mitsubishi Estate. Target preview end Feb 2027, nearest MRT, and how The Robertson Opus sold.",
+        "guide": "knowledge/the-river-opus-what-we-know.html",
+        "faq": [
+            ("When is The River Opus launching?", "The developer is targeting a preview in end February 2027. Dates can change: register with us and we'll tell you as soon as they're confirmed."),
+            ("What is the tenure of The River Opus?", "999 years. The land lease dates from 1877, which is rare for a new launch this close to Orchard and the city."),
+            ("How many units does The River Opus have?", "About 407 homes, including sky villas, in 3 towers of 20 to 26 storeys, according to Frasers Property and Mitsubishi Estate. A new 184-unit Fraser Suites and shops are also planned on the site."),
+            ("Who is the developer of The River Opus?", "A joint venture of Frasers Property (51%) and Mitsubishi Estate (49%), announced on 30 September 2026."),
+            ("What is the nearest MRT station to The River Opus?", "Great World MRT on the Thomson–East Coast Line, about 800 m away. Havelock and Tiong Bahru are also close by."),
+            ("How much will The River Opus cost?", "Prices aren't out yet. Its closest guide is The Robertson Opus, Frasers Property's other 999-year launch on the Singapore River: see how it sold above. We'll update this page when indicative prices are released."),
+            ("When will The River Opus be completed?", "The developer is targeting completion in 2031. Valley Point and Fraser Suites close on 31 March 2027 to make way for it."),
+        ],
         "offer": "Register with us and on booking day we'll send you an estimated price for every unit that fits your budget, ranked, so you can choose quickly when your ballot number is called.",
     },
 }

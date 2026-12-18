@@ -9,10 +9,14 @@ GROUPS = [
     ("money", "Loans and legal fees"),
     ("own", "Owning a home"),
     ("life", "Life events"),
+    ("launch", "New launches"),
 ]
 
 HDB = "https://www.hdb.gov.sg"
 SRC = {
+    "fp_jv": ("EdgeProp: Valley Point and Fraser Suites Singapore to be redeveloped into luxury mixed-use riverfront project", "https://www.edgeprop.sg/property-news/valley-point-and-fraser-suites-singapore-be-redeveloped-luxury-mixed-use-riverfront-project"),
+    "fp_fht": ("Frasers Property: proposed optimisation of the Frasers Hospitality Trust portfolio", "https://www.frasersproperty.com/press-releases/2026/frasers-property-proposes-fht-portfolio-optimisation"),
+    "ura_tx": ("URA: private residential transactions (caveats lodged)", "https://www.ura.gov.sg/property-market-information/pmiResidentialTransactionSearch"),
     "overview": ("HDB: Overview of the resale flat buying process", HDB + "/buying-a-flat/resale-flats/process-for-buying-a-resale-flat/overview"),
     "eip": ("HDB: Ethnic Integration Policy and SPR quota", HDB + "/buying-a-flat/resale-flats/process-for-buying-a-resale-flat/resale-flat-planning/eip-and-spr-quota"),
     "financing": ("HDB: Mode of financing for a resale flat", HDB + "/buying-a-flat/resale-flats/process-for-buying-a-resale-flat/resale-flat-planning/mode-of-financing"),
@@ -481,4 +485,45 @@ GUIDES = [
 </ul>
 """,
  "sources": ["life", "mylegacy"]},
+ {"slug": "the-river-opus-what-we-know", "group": "launch", "icon": "home", "checked": "18 Dec 2026",
+  "title": "The River Opus: what we know so far",
+  "short": "The River Opus: what we know",
+  "summary": "The River Opus is Frasers Property and Mitsubishi Estate's 999-year redevelopment of Valley Point on River Valley Road: about 407 homes, with a preview targeted for end February 2027. Here's what has been announced, and how its sister project sold.",
+  "body": """
+<h2>What it is</h2>
+<p>The River Opus will replace Valley Point (an office and shopping block) and Fraser Suites Singapore at 491, 491A and 491B River Valley Road, in District 10. Frasers Property and Mitsubishi Estate announced the redevelopment on 30 September 2026, as a joint venture that Frasers Property holds 51% of and Mitsubishi Estate 49%.</p>
+<p>The plan is for about 407 homes, including sky villas, a new 184-unit Fraser Suites serviced residence, and shops and restaurants facing the Singapore River. Valley Point and Fraser Suites are due to close on 31 March 2027.</p>
+
+<h2>Why the 999-year lease matters</h2>
+<p>Most new condos in Singapore sit on 99-year land. A 999-year lease is close to freehold in practice: the remaining lease won't shrink enough in your lifetime to affect bank loans, CPF use or resale value. That's unusual for a new launch this close to Orchard and the city centre.</p>
+
+<h2>The site</h2>
+<ul>
+<li>Land area of about 13,439 sq m, zoned commercial and residential.</li>
+<li>Maximum gross floor area of about 54,309 sq m, which is a plot ratio of about 4.</li>
+<li>Great World MRT (Thomson–East Coast Line) is about 800 m away, with Havelock and Tiong Bahru close by. Great World mall is next door, and the Singapore River promenade is a short walk.</li>
+</ul>
+
+<h2>Key dates</h2>
+<ul>
+<li><b>30 September 2026:</b> joint venture announced.</li>
+<li><b>End February 2027 (target):</b> preview. Dates are the developer's targets and can change.</li>
+<li><b>31 March 2027:</b> Valley Point and Fraser Suites close.</li>
+<li><b>2031 (target):</b> completion.</li>
+</ul>
+
+<h2>What it might cost</h2>
+<p>Prices aren't out yet.</p>
+{{SISTER}}
+<p>We'll update our <a href="../new-launches/the-river-opus.html">River Opus page</a> as soon as indicative prices are released.</p>
+
+<h2>How buying at the launch works</h2>
+<ol>
+<li><b>Preview:</b> visit the showflat and pick the units you like.</li>
+<li><b>Ballot:</b> on booking day, buyers are called in the order of a ballot. A good ballot number means your first choice is likely still available.</li>
+<li><b>Booking:</b> you pay a 5% booking fee for the Option to Purchase. You then have about 3 weeks to sign the sale and purchase agreement, and pay the rest of the 20% downpayment within 8 weeks of booking. Buyer's stamp duty, and any additional buyer's stamp duty, is due within 14 days of signing.</li>
+</ol>
+<p>When indicative prices are out, register with us and we'll send you an estimated price for every unit that fits your budget, ranked, so you can choose quickly when your number is called.</p>
+""",
+  "sources": ["fp_jv", "fp_fht", "ura_tx"]},
 ]
