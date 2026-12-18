@@ -383,6 +383,7 @@ def contact_section(root, heading="Questions about a property?", intro="Tell us 
         <li><strong>WhatsApp or call</strong><a href="{wa()}" target="_blank" rel="noopener">{S['phone']}</a></li>
         <li><strong>Email</strong><a href="mailto:{S['email']}">{S['email']}</a></li>
         <li><strong>Showflat viewings</strong>Daily, 10am to 7pm, by appointment</li>
+        <li><strong>Office</strong><span>{S['office']}<br><span class="small muted">Registered office for mail. Meetings by appointment only.</span></span></li>
       </ul>
       <p class="cea">{e(cea_line())}</p>
     </div>

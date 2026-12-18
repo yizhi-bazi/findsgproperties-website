@@ -13,6 +13,7 @@ SITE = {
     "phone": "+65 9666 6653",
     "wa": "6596666653",
     "email": "admin@findsgproperties.com",
+    "office": "60 Paya Lebar Road, #06-28, Paya Lebar Square, Singapore 409051",
     "facebook": "https://www.facebook.com/danhoProperties",
     "instagram": "https://www.instagram.com/find_sg_properties/",
     "tiktok": "https://www.tiktok.com/@findsgproperty",
