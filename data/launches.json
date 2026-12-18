@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-17",
+"updated": "2026-12-18",
 "projects": [
 {
 "id": "52114381",
@@ -276,176 +276,6 @@
 ]
 },
 {
-"id": "141550799",
-"name": "Lentor Signature",
-"price": null,
-"district": "D26",
-"area": "Mandai / Upper Thomson",
-"address": "",
-"beds": "",
-"type": "Condo",
-"tenure": "99 yrs Leasehold",
-"description": "Lentor Signature - The Best of Lentor by GUOCOLAND\n🏡 Approx. 553 Units | 3 Towers | 26–27 Storeys\n🛏️ Exclusive 3 & 4 BRs Type \n🌅 Unblocked Landed & Reservoir Views\n🚇 Sheltered to Lentor MRT (TEL)\n🛍️ Next to Lentor Modern Mall\n🌳 Park Connector Right Below",
-"unit_mix": [],
-"nearby": {
-"MRT / LRT": [
-[
-"Lentor (TE5)",
-"0.49KM"
-],
-[
-"Yio Chu Kang (NS15)",
-"1.44KM"
-],
-[
-"Mayflower (TE6)",
-"1.59KM"
-]
-],
-"Schools": [
-[
-"MAPLEBEAR EXPLORERS PTE. LTD.",
-"0.42KM"
-],
-[
-"LITTLE FOOTPRINTS PRESCHOOL PTE LTD",
-"0.59KM"
-],
-[
-"SAFARI HOUSE PRESCHOOL THOMSON",
-"0.61KM"
-],
-[
-"MY FIRST SKOOL",
-"0.66KM"
-]
-],
-"Supermarkets": [
-[
-"HAO MART PTE. LTD.",
-"1.54KM"
-],
-[
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"1.55KM"
-]
-],
-"Clinics and hospitals": [
-[
-"THE CHUNGKIAW FAMILY PRACTICE PTE LTD",
-"0.87KM"
-],
-[
-"Eterna Medical Clinic",
-"1.10KM"
-],
-[
-"TAN MEDICARE CLINIC PTE LTD",
-"1.10KM"
-]
-]
-},
-"address_full": "D26 Mandai / Upper Thomson",
-"psf_from": null,
-"plans_count": 0,
-"developer": "GuocoLand",
-"units": 553,
-"top": "Q1 of 2029",
-"top_year": 2029,
-"image": "images/p/141550799.jpg",
-"gallery": [
-"images/p/141550799-1.jpg",
-"images/p/141550799-2.jpg",
-"images/p/141550799-3.jpg"
-]
-},
-{
-"id": "146139322",
-"name": "North Park Central",
-"price": null,
-"district": "D27",
-"area": "Sembawang / Yishun",
-"address": "51 Yishun Central 1",
-"beds": "",
-"type": "Condo",
-"tenure": "99 yrs Leasehold",
-"description": "$59",
-"unit_mix": [],
-"nearby": {
-"MRT / LRT": [
-[
-"Yishun (NS13)",
-"0.17KM"
-],
-[
-"Khatib (NS14)",
-"1.45KM"
-],
-[
-"Canberra (NS12)",
-"1.64KM"
-]
-],
-"Schools": [
-[
-"APPLE TREE PLAYHOUSE PTE LTD",
-"0.22KM"
-],
-[
-"THE ORANGE ACADEMY (YISHUN) PTE LTD",
-"0.22KM"
-],
-[
-"EAGER BEAVER SCHOOLHOUSE 1 PTE. LTD.",
-"0.22KM"
-],
-[
-"SUNFLOWER PRESCHOOL @ NSE PTE. LTD.",
-"0.26KM"
-]
-],
-"Supermarkets": [
-[
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.08KM"
-],
-[
-"SONG FISH DEALER PTE LTD",
-"0.08KM"
-],
-[
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.17KM"
-]
-],
-"Clinics and hospitals": [
-[
-"Pidemco Medical Centre Pte Ltd",
-"0.38KM"
-],
-[
-"HEALTHWAY MEDICAL CLINIC",
-"0.43KM"
-],
-[
-"SHENTON FAMILY MEDICAL CLINIC (YISHUN)",
-"0.44KM"
-]
-]
-},
-"address_full": "D27 Sembawang / Yishun • 51 Yishun Central 1",
-"psf_from": null,
-"plans_count": 0,
-"developer": "Frasers Property Singapore",
-"units": 110,
-"top": "Q2 of 2026",
-"top_year": 2026,
-"image": "",
-"gallery": [
-"images/p/146139322-1.jpg"
-]
-},
-{
 "id": "52114375",
 "name": "One Chuan Grove",
 "price": null,
@@ -634,6 +464,176 @@
 "images/p/136346015-2.jpg",
 "images/p/136346015-3.jpg",
 "images/p/136346015-4.jpg"
+]
+},
+{
+"id": "141550799",
+"name": "Lentor Signature",
+"price": null,
+"district": "D26",
+"area": "Mandai / Upper Thomson",
+"address": "",
+"beds": "",
+"type": "Condo",
+"tenure": "99 yrs Leasehold",
+"description": "Lentor Signature - The Best of Lentor by GUOCOLAND\n🏡 Approx. 553 Units | 3 Towers | 26–27 Storeys\n🛏️ Exclusive 3 & 4 BRs Type \n🌅 Unblocked Landed & Reservoir Views\n🚇 Sheltered to Lentor MRT (TEL)\n🛍️ Next to Lentor Modern Mall\n🌳 Park Connector Right Below",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Lentor (TE5)",
+"0.49KM"
+],
+[
+"Yio Chu Kang (NS15)",
+"1.44KM"
+],
+[
+"Mayflower (TE6)",
+"1.59KM"
+]
+],
+"Schools": [
+[
+"MAPLEBEAR EXPLORERS PTE. LTD.",
+"0.42KM"
+],
+[
+"LITTLE FOOTPRINTS PRESCHOOL PTE LTD",
+"0.59KM"
+],
+[
+"SAFARI HOUSE PRESCHOOL THOMSON",
+"0.61KM"
+],
+[
+"MY FIRST SKOOL",
+"0.66KM"
+]
+],
+"Supermarkets": [
+[
+"HAO MART PTE. LTD.",
+"1.54KM"
+],
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"1.55KM"
+]
+],
+"Clinics and hospitals": [
+[
+"THE CHUNGKIAW FAMILY PRACTICE PTE LTD",
+"0.87KM"
+],
+[
+"Eterna Medical Clinic",
+"1.10KM"
+],
+[
+"TAN MEDICARE CLINIC PTE LTD",
+"1.10KM"
+]
+]
+},
+"address_full": "D26 Mandai / Upper Thomson",
+"psf_from": null,
+"plans_count": 0,
+"developer": "GuocoLand",
+"units": 553,
+"top": "Q1 of 2029",
+"top_year": 2029,
+"image": "images/p/141550799.jpg",
+"gallery": [
+"images/p/141550799-1.jpg",
+"images/p/141550799-2.jpg",
+"images/p/141550799-3.jpg"
+]
+},
+{
+"id": "146139322",
+"name": "North Park Central",
+"price": null,
+"district": "D27",
+"area": "Sembawang / Yishun",
+"address": "51 Yishun Central 1",
+"beds": "",
+"type": "Condo",
+"tenure": "99 yrs Leasehold",
+"description": "$59",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Yishun (NS13)",
+"0.17KM"
+],
+[
+"Khatib (NS14)",
+"1.45KM"
+],
+[
+"Canberra (NS12)",
+"1.64KM"
+]
+],
+"Schools": [
+[
+"APPLE TREE PLAYHOUSE PTE LTD",
+"0.22KM"
+],
+[
+"THE ORANGE ACADEMY (YISHUN) PTE LTD",
+"0.22KM"
+],
+[
+"EAGER BEAVER SCHOOLHOUSE 1 PTE. LTD.",
+"0.22KM"
+],
+[
+"SUNFLOWER PRESCHOOL @ NSE PTE. LTD.",
+"0.26KM"
+]
+],
+"Supermarkets": [
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.08KM"
+],
+[
+"SONG FISH DEALER PTE LTD",
+"0.08KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.17KM"
+]
+],
+"Clinics and hospitals": [
+[
+"Pidemco Medical Centre Pte Ltd",
+"0.38KM"
+],
+[
+"HEALTHWAY MEDICAL CLINIC",
+"0.43KM"
+],
+[
+"SHENTON FAMILY MEDICAL CLINIC (YISHUN)",
+"0.44KM"
+]
+]
+},
+"address_full": "D27 Sembawang / Yishun • 51 Yishun Central 1",
+"psf_from": null,
+"plans_count": 0,
+"developer": "Frasers Property Singapore",
+"units": 110,
+"top": "Q2 of 2026",
+"top_year": 2026,
+"image": "",
+"gallery": [
+"images/p/146139322-1.jpg"
 ]
 },
 {
@@ -1789,61 +1789,57 @@
 ],
 [
 "Serangoon North (CR9)",
-"1.36KM"
+"1.51KM"
 ],
 [
 "Fernvale (SW5)",
-"1.69KM"
+"1.79KM"
 ]
 ],
 "Schools": [
 [
 "Sunflower Kinderhub Pte Ltd",
-"0.16KM"
+"0.35KM"
 ],
 [
 "IKIDS WORLD PTE. LTD.",
-"0.42KM"
+"0.39KM"
 ],
 [
-"MAPLEBEAR SMART LEARNERS PTE LTD",
-"0.75KM"
+"STAR LEARNERS @ SENGKANG WEST PTE LTD",
+"0.81KM"
 ],
 [
-"MINDCHAMPS PRESCHOOL @ BUANGKOK PTE LTD",
-"0.75KM"
-],
-[
-"WHARTON PRESCHOOL PTE. LTD.",
-"0.75KM"
+"SDM-MORIAH PRESCHOOL (GREENWICH) PTE LTD",
+"0.88KM"
 ]
 ],
 "Supermarkets": [
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.81KM"
-],
-[
-"SHENG SIONG SUPERMARKET PTE LTD",
 "0.88KM"
 ],
 [
+"SHENG SIONG SUPERMARKET PTE LTD",
+"0.95KM"
+],
+[
 "PRIME SUPERMARKET (1996) PTE LTD",
-"1.00KM"
+"1.14KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "Phoenix Medical Group",
-"0.81KM"
+"0.88KM"
 ],
 [
-"CHEN FAMILY CLINIC",
-"1.40KM"
+"Well Family Clinic & Surgery",
+"1.37KM"
 ],
 [
-"Lifelink 24Hrs Clinic & Surgery",
-"1.40KM"
+"INTEMEDICAL 24 HOUR CLINIC",
+"1.49KM"
 ]
 ]
 },
@@ -4661,127 +4657,6 @@
 "plan": "images/p/28177830-plan.jpg"
 },
 {
-"id": "28177827",
-"name": "Penrith",
-"price": 1501000,
-"district": "D03",
-"area": "Alexandra / Commonwealth",
-"address": "Margaret Drive",
-"beds": "2,3,4",
-"type": "Condo",
-"tenure": "99 yrs Leasehold",
-"description": "Set in the heart of Queenstown, Penrith ushers in a new chapter of sophisticated living. This 99-year leasehold residence offers 462 thoughtfully designed units that combine timeless elegance with modern comfort. Just a 4-minute walk to Queenstown MRT, residents enjoy seamless access to Orchard Road, the CBD, and key destinations island-wide. More than an address, Penrith is a symbol of prestige and refinement.",
-"unit_mix": [
-{
-"type": "2 Bedroom",
-"size": "614 sqft",
-"price": "$1,501,000 - $1,895,000"
-},
-{
-"type": "2 Bedroom Premium",
-"size": "678 sqft",
-"price": "$1,671,000 - $2,064,000"
-},
-{
-"type": "3 Bedroom",
-"size": "786-850 sqft",
-"price": "$1,983,000 - $2,285,000"
-},
-{
-"type": "3 Bedroom Premium",
-"size": "936-1,066 sqft",
-"price": "$2,442,000 - $3,224,000"
-},
-{
-"type": "4 Bedroom",
-"size": "1,173 sqft",
-"price": "$3,542,000 - $3,542,000"
-},
-{
-"type": "4 Bedroom Premium",
-"size": "1,281 sqft",
-"price": "$3,878,000 - $3,935,000"
-}
-],
-"nearby": {
-"MRT / LRT": [
-[
-"Queenstown (EW19)",
-"0.32KM"
-],
-[
-"Redhill (EW18)",
-"1.12KM"
-],
-[
-"Commonwealth (EW20)",
-"1.38KM"
-],
-[
-"Napier (TE12)",
-"1.67KM"
-]
-],
-"Schools": [
-[
-"Queenstown Primary School",
-"0.13KM"
-],
-[
-"MY FIRST SKOOL",
-"0.14KM"
-],
-[
-"Queenstown Good Shepherd Kindergarten",
-"0.16KM"
-]
-],
-"Supermarkets": [
-[
-"SHENG SIONG SUPERMARKET PTE LTD",
-"0.13KM"
-],
-[
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.42KM"
-],
-[
-"BLUEWATER SEAFOOD PTE. LTD.",
-"0.86KM"
-]
-],
-"Clinics and hospitals": [
-[
-"Dawson Medical Clinic",
-"0.13KM"
-],
-[
-"The Family Practice@ Skyville",
-"0.13KM"
-],
-[
-"SOONG CLINIC AND SURGERY",
-"0.76KM"
-]
-]
-},
-"address_full": "72 Margaret Drive",
-"psf_from": 2445,
-"plans_count": 9,
-"developer": "GuocoLand /\nHong Leong Holdings /\nHong Realty",
-"units": 462,
-"top": "Q1 of 2031",
-"top_year": 2031,
-"image": "images/p/28177827.jpg",
-"gallery": [
-"images/p/28177827-1.jpg",
-"images/p/28177827-2.jpg",
-"images/p/28177827-3.jpg",
-"images/p/28177827-4.jpg"
-],
-"plan": "images/p/28177827-plan.jpg"
-},
-{
 "id": "39506271",
 "name": "Faber Residence",
 "price": 1277000,
@@ -6929,7 +6804,7 @@
 ]
 ]
 },
-"address_full": "11 Tampines Street 62",
+"address_full": "9 Tampines Street 62",
 "psf_from": 2157,
 "plans_count": 60,
 "developer": "UOL/ SINGAPORE LAND/ CAPITALAND",
@@ -15171,25 +15046,25 @@
 "MRT / LRT": [
 [
 "Yio Chu Kang (NS15)",
-"1.43KM"
+"1.44KM"
 ]
 ],
 "Schools": [
 [
 "The Grange International Preschool",
-"0.22KM"
+"0.24KM"
 ],
 [
 "KINDERLAND PRESCHOOL",
-"0.22KM"
+"0.24KM"
 ],
 [
 "KIDDIWINKIE SCHOOLHOUSE@GRANDSTAND PTE LTD",
-"0.46KM"
+"0.48KM"
 ],
 [
 "RAFFLES KIDZ @ YIO CHU KANG PTE. LTD.",
-"0.53KM"
+"0.50KM"
 ]
 ],
 "Supermarkets": [
@@ -15199,17 +15074,17 @@
 ],
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
-"1.53KM"
+"1.51KM"
 ],
 [
 "NTUC FAIRPRICE CO-OPERATIVE LTD",
-"1.92KM"
+"1.90KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "Phoenix Medical Group",
-"1.53KM"
+"1.51KM"
 ],
 [
 "LEE CLINIC AND SURGERY",
@@ -15217,7 +15092,7 @@
 ],
 [
 "THE CHUNGKIAW FAMILY PRACTICE PTE LTD",
-"1.77KM"
+"1.79KM"
 ]
 ]
 },
@@ -16161,21 +16036,21 @@
 "Schools": [
 [
 "Quayside Isle Preparatory School",
-"0.91KM"
+"0.89KM"
 ],
 [
 "ISLANDER PRE-SCHOOL PTE LTD",
-"1.02KM"
+"1.03KM"
 ]
 ],
 "Supermarkets": [
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.67KM"
+"0.65KM"
 ]
 ]
 },
-"address_full": "62 Cove Drive",
+"address_full": "56 Cove Drive",
 "psf_from": null,
 "plans_count": 7,
 "developer": "Green Collection Pte Ltd",
