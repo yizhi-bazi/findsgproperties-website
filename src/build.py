@@ -1001,7 +1001,7 @@ def launch_page(p):
             table += f'<p class="small muted">{e(SRC_URA)}</p>'
         past = f"""<h2>What nearby homes sold for</h2>
       {table or '<p>See what private homes nearby have sold for, month by month, from URA\'s caveat records.</p>'}
-      <p><a class="btn ghost" href="{root}transactions.html?market=pte&amp;district={dnum:02d}">All past sales in District {dnum}</a></p>"""
+      <p><a class="btn ghost" href="{root}transactions.html?market=pte&amp;district={dnum:02d}">District {dnum} sales, last 5 years</a></p>"""
     price = f"From S${p['price']:,}" if p.get("price") else "Price on request"
     psf = f'<p class="small muted" style="margin:4px 0 0;text-align:right">from S${p["psf_from"]:,} psf</p>' if p.get("psf_from") and p.get("price") else ""
     sub = " in ".join(x for x in [p.get("type") or "", p.get("area", "")] if x)
