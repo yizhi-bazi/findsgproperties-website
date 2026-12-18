@@ -164,6 +164,13 @@ def crumbs_schema(title, path):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList",
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
 
+def ga_tag():
+    gid = S.get("ga_id")
+    if not gid:
+        return ""
+    return (f'\n<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>'
+            f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{gid}');</script>")
+
 def head(title, desc, path, root, image=None, schema=None):
     full_title = " ".join(title.split())
     title, desc = seo_title(title), seo_desc(desc)
@@ -192,7 +199,7 @@ def head(title, desc, path, root, image=None, schema=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}assets/style.css?v={V_CSS}">
-{sch}
+{sch}{ga_tag()}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -251,7 +258,7 @@ def footer(root, extra_js=""):
         <li><a href="{root}calculators.html#stamp-duty-calc">Stamp duty</a></li>
         <li><a href="{root}calculators.html#mortgage-calc">Mortgage</a></li>
         <li><a href="{root}calculators.html#afford-calc">Affordability</a></li>
-        <li><a href="{root}sell.html">Sell your HDB</a></li>
+        <li><a href="{root}sell.html">Sell your home</a></li>
         <li><a href="{root}transactions.html">Past transactions</a></li>
         <li><a href="{root}knowledge.html">Property knowledge</a></li>
         <li><a href="{root}transactions.html#towns">HDB prices by town</a></li>
@@ -264,7 +271,7 @@ def footer(root, extra_js=""):
     <p class="small data-src">{e(SRC_BOTH)}</p>
     <div class="legal">
       <span>{e(cea_line())}</span>
-      <span class="copy-line">© {date.today().year} FindSGProperties.com</span>
+      <span class="copy-line">© {date.today().year} FindSGProperties.com · <a href="{root}privacy.html">Privacy</a></span>
     </div>
   </div>
 </footer>
@@ -1586,6 +1593,22 @@ page("sell.html", "Sell Your Home in Singapore: HDB, Condo & Landed Guide, Free 
      "How to sell your HDB flat, condo or landed home: OTP, timeline, Seller's Stamp Duty, loan and CPF refund, and your cash from selling. Get a free price review.",
      sell, "sell.html")
 
+
+# ---------------------------------------------------------------- privacy
+privacy = f"""<section class="page-head"><div class="wrap"><h1>Privacy</h1><p>What this website collects, and what it doesn't.</p></div></section>
+<section class="section tight"><div class="wrap" style="max-width:72ch">
+<h2>Your enquiries</h2>
+<p>Our forms don't send anything to us by themselves. They prepare a WhatsApp message for you to read and send. Once you send it, we use your name, number and the details you gave only to reply and to help with that enquiry. Ask us any time to see, correct or delete your details.</p>
+<h2>Your shortlist and calculator entries</h2>
+<p>Homes you shortlist and some calculator dates are saved in your own browser so they're there when you come back. They never leave your device, and clearing your browser data removes them.</p>
+""" + ("""<h2>Visitor counts</h2>
+<p>We use Google Analytics to count visits: how many people visit, which pages they view, roughly where they are, what kind of device they use, and how many WhatsApp enquiries are started. It uses cookies to tell new visits from returning ones. We see totals only, never who you are, and we don't use it for advertising. You can block it with your browser's privacy settings or Google's <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">opt-out add-on</a>.</p>
+""" if S.get("ga_id") else "") + f"""<h2>Maps and videos</h2>
+<p>Maps open from Google and videos play from YouTube only when you choose to open them. Video preview pictures and our fonts load from Google. Google's own privacy policy applies to these.</p>
+<h2>Contact</h2>
+<p>For any question about your personal data, email <a href="mailto:{S['email']}">{S['email']}</a> or WhatsApp us on {S['phone']}.</p>
+</div></section>"""
+page("privacy.html", "Privacy | FindSGProperties.com", "How FindSGProperties.com handles your enquiries, your shortlist and visitor counts.", privacy, "privacy.html")
 # ---------------------------------------------------------------- news
 from datetime import datetime
 import re as _re2
@@ -2225,7 +2248,85 @@ def _admin_card(t, d, u, secret=False):
     if secret:
         return f'<a class="admin-card secret" href="{u}"{ext}><span class="admin-conf">{_LOCK} Confidential</span><h3>{e(t)}<span class="admin-go" aria-hidden="true">↗</span></h3><p>{e(d)}</p></a>'
     return f'<a class="admin-card" href="{u}"{ext}><h3>{e(t)}<span class="admin-go" aria-hidden="true">{"↗" if ext else "›"}</span></h3><p>{e(d)}</p></a>'
+
+def stats_html():
+    """Visitor dashboard for the team page, from data/stats.json (fetched nightly, never committed)."""
+    try:
+        st = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "stats.json")))
+    except Exception:
+        st = None
+    head_ = '<div class="admin-group st"><h2>Website visitors</h2>'
+    if not st or (not st.get("ga") and not st.get("sc")):
+        msg = "Visitor numbers will show here once Google Analytics and Search Console are connected."
+        if st and st.get("errors"):
+            msg += " Last try: " + "; ".join(st["errors"])
+        return head_ + f'<p class="small muted">{e(msg)}</p></div>'
+    n = lambda v: f"{int(v):,}"
+    out = [head_, f'<p class="small muted">Updated every night. Last update: {e(st.get("updated",""))}.</p>']
+    def bars(rows, key, label, val="visitors"):
+        if not rows:
+            return ""
+        mx = max(r[val] for r in rows) or 1
+        return (f'<div class="st-card"><h3>{e(label)}</h3>' + "".join(
+            f'<div class="st-bar"><span class="st-bl">{e(str(r[key]))}</span><span class="st-bt"><i style="width:{max(2, r[val] / mx * 100):.0f}%"></i></span><span class="st-bv">{n(r[val])}</span></div>'
+            for r in rows) + '</div>')
+    def nice(path):
+        path = path.split("?")[0]
+        if path in ("/", "/index", "/index.html"):
+            return "Home page"
+        return path.strip("/").replace(".html", "").replace("-", " ").replace("/", " › ")
+    ga = st.get("ga")
+    if ga:
+        t = ga["totals"]; ev = ga.get("events", {})
+        wa7 = sum(v.get("d7", 0) for v in ev.values()); wa30 = sum(v.get("d30", 0) for v in ev.values())
+        tiles = [("Yesterday", t["yesterday"]), ("Last 7 days", t["d7"]), ("Last 30 days", t["d30"])]
+        out.append('<div class="st-tiles">' + "".join(
+            f'<div class="st-tile"><span class="st-k">{k}</span><span class="st-v">{n(v["visitors"])}</span><span class="st-s">visitors · {n(v["views"])} page views</span></div>' for k, v in tiles)
+            + f'<div class="st-tile wa"><span class="st-k">WhatsApp enquiries started</span><span class="st-v">{n(wa30)}</span><span class="st-s">last 30 days · {n(wa7)} in the last 7 days</span></div></div>')
+        d = ga.get("daily", [])
+        if d:
+            mx = max([x["visitors"] for x in d] + [1]); W, H, bw = 1000, 170, 1000 / len(d)
+            rects = "".join(
+                f'<g class="st-col"><rect x="{i*bw:.1f}" y="0" width="{bw:.1f}" height="{H}" fill="transparent"/><rect x="{i*bw+1.5:.1f}" y="{H - x["visitors"]/mx*(H-8):.1f}" width="{bw-3:.1f}" height="{x["visitors"]/mx*(H-8):.1f}" rx="2" fill="#1b2433"/>'
+                f'<title>{datetime.strptime(x["date"], "%Y-%m-%d").strftime("%a %d %b")}: {n(x["visitors"])} visitors, {n(x["views"])} page views</title></g>'
+                for i, x in enumerate(d))
+            first = datetime.strptime(d[0]["date"], "%Y-%m-%d").strftime("%d %b"); last = datetime.strptime(d[-1]["date"], "%Y-%m-%d").strftime("%d %b")
+            out.append(f'<div class="st-card"><h3>Visitors per day, last 30 days</h3><svg class="st-chart" viewBox="0 0 {W} {H+18}" role="img" aria-label="Visitors per day for the last 30 days">'
+                       f'<line x1="0" y1="{H}" x2="{W}" y2="{H}" stroke="#dfe4ea"/>{rects}<text x="0" y="{H+15}" font-size="13" fill="#5b6672">{first}</text><text x="{W}" y="{H+15}" font-size="13" fill="#5b6672" text-anchor="end">{last}</text>'
+                       f'<text x="2" y="13" font-size="13" fill="#5b6672">busiest day: {n(mx)}</text></svg><p class="small muted" style="margin:6px 0 0">Point at a bar to see that day.</p></div>')
+        pages = ga.get("pages", [])
+        if pages:
+            out.append('<div class="st-card"><h3>Most-viewed pages, last 30 days</h3><div class="scroll"><table class="st-table"><thead><tr><th>Page</th><th>Views</th><th>Visitors</th></tr></thead><tbody>'
+                       + "".join(f'<tr><td><a href="{e(p["page"].lstrip("/") or "index.html")}">{e(nice(p["page"]))}</a></td><td>{n(p["views"])}</td><td>{n(p["visitors"])}</td></tr>' for p in pages)
+                       + '</tbody></table></div></div>')
+        out.append('<div class="st-grid">'
+                   + bars(ga.get("sources", []), "name", "How visitors found us")
+                   + bars([{"name": {"(direct)": "Typed in or bookmarked", "(not set)": "Unknown"}.get(x["name"], x["name"]), "visitors": x["visitors"]} for x in ga.get("referrers", [])], "name", "Top websites and apps sending visitors")
+                   + bars(ga.get("devices", []), "name", "Phone or computer")
+                   + bars(ga.get("places", []), "name", "Where visitors are")
+                   + bars([{"name": nice(x["page"]), "clicks": x["clicks"]} for x in ga.get("wa_pages", [])], "name", "Pages where WhatsApp enquiries start", "clicks")
+                   + '</div>')
+    sc = st.get("sc")
+    if sc:
+        out.append(f'<h3 class="st-sub">Google search, {e(sc["from"])} to {e(sc["to"])}</h3><div class="st-tiles">'
+                   f'<div class="st-tile"><span class="st-k">Shown in Google</span><span class="st-v">{n(sc["impressions"])}</span><span class="st-s">times our pages appeared in results</span></div>'
+                   f'<div class="st-tile"><span class="st-k">Clicks from Google</span><span class="st-v">{n(sc["clicks"])}</span><span class="st-s">{sc["ctr"]*100:.1f}% of the times shown</span></div>'
+                   f'<div class="st-tile"><span class="st-k">Average position</span><span class="st-v">{sc["position"]:.1f}</span><span class="st-s">1 is the top result</span></div></div>')
+        if sc.get("queries"):
+            out.append('<div class="st-card"><h3>What people searched to find us</h3><div class="scroll"><table class="st-table"><thead><tr><th>Search words</th><th>Clicks</th><th>Shown</th><th>Position</th></tr></thead><tbody>'
+                       + "".join(f'<tr><td>{e(q["q"])}</td><td>{n(q["clicks"])}</td><td>{n(q["impressions"])}</td><td>{q["position"]:.1f}</td></tr>' for q in sc["queries"])
+                       + '</tbody></table></div></div>')
+        if sc.get("pages"):
+            out.append('<div class="st-card"><h3>Pages people reach from Google</h3><div class="scroll"><table class="st-table"><thead><tr><th>Page</th><th>Clicks</th><th>Shown</th></tr></thead><tbody>'
+                       + "".join(f'<tr><td>{e(nice(p["page"]))}</td><td>{n(p["clicks"])}</td><td>{n(p["impressions"])}</td></tr>' for p in sc["pages"])
+                       + '</tbody></table></div></div>')
+    if st.get("errors"):
+        out.append('<p class="small muted">Not available: ' + e("; ".join(st["errors"])) + '</p>')
+    out.append('<p class="small muted">Counts only, from Google Analytics and Google Search Console. Visitors are not identified.</p></div>')
+    return "".join(out)
+
 admin_body = ('<section class="page-head admin-hero"><div class="wrap"><p class="admin-kicker">FindSGProperties.com · team only</p><h1>Team tools</h1><p>Shortcuts for our team. This page isn\'t linked from the site or shown in search results, and our tools need our own sign-in.</p></div></section><section class="section tight"><div class="wrap">'
+    + stats_html()
     + "".join(f'<div class="admin-group g{gi}"><h2><span class="admin-ico" aria-hidden="true">{ADMIN_ICONS[gi]}</span>{e(g)}</h2><p class="small muted">{e(gd)}</p><div class="admin-grid">' + "".join(_admin_card(*x) for x in items) + '</div></div>' for gi, (g, gd, items) in enumerate(ADMIN_GROUPS))
     + '<p class="small muted" style="margin-top:18px">The 2006 to 2026 sale history comes from agency exports, so it stays in Claude for our own research and is never put on this website.</p></div></section>')
 # The tools list is encrypted with the team password (PBKDF2 + AES-GCM), so it isn't in the page source.

@@ -983,3 +983,20 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 #sellsky .sglow{animation:glow 4s ease-in-out infinite alternate}
 #sellsky .tag{animation-delay:.8s}
 @media (prefers-reduced-motion:reduce){#sellsky .ag{transform:translateX(160px)}#sellsky *{animation:none!important}#sellsky .tag{opacity:1}}
+
+/* Team page: website visitors */
+.admin-group.st{margin-bottom:40px}
+.st-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:14px 0 18px}
+.st-tile{display:grid;gap:2px;padding:16px 18px;border:1px solid #dfe4ea;border-radius:14px;background:#fff}
+.st-tile.wa{border-color:#1D8A4E;background:#F1FAF5}
+.st-k{font-size:.9rem;color:#5b6672;font-weight:600}.st-v{font-size:2rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.st-s{font-size:.82rem;color:#5b6672}
+.st-card{padding:18px 20px;border:1px solid #dfe4ea;border-radius:14px;background:#fff;margin-bottom:18px}
+.st-card h3{font-size:1rem;margin:0 0 12px}
+.st-chart{width:100%;height:auto;display:block}.st-col:hover rect+rect{fill:#D62828}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 18px}
+.st-bar{display:grid;grid-template-columns:minmax(0,9rem) 1fr 3.5rem;gap:10px;align-items:center;font-size:.9rem;margin:6px 0}
+.st-bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.st-bt{height:10px;background:#eef1f4;border-radius:5px;overflow:hidden}.st-bt i{display:block;height:100%;background:#1b2433;border-radius:5px}
+.st-bv{text-align:right;font-variant-numeric:tabular-nums}
+.st-table{width:100%;border-collapse:collapse;font-size:.92rem}.st-table th,.st-table td{padding:7px 8px;border-bottom:1px solid #eef1f4;text-align:right}
+.st-table th:first-child,.st-table td:first-child{text-align:left}.st-table th{font-size:.82rem;color:#5b6672;font-weight:600}
+.st-sub{margin:26px 0 0;font-size:1.15rem}

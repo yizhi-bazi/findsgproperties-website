@@ -1,3 +1,4 @@
 data/ura/
 __pycache__/
 *.tmp
+data/stats.json

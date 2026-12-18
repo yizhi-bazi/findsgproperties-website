@@ -46,6 +46,13 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python -u scripts/update_news.py || echo "news step failed, continuing"
 
+      - name: Fetch website visitor numbers (team page only, never committed)
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+        run: |
+          pip install --quiet google-auth requests
+          python -u scripts/fetch_stats.py || echo "stats step failed, continuing"
+
       - name: Copy photos from the old site
         env:
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}

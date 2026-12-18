@@ -13,6 +13,19 @@
     t.textContent = msg; t.classList.add("show");
     clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 2200);
   }
+  /* ---------- count WhatsApp enquiries in Google Analytics (no message text or personal details are sent) ---------- */
+  var track = function (name, extra) { try { if (window.gtag) window.gtag("event", name, extra || {}); } catch (err) {} };
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href*="wa.me"]');
+    if (a && !a.closest(".wa-out")) track("whatsapp_click", { link_place: a.closest("header,footer,.wa-float") ? "site button" : "page" });
+  }, true);
+  (function () {
+    var open0 = window.open;
+    window.open = function (u) {
+      if (typeof u === "string" && u.indexOf("wa.me") > -1) track("whatsapp_form", {});
+      return open0.apply(window, arguments);
+    };
+  })();
   function waLink(text) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
 
   /* hide images that fail to load, keeping their space */
