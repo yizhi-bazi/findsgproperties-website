@@ -320,12 +320,33 @@ def home_launch_band():
     p = next((x for x in L.get("projects", []) if x["name"].lower() == h["name"].lower()), None)
     if not p:
         return ""
-    up = UP_BY.get(p["name"].lower()) or {}
-    img = f'<img src="{p["image"]}" alt="{e(p["name"])}, artist\'s impression" loading="lazy">' if p.get("image") else ""
-    return f"""<section class="launch-band"><div class="wrap{'' if img else ' lb-solo'}">
-  {img}<div><p class="small" style="margin:0 0 4px;font-weight:700;color:var(--red)">Upcoming new launch</p><h2>{e(p["name"])}</h2><p>{e(h["line"])}</p>
-  <p class="lb-actions"><a class="btn red" href="new-launches/{p["slug"]}.html">See {e(p["name"])}</a> <a class="btn ghost" href="upcoming-launches.html">All upcoming launches</a></p></div>
-</div></section>"""
+    name = p["name"]
+    stats = "".join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in h.get("stats", []))
+    big = e(h.get("big", ""))
+    # three layers of river, each a repeating wave twice the band's width, drifting sideways
+    def wave(y, amp, n):
+        d = f"M0 {y}"
+        for i in range(n * 2):
+            x0 = i * 1600 / n
+            d += f" Q{x0 + 400 / n:.0f} {y - amp} {x0 + 800 / n:.0f} {y} T{x0 + 1600 / n:.0f} {y}"
+        return d + " V200 H0 Z"
+    waves = "".join(f'<svg class="lb-w lb-w{i}" viewBox="0 0 3200 200" preserveAspectRatio="none" aria-hidden="true"><path d="{wave(y, a, n)}"/></svg>'
+                    for i, (y, a, n) in enumerate([(120, 22, 3), (140, 16, 4), (158, 10, 5)], 1))
+    reg = wa(f"Hi, I would like to register my interest in {name}.")
+    return f"""<section class="lb" aria-labelledby="lb-h">
+  <div class="lb-glow" aria-hidden="true"></div>{waves}
+  <div class="wrap lb-in">
+    <div class="lb-txt">
+      <p class="lb-eye">{e(h.get("eyebrow", "Upcoming new launch"))}</p>
+      <h2 id="lb-h"><span>{e(name)}</span></h2>
+      <p class="lb-line">{e(h["line"])}</p>
+      <ul class="lb-stats">{stats}</ul>
+      <p class="lb-actions"><a class="btn red" href="new-launches/{p["slug"]}.html">See {e(name)}</a> <a class="btn lb-ghost" href="{reg}" target="_blank" rel="noopener">Register interest on WhatsApp</a></p>
+    </div>
+    {f'<p class="lb-big" aria-hidden="true">{big}</p>' if big else ""}
+  </div>
+</section>
+<script>(function(){{var b=document.querySelector(".lb");if(!b)return;if(!("IntersectionObserver" in window)){{b.classList.add("lb-on");return;}}var o=new IntersectionObserver(function(x){{if(x[0].isIntersecting){{b.classList.add("lb-on");o.disconnect();}}}},{{threshold:.25}});o.observe(b);}})();</script>"""
 
 def contact_section(root, heading="Questions about a property?", intro="Tell us what you're looking for, or ask about any listing. We usually reply on WhatsApp within the day."):
     return f"""<section class="section grey" id="contact">

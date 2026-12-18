@@ -544,4 +544,7 @@ LAUNCH_EDITS = {
 
 # A new launch to feature on the home page until the given date (YYYY-MM-DD). Set to None to hide.
 HOME_LAUNCH = {"name": "The River Opus", "until": "2027-03-31",
-               "line": "A 999-year new launch by the Singapore River in District 10, from Frasers Property and Mitsubishi Estate. Target preview end February 2027."}
+               "eyebrow": "Upcoming new launch · District 10",
+               "big": "999",
+               "line": "A 999-year new home by the Singapore River, from Frasers Property and Mitsubishi Estate, next to Great World.",
+               "stats": [("999-year", "lease"), ("About 407", "homes"), ("0.8 km", "to Great World MRT"), ("End Feb 2027", "target preview")]}

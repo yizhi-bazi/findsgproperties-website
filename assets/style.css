@@ -911,14 +911,36 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .hl{opacity:1;transition:opacity 3s 3s}.day .hl{opacity:0}
 @media (prefers-reduced-motion:reduce){.dawn{opacity:1}.stars{opacity:0}.sunr{transform:none}}
 @media (max-width:900px){.page-head.nl-sky .wrap{grid-template-columns:1fr}}
-.launch-band{background:var(--concrete);padding:28px 0;border-bottom:1px solid var(--line)}
-.launch-band .wrap{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:20px 32px;align-items:center}
-.launch-band img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius-m)}
-.launch-band h2{margin:0 0 6px;font-size:1.5rem}
-.launch-band p{max-width:62ch}
-.lb-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
-@media (max-width:700px){.launch-band .wrap{grid-template-columns:1fr}}
 .launch-offer{margin:0 0 22px}
-.launch-band .wrap.lb-solo{grid-template-columns:1fr}
 .mapbox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-height:64px;margin:6px 0 22px}
 .mapbox iframe{width:100%;height:360px;border:0;border-radius:var(--radius-m)}
+/* home page: featured new launch */
+.lb{position:relative;overflow:hidden;background:linear-gradient(160deg,#17202A 0%,#1d3040 55%,#20394a 100%);color:#fff;padding:72px 0 120px;isolation:isolate}
+.lb-glow{position:absolute;inset:-40% -10% auto auto;width:70%;height:140%;background:radial-gradient(closest-side,rgba(255,214,170,.18),transparent 70%);z-index:-1}
+.lb-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center}
+.lb-eye{margin:0 0 10px;font-weight:700;font-size:.95rem;color:#ff8a80}
+.lb h2{margin:0 0 14px;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1;letter-spacing:-.02em;color:#fff;overflow:hidden}
+.lb h2 span{display:inline-block}
+.lb-line{max-width:52ch;font-size:1.15rem;color:#dfe6ec;margin:0 0 24px}
+.lb-stats{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.lb-stats li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 16px;min-width:120px}
+.lb-stats b{display:block;font-size:1.15rem}.lb-stats span{font-size:.85rem;color:#c9d3db}
+.lb-actions{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.lb .lb-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.lb .lb-ghost:hover{background:#fff;color:var(--ink)}
+.lb-big{margin:0;font-size:clamp(7rem,17vw,15rem);font-weight:800;line-height:.85;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.35);background:linear-gradient(100deg,transparent 30%,rgba(255,226,190,.95) 46%,rgba(255,255,255,.9) 50%,transparent 64%) -120% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:lbshine 5.5s ease-in-out 1.2s infinite}
+@keyframes lbshine{0%{background-position:-120% 0}55%,100%{background-position:220% 0}}
+.lb-w{position:absolute;left:0;bottom:0;width:200%;height:130px;z-index:-1;animation:lbflow 26s linear infinite}
+.lb-w path{fill:rgba(120,180,210,.10)}
+.lb-w2{height:110px;animation-duration:19s;animation-direction:reverse}.lb-w2 path{fill:rgba(120,180,210,.13)}
+.lb-w3{height:90px;animation-duration:13s}.lb-w3 path{fill:rgba(255,255,255,.07)}
+@keyframes lbflow{to{transform:translateX(-50%)}}
+/* one entrance when the band scrolls into view */
+.lb h2 span,.lb-line,.lb-stats li,.lb-actions,.lb-eye{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.lb h2 span{transform:translateY(100%)}
+.lb.lb-on h2 span,.lb.lb-on .lb-line,.lb.lb-on .lb-stats li,.lb.lb-on .lb-actions,.lb.lb-on .lb-eye{opacity:1;transform:none}
+.lb.lb-on h2 span{transition-delay:.1s}.lb.lb-on .lb-line{transition-delay:.3s}
+.lb.lb-on .lb-stats li:nth-child(1){transition-delay:.45s}.lb.lb-on .lb-stats li:nth-child(2){transition-delay:.55s}.lb.lb-on .lb-stats li:nth-child(3){transition-delay:.65s}.lb.lb-on .lb-stats li:nth-child(4){transition-delay:.75s}
+.lb.lb-on .lb-actions{transition-delay:.9s}
+@media (max-width:800px){.lb{padding:52px 0 110px}.lb-in{grid-template-columns:1fr}.lb-big{position:absolute;right:-10px;top:14px;font-size:9rem;opacity:.5;z-index:-1}}
+@media (prefers-reduced-motion:reduce){.lb-w,.lb-big{animation:none}.lb h2 span,.lb-line,.lb-stats li,.lb-actions,.lb-eye{opacity:1;transform:none;transition:none}}
