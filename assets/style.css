@@ -967,3 +967,19 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 @media (max-width:800px){.lb-photo::before{background:linear-gradient(180deg,rgba(17,25,34,.88),rgba(17,25,34,.95))}}
 .lb-cred{position:absolute;right:12px;bottom:6px;margin:0;font-size:.7rem;color:rgba(255,255,255,.65);z-index:2}
 .lb-cred a{color:inherit}
+
+/* Sell page: house, garden and agent with FOR SALE banner */
+.page-head.sell-sky .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media (max-width:900px){.page-head.sell-sky .wrap{grid-template-columns:1fr}}
+#sellsky .ag{animation:agwalk 22s ease-in-out infinite}
+@keyframes agwalk{0%,4%{transform:translateX(70px)}46%,54%{transform:translateX(535px)}96%,100%{transform:translateX(70px)}}
+#sellsky .cl{animation:cloud 90s linear infinite}
+@keyframes cloud{from{transform:translateX(-120px)}to{transform:translateX(680px)}}
+#sellsky .fl{transform-box:fill-box;transform-origin:bottom center;animation:flsway 3s ease-in-out infinite alternate}
+@keyframes flsway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+#sellsky .sway2{transform-box:fill-box;transform-origin:bottom center;animation:flsway 5s ease-in-out infinite alternate}
+#sellsky .flag{transform-box:fill-box;transform-origin:bottom left;animation:flag 4s ease-in-out infinite}
+@keyframes flag{0%,60%{transform:rotate(0)}75%,90%{transform:rotate(-80deg)}100%{transform:rotate(0)}}
+#sellsky .sglow{animation:glow 4s ease-in-out infinite alternate}
+#sellsky .tag{animation-delay:.8s}
+@media (prefers-reduced-motion:reduce){#sellsky .ag{transform:translateX(160px)}#sellsky *{animation:none!important}#sellsky .tag{opacity:1}}

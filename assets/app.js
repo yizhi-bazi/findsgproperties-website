@@ -563,6 +563,37 @@
     calcPr();
   }
 
+
+  /* ---------- Seller's Stamp Duty check (private homes) ---------- */
+  var ssd = $("#ssd");
+  if (ssd) {
+    var f0 = ssd.elements, today = new Date();
+    var iso = function (d) { return d.toISOString().slice(0, 10); };
+    if (!f0.sell.value) f0.sell.value = iso(today);
+    if (!f0.buy.value) { var b = new Date(today); b.setFullYear(b.getFullYear() - 2); f0.buy.value = iso(b); }
+    var calcSsd = function () {
+      var f = ssd.elements, buy = f.buy.value, sell = f.sell.value, price = num(f.price.value), out = $("#ssd-out"), note = $("#ssd-note");
+      if (!buy || !sell) { out.textContent = "–"; note.textContent = "Enter both dates."; return; }
+      var bd = new Date(buy + "T00:00:00"), sd = new Date(sell + "T00:00:00");
+      if (sd < bd) { out.textContent = "–"; note.textContent = "The selling date is before the buying date."; return; }
+      var rates = buy >= "2025-07-04" ? [16, 12, 8, 4] : buy >= "2017-03-11" ? [12, 8, 4] : [16, 12, 8, 4];
+      var yr = 0;
+      while (yr < rates.length) { var lim = new Date(bd); lim.setFullYear(lim.getFullYear() + yr + 1); if (sd < lim) break; yr++; }
+      if (yr >= rates.length) {
+        out.textContent = "S$0";
+        note.textContent = "You'll have held the home for more than " + rates.length + " years, so no SSD is payable.";
+        return;
+      }
+      var free = new Date(bd); free.setFullYear(free.getFullYear() + rates.length);
+      out.textContent = money(Math.floor(price * rates[yr] / 100));
+      note.textContent = rates[yr] + "% (sold in year " + (yr + 1) + " of ownership). No SSD if you sell from " + free.toLocaleDateString("en-SG", { day: "numeric", month: "short", year: "numeric" }) + ". SSD is on the higher of the price or market value.";
+    };
+    ssd.addEventListener("input", calcSsd);
+    ssd.addEventListener("change", calcSsd);
+    ssd.addEventListener("submit", function (e) { e.preventDefault(); });
+    calcSsd();
+  }
+
   /* ---------- loan-to-value quick picks ---------- */
   $$(".ltv-chips button").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -652,6 +683,62 @@ const cb=$('cta-pro');if(cb&&!rm&&matchMedia('(hover:hover)').matches){cb.addEve
 if($('lc-p')){['lc-p','lc-r','lc-n'].forEach(x=>$(x).addEventListener('input',c));c();}}
 
 /* Motion: New launches sunrise scene */
+/* Sell page: house with garden and letterbox, agent walking with a FOR SALE banner */
+{const sv=document.getElementById('sellsky');
+if(sv){
+const O='#2B3640',P=276,R=292;
+let s=`<defs><linearGradient id="ssk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D8F0"/><stop offset=".75" stop-color="#E4F1F4"/><stop offset="1" stop-color="#F9E9CF"/></linearGradient><radialGradient id="ssg"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".95"/><stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/></radialGradient></defs>`;
+s+=`<rect width="600" height="340" fill="url(#ssk)"/><circle class="sglow" cx="520" cy="64" r="70" fill="url(#ssg)"/><circle cx="520" cy="64" r="24" fill="#FFCF5C"/>`;
+// clouds drift slowly across
+const cloud=(y,sc,d,delay)=>`<g class="cl" style="animation-duration:${d}s;animation-delay:${delay}s"><g transform="translate(0,${y}) scale(${sc})" fill="#fff" opacity=".92"><ellipse cx="0" cy="0" rx="26" ry="12"/><ellipse cx="20" cy="-8" rx="20" ry="14"/><ellipse cx="42" cy="0" rx="24" ry="11"/></g></g>`;
+s+=cloud(58,1,80,-10)+cloud(100,.75,95,-55)+cloud(40,.6,110,-85);
+// distant trees
+s+=`<path d="M0 218 C40 196 70 206 100 196 C140 182 170 204 210 198 L210 222 H0Z M390 222 V196 C430 184 460 200 500 190 C540 180 570 196 600 192 V222Z" fill="#9CCB8B"/>`;
+// lawn
+s+=`<rect x="0" y="214" width="600" height="${P-214}" fill="#8DC66C"/><path d="M0 214 H600" stroke="#7AB65B" stroke-width="2"/>`;
+// tree left, bush right
+s+=`<rect x="116" y="176" width="9" height="46" rx="3" fill="#8B5E3C" stroke="${O}" stroke-width="1.5"/><g class="sway2"><circle cx="120" cy="164" r="30" fill="#5FA052" stroke="${O}" stroke-width="2"/><circle cx="100" cy="176" r="18" fill="#6DB35E" stroke="${O}" stroke-width="2"/><circle cx="141" cy="178" r="16" fill="#6DB35E" stroke="${O}" stroke-width="2"/></g>`;
+s+=`<ellipse cx="470" cy="214" rx="34" ry="20" fill="#6DB35E" stroke="${O}" stroke-width="2"/><ellipse cx="500" cy="218" rx="22" ry="14" fill="#5FA052" stroke="${O}" stroke-width="2"/>`;
+// house
+s+=`<rect x="226" y="122" width="16" height="30" fill="#C8553D" stroke="${O}" stroke-width="2"/>`;
+s+=`<rect x="214" y="138" width="172" height="84" rx="3" fill="#FFF4E0" stroke="${O}" stroke-width="2"/>`;
+s+=`<path d="M200 142 L300 82 L400 142Z" fill="#D9534F" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><circle cx="300" cy="118" r="10" fill="#BFE3F5" stroke="${O}" stroke-width="2"/><path d="M300 108v20M290 118h20" stroke="${O}" stroke-width="1.5"/>`;
+const win=(x)=>`<rect x="${x}" y="156" width="40" height="34" rx="2" fill="#BFE3F5" stroke="${O}" stroke-width="2"/><path d="M${x+20} 156v34M${x} 173h40" stroke="${O}" stroke-width="1.5"/><path d="M${x+4} 160 l10 10" stroke="#fff" stroke-width="2" opacity=".7"/><rect x="${x-3}" y="190" width="46" height="8" rx="2" fill="#A0673F" stroke="${O}" stroke-width="1.5"/>`
+ +[0,1,2,3,4].map(i=>`<circle class="fl" style="animation-delay:${-i*.4}s" cx="${x+3+i*8.5}" cy="188" r="3.2" fill="${['#E86FA8','#F2B134','#fff','#D62828','#E86FA8'][i]}" stroke="${O}" stroke-width=".8"/>`).join('');
+s+=win(230)+win(330);
+s+=`<rect x="285" y="166" width="30" height="56" rx="2" fill="#2E7D6B" stroke="${O}" stroke-width="2"/><circle cx="309" cy="196" r="2" fill="#FFD27A"/><rect x="281" y="160" width="38" height="6" rx="2" fill="#C8553D" stroke="${O}" stroke-width="1.5"/>`;
+// path to the pavement
+s+=`<path d="M285 222 H315 L330 ${P} H270Z" fill="#E6DFCF" stroke="${O}" stroke-width="1.5"/>`;
+// flower beds along the front
+let fb='';for(let x=20;x<590;x+=13){if(x>262&&x<338)continue;const c=['#E86FA8','#F2B134','#fff','#D62828','#B48CE0'][(x/13|0)%5],h=10+(x*7)%6;
+ fb+=`<g class="fl" style="animation-delay:${-(x%9)*.35}s"><path d="M${x} 250 v-${h}" stroke="#3F7A4F" stroke-width="1.6"/><circle cx="${x}" cy="${250-h}" r="3.6" fill="${c}" stroke="${O}" stroke-width=".8"/></g>`}
+s+=fb;
+// picket fence with a gap for the gate
+let fe='';for(let x=4;x<600;x+=12){if(x>258&&x<342)continue;fe+=`<path d="M${x} 270 V250 l3.5 -5 l3.5 5 V270Z" fill="#fff" stroke="${O}" stroke-width="1.2"/>`}
+s+=`<rect x="0" y="254" width="260" height="4" fill="#fff" stroke="${O}" stroke-width="1"/><rect x="340" y="254" width="260" height="4" fill="#fff" stroke="${O}" stroke-width="1"/>`+fe;
+// letterbox by the gate
+s+=`<rect x="352" y="238" width="5" height="34" fill="#8B5E3C" stroke="${O}" stroke-width="1.2"/><path d="M340 240 V226 a14 9 0 0 1 28 0 V240Z" fill="#2E6FB5" stroke="${O}" stroke-width="1.6"/><path d="M344 232 h12" stroke="${O}" stroke-width="1.2"/><g class="flag"><rect x="367" y="218" width="2.4" height="16" fill="${O}"/><rect x="369" y="218" width="9" height="6" fill="#D62828" stroke="${O}" stroke-width=".8"/></g>`;
+// pavement and road
+s+=`<rect x="0" y="${P-6}" width="600" height="${R-P+6}" fill="#E6E1D6"/><path d="M0 ${P-6} H600" stroke="#C9C2B2" stroke-width="2"/><rect x="0" y="${R}" width="600" height="${340-R}" fill="#5E6973"/><rect x="0" y="${R}" width="600" height="3" fill="#C9C2B2"/>`;
+for(let x=6;x<600;x+=30)s+=`<rect x="${x}" y="${(R+340)/2}" width="16" height="2" fill="#F2EBD3" opacity=".85"/>`;
+const car=(c,dir,cls,y,delay,dur)=>`<g class="${cls}" style="animation-delay:${delay}s;animation-duration:${dur}s"><g transform="translate(0,${y}) scale(${dir>0?1.7:-1.7},1.7)"><rect x="0" y="-5" width="26" height="5" rx="2" fill="${c}" stroke="${O}" stroke-width=".5"/><path d="M5 -5 L8 -9 H18 L21 -5Z" fill="${c}" stroke="${O}" stroke-width=".5"/><path d="M8.6 -5.6 L10 -8.2 H13 V-5.6Z M14 -5.6 V-8.2 H17.6 L19.6 -5.6Z" fill="#CFE3F0"/><circle cx="6" cy="0" r="2.4" fill="#1E242A"/><circle cx="20" cy="0" r="2.4" fill="#1E242A"/></g></g>`;
+s+=car('#F2B134',1,'carR',R+18,-2,11)+car('#2E6FB5',1,'carR',R+18,-8,11)+car('#D62828',-1,'carL',R+38,-5,13)+car('#F2F2F2',-1,'carL',R+38,-11.5,13);
+// the agent: dark suit, red tie, banner held up with both hands
+const ag=`<g class="ag"><g transform="translate(0,${P+4}) scale(2.1)">
+<g class="bob">
+<line class="leg" x1="-1.4" y1="-9" x2="-1.4" y2="-.6" stroke="#1F2B3A" stroke-width="2.2" stroke-linecap="round"/><line class="leg b" x1="1.4" y1="-9" x2="1.4" y2="-.6" stroke="#1F2B3A" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M-4 -21 Q0 -22.5 4 -21 L4.4 -9 H-4.4Z" fill="#1F2B3A"/><path d="M-1.6 -21.3 L0 -17 L1.6 -21.3Z" fill="#fff"/><path d="M-.6 -20.4 L.6 -20.4 L.9 -15 L0 -13.6 L-.9 -15Z" fill="#D62828"/>
+<path d="M-3.8 -20.4 L-7.2 -27.5" stroke="#1F2B3A" stroke-width="2" stroke-linecap="round"/><path d="M3.8 -20.4 L7.2 -27.5" stroke="#1F2B3A" stroke-width="2" stroke-linecap="round"/>
+<circle cx="-7.4" cy="-28.4" r="1.2" fill="#E0AC85"/><circle cx="7.4" cy="-28.4" r="1.2" fill="#E0AC85"/>
+<rect x="-1" y="-23.6" width="2" height="2.4" fill="#E0AC85"/><circle cx="0" cy="-26.2" r="3.3" fill="#E0AC85"/><path d="M-3.4 -26.6 Q-3.2 -30.2 0 -30 Q3.3 -30.2 3.4 -26.6 Q2 -28.4 0 -28.2 Q-2 -28.4 -3.4 -26.6Z" fill="#2A2420"/>
+<circle cx="-1.1" cy="-26" r=".35" fill="#2A2420"/><circle cx="1.1" cy="-26" r=".35" fill="#2A2420"/><path d="M-1 -24.6 Q0 -23.8 1 -24.6" stroke="#8A4A3A" stroke-width=".4" fill="none"/>
+<path d="M-7.6 -28.8 V-34" stroke="#8B5E3C" stroke-width=".8"/><path d="M7.6 -28.8 V-34" stroke="#8B5E3C" stroke-width=".8"/>
+<rect x="-14" y="-41.5" width="28" height="9.5" rx="1" fill="#D62828" stroke="${O}" stroke-width=".5"/>
+<text x="0" y="-34.6" text-anchor="middle" font-family="Hanken Grotesk,system-ui,sans-serif" font-weight="800" font-size="5.6" fill="#fff" letter-spacing=".3">FOR SALE</text>
+</g></g></g>`;
+s+=ag;
+s+=`<g class="tag" font-family="Hanken Grotesk,system-ui,sans-serif" font-weight="600" fill="#17202A"><text x="18" y="46" font-size="21">Every home</text><text x="18" y="72" font-size="21">has its buyer.</text></g>`;
+sv.innerHTML=s}}
 {const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,sv=document.getElementById('nlsky');
 if(sv){
 const G=250,RB=262,PB=271,SX=432,SY=78;

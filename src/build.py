@@ -460,7 +460,7 @@ home = f"""
     <div class="services">
       <a class="service" href="new-launches.html"><img src="{asset('skywaters-residences-AQEpn1lvKqTj8bRr.png', 900)}" alt="" loading="lazy"><div><h3>New launches</h3><p>Developer prices with no agent fees for buyers, plus showflat bookings.</p></div></a>
       <a class="service" href="listings.html"><img src="{asset('living-room-1-YX4bp5RRkQSe1kqY.jpeg', 700)}" alt="" loading="lazy"><div><h3>HDB and private resale</h3><p>Photos, 360° tours and nearby schools for every listing.</p></div></a>
-      <a class="service" href="sell.html"><img src="{asset('1x1_calculating_financial_budget_for-dOq4oxQ29LsLEyny.png', 700)}" alt="" loading="lazy"><div><h3>Selling your home</h3><p>A free price review and a step-by-step HDB resale timeline.</p></div></a>
+      <a class="service" href="sell.html"><img src="{asset('1x1_calculating_financial_budget_for-dOq4oxQ29LsLEyny.png', 700)}" alt="" loading="lazy"><div><h3>Selling your home</h3><p>A free price review and step-by-step guides for HDB, condo and landed sales.</p></div></a>
     </div>
   </div>
 </section>
@@ -1432,8 +1432,8 @@ steps = [
     ("Complete and hand over the keys", "HDB confirms the completion date. Both parties sign at HDB (lawyers can attend for you), you hand over the keys, and the buyer pays you the pro-rated property tax."),
 ]
 sell = f"""
-<section class="page-head"><div class="wrap"><h1>Sell your HDB flat</h1><p>Sell on your own with our step-by-step guide, or let us handle it. Start with a free price review either way.</p></div></section>
-<section class="section tight">
+<section class="page-head sell-sky"><div class="wrap"><div><h1>Sell your home</h1><p>HDB flat, condo or landed: sell on your own with our step-by-step guides, or let us handle it. Start with a free price review either way.</p><p class="btn-row" style="margin-top:20px"><a class="btn red" href="#hdb-guide">Selling an HDB flat</a><a class="btn ghost" href="#private-guide">Selling a condo or landed home</a></p></div><svg class="nlsvg" id="sellsky" viewBox="0 0 600 340" role="img" aria-label="A house with a garden and letterbox by the road, and an agent in a suit walking past holding a FOR SALE banner"></svg></div></section>
+<section class="section tight" id="hdb-guide">
   <div class="wrap split" style="align-items:start">
     <div>
       <h2>The HDB resale process, step by step</h2>
@@ -1535,16 +1535,55 @@ sell = f"""
     <p class="small muted" style="margin-top:18px">A simplified guide based on HDB's resale procedures as at December 2026. Rules can change, so check the latest on hdb.gov.sg or ask us. Timings vary from case to case.</p>
   </div>
 </section>
+<section class="section" id="private-guide">
+  <div class="wrap">
+    <div class="section-head"><div><h2>Selling a condo, EC or landed home</h2><p>Private homes don't go through HDB. You, the buyer and your lawyers handle the sale under the Option to Purchase, and it usually takes about 3 to 4 months from first offer to completion.</p></div></div>
+
+    <h3 class="tl-title">Before you list</h3>
+    <div class="grid cols-3">
+      <div class="panel"><h3>Seller's Stamp Duty</h3><p>If you sell within the holding period, you pay SSD on the higher of the price or market value. Homes bought on or after 4 July 2025 have a 4-year holding period. Check yours with the calculator below.</p></div>
+      <div class="panel"><h3>Your home loan</h3><p>Ask your bank for the redemption amount and whether a lock-in period or prepayment penalty applies. Banks usually want written notice of about 1 to 3 months before you redeem.</p></div>
+      <div class="panel"><h3>Your CPF</h3><p>The CPF used for the home, plus accrued interest, goes back to your CPF account from the sale. Check the figure in my cpf (Home Ownership dashboard).</p></div>
+      <div class="panel"><h3>Your price</h3><p>Look at recent sales in your development and nearby ones, by size, floor and facing. <a href="transactions.html?market=pte">Browse private sales</a> or ask us for a free price review.</p></div>
+      <div class="panel"><h3>A conveyancing lawyer</h3><p>You'll need a lawyer to act on the sale: checking the OTP, receiving the deposit, redeeming your loan and refunding CPF at completion.</p></div>
+      <div class="panel"><h3>Your next home</h3><p>Since 28 July 2026 there's no 15-month wait to buy a non-subsidised HDB resale flat without an HDB loan. A 30-month wait still applies for a BTO, a new EC, housing grants or an HDB loan.</p></div>
+    </div>
+
+    <h3 class="tl-title">The Option to Purchase and completion</h3>
+    <ol class="steps-tl">
+      <li><span class="when">Day 0</span><h4>Grant the OTP</h4><p>Once you agree on a price, you sign the OTP and the buyer pays the Option Fee, usually 1% of the price. While the OTP is valid you can't sell to anyone else.</p></li>
+      <li><span class="when">Usually within 14 days</span><h4>The buyer exercises the OTP</h4><p>The buyer signs and pays the Option Exercise Fee, usually 4%, making a 5% deposit. The OTP then becomes a binding contract. If the buyer doesn't exercise, you keep the Option Fee.</p></li>
+      <li><span class="when">Within 14 days of exercise</span><h4>The buyer pays stamp duty</h4><p>Buyer's Stamp Duty is the buyer's to pay. If SSD applies to you, your lawyer arranges payment to IRAS.</p></li>
+      <li><span class="when">Usually 8 to 12 weeks after exercise</span><h4>Completion</h4><p>The buyer pays the balance. Your lawyer pays off your loan, refunds your CPF with accrued interest, and pays the rest to you. You hand over the keys.</p></li>
+    </ol>
+
+    <div class="panel tl-plan" id="ssd-calc">
+      <h3 class="tl-title" style="margin-top:0">Do I pay Seller's Stamp Duty?</h3>
+      <form class="calc" id="ssd" style="margin:0">
+        <div class="inputs">
+          <div class="form-grid">
+            <div class="field"><label for="ssd-buy">Date you bought (OTP exercised)</label><input type="date" id="ssd-buy" name="buy"></div>
+            <div class="field"><label for="ssd-sell">Expected date you sell</label><input type="date" id="ssd-sell" name="sell"></div>
+          </div>
+          <div class="field"><label for="ssd-price">Expected selling price (S$)</label><input id="ssd-price" name="price" inputmode="numeric" value="1800000"></div>
+        </div>
+        <div class="output" aria-live="polite"><div id="ssd-label">Seller's Stamp Duty</div><div class="big" id="ssd-out">–</div><p class="note" id="ssd-note"></p></div>
+      </form>
+      <p class="small muted" style="margin:12px 0 0">Rates from IRAS. Bought on or after 4 July 2025: 16%, 12%, 8% or 4% if sold within 1, 2, 3 or 4 years. Bought from 11 March 2017 to 3 July 2025: 12%, 8% or 4% within 1, 2 or 3 years. Some situations count the holding period differently, such as inherited homes. Check <a href="https://www.iras.gov.sg/taxes/stamp-duty/for-property/selling-or-disposing-property/seller's-stamp-duty-(ssd)-for-residential-property" target="_blank" rel="noopener">IRAS</a> or ask your lawyer.</p>
+    </div>
+    <p class="small muted" style="margin-top:18px">A simplified guide as at December 2026. Rules can change, and every sale is different. Timings and fees are typical, not fixed.</p>
+  </div>
+</section>
 <section class="section">
   <div class="wrap">
     <div class="section-head"><div><h2>Selling videos</h2></div></div>
     <div class="videos">{''.join(yt(v, t) for v, t in VIDEOS['sell'])}</div>
   </div>
 </section>
-{contact_section('', 'Rather have us sell it for you?', "We handle pricing, photos, 360° tours, advertising, viewings and all the HDB paperwork.")}
+{contact_section('', 'Rather have us sell it for you?', "We handle pricing, photos, 360° tours, advertising, viewings and the paperwork, for HDB flats, condos and landed homes.")}
 """
-page("sell.html", "Sell Your HDB Flat: Step-by-Step Guide & Free Price Review | FindSGProperties.com",
-     "How to sell your HDB flat: eligibility, asking price, OTP, resale application and completion timeline. Get a free price review with recent sales in your block.",
+page("sell.html", "Sell Your Home in Singapore: HDB, Condo & Landed Guide, Free Price Review | FindSGProperties.com",
+     "How to sell your HDB flat, condo or landed home: OTP, timeline, Seller's Stamp Duty, loan and CPF refund, and your cash from selling. Get a free price review.",
      sell, "sell.html")
 
 # ---------------------------------------------------------------- news
@@ -2170,7 +2209,7 @@ ADMIN_GROUPS = [
         ("Past transactions (public)", "What visitors see: HDB resale prices since 1990 and private home sales for the last 5 years only. For private sales since 2006, use Private home prices since 2006 above.", "transactions.html"),
         ("Calculators", "Stamp duty, monthly instalment and how much a client can borrow.", "calculators.html"),
         ("Tell us what you need", "The buyer's requirements form.", "find-a-home.html"),
-        ("Sell your HDB", "Valuation and the selling timeline.", "sell.html"),
+        ("Sell your home", "HDB, condo or landed: valuation and the selling timeline.", "sell.html"),
         ("Property knowledge", "Guides on fees, loans, valuation and the resale process.", "knowledge.html"),
         ("Buy", "Our listings.", "listings.html"),
     ]),
