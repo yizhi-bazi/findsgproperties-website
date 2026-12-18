@@ -6,8 +6,8 @@ HDB_RESOURCE = "d_8b84c4ee58e3cfc0ece0d773c8ca6abc"  # data.gov.sg HDB resale pr
 SITE = {
     "name": "FindSGProperties.com",
     "url": "https://findsgproperties.com",
-    "ga_id": "",        # Google Analytics measurement ID (G-...); empty = no tracking
-    "ga_property": "",  # Google Analytics property ID (numbers), read by scripts/fetch_stats.py
+    "ga_id": "G-E757ES5RF8",        # Google Analytics measurement ID (G-...); empty = no tracking
+    "ga_property": "570932851",  # Google Analytics property ID (numbers), read by scripts/fetch_stats.py
     "agent": "Daniel Ho",
     "agent_reg": "R058874E",
     "agency": "ERA Realty Network Pte Ltd",
