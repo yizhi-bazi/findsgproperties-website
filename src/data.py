@@ -524,6 +524,15 @@ LAUNCH_EDITS = {
         "address_full": "489 to 497 River Valley Road (former Valley Point)",
         "top": "2031 (target)",
         "top_year": 2031,
+        # free-licence photos of the area (credits are read from scripts/area_photos.json)
+        "area_photos": [
+            ("Singapore_River_at_River_Valley_facing_west.jpg", "River Valley from above, with today's Fraser Suites tower (left), on the site of The River Opus"),
+            ("Singapore_River_at_Robertson_Quay_2022_08_14.jpg", "The Singapore River at Robertson Quay"),
+            ("Alkaff_Bridge.jpg", "Alkaff Bridge, on the river walk"),
+            ("Robertson_Bridge_2022_08_14.jpg", "Robertson Bridge and the riverside park connector"),
+            ("TE15_Great_World_MRT_upper_concourse_20221221_122155.jpg", "Great World MRT station, Thomson–East Coast Line"),
+            ("Singapore_river_in_River_Valley_facing_North_west.jpg", "Condos along the river in River Valley"),
+        ],
         "map_q": "Valley Point, 491 River Valley Road, Singapore 248371",
         "map_note": "On River Valley Road, on the site of Valley Point and Fraser Suites, next to Great World mall.",
         "facts": [("Towers", "3, of 20 to 26 storeys"), ("Unit types", "1-bedroom + study to 5-bedroom, including 30 sky villas")],
@@ -556,6 +565,7 @@ LAUNCH_EDITS = {
 
 # A new launch to feature on the home page until the given date (YYYY-MM-DD). Set to None to hide.
 HOME_LAUNCH = {"name": "The River Opus", "until": "2027-03-31",
+               "photo": "Singapore_River_at_Robertson_Quay_2022_08_14.jpg",
                "eyebrow": "Upcoming new launch · District 10",
                "big": "999",
                "line": "A 999-year new home by the Singapore River, from Frasers Property and Mitsubishi Estate, next to Great World.",

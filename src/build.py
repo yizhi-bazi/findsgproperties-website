@@ -312,6 +312,28 @@ def listing_card(l, root, order):
   </div>
 </article>"""
 
+# free-licence area photos (from Wikimedia Commons); each needs its credit and licence shown
+try:
+    AREA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts", "area_photos.json"), encoding="utf-8"))
+except (FileNotFoundError, ValueError):
+    AREA = {}
+
+def area_credit(f):
+    m = AREA.get(f) or {}
+    return (f'Photo: <a href="{e(m.get("page", ""))}" target="_blank" rel="noopener">{e(m.get("artist", ""))}</a>, '
+            f'<a href="{e(m.get("licurl", ""))}" target="_blank" rel="noopener">{e(m.get("license", ""))}</a>, via Wikimedia Commons (resized)')
+
+def area_fig(f, cap, root):
+    return (f'<figure class="area-fig"><img src="{root}images/area/{f}" alt="{e(cap)}" loading="lazy">'
+            f'<figcaption>{e(cap)}<span>{area_credit(f)}</span></figcaption></figure>')
+
+def area_gallery(p, name, root):
+    ph = [x for x in (p.get("area_photos") or []) if x[0] in AREA]
+    if not ph:
+        return ""
+    return (f'<h2>Around {e(name)}</h2><p class="small">Photos of the neighbourhood today. The project itself hasn\'t been built yet, and the developer hasn\'t released its artist\'s impressions.</p>'
+            f'<div class="area-gal">{"".join(area_fig(f, c, root) for f, c in ph)}</div>')
+
 def home_launch_band():
     h = HOME_LAUNCH
     if not h or date.today().isoformat() > h.get("until", "9999"):
@@ -333,8 +355,11 @@ def home_launch_band():
     waves = "".join(f'<svg class="lb-w lb-w{i}" viewBox="0 0 3200 200" preserveAspectRatio="none" aria-hidden="true"><path d="{wave(y, a, n)}"/></svg>'
                     for i, (y, a, n) in enumerate([(120, 22, 3), (140, 16, 4), (158, 10, 5)], 1))
     reg = wa(f"Hi, I would like to register my interest in {name}.")
-    return f"""<section class="lb" aria-labelledby="lb-h">
-  <div class="lb-glow" aria-hidden="true"></div>{waves}
+    ph = h.get("photo") if h.get("photo") in AREA else None
+    bg = f'<img class="lb-bg" src="images/area/{ph}" alt="" aria-hidden="true">' if ph else ""
+    cred = f'<p class="lb-cred">{area_credit(ph)}</p>' if ph else ""
+    return f"""<section class="lb{' lb-photo' if ph else ''}" aria-labelledby="lb-h">
+  {bg}<div class="lb-glow" aria-hidden="true"></div>{waves}{cred}
   <div class="wrap lb-in">
     <div class="lb-txt">
       <p class="lb-eye">{e(h.get("eyebrow", "Upcoming new launch"))}</p>
@@ -1066,6 +1091,7 @@ def launch_page(p):
       <dl class="keyfacts">{keyfacts}</dl>
       {units_html}
       {about}
+      {area_gallery(p, name, root)}
       {sister_html(p, name)}
       {('<h2>' + e(name) + ': common questions</h2><div class="faq">' + "".join(f'<details class="faq-item"><summary>{e(q)}</summary><p>{e(x)}</p></details>' for q, x in p["faq"]) + '</div>' + (f'<p class="small"><a href="{root}{p["guide"]}">Read our full guide to {e(name)}</a></p>' if p.get("guide") else "")) if p.get("faq") else ""}
       {plan}
@@ -1774,7 +1800,7 @@ for g in KB.GUIDES:
 </div></section>
 <section class="section tight"><div class="wrap narrow kb-article">
   <div class="kb-short"><b>In short</b><p>{e(g['summary'])}</p></div>
-  {g['body'].replace("{{SISTER}}", sister_html(LAUNCH_EDITS.get("The River Opus", {}), "The River Opus").replace("<h2>", "<h3>").replace("</h2>", "</h3>")) if "{{SISTER}}" in g["body"] else g['body']}
+  {re.sub(r"\{\{FIG:([^|}]+)\|([^}]+)\}\}", lambda mm: area_fig(mm.group(1), mm.group(2), "../") if mm.group(1) in AREA else "", g['body'].replace("{{SISTER}}", sister_html(LAUNCH_EDITS.get("The River Opus", {}), "The River Opus").replace("<h2>", "<h3>").replace("</h2>", "</h3>")) if "{{SISTER}}" in g["body"] else g['body'])}
   <div class="kb-ask"><p><b>Not sure how this applies to you?</b> Tell us your situation and we'll go through it with you.</p>
   <a class="btn wa" href="{wa(msg)}" target="_blank" rel="noopener">Ask us on WhatsApp</a></div>
   <h2 class="kb-src-h">Sources</h2><ul class="kb-src">{srcs}</ul>

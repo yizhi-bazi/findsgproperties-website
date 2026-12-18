@@ -494,6 +494,8 @@ GUIDES = [
 <p>The River Opus will replace Valley Point (an office and shopping block) and Fraser Suites Singapore at 491, 491A and 491B River Valley Road, in District 10. Frasers Property and Mitsubishi Estate announced the redevelopment on 30 September 2026, as a joint venture that Frasers Property holds 51% of and Mitsubishi Estate 49%.</p>
 <p>The plan is for about 407 homes, including sky villas, a new 184-unit Fraser Suites serviced residence, and shops and restaurants facing the Singapore River. Valley Point and Fraser Suites are due to close on 31 March 2027.</p>
 
+{{FIG:Singapore_River_at_River_Valley_facing_west.jpg|River Valley from above, with today's Fraser Suites tower (left), on the site of The River Opus}}
+
 <h2>Why the 999-year lease matters</h2>
 <p>Most new condos in Singapore sit on 99-year land. A 999-year lease is close to freehold in practice: the remaining lease won't shrink enough in your lifetime to affect bank loans, CPF use or resale value. That's unusual for a new launch this close to Orchard and the city centre.</p>
 
