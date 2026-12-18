@@ -1,5 +1,5 @@
 """Builds the static FindSGProperties.com site into ../site from data.py."""
-import json, os, html, re
+import json, os, html, re, urllib.parse
 from collections import defaultdict
 from datetime import date
 from data import *
@@ -868,6 +868,19 @@ def ura_district_stats(dnum, ec):
 def month_label(m):
     return date(int(m[:4]), int(m[5:7]), 1).strftime("%b %Y")
 
+def map_html(p, name):
+    """Location map: the map loads only when the visitor asks for it, so Google isn't contacted on every page view."""
+    q = p.get("map_q")
+    if not q:
+        return ""
+    qs = urllib.parse.quote(q)
+    return f"""<h2>Location</h2>
+      <p>{e(p.get("map_note") or q)}</p>
+      <div class="mapbox" data-src="https://maps.google.com/maps?q={qs}&amp;z=15&amp;output=embed" data-title="Map of {e(name)}">
+        <button type="button" class="btn ghost" onclick="var b=this.parentNode,f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.dataset.title;f.loading='lazy';b.innerHTML='';b.appendChild(f)">Show map</button>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query={qs}" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>"""
+
 def ura_project_sales(dnum, project):
     """New sales of one project from URA's caveat records: first month and since launch."""
     try:
@@ -1034,6 +1047,7 @@ def launch_page(p):
       {about}
       {sister_html(p, name)}
       {plan}
+      {map_html(p, name)}
       {nearby}
       {past}
     </div>

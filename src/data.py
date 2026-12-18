@@ -524,6 +524,8 @@ LAUNCH_EDITS = {
         "address_full": "489 to 497 River Valley Road (former Valley Point)",
         "top": "2031 (target)",
         "top_year": 2031,
+        "map_q": "Valley Point, 491 River Valley Road, Singapore 248371",
+        "map_note": "On River Valley Road, on the site of Valley Point and Fraser Suites, next to Great World mall.",
         "facts": [("Towers", "3, of 20 to 26 storeys"), ("Unit types", "1-bedroom + study to 5-bedroom, including 30 sky villas")],
         # the feed's images carry the agency's watermark, so show none until we have clean ones
         "image": None,
