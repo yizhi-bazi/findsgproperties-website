@@ -973,6 +973,9 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 @media (max-width:900px){.page-head.sell-sky .wrap{grid-template-columns:1fr}}
 #sellsky .ag{animation:agwalk 22s ease-in-out infinite}
 @keyframes agwalk{0%,4%{transform:translateX(70px)}46%,54%{transform:translateX(535px)}96%,100%{transform:translateX(70px)}}
+#sellsky .scR{animation:scR 12s linear infinite}#sellsky .scL{animation:scL 14s linear infinite}
+@keyframes scR{from{transform:translateX(-100px)}to{transform:translateX(700px)}}
+@keyframes scL{from{transform:translateX(700px)}to{transform:translateX(-100px)}}
 #sellsky .cl{animation:cloud 90s linear infinite}
 @keyframes cloud{from{transform:translateX(-120px)}to{transform:translateX(680px)}}
 #sellsky .fl{transform-box:fill-box;transform-origin:bottom center;animation:flsway 3s ease-in-out infinite alternate}

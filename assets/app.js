@@ -734,8 +734,8 @@ s+=`<rect x="352" y="238" width="5" height="34" fill="#8B5E3C" stroke="${O}" str
 // pavement and road
 s+=`<rect x="0" y="${P-6}" width="600" height="${R-P+6}" fill="#E6E1D6"/><path d="M0 ${P-6} H600" stroke="#C9C2B2" stroke-width="2"/><rect x="0" y="${R}" width="600" height="${340-R}" fill="#5E6973"/><rect x="0" y="${R}" width="600" height="3" fill="#C9C2B2"/>`;
 for(let x=6;x<600;x+=30)s+=`<rect x="${x}" y="${(R+340)/2}" width="16" height="2" fill="#F2EBD3" opacity=".85"/>`;
-const car=(c,dir,cls,y,delay,dur)=>`<g class="${cls}" style="animation-delay:${delay}s;animation-duration:${dur}s"><g transform="translate(0,${y}) scale(${dir>0?1.7:-1.7},1.7)"><rect x="0" y="-5" width="26" height="5" rx="2" fill="${c}" stroke="${O}" stroke-width=".5"/><path d="M5 -5 L8 -9 H18 L21 -5Z" fill="${c}" stroke="${O}" stroke-width=".5"/><path d="M8.6 -5.6 L10 -8.2 H13 V-5.6Z M14 -5.6 V-8.2 H17.6 L19.6 -5.6Z" fill="#CFE3F0"/><circle cx="6" cy="0" r="2.4" fill="#1E242A"/><circle cx="20" cy="0" r="2.4" fill="#1E242A"/></g></g>`;
-s+=car('#F2B134',1,'carR',R+18,-2,11)+car('#2E6FB5',1,'carR',R+18,-8,11)+car('#D62828',-1,'carL',R+38,-5,13)+car('#F2F2F2',-1,'carL',R+38,-11.5,13);
+const car=(c,dir,cls,y,delay,dur)=>`<g class="${cls}" style="animation-delay:${delay}s;animation-duration:${dur}s"><g transform="translate(0,${y}) scale(${dir>0?2.6:-2.6},2.6)"><rect x="0" y="-5" width="26" height="5" rx="2" fill="${c}" stroke="${O}" stroke-width=".5"/><path d="M5 -5 L8 -9 H18 L21 -5Z" fill="${c}" stroke="${O}" stroke-width=".5"/><path d="M8.6 -5.6 L10 -8.2 H13 V-5.6Z M14 -5.6 V-8.2 H17.6 L19.6 -5.6Z" fill="#CFE3F0"/><circle cx="6" cy="0" r="2.4" fill="#1E242A"/><circle cx="20" cy="0" r="2.4" fill="#1E242A"/></g></g>`;
+s+=car('#F2B134',1,'scR',R+20,-2,12)+car('#2E6FB5',1,'scR',R+20,-8,12)+car('#D62828',-1,'scL',R+42,-5,14)+car('#F2F2F2',-1,'scL',R+42,-12,14);
 // the agent: dark suit, red tie, banner held up with both hands
 const ag=`<g class="ag"><g transform="translate(0,${P+4}) scale(2.1)">
 <g class="bob">
