@@ -2252,7 +2252,7 @@ def _admin_card(t, d, u, secret=False):
 def stats_html():
     """Visitor dashboard for the team page, from data/stats.json (fetched nightly, never committed)."""
     try:
-        st = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "stats.json")))
+        st = json.load(open(os.environ.get("STATS_PATH") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "stats.json")))
     except Exception:
         st = None
     head_ = '<div class="admin-group st"><h2>Website visitors</h2>'

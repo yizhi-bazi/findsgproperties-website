@@ -2,13 +2,13 @@
 
 Reads Google Analytics (GA4 Data API) and Google Search Console with a read-only
 service account. The key comes from the GOOGLE_SA_JSON secret. The result goes to
-data/stats.json, which is git-ignored: the repository is public, so the numbers are
-only ever shown inside the encrypted team page.
+$STATS_PATH (outside the published folder in CI; data/stats.json locally, git-ignored).
+The numbers are only ever shown inside the encrypted team page.
 """
 import json, os, sys, datetime as dt
 from urllib.parse import quote
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "stats.json")
+OUT = os.environ.get("STATS_PATH") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "stats.json")
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 from data import SITE as S  # noqa: E402
 

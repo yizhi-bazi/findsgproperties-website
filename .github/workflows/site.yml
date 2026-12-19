@@ -16,6 +16,9 @@ concurrency:
   group: site
   cancel-in-progress: false
 
+env:
+  STATS_PATH: /tmp/site-stats.json
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -73,6 +76,8 @@ jobs:
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
         run: python src/build.py
 
+      - name: Keep private files out of the published site
+        run: rm -f data/stats.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
