@@ -701,8 +701,9 @@ if($('lc-p')){['lc-p','lc-r','lc-n'].forEach(x=>$(x).addEventListener('input',c)
 if(sv){
 const O='#2B3640',SK='#E0AC85',SK2='#C68E66',F=262;
 // front-facing person, feet at 0, about 42 units tall
+const TILT='<animateTransform attributeName="transform" type="rotate" values="0 0 -23;0 0 -23;-14 0 -23;-14 0 -23;0 0 -23;0 0 -23" keyTimes="0;.71;.76;.9;.95;1" dur="9s" repeatCount="indefinite"/>';
 const person=(o)=>{const sk=o.skin||SK;let g='';
- if(o.hair==='long')g+=`<path transform="${o.htf||''}" d="M-3.9 -26 Q-4.4 -31 0 -30.4 Q4.4 -31 3.9 -26 L4.4 -19.5 H-4.4Z" fill="${o.hc}"/>`;
+ if(o.hair==='long')g+=`<path d="M-3.9 -26 Q-4.4 -31 0 -30.4 Q4.4 -31 3.9 -26 L4.4 -19.5 H-4.4Z" fill="${o.hc}">${o.tilt?TILT:''}</path>`;
  if(o.skirt){g+=`<line x1="-1.4" y1="-6" x2="-1.4" y2="-.6" stroke="${sk}" stroke-width="1.5" stroke-linecap="round"/><line x1="1.4" y1="-6" x2="1.4" y2="-.6" stroke="${sk}" stroke-width="1.5" stroke-linecap="round"/><path d="M-1.6 -.4 h-1.8 M1.6 -.4 h1.8" stroke="${O}" stroke-width="1.1" stroke-linecap="round"/><path d="M-4.2 -12 H4.2 L5.6 -5.2 H-5.6Z" fill="${o.skirt}"/>`}
  else g+=`<line x1="-1.4" y1="-9" x2="-1.4" y2="-.6" stroke="${o.pants}" stroke-width="2.2" stroke-linecap="round"/><line x1="1.4" y1="-9" x2="1.4" y2="-.6" stroke="${o.pants}" stroke-width="2.2" stroke-linecap="round"/><path d="M-1.6 -.3 h-1.6 M1.6 -.3 h1.6" stroke="${O}" stroke-width="1.2" stroke-linecap="round"/>`;
  g+=`<path d="M-4 -21 Q0 -22.5 4 -21 L4.4 ${o.skirt?-11.5:-9} H-4.4Z" fill="${o.top}"/>`;
@@ -713,7 +714,7 @@ const person=(o)=>{const sk=o.skin||SK;let g='';
  if(o.hair==='long')h+=`<path d="M-3.4 -26.4 Q-3.2 -30.4 0 -30.2 Q3.3 -30.4 3.4 -26.4 Q1.6 -29 -1.2 -28.2 Q-2.6 -27.8 -3.4 -26.4Z" fill="${o.hc}"/>`;
  else h+=`<path d="M-3.4 -26.6 Q-3.2 -30.2 0 -30 Q3.3 -30.2 3.4 -26.6 Q2 -28.4 0 -28.2 Q-2 -28.4 -3.4 -26.6Z" fill="${o.hc}"/>`;
  h+=`<circle cx="-1.1" cy="-26" r=".35" fill="#2A2420"/><circle cx="1.1" cy="-26" r=".35" fill="#2A2420"/><circle cx="-2" cy="-24.9" r=".6" fill="#F08A7E" opacity=".5"/><circle cx="2" cy="-24.9" r=".6" fill="#F08A7E" opacity=".5"/><path d="M-1.3 -24.7 Q0 -23.2 1.3 -24.7" stroke="#8A4A3A" stroke-width=".45" fill="${o.grin?'#fff':'none'}" stroke-linecap="round"/>`;
- return `<g transform="translate(${o.x},${o.y}) scale(${o.s})"><g class="${o.cls||''}">${g}<g transform="${o.htf||''}"><g class="${o.hcls||''}">${h}</g></g>${o.extra||''}</g></g>`};
+ return `<g transform="translate(${o.x},${o.y}) scale(${o.s})"><g class="${o.cls||''}">${g}<g>${o.tilt?TILT:''}<g class="${o.hcls||''}">${h}</g></g>${o.extra||''}</g></g>`};
 let s=`<defs><linearGradient id="bwin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD3EE"/><stop offset="1" stop-color="#E6F3F7"/></linearGradient><clipPath id="bwc"><rect x="36" y="42" width="152" height="132"/></clipPath><filter id="bsh" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#2B3640" flood-opacity=".18"/></filter></defs>`;
 // wall and floor
 s+=`<rect width="600" height="${F}" fill="#F5EADB"/><rect y="${F-8}" width="600" height="8" fill="#fff" stroke="#E2D3BE"/><rect y="${F}" width="600" height="${340-F}" fill="#D9A86C"/>`;
@@ -737,10 +738,10 @@ s+=`<rect x="290" y="186" width="208" height="52" rx="14" fill="#7C9CC2" stroke=
 // rug
 s+=`<ellipse cx="300" cy="318" rx="250" ry="18" fill="#E9D3B2" opacity=".9"/>`;
 // the couple: one nods, one smiles
-s+=person({x:124,y:340,s:6.0,top:'#3D7CC9',collar:'#fff',pants:'#3B4A5A',hc:'#2A2420',hcls:'nod',grin:1,arms:`<path d="M-3.8 -20.4 L-6.2 -15.2 L-6.6 -19.6" stroke="#3D7CC9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-6.9 -21.2 V-23.9" stroke="${SK}" stroke-width="1.15" stroke-linecap="round"/><rect x="-8.3" y="-21.7" width="3.4" height="2.7" rx="1" fill="${SK}"/><path d="M-8.1 -20.8 h2.4 M-8.1 -20 h2.4" stroke="#B97E58" stroke-width=".25" stroke-linecap="round"/>`});
+s+=person({x:124,y:340,s:6.0,top:'#3D7CC9',collar:'#fff',pants:'#3B4A5A',hc:'#2A2420',hcls:'nod',grin:1,arms:`<path d="M-3.8 -20.4 L-5.8 -15.4" stroke="#3D7CC9" stroke-width="2" stroke-linecap="round"/><g><animateTransform attributeName="transform" type="rotate" values="180 -5.8 -15.4;180 -5.8 -15.4;360 -5.8 -15.4;360 -5.8 -15.4;180 -5.8 -15.4;180 -5.8 -15.4" keyTimes="0;.69;.74;.9;.95;1" dur="9s" repeatCount="indefinite"/><path d="M-5.8 -15.4 L-6.2 -19.4" stroke="#3D7CC9" stroke-width="2" stroke-linecap="round"/><path d="M-6.9 -21.2 V-23.9" stroke="${SK}" stroke-width="1.15" stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.715;.72;.915;.92;1" dur="9s" repeatCount="indefinite"/></path><rect x="-8.3" y="-21.7" width="3.4" height="2.7" rx="1" fill="${SK}"/><path d="M-8.1 -20.8 h2.4 M-8.1 -20 h2.4" stroke="#B97E58" stroke-width=".25" stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.715;.72;.915;.92;1" dur="9s" repeatCount="indefinite"/></path></g>`});
 // his arm around her shoulders: sleeve behind her, hand on her far shoulder
 s+=`<path d="M146 219 Q170 210 190 214" stroke="#3D7CC9" stroke-width="12" fill="none" stroke-linecap="round"/>`;
-s+=person({x:174,y:340,s:5.8,top:'#F2B134',skirt:'#D9534F',hair:'long',hc:'#4A2E22',cls:'bob2',grin:1,htf:'rotate(-14 0 -23)',arms:`<path d="M3.8 -20.4 L5.2 -11" stroke="#F2B134" stroke-width="2" stroke-linecap="round"/><circle cx="5.3" cy="-10.3" r="1.1" fill="${SK}"/>`});
+s+=person({x:174,y:340,s:5.8,top:'#F2B134',skirt:'#D9534F',hair:'long',hc:'#4A2E22',cls:'bob2',grin:1,tilt:1,arms:`<path d="M3.8 -20.4 L5.2 -11" stroke="#F2B134" stroke-width="2" stroke-linecap="round"/><circle cx="5.3" cy="-10.3" r="1.1" fill="${SK}"/>`});
 s+=`<circle cx="196" cy="215" r="6.6" fill="${SK}"/>`;
 // agent with clipboard and pen
 const agArms=`<path d="M-3.8 -20.4 L-4.6 -14.6 L-2.6 -15" stroke="#1F2B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="-5" y="-21.5" width="8" height="10" rx=".6" fill="#A0673F"/><rect x="-4.4" y="-20.6" width="6.8" height="8.6" fill="#fff"/><rect x="-2.2" y="-22.2" width="2.4" height="1.2" rx=".3" fill="#9AA7B2"/>${[0,1,2,3].map(i=>`<rect x="-3.8" y="${-19.4+i*2}" width="1.1" height="1.1" fill="none" stroke="#5B6672" stroke-width=".25"/><path d="M-2.2 ${-18.85+i*2} h3.8" stroke="#C9D2DA" stroke-width=".5"/><path class="mk mk${i}" d="M-3.6 ${-18.9+i*2} l.35 .4 l.7 -.9" stroke="#1D8A4E" stroke-width=".45" fill="none" stroke-linecap="round"/>`).join('')}<circle cx="-2.4" cy="-14.8" r="1.1" fill="${SK}"/><path d="M3.8 -20.4 L5 -15" stroke="#1F2B3A" stroke-width="2" stroke-linecap="round"/><g><animateTransform attributeName="transform" type="rotate" values="0 5 -15;0 5 -15;-13 5 -15;-13 5 -15;-26 5 -15;-26 5 -15;-39 5 -15;-39 5 -15;0 5 -15;0 5 -15" keyTimes="0;.16;.26;.34;.44;.52;.62;.72;.85;1" dur="9s" repeatCount="indefinite"/><path d="M5 -15 L.6 -17.2" stroke="#1F2B3A" stroke-width="2" stroke-linecap="round"/><circle cx=".2" cy="-17.4" r="1.1" fill="${SK}"/><path d="M.4 -17.6 L-2.6 -19.4" stroke="#D62828" stroke-width=".7" stroke-linecap="round"/></g>`;
@@ -749,7 +750,7 @@ s+=person({x:262,y:340,s:6.2,top:'#1F2B3A',tie:'#D62828',pants:'#1F2B3A',hc:'#2A
 const items=['Location','Near MRT','High floor','Price'];
 s+=`<g filter="url(#bsh)"><rect x="372" y="8" width="196" height="${34+items.length*26}" rx="12" fill="#fff"/></g><text x="390" y="31" font-family="Hanken Grotesk,system-ui,sans-serif" font-weight="700" font-size="16" fill="#17202A">Your checklist</text>`;
 items.forEach((t,i)=>{const y=44+i*26;s+=`<rect x="390" y="${y}" width="18" height="18" rx="4" fill="#fff" stroke="#9AA7B2" stroke-width="1.6"/><path class="ck ck${i}" d="M393.5 ${y+9.5} l4 4 l7 -9" stroke="#1D8A4E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="418" y="${y+14}" font-family="Hanken Grotesk,system-ui,sans-serif" font-weight="600" font-size="15" fill="#17202A">${t}</text>`});
-sv.innerHTML=s}}
+sv.innerHTML=s;try{sv.setCurrentTime(0)}catch(e){}}}
 /* Sell page: house with garden and letterbox, agent walking with a FOR SALE banner */
 {const sv=document.getElementById('sellsky');
 if(sv){
