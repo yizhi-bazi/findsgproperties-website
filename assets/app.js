@@ -696,6 +696,57 @@ const cb=$('cta-pro');if(cb&&!rm&&matchMedia('(hover:hover)').matches){cb.addEve
 if($('lc-p')){['lc-p','lc-r','lc-n'].forEach(x=>$(x).addEventListener('input',c));c();}}
 
 /* Motion: New launches sunrise scene */
+/* Buy page: agent ticking a checklist with a couple, seller smiling in the background */
+{const sv=document.getElementById('buysky');
+if(sv){
+const O='#2B3640',SK='#E0AC85',SK2='#C68E66',F=262;
+// front-facing person, feet at 0, about 42 units tall
+const person=(o)=>{const sk=o.skin||SK;let g='';
+ if(o.hair==='long')g+=`<path d="M-3.9 -26 Q-4.4 -31 0 -30.4 Q4.4 -31 3.9 -26 L4.4 -19.5 H-4.4Z" fill="${o.hc}"/>`;
+ if(o.skirt){g+=`<line x1="-1.4" y1="-6" x2="-1.4" y2="-.6" stroke="${sk}" stroke-width="1.5" stroke-linecap="round"/><line x1="1.4" y1="-6" x2="1.4" y2="-.6" stroke="${sk}" stroke-width="1.5" stroke-linecap="round"/><path d="M-1.6 -.4 h-1.8 M1.6 -.4 h1.8" stroke="${O}" stroke-width="1.1" stroke-linecap="round"/><path d="M-4.2 -12 H4.2 L5.6 -5.2 H-5.6Z" fill="${o.skirt}"/>`}
+ else g+=`<line x1="-1.4" y1="-9" x2="-1.4" y2="-.6" stroke="${o.pants}" stroke-width="2.2" stroke-linecap="round"/><line x1="1.4" y1="-9" x2="1.4" y2="-.6" stroke="${o.pants}" stroke-width="2.2" stroke-linecap="round"/><path d="M-1.6 -.3 h-1.6 M1.6 -.3 h1.6" stroke="${O}" stroke-width="1.2" stroke-linecap="round"/>`;
+ g+=`<path d="M-4 -21 Q0 -22.5 4 -21 L4.4 ${o.skirt?-11.5:-9} H-4.4Z" fill="${o.top}"/>`;
+ if(o.tie)g+=`<path d="M-1.6 -21.3 L0 -17 L1.6 -21.3Z" fill="#fff"/><path d="M-.6 -20.4 L.6 -20.4 L.9 -15 L0 -13.6 L-.9 -15Z" fill="${o.tie}"/>`;
+ else if(o.collar)g+=`<path d="M-2 -21.4 L0 -19.4 L2 -21.4" stroke="${o.collar}" stroke-width=".8" fill="none"/>`;
+ g+=o.arms||`<path d="M-3.8 -20.4 L-5.2 -11" stroke="${o.top}" stroke-width="2" stroke-linecap="round"/><path d="M3.8 -20.4 L5.2 -11" stroke="${o.top}" stroke-width="2" stroke-linecap="round"/><circle cx="-5.3" cy="-10.3" r="1.1" fill="${sk}"/><circle cx="5.3" cy="-10.3" r="1.1" fill="${sk}"/>`;
+ let h=`<rect x="-1" y="-23.6" width="2" height="2.4" fill="${sk}"/><circle cx="0" cy="-26.2" r="3.3" fill="${sk}"/>`;
+ if(o.hair==='long')h+=`<path d="M-3.4 -26.4 Q-3.2 -30.4 0 -30.2 Q3.3 -30.4 3.4 -26.4 Q1.6 -29 -1.2 -28.2 Q-2.6 -27.8 -3.4 -26.4Z" fill="${o.hc}"/>`;
+ else h+=`<path d="M-3.4 -26.6 Q-3.2 -30.2 0 -30 Q3.3 -30.2 3.4 -26.6 Q2 -28.4 0 -28.2 Q-2 -28.4 -3.4 -26.6Z" fill="${o.hc}"/>`;
+ h+=`<circle cx="-1.1" cy="-26" r=".35" fill="#2A2420"/><circle cx="1.1" cy="-26" r=".35" fill="#2A2420"/><circle cx="-2" cy="-24.9" r=".6" fill="#F08A7E" opacity=".5"/><circle cx="2" cy="-24.9" r=".6" fill="#F08A7E" opacity=".5"/><path d="M-1.3 -24.7 Q0 -23.2 1.3 -24.7" stroke="#8A4A3A" stroke-width=".45" fill="${o.grin?'#fff':'none'}" stroke-linecap="round"/>`;
+ return `<g transform="translate(${o.x},${o.y}) scale(${o.s})"><g class="${o.cls||''}">${g}<g class="${o.hcls||''}">${h}</g>${o.extra||''}</g></g>`};
+let s=`<defs><linearGradient id="bwin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD3EE"/><stop offset="1" stop-color="#E6F3F7"/></linearGradient><clipPath id="bwc"><rect x="36" y="42" width="152" height="132"/></clipPath><filter id="bsh" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#2B3640" flood-opacity=".18"/></filter></defs>`;
+// wall and floor
+s+=`<rect width="600" height="${F}" fill="#F5EADB"/><rect y="${F-8}" width="600" height="8" fill="#fff" stroke="#E2D3BE"/><rect y="${F}" width="600" height="${340-F}" fill="#D9A86C"/>`;
+for(let y=F+18;y<340;y+=20)s+=`<path d="M0 ${y} H600" stroke="#C8955A" stroke-width="1.2"/>`;
+for(let i=0;i<14;i++){const y=F+(i%4)*20,x=(i*97)%600;s+=`<path d="M${x} ${y} V${y+18}" stroke="#C8955A" stroke-width="1.2"/>`}
+// window with a city view and a passing MRT train
+s+=`<rect x="30" y="36" width="164" height="144" rx="3" fill="#fff" stroke="${O}" stroke-width="2"/><g clip-path="url(#bwc)"><rect x="36" y="42" width="152" height="132" fill="url(#bwin)"/>`;
+[[40,96,26,78],[70,78,22,96],[96,104,30,70],[130,86,24,88],[158,100,30,74]].forEach(([x,y,w,h],i)=>{s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${['#C9D6E0','#DCE4EA','#B9C8D4','#D3DDE5','#C2D0DB'][i]}"/>`;for(let yy=y+6;yy<y+h-4;yy+=8)for(let xx=x+4;xx<x+w-4;xx+=7)s+=`<rect x="${xx}" y="${yy}" width="3" height="4" fill="#fff" opacity=".7"/>`});
+s+=`<rect x="36" y="150" width="152" height="6" fill="#9AA7B2"/><rect x="60" y="156" width="6" height="20" fill="#9AA7B2"/><rect x="150" y="156" width="6" height="20" fill="#9AA7B2"/>`;
+s+=`<g class="mrt"><rect x="0" y="136" width="96" height="14" rx="5" fill="#fff" stroke="#6B7780" stroke-width="1"/><rect x="0" y="144" width="96" height="3" fill="#D62828"/>${[6,24,42,60,78].map(x=>`<rect x="${x}" y="139" width="12" height="4.5" rx="1" fill="#2E3A46"/>`).join('')}</g></g>`;
+s+=`<path d="M112 36 V180 M30 108 H194" stroke="${O}" stroke-width="2"/><rect x="24" y="178" width="176" height="7" rx="2" fill="#fff" stroke="${O}" stroke-width="1.5"/>`;
+s+=`<path d="M22 30 H202" stroke="#8B5E3C" stroke-width="3" stroke-linecap="round"/><path d="M24 31 Q34 110 22 196 H40 Q46 110 40 31Z" fill="#E8B04A" stroke="${O}" stroke-width="1.5"/><path d="M200 31 Q190 110 202 196 H184 Q178 110 184 31Z" fill="#E8B04A" stroke="${O}" stroke-width="1.5"/>`;
+// picture frame, lamp, plant
+s+=`<rect x="300" y="60" width="64" height="46" rx="2" fill="#fff" stroke="${O}" stroke-width="2"/><rect x="306" y="66" width="52" height="34" fill="#BFE3F5"/><path d="M306 100 L324 80 L336 92 L344 84 L358 100Z" fill="#6DB35E"/><circle cx="348" cy="74" r="4" fill="#FFCF5C"/>`;
+s+=`<g class="sway"><path d="M566 ${F-34} q-18 -20 -10 -44 q10 16 10 44 q-2 -30 14 -50 q4 26 -14 50 q8 -24 30 -30 q-8 24 -30 30" fill="#5FA052" stroke="${O}" stroke-width="1.4"/></g><path d="M552 ${F-34} h28 l-4 34 h-20Z" fill="#C8553D" stroke="${O}" stroke-width="1.8"/>`;
+// seller in the background, behind the sofa, waving now and then
+const wave=`<path d="M-3.8 -20.4 L-5.2 -11" stroke="#2E8B6E" stroke-width="2" stroke-linecap="round"/><circle cx="-5.3" cy="-10.3" r="1.1" fill="${SK2}"/><g class="wave"><path d="M3.8 -20.4 L6.6 -27.4" stroke="#2E8B6E" stroke-width="2" stroke-linecap="round"/><circle cx="6.9" cy="-28.2" r="1.2" fill="${SK2}"/></g>`;
+s+=person({x:248,y:F+6,s:3.0,skin:SK2,top:'#2E8B6E',collar:'#fff',pants:'#4A5560',hc:'#3B3B3B',arms:wave,grin:1});
+// sofa
+s+=`<rect x="290" y="186" width="208" height="52" rx="14" fill="#7C9CC2" stroke="${O}" stroke-width="2"/><rect x="276" y="206" width="32" height="54" rx="10" fill="#6D8DB4" stroke="${O}" stroke-width="2"/><rect x="480" y="206" width="32" height="54" rx="10" fill="#6D8DB4" stroke="${O}" stroke-width="2"/><rect x="304" y="222" width="180" height="36" rx="8" fill="#8BAACE" stroke="${O}" stroke-width="2"/><path d="M394 222 V258" stroke="${O}" stroke-width="1.5"/><rect x="316" y="196" width="34" height="26" rx="6" fill="#F2B134" stroke="${O}" stroke-width="1.5" transform="rotate(-8 333 209)"/><path d="M288 260 v6 M500 260 v6" stroke="${O}" stroke-width="3" stroke-linecap="round"/>`;
+// rug
+s+=`<ellipse cx="300" cy="318" rx="250" ry="18" fill="#E9D3B2" opacity=".9"/>`;
+// the couple: one nods, one smiles
+s+=person({x:100,y:334,s:4.0,top:'#3D7CC9',collar:'#fff',pants:'#3B4A5A',hc:'#2A2420',hcls:'nod',grin:1});
+s+=person({x:178,y:334,s:3.9,top:'#F2B134',skirt:'#D9534F',hair:'long',hc:'#4A2E22',cls:'bob2',grin:1});
+// agent with clipboard and pen
+const agArms=`<path d="M-3.8 -20.4 L-4.6 -14.6 L-2.6 -15" stroke="#1F2B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="-5" y="-21.5" width="8" height="10" rx=".6" fill="#A0673F"/><rect x="-4.4" y="-20.6" width="6.8" height="8.6" fill="#fff"/><rect x="-2.2" y="-22.2" width="2.4" height="1.2" rx=".3" fill="#9AA7B2"/>${[0,1,2,3].map(i=>`<rect x="-3.8" y="${-19.4+i*2}" width="1.1" height="1.1" fill="none" stroke="#5B6672" stroke-width=".25"/><path d="M-2.2 ${-18.85+i*2} h3.8" stroke="#C9D2DA" stroke-width=".5"/><path class="mk mk${i}" d="M-3.6 ${-18.9+i*2} l.35 .4 l.7 -.9" stroke="#1D8A4E" stroke-width=".45" fill="none" stroke-linecap="round"/>`).join('')}<circle cx="-2.4" cy="-14.8" r="1.1" fill="${SK}"/><path d="M3.8 -20.4 L5 -15" stroke="#1F2B3A" stroke-width="2" stroke-linecap="round"/><g class="pen"><path d="M5 -15 L.6 -17.2" stroke="#1F2B3A" stroke-width="2" stroke-linecap="round"/><circle cx=".2" cy="-17.4" r="1.1" fill="${SK}"/><path d="M.4 -17.6 L-2.6 -19.4" stroke="#D62828" stroke-width=".7" stroke-linecap="round"/></g>`;
+s+=person({x:505,y:334,s:4.1,top:'#1F2B3A',tie:'#D62828',pants:'#1F2B3A',hc:'#2A2420',arms:agArms,grin:1});
+// the checklist card, ticked line by line
+const items=['Location','Near MRT','High floor','Price'];
+s+=`<g filter="url(#bsh)"><rect x="384" y="18" width="200" height="${44+items.length*30}" rx="12" fill="#fff"/></g><text x="402" y="45" font-family="Hanken Grotesk,system-ui,sans-serif" font-weight="700" font-size="16" fill="#17202A">Your checklist</text>`;
+items.forEach((t,i)=>{const y=66+i*30;s+=`<rect x="402" y="${y}" width="18" height="18" rx="4" fill="#fff" stroke="#9AA7B2" stroke-width="1.6"/><path class="ck ck${i}" d="M405.5 ${y+9.5} l4 4 l7 -9" stroke="#1D8A4E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="430" y="${y+14}" font-family="Hanken Grotesk,system-ui,sans-serif" font-weight="600" font-size="15" fill="#17202A">${t}</text>`});
+sv.innerHTML=s}}
 /* Sell page: house with garden and letterbox, agent walking with a FOR SALE banner */
 {const sv=document.getElementById('sellsky');
 if(sv){

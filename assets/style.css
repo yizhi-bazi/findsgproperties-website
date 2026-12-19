@@ -1003,3 +1003,30 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .st-table{width:100%;border-collapse:collapse;font-size:.92rem}.st-table th,.st-table td{padding:7px 8px;border-bottom:1px solid #eef1f4;text-align:right}
 .st-table th:first-child,.st-table td:first-child{text-align:left}.st-table th{font-size:.82rem;color:#5b6672;font-weight:600}
 .st-sub{margin:26px 0 0;font-size:1.15rem}
+
+/* Buy page: agent ticking a checklist with a couple, seller in the background */
+.page-head.buy-sky .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media (max-width:900px){.page-head.buy-sky .wrap{grid-template-columns:1fr}}
+#buysky .ck{stroke-dasharray:20;stroke-dashoffset:20}
+#buysky .mk{stroke-dasharray:3;stroke-dashoffset:3}
+#buysky .ck0,#buysky .mk0{animation:ck0 9s ease-out infinite}
+#buysky .ck1,#buysky .mk1{animation:ck1 9s ease-out infinite}
+#buysky .ck2,#buysky .mk2{animation:ck2 9s ease-out infinite}
+#buysky .ck3,#buysky .mk3{animation:ck3 9s ease-out infinite}
+@keyframes ck0{0%,10%{stroke-dashoffset:var(--d,20)}15%,90%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:var(--d,20)}}
+@keyframes ck1{0%,28%{stroke-dashoffset:var(--d,20)}33%,90%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:var(--d,20)}}
+@keyframes ck2{0%,46%{stroke-dashoffset:var(--d,20)}51%,90%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:var(--d,20)}}
+@keyframes ck3{0%,64%{stroke-dashoffset:var(--d,20)}69%,90%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:var(--d,20)}}
+#buysky .mk{--d:3}
+#buysky .pen{animation:pen 9s ease-in-out infinite}
+@keyframes pen{0%,4%{transform:translate(0,0)}8%,10%{transform:translate(-.6px,.3px)}12%{transform:translate(-.6px,-.3px)}15%{transform:translate(-.6px,.3px)}22%,28%{transform:translate(-.6px,2.3px)}30%{transform:translate(-.6px,1.7px)}33%{transform:translate(-.6px,2.3px)}40%,46%{transform:translate(-.6px,4.3px)}48%{transform:translate(-.6px,3.7px)}51%{transform:translate(-.6px,4.3px)}58%,64%{transform:translate(-.6px,6.3px)}66%{transform:translate(-.6px,5.7px)}69%{transform:translate(-.6px,6.3px)}80%,100%{transform:translate(0,0)}}
+#buysky .nod{animation:nod 3.2s ease-in-out infinite}
+@keyframes nod{0%,40%,100%{transform:translateY(0)}50%{transform:translateY(.8px)}60%{transform:translateY(0)}70%{transform:translateY(.8px)}80%{transform:translateY(0)}}
+#buysky .bob2{animation:bob2 4s ease-in-out infinite alternate}
+@keyframes bob2{from{transform:translateY(0)}to{transform:translateY(-.4px)}}
+#buysky .wave{transform-box:fill-box;transform-origin:left bottom;animation:wave 6s ease-in-out infinite}
+@keyframes wave{0%,55%,100%{transform:rotate(0)}62%{transform:rotate(18deg)}70%{transform:rotate(-6deg)}78%{transform:rotate(18deg)}86%{transform:rotate(0)}}
+#buysky .mrt{animation:mrt 8s linear infinite}
+@keyframes mrt{0%{transform:translateX(-110px)}45%,100%{transform:translateX(200px)}}
+#buysky .sway{transform-box:fill-box;transform-origin:bottom center;animation:flsway 5s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){#buysky *{animation:none!important}#buysky .ck,#buysky .mk{stroke-dashoffset:0}#buysky .mrt{transform:translateX(40px)}}
