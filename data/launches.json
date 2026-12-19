@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-18",
+"updated": "2026-12-19",
 "projects": [
 {
 "id": "52114381",
@@ -1785,69 +1785,65 @@
 "MRT / LRT": [
 [
 "Tavistock (CR10)",
-"1.22KM"
+"1.31KM"
 ],
 [
 "Serangoon North (CR9)",
-"1.36KM"
+"1.55KM"
 ],
 [
 "Fernvale (SW5)",
-"1.69KM"
+"1.71KM"
 ]
 ],
 "Schools": [
 [
-"Sunflower Kinderhub Pte Ltd",
-"0.16KM"
-],
-[
 "IKIDS WORLD PTE. LTD.",
-"0.42KM"
+"0.30KM"
 ],
 [
-"MAPLEBEAR SMART LEARNERS PTE LTD",
-"0.75KM"
+"Sunflower Kinderhub Pte Ltd",
+"0.35KM"
 ],
 [
-"MINDCHAMPS PRESCHOOL @ BUANGKOK PTE LTD",
-"0.75KM"
+"STAR LEARNERS @ SENGKANG WEST PTE LTD",
+"0.72KM"
 ],
 [
-"WHARTON PRESCHOOL PTE. LTD.",
-"0.75KM"
+"SDM-MORIAH PRESCHOOL (GREENWICH) PTE LTD",
+"0.80KM"
 ]
 ],
 "Supermarkets": [
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.81KM"
+"0.80KM"
 ],
 [
 "SHENG SIONG SUPERMARKET PTE LTD",
-"0.88KM"
+"1.01KM"
 ],
 [
 "PRIME SUPERMARKET (1996) PTE LTD",
-"1.00KM"
+"1.19KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "Phoenix Medical Group",
-"0.81KM"
+"0.80KM"
 ],
 [
-"CHEN FAMILY CLINIC",
-"1.40KM"
+"Well Family Clinic & Surgery",
+"1.45KM"
 ],
 [
-"Lifelink 24Hrs Clinic & Surgery",
-"1.40KM"
+"INTEMEDICAL 24 HOUR CLINIC",
+"1.56KM"
 ]
 ]
 },
-"address_full": "575 Belgravia Drive",
+"address_full": "439 Belgravia Drive",
 "psf_from": 1012,
 "plans_count": 10,
 "developer": "FAIRVIEW DEVELOPMENTS PTE LTD",
@@ -5760,7 +5756,7 @@
 },
 "address_full": "9 Unity Street",
 "psf_from": 2988,
-"plans_count": 40,
+"plans_count": 39,
 "developer": "RIVERSIDE PROPERTY PTE. LTD",
 "units": 348,
 "top": "Q2 of 2030",
@@ -8505,7 +8501,7 @@
 },
 "address_full": "8 Bukit Timah Link",
 "psf_from": 2384,
-"plans_count": 20,
+"plans_count": 17,
 "developer": "Bukit One Pte Ltd",
 "units": 160,
 "top": "Q4 of 2027",
@@ -8741,7 +8737,7 @@
 },
 "address_full": "78 Yuan Ching Road",
 "psf_from": 1851,
-"plans_count": 35,
+"plans_count": 34,
 "developer": "Lakeside Residential Pte Ltd",
 "units": 440,
 "top": "Q4 of 2027",
@@ -11853,103 +11849,6 @@
 "images/p/14324-4.jpg"
 ],
 "plan": "images/p/14324-plan.jpg"
-},
-{
-"id": "13223",
-"name": "City Plaza",
-"price": 781000,
-"district": "D14",
-"area": "Eunos / Geylang / Paya Lebar",
-"address": "Geylang Road",
-"beds": "studio,2,3",
-"type": "Condo",
-"tenure": "Freehold",
-"description": "",
-"unit_mix": [
-{
-"type": "Retail",
-"size": "215-5,791 sqft",
-"price": "$781,000 - $15,415,000"
-}
-],
-"nearby": {
-"MRT / LRT": [
-[
-"Paya Lebar (CC9|EW8)",
-"0.31KM"
-],
-[
-"Dakota (CC8)",
-"0.85KM"
-],
-[
-"Aljunied (EW9)",
-"1.19KM"
-],
-[
-"Eunos (EW7)",
-"1.25KM"
-]
-],
-"Schools": [
-[
-"Mindchamps Preschool @ East Coast",
-"0.11KM"
-],
-[
-"PEBBLE PLACE DEVELOPMENT CENTRE",
-"0.20KM"
-],
-[
-"ORION PRESCHOOL",
-"0.21KM"
-],
-[
-"MY FIRST SKOOL",
-"0.41KM"
-]
-],
-"Supermarkets": [
-[
-"THE SEAFOOD MARKET PLACE (BY SONG FISH) PTE. LTD.",
-"0.11KM"
-],
-[
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.11KM"
-],
-[
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.48KM"
-]
-],
-"Clinics and hospitals": [
-[
-"THE MEDICAL AND AESTHETIC CLINIC PTE LTD",
-"1.14KM"
-],
-[
-"CASSIA CLINIC & SURGERY",
-"1.15KM"
-],
-[
-"HEALTHWISE MEDICAL CLINIC & SURGERY",
-"1.24KM"
-]
-]
-},
-"address_full": "810 Geylang Road",
-"psf_from": 2662,
-"plans_count": 1,
-"gallery": [
-"images/p/13223-1.jpg"
-],
-"plan": "images/p/13223-plan.jpg",
-"developer": "City Developments Limited",
-"units": 66,
-"top": "Q4 of 2026",
-"top_year": 2026,
-"image": "images/p/13223.jpg"
 },
 {
 "id": "50226",
@@ -15157,25 +15056,25 @@
 "MRT / LRT": [
 [
 "Yio Chu Kang (NS15)",
-"1.43KM"
+"1.44KM"
 ]
 ],
 "Schools": [
 [
 "The Grange International Preschool",
-"0.22KM"
+"0.24KM"
 ],
 [
 "KINDERLAND PRESCHOOL",
-"0.22KM"
+"0.24KM"
 ],
 [
 "KIDDIWINKIE SCHOOLHOUSE@GRANDSTAND PTE LTD",
-"0.46KM"
+"0.48KM"
 ],
 [
 "RAFFLES KIDZ @ YIO CHU KANG PTE. LTD.",
-"0.53KM"
+"0.50KM"
 ]
 ],
 "Supermarkets": [
@@ -15185,17 +15084,17 @@
 ],
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
-"1.53KM"
+"1.51KM"
 ],
 [
 "NTUC FAIRPRICE CO-OPERATIVE LTD",
-"1.92KM"
+"1.90KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "Phoenix Medical Group",
-"1.53KM"
+"1.51KM"
 ],
 [
 "LEE CLINIC AND SURGERY",
@@ -15203,7 +15102,7 @@
 ],
 [
 "THE CHUNGKIAW FAMILY PRACTICE PTE LTD",
-"1.77KM"
+"1.79KM"
 ]
 ]
 },

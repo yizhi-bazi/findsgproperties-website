@@ -72,5 +72,5 @@ Prices are in Singapore dollars (S$). HDB town figures cover the latest 12 compl
 - [Clavon for Sale (D05 Clementi)](https://findsgproperties.com/listings/d05-clavon-2-bedroom): 2-bedroom sub-sale unit in Clementi with infinity pool, sky lounge and childcare on site.
 
 ## Optional
-- [New launch projects](https://findsgproperties.com/new-launches): 155 project pages with prices, unit types and site plans.
+- [New launch projects](https://findsgproperties.com/new-launches): 154 project pages with prices, unit types and site plans.
 - [Sitemap](https://findsgproperties.com/sitemap.xml)
