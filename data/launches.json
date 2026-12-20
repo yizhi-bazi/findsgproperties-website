@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-19",
+"updated": "2026-12-20",
 "projects": [
 {
 "id": "52114381",
@@ -1785,65 +1785,69 @@
 "MRT / LRT": [
 [
 "Tavistock (CR10)",
-"1.31KM"
+"1.22KM"
 ],
 [
 "Serangoon North (CR9)",
-"1.55KM"
+"1.36KM"
 ],
 [
 "Fernvale (SW5)",
-"1.71KM"
+"1.69KM"
 ]
 ],
 "Schools": [
 [
-"IKIDS WORLD PTE. LTD.",
-"0.30KM"
-],
-[
 "Sunflower Kinderhub Pte Ltd",
-"0.35KM"
+"0.16KM"
 ],
 [
-"STAR LEARNERS @ SENGKANG WEST PTE LTD",
-"0.72KM"
+"IKIDS WORLD PTE. LTD.",
+"0.42KM"
 ],
 [
-"SDM-MORIAH PRESCHOOL (GREENWICH) PTE LTD",
-"0.80KM"
+"MAPLEBEAR SMART LEARNERS PTE LTD",
+"0.75KM"
+],
+[
+"MINDCHAMPS PRESCHOOL @ BUANGKOK PTE LTD",
+"0.75KM"
+],
+[
+"WHARTON PRESCHOOL PTE. LTD.",
+"0.75KM"
 ]
 ],
 "Supermarkets": [
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.80KM"
+"0.81KM"
 ],
 [
 "SHENG SIONG SUPERMARKET PTE LTD",
-"1.01KM"
+"0.88KM"
 ],
 [
 "PRIME SUPERMARKET (1996) PTE LTD",
-"1.19KM"
+"1.00KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "Phoenix Medical Group",
-"0.80KM"
+"0.81KM"
 ],
 [
-"Well Family Clinic & Surgery",
-"1.45KM"
+"CHEN FAMILY CLINIC",
+"1.40KM"
 ],
 [
-"INTEMEDICAL 24 HOUR CLINIC",
-"1.56KM"
+"Lifelink 24Hrs Clinic & Surgery",
+"1.40KM"
 ]
 ]
 },
-"address_full": "439 Belgravia Drive",
+"address_full": "575 Belgravia Drive",
 "psf_from": 1012,
 "plans_count": 10,
 "developer": "FAIRVIEW DEVELOPMENTS PTE LTD",
@@ -13315,26 +13319,30 @@
 "nearby": {
 "MRT / LRT": [
 [
-"Woodlands (NS9|TE2)",
-"0.23KM"
+"Woodlands (TE2|NS9)",
+"0.15KM"
 ],
 [
 "Woodlands South (TE3)",
-"1.18KM"
+"1.16KM"
 ],
 [
 "Marsiling (NS8)",
-"1.28KM"
+"1.42KM"
 ],
 [
 "Woodlands North (TE1)",
-"1.57KM"
+"1.49KM"
 ]
 ],
 "Schools": [
 [
+"KINDERLAND PRESCHOOL",
+"0.08KM"
+],
+[
 "SUPERLAND PRE-SCHOOL (BT) PTE. LTD.",
-"0.00KM"
+"0.15KM"
 ],
 [
 "PCF Sparkletots Preschool @ Woodgrove Blk 364 (KN)",
@@ -13343,38 +13351,34 @@
 [
 "PCF Sparkletots Preschool @ Woodgrove Blk 364 (KN",
 "0.17KM"
-],
-[
-"KINDERLAND PRESCHOOL",
-"0.18KM"
 ]
 ],
 "Supermarkets": [
 [
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.14KM"
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.05KM"
 ],
 [
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.14KM"
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.10KM"
 ],
 [
 "SHENG SIONG SUPERMARKET PTE LTD",
-"0.64KM"
+"0.78KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "RafflesMedical",
-"0.16KM"
+"0.08KM"
 ],
 [
 "Shenton Medical Group",
-"0.23KM"
+"0.19KM"
 ],
 [
 "ROYAL MEDICAL CENTRE",
-"0.51KM"
+"0.56KM"
 ]
 ]
 },
@@ -15056,25 +15060,25 @@
 "MRT / LRT": [
 [
 "Yio Chu Kang (NS15)",
-"1.44KM"
+"1.43KM"
 ]
 ],
 "Schools": [
 [
 "The Grange International Preschool",
-"0.24KM"
+"0.22KM"
 ],
 [
 "KINDERLAND PRESCHOOL",
-"0.24KM"
+"0.22KM"
 ],
 [
 "KIDDIWINKIE SCHOOLHOUSE@GRANDSTAND PTE LTD",
-"0.48KM"
+"0.46KM"
 ],
 [
 "RAFFLES KIDZ @ YIO CHU KANG PTE. LTD.",
-"0.50KM"
+"0.53KM"
 ]
 ],
 "Supermarkets": [
@@ -15084,17 +15088,17 @@
 ],
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
-"1.51KM"
+"1.53KM"
 ],
 [
 "NTUC FAIRPRICE CO-OPERATIVE LTD",
-"1.90KM"
+"1.92KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "Phoenix Medical Group",
-"1.51KM"
+"1.53KM"
 ],
 [
 "LEE CLINIC AND SURGERY",
@@ -15102,7 +15106,7 @@
 ],
 [
 "THE CHUNGKIAW FAMILY PRACTICE PTE LTD",
-"1.79KM"
+"1.77KM"
 ]
 ]
 },
