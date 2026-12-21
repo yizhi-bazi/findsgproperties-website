@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-20",
+"updated": "2026-12-21",
 "projects": [
 {
 "id": "52114381",
@@ -5760,7 +5760,7 @@
 },
 "address_full": "9 Unity Street",
 "psf_from": 2988,
-"plans_count": 39,
+"plans_count": 40,
 "developer": "RIVERSIDE PROPERTY PTE. LTD",
 "units": 348,
 "top": "Q2 of 2030",
@@ -8505,7 +8505,7 @@
 },
 "address_full": "8 Bukit Timah Link",
 "psf_from": 2384,
-"plans_count": 17,
+"plans_count": 20,
 "developer": "Bukit One Pte Ltd",
 "units": 160,
 "top": "Q4 of 2027",
@@ -8741,7 +8741,7 @@
 },
 "address_full": "78 Yuan Ching Road",
 "psf_from": 1851,
-"plans_count": 34,
+"plans_count": 35,
 "developer": "Lakeside Residential Pte Ltd",
 "units": 440,
 "top": "Q4 of 2027",
@@ -13319,30 +13319,26 @@
 "nearby": {
 "MRT / LRT": [
 [
-"Woodlands (TE2|NS9)",
-"0.15KM"
+"Woodlands (NS9|TE2)",
+"0.23KM"
 ],
 [
 "Woodlands South (TE3)",
-"1.16KM"
+"1.18KM"
 ],
 [
 "Marsiling (NS8)",
-"1.42KM"
+"1.28KM"
 ],
 [
 "Woodlands North (TE1)",
-"1.49KM"
+"1.57KM"
 ]
 ],
 "Schools": [
 [
-"KINDERLAND PRESCHOOL",
-"0.08KM"
-],
-[
 "SUPERLAND PRE-SCHOOL (BT) PTE. LTD.",
-"0.15KM"
+"0.00KM"
 ],
 [
 "PCF Sparkletots Preschool @ Woodgrove Blk 364 (KN)",
@@ -13351,34 +13347,38 @@
 [
 "PCF Sparkletots Preschool @ Woodgrove Blk 364 (KN",
 "0.17KM"
+],
+[
+"KINDERLAND PRESCHOOL",
+"0.18KM"
 ]
 ],
 "Supermarkets": [
 [
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.05KM"
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.14KM"
 ],
 [
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.10KM"
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.14KM"
 ],
 [
 "SHENG SIONG SUPERMARKET PTE LTD",
-"0.78KM"
+"0.64KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "RafflesMedical",
-"0.08KM"
+"0.16KM"
 ],
 [
 "Shenton Medical Group",
-"0.19KM"
+"0.23KM"
 ],
 [
 "ROYAL MEDICAL CENTRE",
-"0.56KM"
+"0.51KM"
 ]
 ]
 },
