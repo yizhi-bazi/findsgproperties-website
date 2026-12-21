@@ -521,6 +521,61 @@ UPCOMING = [
 #   sister: a related past launch whose sales (from URA's records) are shown for comparison
 #   offer:  a short note shown after the key dates
 LAUNCH_EDITS = {
+    "Wynwood Grand": {
+        "developer": "City Developments Limited (CDL)",
+        "type": "Executive Condominium",
+        "area": "Woodlands",
+        "address_full": "Woodlands Drive 17 (near Woodlands South MRT)",
+        "units": 430,
+        "top": "2030 (expected)",
+        "top_year": 2030,
+        # indicative starting price released by the developer on 9 Dec 2026
+        "price": 1478000,
+        "psf_from": 1783,
+        "facts": [("Blocks", "14 blocks of 8 storeys"), ("Site area", "About 271,330 sq ft"), ("Car park", "352 lots in a basement, 4 with EV chargers")],
+        "unit_mix": [
+            {"type": "3-Bedroom Deluxe (24 units)", "size": "829 sq ft", "price": "From S$1.478M (S$1,783 psf)"},
+            {"type": "3-Bedroom Premium + Study (136 units)", "size": "883 to 915 sq ft", "price": ""},
+            {"type": "4-Bedroom Premium (136 units)", "size": "1,066 to 1,076 sq ft", "price": "From S$1.908M (S$1,790 psf)"},
+            {"type": "4-Bedroom Premium + Study (112 units)", "size": "1,163 to 1,173 sq ft", "price": ""},
+            {"type": "5-Bedroom Premium (22 units)", "size": "1,313 sq ft", "price": "From S$2.348M (S$1,788 psf)"},
+        ],
+        # the feed's photos and site plan carry the agency's watermark, so show none; the fly-through stands in
+        "image": None,
+        "gallery": [],
+        "plan": None,
+        "flythrough": {
+            "dir": "images/flythrough/wynwood-grand", "sheets": 8, "frames": 120, "fw": 800, "fh": 450,
+            "caps": [
+                (0, .12, "Executive condo · Woodlands Drive 17", "Wynwood Grand, from the air", "Keep scrolling to fly in."),
+                (.14, .29, "Getting around", "Woodlands South MRT", "About a 5-minute walk, on the Thomson–East Coast Line."),
+                (.31, .45, "Neighbourhood", "Along Woodlands Drive 17", "Near Woodlands Health Campus and ACE The Place CC."),
+                (.48, .69, "The development", "14 blocks, 8 storeys", "430 homes, 3 to 5 bedrooms, on a 271,330 sq ft site."),
+                (.71, .835, "Facilities", "50 m lap pool and gardens", "Tennis court, kids' pool and themed garden areas."),
+                (.845, .95, "Next door", "Woodlands Healing Garden", "A landscaped park right beside the site."),
+                (.955, 1.01, "Booking day 16 Jan 2027", "Register your interest", "We'll send the price list and floor plans."),
+            ],
+        },
+        "about": [
+            "Wynwood Grand is an executive condominium (EC) by City Developments Limited (CDL) on Woodlands Drive 17, the first new EC in Woodlands in about ten years. It has 430 homes in 14 blocks of 8 storeys, on a site of about 271,330 sq ft.",
+            "There are no 1- or 2-bedroom units: homes range from 3-bedroom (829 sq ft) to 5-bedroom (1,313 sq ft). Facilities include a 50 m lap pool, a kids' pool, a tennis court, a gym and themed garden areas, with Woodlands Healing Garden right next door.",
+            "Woodlands South MRT on the Thomson–East Coast Line is about a 5-minute walk away. Woodlands Health Campus, ACE The Place CC and Singapore Sports School are nearby.",
+            "The land tender closed in August 2025, before the May 2026 changes to the EC rules, so Wynwood Grand comes under the existing rules: a 5-year minimum occupation period and the Deferred Payment Scheme. Eligible first-time buyers may get a CPF Housing Grant of up to S$30,000.",
+            "Prices here are the developer's indicative starting prices released on 9 December 2026. The full price list is due on 14 and 15 January 2027 and prices can change.",
+        ],
+        "seo_title": "Wynwood Grand EC (D25): Prices, Booking 16 Jan 2027 | FindSGProperties.com",
+        "seo_desc": "Wynwood Grand EC by CDL at Woodlands Drive 17: 430 homes, 3 to 5 bedrooms from S$1.478M. E-applications 11 to 27 Dec 2026, booking day 16 Jan 2027. Fly through the site, unit mix and EC rules.",
+        "faq": [
+            ("When is Wynwood Grand's booking day?", "Booking day is 16 January 2027. E-applications are open from 11 to 27 December 2026, and the developer plans to show the price list on 14 and 15 January 2027."),
+            ("How much does Wynwood Grand cost?", "The developer's indicative starting prices are S$1.478M for a 3-bedroom (829 sq ft), S$1.908M for a 4-bedroom (1,066 sq ft) and S$2.348M for a 5-bedroom (1,313 sq ft), about S$1,783 to S$1,790 psf. Prices can change when the full list is released."),
+            ("Can I buy Wynwood Grand?", "It's an EC, so HDB's eligibility rules apply: for example, a household income ceiling and citizenship rules for the applicants. Use our EC page to check, or ask us to check your case."),
+            ("Is there a grant for Wynwood Grand?", "Eligible first-time buyers may get a CPF Housing Grant of up to S$30,000, depending on household income."),
+            ("What is the minimum occupation period?", "5 years. Wynwood Grand's site was sold before the May 2026 changes to the EC rules, so the existing 5-year MOP and the Deferred Payment Scheme apply."),
+            ("What is the nearest MRT station?", "Woodlands South MRT on the Thomson–East Coast Line, about a 5-minute walk away."),
+            ("How many units are there?", "430: 24 3-bedroom Deluxe, 136 3-bedroom Premium + Study, 136 4-bedroom Premium, 112 4-bedroom Premium + Study and 22 5-bedroom Premium."),
+        ],
+        "offer": "Register with us before booking day and we'll check your EC eligibility and grant, and send the price list as soon as it's out.",
+    },
     "The River Opus": {
         "developer": "Frasers Property and Mitsubishi Estate",
         "area": "River Valley",

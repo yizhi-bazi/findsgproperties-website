@@ -979,6 +979,67 @@ def sister_html(p, name):
       <p class="small">Its new sales have ranged from S${round(st["low"]):,} to S${round(st["high"]):,} psf, depending on size, floor and facing. {e(name)} is a different site and its prices will be set by the developer at launch.</p>
       <p class="small muted">{e(SRC_URA)}</p>"""
 
+def flythrough_html(p, name, root):
+    """A scroll-controlled fly-through, kept inside the page column (not full width).
+    p["flythrough"] = {"dir": images/flythrough/<slug>, "sheets": n, "frames": n, "fw": w, "fh": h, "caps": [(from, to, label, title, text)]}"""
+    f = p.get("flythrough")
+    if not f:
+        return ""
+    caps = "".join(f'<div class="fly-cap" data-a="{a}" data-b="{b}"><small>{e(lab)}</small><strong>{e(t)}</strong><span>{e(x)}</span></div>'
+                   for a, b, lab, t, x in f["caps"])
+    cfg = json.dumps({"dir": root + f["dir"], "sheets": f["sheets"], "frames": f["frames"], "fw": f["fw"], "fh": f["fh"]})
+    return f"""<h2>Fly through {e(name)}</h2>
+      <p class="small muted" style="margin-top:-6px">Scroll slowly to fly over the site and its neighbourhood.</p>
+      <div class="fly" id="fly" aria-label="Scroll-controlled fly-through of {e(name)}">
+        <div class="fly-stage">
+          <canvas aria-hidden="true"></canvas>
+          <div class="fly-scrim"></div>
+          {caps}
+          <div class="fly-rail" aria-hidden="true"><i></i></div>
+          <div class="fly-load" role="status">Loading the fly-through…</div>
+        </div>
+      </div>
+      <p class="small muted ad-note">Illustration only, not the actual design. Rendered from a simplified 3D model based on the developer's published site plan; not to scale. Map data © OpenStreetMap contributors.</p>
+<style>
+.fly{{position:relative;height:230vh;margin:8px 0 6px}}
+.fly-stage{{position:sticky;top:96px;aspect-ratio:16/9;max-height:calc(100vh - 120px);width:100%;border-radius:14px;overflow:hidden;background:#dfe6ea}}
+.fly-stage canvas{{display:block;width:100%;height:100%}}
+.fly-scrim{{position:absolute;inset:0;background:linear-gradient(180deg,#0000 50%,#0008 100%);pointer-events:none}}
+.fly-cap{{position:absolute;left:18px;right:18px;bottom:16px;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none;text-shadow:0 1px 6px #0009}}
+.fly-cap.on{{opacity:1;transform:none}}
+.fly-cap small{{display:block;font-size:.78rem;font-weight:600;letter-spacing:.02em;opacity:.9}}
+.fly-cap strong{{display:block;font-family:var(--display);font-size:clamp(1.15rem,2.6vw,1.6rem);line-height:1.15;margin:2px 0 4px}}
+.fly-cap span{{display:block;font-size:.95rem;max-width:46ch}}
+.fly-rail{{position:absolute;right:10px;top:14%;height:72%;width:3px;background:#ffffff55;border-radius:2px}}
+.fly-rail i{{position:absolute;left:0;top:0;width:100%;height:0;background:#fff;border-radius:2px}}
+.fly-load{{position:absolute;inset:0;display:grid;place-items:center;color:#2b3640;font-size:.95rem;background:#dfe6ea;transition:opacity .4s}}
+@media(max-width:600px){{.fly{{height:170vh}}.fly-stage{{aspect-ratio:4/5;top:84px}}.fly-cap{{left:14px;right:14px;bottom:12px}}.fly-cap span{{font-size:.85rem}}.fly-rail{{display:none}}}}
+@media(prefers-reduced-motion:reduce){{.fly-cap{{transition:none}}}}
+</style>
+<script>
+(function(){{
+const C={cfg},box=document.getElementById('fly'),st=box.querySelector('.fly-stage'),cv=st.querySelector('canvas'),ctx=cv.getContext('2d');
+const caps=[...st.querySelectorAll('.fly-cap')],bar=st.querySelector('.fly-rail i'),ld=st.querySelector('.fly-load'),PER=16,sh=new Array(C.sheets);let cur=-1,started=false;
+const has=i=>i>=0&&i<C.frames&&sh[Math.floor(i/PER)];
+function near(i){{for(let d=0;d<C.frames;d++){{if(has(i-d))return i-d;if(has(i+d))return i+d}}return -1}}
+function prog(){{const r=box.getBoundingClientRect(),run=box.offsetHeight-st.offsetHeight;const T=parseFloat(getComputedStyle(st).top)||96;return run>0?Math.min(1,Math.max(0,(T-r.top)/run)):0}}
+function draw(force){{const p=prog(),i=Math.round(p*(C.frames-1));bar.style.height=(p*100)+'%';
+  for(const c of caps)c.classList.toggle('on',p>=+c.dataset.a&&p<+c.dataset.b);
+  if(i===cur&&!force)return;const f=near(i);if(f<0)return;cur=f===i?i:-1;
+  const im=sh[Math.floor(f/PER)],k=f%PER,W=cv.width,H=cv.height,s=Math.max(W/C.fw,H/C.fh),w=C.fw*s,h=C.fh*s;
+  ctx.drawImage(im,(k%4)*C.fw,Math.floor(k/4)*C.fh,C.fw,C.fh,(W-w)/2,(H-h)/2,w,h)}}
+function size(){{const r=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*r);cv.height=Math.round(cv.clientHeight*r);draw(true)}}
+const order=[];for(let a=0,b=C.sheets-1;a<=b;a++,b--){{order.push(a);if(b>a)order.push(b)}}
+let q=0;function next(){{if(q>=order.length)return;const k=order[q++],im=new Image();im.decoding='async';
+  im.onload=()=>{{sh[k]=im;if(ld){{ld.style.opacity=0;setTimeout(()=>ld.remove(),400)}}draw(true);next()}};im.onerror=next;im.src=C.dir+'/s'+String(k).padStart(2,'0')+'.jpg'}}
+function start(){{if(started)return;started=true;next();next()}}
+if('IntersectionObserver' in window){{new IntersectionObserver((es,o)=>{{if(es.some(x=>x.isIntersecting)){{start();o.disconnect()}}}},{{rootMargin:'600px 0px'}}).observe(box)}}else start();
+let t=false;addEventListener('scroll',()=>{{if(!t){{t=true;requestAnimationFrame(()=>{{t=false;draw(false)}})}}}},{{passive:true}});
+new ResizeObserver(size).observe(cv);
+}})();
+</script>"""
+
+
 def launch_page(p):
     root = "../"
     name, dist = _re_gls.sub("GLS", p["name"]), p.get("district", "")
@@ -1094,6 +1155,7 @@ def launch_page(p):
   {gal}
   <div class="detail-body">
     <div class="prose">
+      {flythrough_html(p, name, root)}
       {keydates}
       {f'<div class="note launch-offer"><p style="margin:0">{e(p["offer"])}</p><p style="margin:10px 0 0"><a class="btn red" href="{wa(f"Hi, I would like to register for {name}." + chr(10) + brief + chr(10) + SENT_FROM)}" target="_blank" rel="noopener">Register on WhatsApp</a></p></div>' if p.get("offer") else ""}
       <dl class="keyfacts">{keyfacts}</dl>
