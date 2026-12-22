@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-21",
+"updated": "2026-12-22",
 "projects": [
 {
 "id": "52114381",
@@ -5760,7 +5760,7 @@
 },
 "address_full": "9 Unity Street",
 "psf_from": 2988,
-"plans_count": 40,
+"plans_count": 39,
 "developer": "RIVERSIDE PROPERTY PTE. LTD",
 "units": 348,
 "top": "Q2 of 2030",
@@ -8505,7 +8505,7 @@
 },
 "address_full": "8 Bukit Timah Link",
 "psf_from": 2384,
-"plans_count": 20,
+"plans_count": 17,
 "developer": "Bukit One Pte Ltd",
 "units": 160,
 "top": "Q4 of 2027",
@@ -8741,7 +8741,7 @@
 },
 "address_full": "78 Yuan Ching Road",
 "psf_from": 1851,
-"plans_count": 35,
+"plans_count": 34,
 "developer": "Lakeside Residential Pte Ltd",
 "units": 440,
 "top": "Q4 of 2027",
