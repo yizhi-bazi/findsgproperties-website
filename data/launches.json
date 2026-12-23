@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-22",
+"updated": "2026-12-23",
 "projects": [
 {
 "id": "52114381",
@@ -8,7 +8,7 @@
 "price": null,
 "district": "D23",
 "area": "Dairy Farm / Bukit Panjang / Choa Chu Kang",
-"address": "",
+"address": "25 Senja Close",
 "beds": "",
 "type": "Condo",
 "tenure": "99 yrs Leasehold",
@@ -18,15 +18,15 @@
 "MRT / LRT": [
 [
 "Jelapang (BP12)",
-"0.38KM"
+"0.36KM"
 ],
 [
 "Senja (BP13)",
-"0.74KM"
+"0.73KM"
 ],
 [
 "Segar (BP11)",
-"0.82KM"
+"0.80KM"
 ],
 [
 "Ten Mile Junction (BP14)",
@@ -36,57 +36,57 @@
 "Schools": [
 [
 "MY FIRST SKOOL",
-"0.27KM"
+"0.25KM"
 ],
 [
 "West Spring Secondary School",
-"0.30KM"
+"0.32KM"
 ],
 [
 "Zhenghua Secondary School",
-"0.37KM"
-],
-[
-"ICHIBAN MONTESSORI KIDDIE KOLLEGE PTE. LTD.",
-"0.39KM"
+"0.34KM"
 ],
 [
 "PCF Sparkletots Preschool @ Zhenghua Blk 620 (KN)",
+"0.40KM"
+],
+[
+"PCF Sparkletots Preschool @ Zhenghua Blk 620 (KN",
 "0.40KM"
 ]
 ],
 "Supermarkets": [
 [
 "NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.53KM"
+"0.54KM"
 ],
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.62KM"
+"0.60KM"
 ],
 [
 "SHENG SIONG SUPERMARKET PTE LTD",
-"0.81KM"
+"0.78KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "My Family Clinic (Senja)",
-"0.52KM"
+"0.53KM"
 ],
 [
 "BUKIT PANJANG FAMILY CLINIC",
-"0.62KM"
+"0.59KM"
 ],
 [
 "Chin Medical Clinic",
-"0.62KM"
+"0.59KM"
 ]
 ]
 },
-"address_full": "D23 Dairy Farm / Bukit Panjang / Choa Chu Kang",
+"address_full": "25 Senja Close",
 "psf_from": null,
-"plans_count": 1,
+"plans_count": 10,
 "developer": "CDL",
 "units": 295,
 "top": "Q2 of 2030",
@@ -274,104 +274,6 @@
 "gallery": [
 "images/p/52114380-1.jpg"
 ]
-},
-{
-"id": "52114375",
-"name": "One Chuan Grove",
-"price": null,
-"district": "D19",
-"area": "Hougang / Punggol / Sengkang",
-"address": "",
-"beds": "",
-"type": "Condo",
-"tenure": "99 yrs Leasehold",
-"description": "",
-"unit_mix": [],
-"nearby": {
-"MRT / LRT": [
-[
-"Lorong Chuan (CC14)",
-"0.53KM"
-],
-[
-"Bishan (CC15|NS17)",
-"1.14KM"
-],
-[
-"Serangoon (CC13|NE12)",
-"1.49KM"
-],
-[
-"Braddell (NS18)",
-"1.88KM"
-]
-],
-"Schools": [
-[
-"MINDCHAMPS PRESCHOOL @ SERANGOON PTE. LIMITED",
-"0.15KM"
-],
-[
-"SHAWS CDLC @LORONG CHUAN PTE. LTD",
-"0.32KM"
-],
-[
-"St. Gabriel's Primary School",
-"0.43KM"
-],
-[
-"Kuo Chuan Presbyterian Secondary School",
-"0.52KM"
-],
-[
-"Kuo Chuan Presbyterian Primary School",
-"0.55KM"
-]
-],
-"Supermarkets": [
-[
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"1.08KM"
-],
-[
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"1.12KM"
-],
-[
-"LIN POH LING",
-"1.36KM"
-]
-],
-"Clinics and hospitals": [
-[
-"GARDEN CLINIC",
-"0.96KM"
-],
-[
-"Tan & Yik Clinic & Surgery",
-"1.20KM"
-],
-[
-"LIFELINE BISHAN MEDICAL CLINIC",
-"1.20KM"
-]
-]
-},
-"address_full": "D19 Hougang / Punggol / Sengkang",
-"psf_from": null,
-"plans_count": 1,
-"developer": "Sing Holdings / Sunway Development",
-"units": 1055,
-"top": "Q4 of 2029",
-"top_year": 2029,
-"image": "images/p/52114375.jpg",
-"gallery": [
-"images/p/52114375-1.jpg",
-"images/p/52114375-2.jpg",
-"images/p/52114375-3.jpg",
-"images/p/52114375-4.jpg"
-],
-"plan": "images/p/52114375-plan.jpg"
 },
 {
 "id": "136346015",
@@ -635,6 +537,104 @@
 "gallery": [
 "images/p/146139322-1.jpg"
 ]
+},
+{
+"id": "52114375",
+"name": "One Chuan Grove",
+"price": null,
+"district": "D19",
+"area": "Hougang / Punggol / Sengkang",
+"address": "",
+"beds": "",
+"type": "Condo",
+"tenure": "99 yrs Leasehold",
+"description": "",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Lorong Chuan (CC14)",
+"0.53KM"
+],
+[
+"Bishan (CC15|NS17)",
+"1.14KM"
+],
+[
+"Serangoon (CC13|NE12)",
+"1.49KM"
+],
+[
+"Braddell (NS18)",
+"1.88KM"
+]
+],
+"Schools": [
+[
+"MINDCHAMPS PRESCHOOL @ SERANGOON PTE. LIMITED",
+"0.15KM"
+],
+[
+"SHAWS CDLC @LORONG CHUAN PTE. LTD",
+"0.32KM"
+],
+[
+"St. Gabriel's Primary School",
+"0.43KM"
+],
+[
+"Kuo Chuan Presbyterian Secondary School",
+"0.52KM"
+],
+[
+"Kuo Chuan Presbyterian Primary School",
+"0.55KM"
+]
+],
+"Supermarkets": [
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"1.08KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"1.12KM"
+],
+[
+"LIN POH LING",
+"1.36KM"
+]
+],
+"Clinics and hospitals": [
+[
+"GARDEN CLINIC",
+"0.96KM"
+],
+[
+"Tan & Yik Clinic & Surgery",
+"1.20KM"
+],
+[
+"LIFELINE BISHAN MEDICAL CLINIC",
+"1.20KM"
+]
+]
+},
+"address_full": "D19 Hougang / Punggol / Sengkang",
+"psf_from": null,
+"plans_count": 1,
+"developer": "Sing Holdings / Sunway Development",
+"units": 1055,
+"top": "Q4 of 2029",
+"top_year": 2029,
+"image": "images/p/52114375.jpg",
+"gallery": [
+"images/p/52114375-1.jpg",
+"images/p/52114375-2.jpg",
+"images/p/52114375-3.jpg",
+"images/p/52114375-4.jpg"
+],
+"plan": "images/p/52114375-plan.jpg"
 },
 {
 "id": "11737678",
@@ -3091,7 +3091,7 @@
 },
 "address_full": "5 Lorong Bakar Batu",
 "psf_from": 2880,
-"plans_count": 1,
+"plans_count": 10,
 "developer": "CT Macpherson Pte Ltd (CHIU TENG)",
 "units": 66,
 "top": "Q4 of 2030",
