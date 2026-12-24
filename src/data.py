@@ -540,10 +540,6 @@ LAUNCH_EDITS = {
             {"type": "4-Bedroom Premium + Study (112 units)", "size": "1,163 to 1,173 sq ft", "price": ""},
             {"type": "5-Bedroom Premium (22 units)", "size": "1,313 sq ft", "price": "From S$2.348M (S$1,788 psf)"},
         ],
-        # the feed's photos and site plan carry the agency's watermark, so show none; the fly-through stands in
-        "image": None,
-        "gallery": [],
-        "plan": None,
         # 3D box: model, story, fly-through and video, in new-launches/wynwood-grand-3d/
         "threed": "wynwood-grand-3d",
         "about": [
