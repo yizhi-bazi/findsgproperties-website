@@ -93,6 +93,11 @@ renderer.toneMapping=THREE.ACESFilmicToneMapping;host.appendChild(renderer.domEl
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xdfe8ee,1400,2600);
 const camera=new THREE.PerspectiveCamera(40,1,1,6000);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.495;controls.minDistance=20;controls.maxDistance=2600;controls.zoomSpeed=0.35;
+/* Wheel zoom handled here so any mouse or touchpad zooms the same, gentle amount: OrbitControls never sees the wheel. */
+{const el=renderer.domElement,dir=new THREE.Vector3();let want=0;
+el.parentElement.addEventListener('wheel',ev=>{if(ev.target!==el)return;ev.preventDefault();ev.stopPropagation();goal=null;
+let dy=ev.deltaY*(ev.deltaMode===1?40:ev.deltaMode===2?800:1);if(ev.ctrlKey)dy*=4;want+=Math.max(-150,Math.min(150,dy));want=Math.max(-450,Math.min(450,want))},{capture:true,passive:false});
+const step=()=>{if(Math.abs(want)>.5){const take=want*.2;want-=take;dir.subVectors(camera.position,controls.target);const d=dir.length(),nd=Math.max(controls.minDistance,Math.min(controls.maxDistance,d*Math.exp(take*.0016)));dir.setLength(nd);camera.position.copy(controls.target).add(dir)}requestAnimationFrame(step)};requestAnimationFrame(step)}
 const hemi=new THREE.HemisphereLight(0xffffff,0xd8d2c4,1.25);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff1dc,2.4);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);
 Object.assign(sun.shadow.camera,{left:-1150,right:1150,top:1150,bottom:-1150,near:10,far:4000});sun.shadow.bias=-0.0004;sun.shadow.normalBias=.6;
