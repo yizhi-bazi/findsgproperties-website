@@ -297,104 +297,6 @@
 ]
 },
 {
-"id": "52114375",
-"name": "One Chuan Grove",
-"price": null,
-"district": "D19",
-"area": "Hougang / Punggol / Sengkang",
-"address": "",
-"beds": "",
-"type": "Condo",
-"tenure": "99 yrs Leasehold",
-"description": "",
-"unit_mix": [],
-"nearby": {
-"MRT / LRT": [
-[
-"Lorong Chuan (CC14)",
-"0.53KM"
-],
-[
-"Bishan (CC15|NS17)",
-"1.14KM"
-],
-[
-"Serangoon (CC13|NE12)",
-"1.49KM"
-],
-[
-"Braddell (NS18)",
-"1.88KM"
-]
-],
-"Schools": [
-[
-"MINDCHAMPS PRESCHOOL @ SERANGOON PTE. LIMITED",
-"0.15KM"
-],
-[
-"SHAWS CDLC @LORONG CHUAN PTE. LTD",
-"0.32KM"
-],
-[
-"St. Gabriel's Primary School",
-"0.43KM"
-],
-[
-"Kuo Chuan Presbyterian Secondary School",
-"0.52KM"
-],
-[
-"Kuo Chuan Presbyterian Primary School",
-"0.55KM"
-]
-],
-"Supermarkets": [
-[
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"1.08KM"
-],
-[
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"1.12KM"
-],
-[
-"LIN POH LING",
-"1.36KM"
-]
-],
-"Clinics and hospitals": [
-[
-"GARDEN CLINIC",
-"0.96KM"
-],
-[
-"Tan & Yik Clinic & Surgery",
-"1.20KM"
-],
-[
-"LIFELINE BISHAN MEDICAL CLINIC",
-"1.20KM"
-]
-]
-},
-"address_full": "D19 Hougang / Punggol / Sengkang",
-"psf_from": null,
-"plans_count": 1,
-"developer": "Sing Holdings / Sunway Development",
-"units": 1055,
-"top": "Q4 of 2029",
-"top_year": 2029,
-"image": "images/p/52114375.jpg",
-"gallery": [
-"images/p/52114375-1.jpg",
-"images/p/52114375-2.jpg",
-"images/p/52114375-3.jpg",
-"images/p/52114375-4.jpg"
-],
-"plan": "images/p/52114375-plan.jpg"
-},
-{
 "id": "136346015",
 "name": "The River Opus",
 "price": null,
@@ -656,6 +558,104 @@
 "gallery": [
 "images/p/146139322-1.jpg"
 ]
+},
+{
+"id": "52114375",
+"name": "One Chuan Grove",
+"price": null,
+"district": "D19",
+"area": "Hougang / Punggol / Sengkang",
+"address": "",
+"beds": "",
+"type": "Condo",
+"tenure": "99 yrs Leasehold",
+"description": "",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Lorong Chuan (CC14)",
+"0.53KM"
+],
+[
+"Bishan (CC15|NS17)",
+"1.14KM"
+],
+[
+"Serangoon (CC13|NE12)",
+"1.49KM"
+],
+[
+"Braddell (NS18)",
+"1.88KM"
+]
+],
+"Schools": [
+[
+"MINDCHAMPS PRESCHOOL @ SERANGOON PTE. LIMITED",
+"0.15KM"
+],
+[
+"SHAWS CDLC @LORONG CHUAN PTE. LTD",
+"0.32KM"
+],
+[
+"St. Gabriel's Primary School",
+"0.43KM"
+],
+[
+"Kuo Chuan Presbyterian Secondary School",
+"0.52KM"
+],
+[
+"Kuo Chuan Presbyterian Primary School",
+"0.55KM"
+]
+],
+"Supermarkets": [
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"1.08KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"1.12KM"
+],
+[
+"LIN POH LING",
+"1.36KM"
+]
+],
+"Clinics and hospitals": [
+[
+"GARDEN CLINIC",
+"0.96KM"
+],
+[
+"Tan & Yik Clinic & Surgery",
+"1.20KM"
+],
+[
+"LIFELINE BISHAN MEDICAL CLINIC",
+"1.20KM"
+]
+]
+},
+"address_full": "D19 Hougang / Punggol / Sengkang",
+"psf_from": null,
+"plans_count": 1,
+"developer": "Sing Holdings / Sunway Development",
+"units": 1055,
+"top": "Q4 of 2029",
+"top_year": 2029,
+"image": "images/p/52114375.jpg",
+"gallery": [
+"images/p/52114375-1.jpg",
+"images/p/52114375-2.jpg",
+"images/p/52114375-3.jpg",
+"images/p/52114375-4.jpg"
+],
+"plan": "images/p/52114375-plan.jpg"
 },
 {
 "id": "11737678",
