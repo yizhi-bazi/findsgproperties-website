@@ -1046,8 +1046,8 @@ def threed_html(p, name):
     d = p.get("threed")
     if not d:
         return ""
-    tabs = [("3D model", f"{d}/model.html", "", "Drag to rotate, scroll or pinch to zoom."),
-            ("3D story", f"{d}/index.html", "", "Scroll inside the box to move through the story."),
+    tabs = [("3D story", f"{d}/index.html", "", "Scroll inside the box to move through the story."),
+            ("3D model", f"{d}/model.html", "", "Drag to rotate, scroll or pinch to zoom."),
             ("Fly-through", f"{d}/flythrough.html", "", "Scroll inside the box to fly over the site."),
             ("Video", "", f"{d}/videos/wynwood-grand-flythrough-16x9.mp4", "23-second video.")]
     btns = "".join(f'<button type="button" role="tab" id="wg3d-t{i}" aria-controls="wg3d-box" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}" data-src="{src}" data-video="{vid}" data-hint="{e(h)}">{e(t)}</button>'
@@ -1072,9 +1072,9 @@ def threed_html(p, name):
 <p class="wg3d-lead">See the blocks, where each unit type sits, sun and shadows through the day, and the Woodlands neighbourhood around the site.</p>
 <div class="wg3d-tabs" role="tablist" aria-label="3D views">{btns}</div>
 <div class="wg3d-box" id="wg3d-box" role="tabpanel" aria-labelledby="wg3d-t0">
-<iframe src="{d}/model.html" title="{e(name)} 3D model" loading="lazy" allow="fullscreen"></iframe>
+<iframe src="{d}/index.html" title="3D story of {e(name)}" loading="lazy" allow="fullscreen"></iframe>
 </div>
-<p class="wg3d-hint" id="wg3d-hint">Drag to rotate, scroll or pinch to zoom.</p>
+<p class="wg3d-hint" id="wg3d-hint">Scroll inside the box to move through the story.</p>
 <p class="small muted ad-note">Artist's impression. Indicative 3D model based on the developer's published site plan and unit schematic; shapes, positions and distances are approximate and not to scale. Surroundings © OpenStreetMap contributors. Please refer to the developer's latest sales materials.</p>
 <script>
 (function(){{
