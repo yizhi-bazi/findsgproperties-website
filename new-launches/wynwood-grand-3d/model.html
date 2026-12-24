@@ -46,13 +46,20 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 @media(max-width:600px){#title{right:14px;max-width:none;padding:10px 12px}#title h1{font-size:18px}#title dl{display:none}button,select{padding:0 9px;font-size:13px}.sun input{width:90px}.sep{display:none}}
 .lgh{margin:10px 0 4px!important;font-size:12px!important;font-weight:700}.lg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px}.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid #0000002a}
 @media(max-width:600px){.lgh{display:none}.lg{margin-top:6px;font-size:11px}}
+#t-close{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font:inherit;font-size:22px;line-height:1;cursor:pointer;color:inherit}
+#t-close:focus-visible,#t-open:focus-visible{outline:3px solid #c98b5a;outline-offset:2px}
+#title h1{padding-right:40px}
+#t-open{top:12px;left:12px;min-height:44px;padding:0 16px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:inherit;z-index:5}
+#t-open::before{content:"i";display:inline-grid;place-items:center;width:20px;height:20px;margin-right:8px;border-radius:50%;border:1.5px solid currentColor;font-size:12px;font-style:italic;font-family:Georgia,serif}
 </style>
 </head>
 <body>
 <div id="load">Building the neighbourhood…</div>
 <div id="view"></div>
 <div id="labels"></div>
+<button id="t-open" class="card" type="button" aria-controls="title" aria-expanded="true" hidden>Project info</button>
 <div id="title" class="card">
+  <button id="t-close" type="button" aria-label="Close project info" aria-controls="title">×</button>
   <h1>Wynwood Grand and its surroundings</h1>
   <p>1 km around the site. Drag to rotate, scroll or pinch to zoom, right-drag to pan.</p>
   <dl>
@@ -234,6 +241,12 @@ renderer.setAnimationLoop(()=>{
 window.__X={scene,camera,controls,renderer,setView};
 document.getElementById('load').remove();
 }
+</script>
+<script>
+(function(){var t=document.getElementById('title'),o=document.getElementById('t-open'),c=document.getElementById('t-close');
+function set(open){t.hidden=!open;o.hidden=open;o.setAttribute('aria-expanded',open);(open?c:o).focus({preventScroll:true})}
+c.addEventListener('click',function(){set(false)});o.addEventListener('click',function(){set(true)});
+if(innerWidth<560){t.hidden=true;o.hidden=false;o.setAttribute('aria-expanded','false')}})();
 </script>
 </body>
 </html>
