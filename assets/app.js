@@ -30,6 +30,7 @@
 
   /* hide images that fail to load, keeping their space */
   document.addEventListener("error", function (e) { if (e.target.tagName === "IMG") e.target.classList.add("noimg"); }, true);
+  document.addEventListener("load", function (e) { if (e.target.tagName === "IMG") e.target.classList.remove("noimg"); }, true);
   $$("img").forEach(function (i) { if (i.complete && !i.naturalWidth) i.classList.add("noimg"); });
 
   /* ---------- mobile nav ---------- */
@@ -145,7 +146,7 @@
 
   /* ---------- gallery lightbox ---------- */
   var lb = $(".lightbox"), lbImgs = [], lbI = 0;
-  function showLb() { $("img", lb).src = lbImgs[lbI].src; $("img", lb).alt = lbImgs[lbI].alt; $(".lb-count", lb).textContent = (lbI + 1) + " / " + lbImgs.length; }
+  function showLb() { $("img", lb).classList.remove("noimg"); $("img", lb).src = lbImgs[lbI].src; $("img", lb).alt = lbImgs[lbI].alt; $(".lb-count", lb).textContent = (lbI + 1) + " / " + lbImgs.length; }
   function closeLb() { if (lb && lb.classList.contains("open")) { lb.classList.remove("open"); if (lb._from) lb._from.focus(); } }
   if (lb) {
     lbImgs = (window.GALLERY || []);
