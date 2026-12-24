@@ -544,18 +544,8 @@ LAUNCH_EDITS = {
         "image": None,
         "gallery": [],
         "plan": None,
-        "flythrough": {
-            "dir": "images/flythrough/wynwood-grand", "sheets": 8, "frames": 120, "fw": 800, "fh": 450,
-            "caps": [
-                (0, .12, "Executive condo · Woodlands Drive 17", "Wynwood Grand, from the air", "Keep scrolling to fly in."),
-                (.14, .29, "Getting around", "Woodlands South MRT", "About a 5-minute walk, on the Thomson–East Coast Line."),
-                (.31, .45, "Neighbourhood", "Along Woodlands Drive 17", "Near Woodlands Health Campus and ACE The Place CC."),
-                (.48, .69, "The development", "14 blocks, 8 storeys", "430 homes, 3 to 5 bedrooms, on a 271,330 sq ft site."),
-                (.71, .835, "Facilities", "50 m lap pool and gardens", "Tennis court, kids' pool and themed garden areas."),
-                (.845, .95, "Next door", "Woodlands Healing Garden", "A landscaped park right beside the site."),
-                (.955, 1.01, "Booking day 16 Jan 2027", "Register your interest", "We'll send the price list and floor plans."),
-            ],
-        },
+        # 3D box: model, story, fly-through and video, in new-launches/wynwood-grand-3d/
+        "threed": "wynwood-grand-3d",
         "about": [
             "Wynwood Grand is an executive condominium (EC) by City Developments Limited (CDL) on Woodlands Drive 17, the first new EC in Woodlands in about ten years. It has 430 homes in 14 blocks of 8 storeys, on a site of about 271,330 sq ft.",
             "There are no 1- or 2-bedroom units: homes range from 3-bedroom (829 sq ft) to 5-bedroom (1,313 sq ft). Facilities include a 50 m lap pool, a kids' pool, a tennis court, a gym and themed garden areas, with Woodlands Healing Garden right next door.",

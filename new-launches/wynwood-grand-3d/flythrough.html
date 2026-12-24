@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Scroll-through aerial fly-through of Wynwood Grand EC, Woodlands Drive 17.">
+<title>Wynwood Grand fly-through</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, cinematic property showcase
+   IDEA: a show-flat walkthrough you steer with your scroll wheel
+   PICTURE: full-screen fly-through frames from the 3D model
+   COLOUR and TYPE: night-ink ground, white type on soft scrims, one warm walnut accent; Plus Jakarta Sans
+   LAYOUT: sticky full-bleed stage, captions low-left, progress rail right, details band after */
+:root{color-scheme:dark;--bg:#111315;--ink:#f4f2ee;--mute:#b9b4ab;--acc:#c98b5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+#scroller{position:relative;height:800vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#0009 100%),linear-gradient(90deg,#0007 0%,#0000 45%);pointer-events:none}
+.cap{position:absolute;left:max(5vw,20px);bottom:max(9vh,64px);max-width:min(520px,86vw);opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s;pointer-events:none}
+.cap.on{opacity:1;transform:none;pointer-events:auto}
+.cap small{display:block;font-size:14px;color:var(--acc);font-weight:600;margin-bottom:6px}
+.cap h2{font-size:clamp(30px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
+.cap p{margin:0;font-size:17px;color:#e8e4dd;text-shadow:0 1px 8px #0008}
+.cap.hero h2{font-size:clamp(36px,6.5vw,68px)}
+.hint{margin-top:18px;font-size:14px;color:var(--mute)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;margin-top:18px;border-radius:999px;background:var(--ink);color:#111;font-weight:700;text-decoration:none}
+.cta:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.rail{position:absolute;right:max(3vw,14px);top:50%;transform:translateY(-50%);height:40vh;width:3px;background:#ffffff33;border-radius:2px}
+.rail i{position:absolute;left:0;top:0;width:100%;background:var(--ink);border-radius:2px;height:0}
+#load{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:var(--bg);transition:opacity .5s}
+#load div{width:min(320px,70vw);text-align:center}
+#load b{display:block;font-size:20px;margin-bottom:12px}
+#load span{display:block;height:4px;background:#ffffff22;border-radius:2px;overflow:hidden}
+#load span i{display:block;height:100%;width:0;background:var(--acc)}
+#load p{color:var(--mute);font-size:14px;margin:10px 0 0}
+.band{padding:clamp(40px,6vw,88px) max(5vw,20px);max-width:1240px;margin:0 auto}
+.band h3{font-size:clamp(26px,3.5vw,38px);line-height:1.1;margin:0 0 8px}
+.band>p{color:var(--mute);max-width:66ch;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:1px;background:#ffffff1a;border:1px solid #ffffff1a;border-radius:12px;overflow:hidden}
+.grid div{background:var(--bg);padding:18px 20px}
+.grid b{display:block;font-size:17px}
+.grid span{color:var(--mute);font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+@media(prefers-reduced-motion:reduce){.cap{transition:none}}
+@media(max-width:600px){.cap{bottom:56px}.cap p{font-size:16px}.rail{display:none}}
+</style>
+</head>
+<body>
+<div id="load" role="status"><div><b>Preparing the fly-through</b><span><i id="bar"></i></span><p id="pct">0%</p></div></div>
+
+<section id="scroller" aria-label="Scroll-controlled fly-through of Wynwood Grand">
+  <div class="stage">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="scrim"></div>
+    <div class="cap hero" data-a="0" data-b=".09"><small>Executive condo · Woodlands Drive 17</small><h2>Wynwood Grand, from the air</h2><p>A tour of the site and its neighbourhood that you steer with your scroll.</p><p class="hint">Scroll to explore ↓</p></div>
+    <div class="cap" data-a=".14" data-b=".29"><small>Getting around</small><h2>Woodlands South MRT</h2><p>About 350 m away in a straight line, on the Thomson–East Coast Line.</p></div>
+    <div class="cap" data-a=".31" data-b=".45"><small>Neighbourhood</small><h2>Along Woodlands Drive 17</h2><p>Near Woodlands Health Campus and ACE The Place CC.</p></div>
+    <div class="cap" data-a=".48" data-b=".69"><small>The development</small><h2>14 blocks, 8 storeys</h2><p>430 homes, from 3- to 5-bedroom, on a 271,330 sq ft site.</p></div>
+    <div class="cap" data-a=".71" data-b=".835"><small>Facilities</small><h2>50 m lap pool and gardens</h2><p>Tennis court, kids’ pool and themed garden “sanctuaries”.</p></div>
+    <div class="cap" data-a=".845" data-b=".95"><small>Next door</small><h2>Woodlands Healing Garden</h2><p>A landscaped park right beside the site.</p></div>
+    <div class="cap" data-a=".955" data-b="1.01"><small>Expected completion June 2030</small><h2>Explore it in 3D</h2><p>Rotate, zoom and check sun and shadows for every block.</p><a class="cta" href="model.html">Open the 3D model</a></div>
+    <div class="rail" aria-hidden="true"><i id="prog"></i></div>
+  </div>
+</section>
+
+<section class="band">
+  <h3>Wynwood Grand at a glance</h3>
+  <p>An executive condominium by CDL at Woodlands Drive 17 (District 25). Figures from the developer’s published materials; check the latest sales documents before relying on them.</p>
+  <div class="grid">
+    <div><b>430 homes</b><span>14 blocks of 8 storeys</span></div>
+    <div><b>271,330 sq ft</b><span>Site area</span></div>
+    <div><b>99-year EC</b><span>Expected completion June 2030</span></div>
+    <div><b>3-Bedroom Deluxe</b><span>829 sq ft · 24 units</span></div>
+    <div><b>3-Bedroom Premium + Study</b><span>883–915 sq ft · 136 units</span></div>
+    <div><b>4-Bedroom Premium</b><span>1,066–1,076 sq ft · 136 units</span></div>
+    <div><b>4-Bedroom Premium + Study</b><span>1,163–1,173 sq ft · 112 units</span></div>
+    <div><b>5-Bedroom Premium</b><span>1,313 sq ft · 22 units</span></div>
+  </div>
+  <p class="note">Artist’s impression. The walkthrough is rendered from a simplified 3D model based on the developer’s site plan and is an artist’s impression, not to scale. Map data © OpenStreetMap contributors.</p>
+</section>
+
+<script>
+{
+const N=240,cv=document.getElementById('cv'),ctx=cv.getContext('2d'),sc=document.getElementById('scroller');
+const caps=[...document.querySelectorAll('.cap')],prog=document.getElementById('prog');
+const SH=15,PER=16,FW=1280,FH=720,sheets=new Array(SH);let loaded=0,cur=-1,ready=false;
+const bar=document.getElementById('bar'),pct=document.getElementById('pct'),load=document.getElementById('load');
+// first sheet, then spread out, so scrubbing works before everything has arrived
+const order=[0,7,14,3,10,5,12,1,8,2,9,4,11,6,13];
+function done(){loaded++;const p=Math.round(loaded/SH*100);bar.style.width=p+'%';pct.textContent=p+'%';
+  if(!ready){ready=true;load.style.opacity=0;setTimeout(()=>load.remove(),500)}draw(true)}
+let q=0;function next(){if(q>=order.length)return;const k=order[q++],im=new Image();im.decoding='async';im.onload=()=>{sheets[k]=im;done();next()};im.onerror=()=>{loaded++;next()};im.src=`sheets/s${String(k).padStart(2,'0')}.jpg`}
+next();next();
+function size(){const r=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*r);cv.height=Math.round(cv.clientHeight*r);draw(true)}
+const has=i=>i>=0&&i<N&&sheets[Math.floor(i/PER)];
+function nearest(i){for(let d=0;d<N;d++){if(has(i-d))return i-d;if(has(i+d))return i+d}return -1}
+function progress(){const r=sc.getBoundingClientRect(),h=sc.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/h))}
+function draw(force){
+  const p=progress(),i=Math.round(p*(N-1));
+  prog.style.height=(p*100)+'%';
+  for(const c of caps)c.classList.toggle('on',p>=+c.dataset.a&&p<+c.dataset.b);
+  if(i===cur&&!force)return;const f=nearest(i);if(f<0)return;cur=f===i?i:-1;
+  const im=sheets[Math.floor(f/PER)],k=f%PER,sx=(k%4)*FW,sy=Math.floor(k/4)*FH;
+  const W=cv.width,H=cv.height,s=Math.max(W/FW,H/FH),w=FW*s,h=FH*s;
+  ctx.drawImage(im,sx,sy,FW,FH,(W-w)/2,(H-h)/2,w,h);
+}
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;draw(false)})}},{passive:true});
+const ro=new ResizeObserver(size);ro.observe(cv);
+}
+</script>
+</body>
+</html>

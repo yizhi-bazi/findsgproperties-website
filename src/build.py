@@ -803,6 +803,7 @@ def launch_card(p, this_year):
     <p class="small muted" style="margin:0">{e(p.get('address') or p.get('area',''))}{(' · ' + e(p['area'])) if p.get('address') and p.get('area') else ''}</p>
     <dl>{f"<dt>Developer</dt><dd>{e(p['developer'])}</dd>" if p.get('developer') else ''}{f"<dt>Completion</dt><dd>{e(top_txt)}</dd>" if top_txt else ''}</dl>
     <p class="small" style="margin:0">{e(' · '.join(facts))}</p>
+    {f'<p class="small" style="margin:0"><a href="{href}#wynwood-grand-3d" style="font-weight:650">View in 3D</a></p>' if p.get("threed") else ''}
     {price}
     <div class="btn-row"><a class="btn small ghost" href="{href}">View details</a><a class="btn small wa" href="{wa(msg)}" target="_blank" rel="noopener">Get price list</a></div>
   </div>
@@ -1040,6 +1041,55 @@ new ResizeObserver(size).observe(cv);
 </script>"""
 
 
+def threed_html(p, name):
+    """A contained 3D box with tabs (3D model, 3D story, fly-through, video). p["threed"] = folder next to the page."""
+    d = p.get("threed")
+    if not d:
+        return ""
+    tabs = [("3D model", f"{d}/model.html", "", "Drag to rotate, scroll or pinch to zoom."),
+            ("3D story", f"{d}/index.html", "", "Scroll inside the box to move through the story."),
+            ("Fly-through", f"{d}/flythrough.html", "", "Scroll inside the box to fly over the site."),
+            ("Video", "", f"{d}/videos/wynwood-grand-flythrough-16x9.mp4", "23-second video.")]
+    btns = "".join(f'<button type="button" role="tab" id="wg3d-t{i}" aria-controls="wg3d-box" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}" data-src="{src}" data-video="{vid}" data-hint="{e(h)}">{e(t)}</button>'
+                   for i, (t, src, vid, h) in enumerate(tabs))
+    return f"""<section class="wg3d" id="wynwood-grand-3d" aria-labelledby="wg3d-title">
+<style>
+.wg3d{{max-width:960px;margin:8px auto 40px}}
+.wg3d h2{{font-family:var(--display);font-size:clamp(1.4rem,2.6vw,1.9rem);margin:0 0 4px}}
+.wg3d-lead{{margin:0 0 14px;color:var(--muted);max-width:62ch}}
+.wg3d-tabs{{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}}
+.wg3d-tabs button{{font:inherit;font-weight:650;font-size:.95rem;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}}
+.wg3d-tabs button[aria-selected=true]{{background:var(--ink);color:#fff}}
+.wg3d-tabs button:focus-visible{{outline:3px solid var(--red);outline-offset:2px}}
+.wg3d-box{{position:relative;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#e6eef2;border:1px solid var(--line)}}
+.wg3d-box iframe,.wg3d-box video{{position:absolute;inset:0;width:100%;height:100%;border:0;background:#e6eef2}}
+.wg3d-box video{{background:#000;object-fit:contain}}
+.wg3d-hint{{margin:8px 0 0;font-size:.9rem;color:var(--muted)}}
+.wg3d .ad-note{{margin:8px 0 0}}
+@media(max-width:640px){{.wg3d-box{{aspect-ratio:2/3}}.wg3d-tabs button{{font-size:.88rem;padding:0 13px}}}}
+</style>
+<h2 id="wg3d-title">{e(name)} in 3D</h2>
+<p class="wg3d-lead">See the blocks, where each unit type sits, sun and shadows through the day, and the Woodlands neighbourhood around the site.</p>
+<div class="wg3d-tabs" role="tablist" aria-label="3D views">{btns}</div>
+<div class="wg3d-box" id="wg3d-box" role="tabpanel" aria-labelledby="wg3d-t0">
+<iframe src="{d}/model.html" title="{e(name)} 3D model" loading="lazy" allow="fullscreen"></iframe>
+</div>
+<p class="wg3d-hint" id="wg3d-hint">Drag to rotate, scroll or pinch to zoom.</p>
+<p class="small muted ad-note">Artist's impression. Indicative 3D model based on the developer's published site plan and unit schematic; shapes, positions and distances are approximate and not to scale. Surroundings © OpenStreetMap contributors. Please refer to the developer's latest sales materials.</p>
+<script>
+(function(){{
+var box=document.getElementById('wg3d-box'),hint=document.getElementById('wg3d-hint'),tabs=[].slice.call(document.querySelectorAll('#wynwood-grand-3d [role=tab]'));
+function pick(t){{tabs.forEach(function(o){{var on=o===t;o.setAttribute('aria-selected',on);o.tabIndex=on?0:-1}});
+box.setAttribute('aria-labelledby',t.id);box.innerHTML='';
+if(t.dataset.video){{var v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.poster='{d}/videos/poster.jpg';v.src=t.dataset.video;box.appendChild(v)}}
+else{{var f=document.createElement('iframe');f.src=t.dataset.src;f.title=t.textContent+' of {e(name)}';f.setAttribute('allow','fullscreen');box.appendChild(f)}}
+hint.textContent=t.dataset.hint}}
+tabs.forEach(function(t,i){{t.addEventListener('click',function(){{pick(t)}});t.addEventListener('keydown',function(ev){{var k=ev.key==='ArrowRight'?1:ev.key==='ArrowLeft'?-1:0;if(!k)return;ev.preventDefault();var n=tabs[(i+k+tabs.length)%tabs.length];n.focus();pick(n)}})}});
+}})();
+</script>
+</section>"""
+
+
 def launch_page(p):
     root = "../"
     name, dist = _re_gls.sub("GLS", p["name"]), p.get("district", "")
@@ -1153,6 +1203,7 @@ def launch_page(p):
     <div><div class="detail-price">{price}</div>{psf}</div>
   </div>
   {gal}
+  {threed_html(p, name)}
   <div class="detail-body">
     <div class="prose">
       {flythrough_html(p, name, root)}
