@@ -44,58 +44,45 @@
     <div><div class="detail-price">From S$1,478,000</div><p class="small muted" style="margin:4px 0 0;text-align:right">from S$1,783 psf</p></div>
   </div>
   
-  <div class="detail-body">
-    <div class="prose">
-      <h2>Fly through Wynwood Grand</h2>
-      <p class="small muted" style="margin-top:-6px">Scroll slowly to fly over the site and its neighbourhood.</p>
-      <div class="fly" id="fly" aria-label="Scroll-controlled fly-through of Wynwood Grand">
-        <div class="fly-stage">
-          <canvas aria-hidden="true"></canvas>
-          <div class="fly-scrim"></div>
-          <div class="fly-cap" data-a="0" data-b="0.12"><small>Executive condo · Woodlands Drive 17</small><strong>Wynwood Grand, from the air</strong><span>Keep scrolling to fly in.</span></div><div class="fly-cap" data-a="0.14" data-b="0.29"><small>Getting around</small><strong>Woodlands South MRT</strong><span>About a 5-minute walk, on the Thomson–East Coast Line.</span></div><div class="fly-cap" data-a="0.31" data-b="0.45"><small>Neighbourhood</small><strong>Along Woodlands Drive 17</strong><span>Near Woodlands Health Campus and ACE The Place CC.</span></div><div class="fly-cap" data-a="0.48" data-b="0.69"><small>The development</small><strong>14 blocks, 8 storeys</strong><span>430 homes, 3 to 5 bedrooms, on a 271,330 sq ft site.</span></div><div class="fly-cap" data-a="0.71" data-b="0.835"><small>Facilities</small><strong>50 m lap pool and gardens</strong><span>Tennis court, kids&#x27; pool and themed garden areas.</span></div><div class="fly-cap" data-a="0.845" data-b="0.95"><small>Next door</small><strong>Woodlands Healing Garden</strong><span>A landscaped park right beside the site.</span></div><div class="fly-cap" data-a="0.955" data-b="1.01"><small>Booking day 16 Jan 2027</small><strong>Register your interest</strong><span>We&#x27;ll send the price list and floor plans.</span></div>
-          <div class="fly-rail" aria-hidden="true"><i></i></div>
-          <div class="fly-load" role="status">Loading the fly-through…</div>
-        </div>
-      </div>
-      <p class="small muted ad-note">Illustration only, not the actual design. Rendered from a simplified 3D model based on the developer's published site plan; not to scale. Map data © OpenStreetMap contributors.</p>
+  <section class="wg3d" id="wynwood-grand-3d" aria-labelledby="wg3d-title">
 <style>
-.fly{position:relative;height:230vh;margin:8px 0 6px}
-.fly-stage{position:sticky;top:96px;aspect-ratio:16/9;max-height:calc(100vh - 120px);width:100%;border-radius:14px;overflow:hidden;background:#dfe6ea}
-.fly-stage canvas{display:block;width:100%;height:100%}
-.fly-scrim{position:absolute;inset:0;background:linear-gradient(180deg,#0000 50%,#0008 100%);pointer-events:none}
-.fly-cap{position:absolute;left:18px;right:18px;bottom:16px;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none;text-shadow:0 1px 6px #0009}
-.fly-cap.on{opacity:1;transform:none}
-.fly-cap small{display:block;font-size:.78rem;font-weight:600;letter-spacing:.02em;opacity:.9}
-.fly-cap strong{display:block;font-family:var(--display);font-size:clamp(1.15rem,2.6vw,1.6rem);line-height:1.15;margin:2px 0 4px}
-.fly-cap span{display:block;font-size:.95rem;max-width:46ch}
-.fly-rail{position:absolute;right:10px;top:14%;height:72%;width:3px;background:#ffffff55;border-radius:2px}
-.fly-rail i{position:absolute;left:0;top:0;width:100%;height:0;background:#fff;border-radius:2px}
-.fly-load{position:absolute;inset:0;display:grid;place-items:center;color:#2b3640;font-size:.95rem;background:#dfe6ea;transition:opacity .4s}
-@media(max-width:600px){.fly{height:170vh}.fly-stage{aspect-ratio:4/5;top:84px}.fly-cap{left:14px;right:14px;bottom:12px}.fly-cap span{font-size:.85rem}.fly-rail{display:none}}
-@media(prefers-reduced-motion:reduce){.fly-cap{transition:none}}
+.wg3d{max-width:960px;margin:8px auto 40px}
+.wg3d h2{font-family:var(--display);font-size:clamp(1.4rem,2.6vw,1.9rem);margin:0 0 4px}
+.wg3d-lead{margin:0 0 14px;color:var(--muted);max-width:62ch}
+.wg3d-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.wg3d-tabs button{font:inherit;font-weight:650;font-size:.95rem;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.wg3d-tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.wg3d-tabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wg3d-box{position:relative;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#e6eef2;border:1px solid var(--line)}
+.wg3d-box iframe,.wg3d-box video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#e6eef2}
+.wg3d-box video{background:#000;object-fit:contain}
+.wg3d-hint{margin:8px 0 0;font-size:.9rem;color:var(--muted)}
+.wg3d .ad-note{margin:8px 0 0}
+@media(max-width:640px){.wg3d-box{aspect-ratio:2/3}.wg3d-tabs button{font-size:.88rem;padding:0 13px}}
 </style>
+<h2 id="wg3d-title">Wynwood Grand in 3D</h2>
+<p class="wg3d-lead">See the blocks, where each unit type sits, sun and shadows through the day, and the Woodlands neighbourhood around the site.</p>
+<div class="wg3d-tabs" role="tablist" aria-label="3D views"><button type="button" role="tab" id="wg3d-t0" aria-controls="wg3d-box" aria-selected="true" tabindex="0" data-src="wynwood-grand-3d/model.html" data-video="" data-hint="Drag to rotate, scroll or pinch to zoom.">3D model</button><button type="button" role="tab" id="wg3d-t1" aria-controls="wg3d-box" aria-selected="false" tabindex="-1" data-src="wynwood-grand-3d/index.html" data-video="" data-hint="Scroll inside the box to move through the story.">3D story</button><button type="button" role="tab" id="wg3d-t2" aria-controls="wg3d-box" aria-selected="false" tabindex="-1" data-src="wynwood-grand-3d/flythrough.html" data-video="" data-hint="Scroll inside the box to fly over the site.">Fly-through</button><button type="button" role="tab" id="wg3d-t3" aria-controls="wg3d-box" aria-selected="false" tabindex="-1" data-src="" data-video="wynwood-grand-3d/videos/wynwood-grand-flythrough-16x9.mp4" data-hint="23-second video.">Video</button></div>
+<div class="wg3d-box" id="wg3d-box" role="tabpanel" aria-labelledby="wg3d-t0">
+<iframe src="wynwood-grand-3d/model.html" title="Wynwood Grand 3D model" loading="lazy" allow="fullscreen"></iframe>
+</div>
+<p class="wg3d-hint" id="wg3d-hint">Drag to rotate, scroll or pinch to zoom.</p>
+<p class="small muted ad-note">Artist's impression. Indicative 3D model based on the developer's published site plan and unit schematic; shapes, positions and distances are approximate and not to scale. Surroundings © OpenStreetMap contributors. Please refer to the developer's latest sales materials.</p>
 <script>
 (function(){
-const C={"dir": "../images/flythrough/wynwood-grand", "sheets": 8, "frames": 120, "fw": 800, "fh": 450},box=document.getElementById('fly'),st=box.querySelector('.fly-stage'),cv=st.querySelector('canvas'),ctx=cv.getContext('2d');
-const caps=[...st.querySelectorAll('.fly-cap')],bar=st.querySelector('.fly-rail i'),ld=st.querySelector('.fly-load'),PER=16,sh=new Array(C.sheets);let cur=-1,started=false;
-const has=i=>i>=0&&i<C.frames&&sh[Math.floor(i/PER)];
-function near(i){for(let d=0;d<C.frames;d++){if(has(i-d))return i-d;if(has(i+d))return i+d}return -1}
-function prog(){const r=box.getBoundingClientRect(),run=box.offsetHeight-st.offsetHeight;const T=parseFloat(getComputedStyle(st).top)||96;return run>0?Math.min(1,Math.max(0,(T-r.top)/run)):0}
-function draw(force){const p=prog(),i=Math.round(p*(C.frames-1));bar.style.height=(p*100)+'%';
-  for(const c of caps)c.classList.toggle('on',p>=+c.dataset.a&&p<+c.dataset.b);
-  if(i===cur&&!force)return;const f=near(i);if(f<0)return;cur=f===i?i:-1;
-  const im=sh[Math.floor(f/PER)],k=f%PER,W=cv.width,H=cv.height,s=Math.max(W/C.fw,H/C.fh),w=C.fw*s,h=C.fh*s;
-  ctx.drawImage(im,(k%4)*C.fw,Math.floor(k/4)*C.fh,C.fw,C.fh,(W-w)/2,(H-h)/2,w,h)}
-function size(){const r=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*r);cv.height=Math.round(cv.clientHeight*r);draw(true)}
-const order=[];for(let a=0,b=C.sheets-1;a<=b;a++,b--){order.push(a);if(b>a)order.push(b)}
-let q=0;function next(){if(q>=order.length)return;const k=order[q++],im=new Image();im.decoding='async';
-  im.onload=()=>{sh[k]=im;if(ld){ld.style.opacity=0;setTimeout(()=>ld.remove(),400)}draw(true);next()};im.onerror=next;im.src=C.dir+'/s'+String(k).padStart(2,'0')+'.jpg'}
-function start(){if(started)return;started=true;next();next()}
-if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){start();o.disconnect()}},{rootMargin:'600px 0px'}).observe(box)}else start();
-let t=false;addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(()=>{t=false;draw(false)})}},{passive:true});
-new ResizeObserver(size).observe(cv);
+var box=document.getElementById('wg3d-box'),hint=document.getElementById('wg3d-hint'),tabs=[].slice.call(document.querySelectorAll('#wynwood-grand-3d [role=tab]'));
+function pick(t){tabs.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',on);o.tabIndex=on?0:-1});
+box.setAttribute('aria-labelledby',t.id);box.innerHTML='';
+if(t.dataset.video){var v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.poster='wynwood-grand-3d/videos/poster.jpg';v.src=t.dataset.video;box.appendChild(v)}
+else{var f=document.createElement('iframe');f.src=t.dataset.src;f.title=t.textContent+' of Wynwood Grand';f.setAttribute('allow','fullscreen');box.appendChild(f)}
+hint.textContent=t.dataset.hint}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t)});t.addEventListener('keydown',function(ev){var k=ev.key==='ArrowRight'?1:ev.key==='ArrowLeft'?-1:0;if(!k)return;ev.preventDefault();var n=tabs[(i+k+tabs.length)%tabs.length];n.focus();pick(n)})});
 })();
 </script>
+</section>
+  <div class="detail-body">
+    <div class="prose">
+      
       <div class="keydates"><h2>Key dates</h2><dl><div><dt>Target preview</dt><dd>11 to 27 Dec 2026 (e-applications)</dd></div><div><dt>Target booking day</dt><dd>16 Jan 2027</dd></div></dl><p class="small muted">Target dates are the developer's plans as reported in launch calendars (checked 17 Dec 2026) and can change. Register with us and we'll confirm the dates and send the price list as soon as it's out.</p><p class="small">This is an executive condominium (EC). <a href="../executive-condominiums.html">Check if you can buy one</a>.</p></div>
       <div class="note launch-offer"><p style="margin:0">Register with us before booking day and we&#x27;ll check your EC eligibility and grant, and send the price list as soon as it&#x27;s out.</p><p style="margin:10px 0 0"><a class="btn red" href="https://wa.me/6596666653?text=Hi%2C%20I%20would%20like%20to%20register%20for%20Wynwood%20Grand.%0A-%20Wynwood%20Grand%20%28D25%2C%20Woodlands%29%0A-%20Executive%20Condominium%2C%2099%20yrs%20Leasehold%2C%203%2C%204%2C%205-bed%2C%20430%20units%2C%20TOP%202030%20%28expected%29%0A-%20From%20S%241%2C478%2C000%0A%28Sent%20from%20findsgproperties.com%29" target="_blank" rel="noopener">Register on WhatsApp</a></p></div>
       <dl class="keyfacts"><div><dt>Developer</dt><dd>City Developments Limited (CDL)</dd></div><div><dt>Tenure</dt><dd>99 yrs Leasehold</dd></div><div><dt>Total units</dt><dd>430</dd></div><div><dt>Blocks</dt><dd>14 blocks of 8 storeys</dd></div><div><dt>Site area</dt><dd>About 271,330 sq ft</dd></div><div><dt>Car park</dt><dd>352 lots in a basement, 4 with EV chargers</dd></div><div><dt>Completion</dt><dd>2030 (expected)</dd></div><div><dt>District</dt><dd>District 25</dd></div><div><dt>Bedrooms</dt><dd>3, 4, 5-bed</dd></div><div><dt>Address</dt><dd>Woodlands Drive 17 (near Woodlands South MRT)</dd></div></dl>
