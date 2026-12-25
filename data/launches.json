@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-24",
+"updated": "2026-12-25",
 "projects": [
 {
 "id": "52114381",
@@ -297,6 +297,104 @@
 ]
 },
 {
+"id": "52114375",
+"name": "One Chuan Grove",
+"price": null,
+"district": "D19",
+"area": "Hougang / Punggol / Sengkang",
+"address": "",
+"beds": "",
+"type": "Condo",
+"tenure": "99 yrs Leasehold",
+"description": "",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Lorong Chuan (CC14)",
+"0.53KM"
+],
+[
+"Bishan (CC15|NS17)",
+"1.14KM"
+],
+[
+"Serangoon (CC13|NE12)",
+"1.49KM"
+],
+[
+"Braddell (NS18)",
+"1.88KM"
+]
+],
+"Schools": [
+[
+"MINDCHAMPS PRESCHOOL @ SERANGOON PTE. LIMITED",
+"0.15KM"
+],
+[
+"SHAWS CDLC @LORONG CHUAN PTE. LTD",
+"0.32KM"
+],
+[
+"St. Gabriel's Primary School",
+"0.43KM"
+],
+[
+"Kuo Chuan Presbyterian Secondary School",
+"0.52KM"
+],
+[
+"Kuo Chuan Presbyterian Primary School",
+"0.55KM"
+]
+],
+"Supermarkets": [
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"1.08KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"1.12KM"
+],
+[
+"LIN POH LING",
+"1.36KM"
+]
+],
+"Clinics and hospitals": [
+[
+"GARDEN CLINIC",
+"0.96KM"
+],
+[
+"Tan & Yik Clinic & Surgery",
+"1.20KM"
+],
+[
+"LIFELINE BISHAN MEDICAL CLINIC",
+"1.20KM"
+]
+]
+},
+"address_full": "D19 Hougang / Punggol / Sengkang",
+"psf_from": null,
+"plans_count": 1,
+"developer": "Sing Holdings / Sunway Development",
+"units": 1055,
+"top": "Q4 of 2029",
+"top_year": 2029,
+"image": "images/p/52114375.jpg",
+"gallery": [
+"images/p/52114375-1.jpg",
+"images/p/52114375-2.jpg",
+"images/p/52114375-3.jpg",
+"images/p/52114375-4.jpg"
+],
+"plan": "images/p/52114375-plan.jpg"
+},
+{
 "id": "136346015",
 "name": "The River Opus",
 "price": null,
@@ -558,104 +656,6 @@
 "gallery": [
 "images/p/146139322-1.jpg"
 ]
-},
-{
-"id": "52114375",
-"name": "One Chuan Grove",
-"price": null,
-"district": "D19",
-"area": "Hougang / Punggol / Sengkang",
-"address": "",
-"beds": "",
-"type": "Condo",
-"tenure": "99 yrs Leasehold",
-"description": "",
-"unit_mix": [],
-"nearby": {
-"MRT / LRT": [
-[
-"Lorong Chuan (CC14)",
-"0.53KM"
-],
-[
-"Bishan (CC15|NS17)",
-"1.14KM"
-],
-[
-"Serangoon (CC13|NE12)",
-"1.49KM"
-],
-[
-"Braddell (NS18)",
-"1.88KM"
-]
-],
-"Schools": [
-[
-"MINDCHAMPS PRESCHOOL @ SERANGOON PTE. LIMITED",
-"0.15KM"
-],
-[
-"SHAWS CDLC @LORONG CHUAN PTE. LTD",
-"0.32KM"
-],
-[
-"St. Gabriel's Primary School",
-"0.43KM"
-],
-[
-"Kuo Chuan Presbyterian Secondary School",
-"0.52KM"
-],
-[
-"Kuo Chuan Presbyterian Primary School",
-"0.55KM"
-]
-],
-"Supermarkets": [
-[
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"1.08KM"
-],
-[
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"1.12KM"
-],
-[
-"LIN POH LING",
-"1.36KM"
-]
-],
-"Clinics and hospitals": [
-[
-"GARDEN CLINIC",
-"0.96KM"
-],
-[
-"Tan & Yik Clinic & Surgery",
-"1.20KM"
-],
-[
-"LIFELINE BISHAN MEDICAL CLINIC",
-"1.20KM"
-]
-]
-},
-"address_full": "D19 Hougang / Punggol / Sengkang",
-"psf_from": null,
-"plans_count": 1,
-"developer": "Sing Holdings / Sunway Development",
-"units": 1055,
-"top": "Q4 of 2029",
-"top_year": 2029,
-"image": "images/p/52114375.jpg",
-"gallery": [
-"images/p/52114375-1.jpg",
-"images/p/52114375-2.jpg",
-"images/p/52114375-3.jpg",
-"images/p/52114375-4.jpg"
-],
-"plan": "images/p/52114375-plan.jpg"
 },
 {
 "id": "11737678",
@@ -6602,7 +6602,7 @@
 {
 "id": "28063286",
 "name": "The Golden Mile",
-"price": 2861985,
+"price": 2478050,
 "district": "D07",
 "area": "Beach Road / Bugis / Rochor",
 "address": "Beach Road",
@@ -6613,13 +6613,18 @@
 "unit_mix": [
 {
 "type": "Loft Offices",
-"size": "1,550-1,582 sqft",
-"price": ""
+"size": "1,528-2,798 sqft",
+"price": "$4,838,069 - $6,098,778"
+},
+{
+"type": "Medical Suites",
+"size": "506-2,454 sqft",
+"price": "$2,645,368 - $8,608,632"
 },
 {
 "type": "Premium Offices",
-"size": "904-1,292 sqft",
-"price": "$2,861,985 - $4,364,090"
+"size": "710-4,682 sqft",
+"price": "$2,478,050 - $13,004,111"
 }
 ],
 "nearby": {
@@ -6685,7 +6690,7 @@
 ]
 },
 "address_full": "800 Beach Road",
-"psf_from": 3113,
+"psf_from": 2777,
 "plans_count": 23,
 "developer": "GMC Property Private Limited",
 "units": 175,
@@ -15723,7 +15728,7 @@
 {
 "id": "130277548",
 "name": "Cecil Place",
-"price": 10348095,
+"price": 10137981,
 "district": "D01",
 "area": "Boat Quay / Raffles Place / Marina",
 "address": "Cecil Street",
@@ -15734,8 +15739,23 @@
 "unit_mix": [
 {
 "type": "Office",
-"size": "2,551-3,918 sqft",
-"price": "$10,348,095 - $15,437,314"
+"size": "2,551-3,940 sqft",
+"price": "$10,137,981 - $15,779,400"
+},
+{
+"type": "Office / Shop",
+"size": "1,765-1,873 sqft",
+"price": ""
+},
+{
+"type": "Restaurant",
+"size": "4,639-5,038 sqft",
+"price": ""
+},
+{
+"type": "Shop",
+"size": "2,831-3,940 sqft",
+"price": ""
 }
 ],
 "nearby": {
