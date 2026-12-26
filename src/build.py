@@ -453,6 +453,25 @@ home = f"""
 </div></section>
 <!--HOME_LAUNCH-->
 
+<section class="section feat-vid" aria-labelledby="fv-h">
+  <div class="wrap fv-in">
+    <div class="fv-txt">
+      <p class="fv-eye">Featured · Executive condo in Woodlands</p>
+      <h2 id="fv-h">Wynwood Grand, from space to the site</h2>
+      <p>See where Wynwood Grand sits: we zoom in from Earth to Woodlands Drive 17, then fly through an illustrative 3D model of the 14 blocks.</p>
+      <ul class="fv-facts"><li><b>430</b> homes by CDL</li><li><b>5 min</b> walk to Woodlands South MRT</li><li><b>16 Jan 2027</b> booking day</li></ul>
+      <p class="fv-actions"><a class="btn red" href="new-launches/wynwood-grand.html">See Wynwood Grand</a> <a class="btn ghost" href="new-launches/wynwood-grand.html#wynwood-grand-3d">Explore in 3D</a></p>
+    </div>
+    <figure class="fv-media">
+      <video id="fv-video" controls muted playsinline loop preload="none" poster="new-launches/wynwood-grand-3d/videos/poster-earth.jpg">
+        <source src="new-launches/wynwood-grand-3d/videos/wynwood-grand-flythrough-16x9.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>3D illustration, not the actual design.</b> The 3D model is indicative and not to scale. Satellite imagery: Google Earth. Please refer to the developer's latest sales materials.</figcaption>
+    </figure>
+  </div>
+</section>
+<script>(function(){{var v=document.getElementById("fv-video");if(!v||!("IntersectionObserver" in window))return;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var o=new IntersectionObserver(function(x){{if(x[0].isIntersecting){{v.play().catch(function(){{}});}}else{{v.pause();}}}},{{threshold:.5}});o.observe(v);}})();</script>
+
 <section class="section">
   <div class="wrap">
     <div class="section-head"><div><h2>Homes for sale</h2><p>Resale HDB flats, condos and landed homes we're marketing now. Save the ones you like and send us your shortlist.</p></div>
