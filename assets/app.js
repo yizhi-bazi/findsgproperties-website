@@ -18,6 +18,8 @@
   document.addEventListener("click", function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href*="wa.me"]');
     if (a && !a.closest(".wa-out")) track("whatsapp_click", { link_place: a.closest("header,footer,.wa-float") ? "site button" : "page" });
+    var c = ev.target.closest && ev.target.closest('a[href^="tel:"],a[href^="mailto:"]');
+    if (c) track(c.getAttribute("href").indexOf("tel:") === 0 ? "phone_click" : "email_click", {});
   }, true);
   (function () {
     var open0 = window.open;
