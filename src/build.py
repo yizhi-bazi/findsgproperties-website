@@ -1571,7 +1571,29 @@ steps = [
     ("Complete and hand over the keys", "HDB confirms the completion date. Both parties sign at HDB (lawyers can attend for you), you hand over the keys, and the buyer pays you the pro-rated property tax."),
 ]
 sell = f"""
-<section class="page-head sell-sky"><div class="wrap"><div><h1>Sell your home</h1><p>HDB flat, condo or landed: sell on your own with our step-by-step guides, or let us handle it. Start with a free price review either way.</p><p class="btn-row" style="margin-top:20px"><a class="btn red" href="#hdb-guide">Selling an HDB flat</a><a class="btn ghost" href="#private-guide">Selling a condo or landed home</a></p></div><svg class="nlsvg" id="sellsky" viewBox="0 0 600 340" role="img" aria-label="A house with a garden and letterbox by the road, and an agent in a suit walking past holding a FOR SALE banner"></svg></div></section>
+<section class="page-head sell-sky"><div class="wrap"><div><h1>Sell your home</h1><p>HDB flat, condo or landed: sell on your own with our step-by-step guides, or let us handle it. Start with a free price review either way.</p><p class="btn-row" style="margin-top:20px"><a class="btn red" href="#hdb-guide">Selling an HDB flat</a><a class="btn ghost" href="#private-guide">Selling a condo or landed home</a></p><p style="margin-top:14px"><a href="#why-sell-with-us">See how we market your home &darr;</a></p></div><svg class="nlsvg" id="sellsky" viewBox="0 0 600 340" role="img" aria-label="A house with a garden and letterbox by the road, and an agent in a suit walking past holding a FOR SALE banner"></svg></div></section>
+<section class="section sell-why" id="why-sell-with-us" aria-labelledby="why-title">
+  <div class="wrap">
+    <h2 id="why-title">Why sell with us</h2>
+    <p class="why-lead muted">We handle the whole sale, from pricing to completion, and show buyers your home in ways most listings can't.</p>
+    <ul class="why-grid">
+      <li><h3>A free price review based on real sales</h3><p>Within a day, we send you an indicative price using recent HDB and URA transactions in your block or street. No obligation to sell through us.</p></li>
+      <li class="new"><span class="why-tag">New</span><h3>3D walkthrough of your home</h3><p>We turn your floor plan into a 3D model buyers can walk through room by room online, with a map showing where they are.</p></li>
+      <li class="new"><span class="why-tag">New</span><h3>Sun analysis</h3><p>We show buyers when the sun comes in, for any month and time of day, so they get facts about morning or afternoon sun.</p></li>
+      <li><h3>Photos, 360&deg; tours and videos</h3><p>Your home presented properly, so buyers can shortlist it from their phone before booking a viewing.</p></li>
+      <li><h3>Seen by more buyers</h3><p>Listed on the major property portals and shared with our agency's network of agents and their buyers.</p></li>
+      <li><h3>Viewings and paperwork handled</h3><p>We arrange viewings and take you through the Option to Purchase, the HDB resale steps and completion.</p></li>
+    </ul>
+    <div class="why-demo">
+      <h3>Try it: a 3D walkthrough with sun analysis</h3>
+      <p class="muted">This is a demo of a 5-room point-block flat. Press <b>Walk through</b> to go room by room, or move the <b>Sun</b> sliders to see when sunlight reaches each window.</p>
+      <div class="why-box"><iframe src="home-3d-demo/index.html?embed&amp;sun" title="Demo: 3D walkthrough and sun analysis of a 5-room flat" loading="lazy"></iframe></div>
+      <p class="why-hint">Drag to turn the model. Scroll or pinch to zoom.</p>
+      <p class="why-note"><b>Demo for illustration only.</b> The 3D model is drawn from a floor plan and its scale is estimated. Sun positions are calculated for Singapore and do not account for shade from nearby blocks or trees.</p>
+    </div>
+    <p class="btn-row" style="margin-top:22px"><a class="btn red" href="#price-review">What's my home worth?</a><a class="btn wa" href="{wa("Hi, I'd like to know more about selling my home with you.")}" target="_blank" rel="noopener">Ask us on WhatsApp</a></p>
+  </div>
+</section>
 <section class="section tight" id="hdb-guide">
   <div class="wrap split" style="align-items:start">
     <div>
