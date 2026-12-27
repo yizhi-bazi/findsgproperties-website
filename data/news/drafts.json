@@ -1,5 +1,5 @@
 {
- "next": 210,
+ "next": 211,
  "items": [
   {
    "title": "Singapore’s Landed Property Market 2026: Most Expensive House Sold for $64.9M and Landed Sales Are Up",
@@ -9,6 +9,18 @@
    "desc": "",
    "n": 209,
    "id": "a5cc42c75c",
+   "date": "2026-12-26",
+   "summary": "",
+   "status": "draft"
+  },
+  {
+   "title": "CNA938 Rewind - #TalkBack: Did speculation drive Tengah’s condo weekend frenzy?",
+   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQNjQ3WXM1alpZMjJ0TUtnSWNtZmh3TXp3STlHUTRYeWoxdk1vUnJJSnJ2MFZnTkJGbkRzdDcxVUpId0FDQWVnR1NVVWpqQXFhOFQ0SjJ0NWVFblMteXhGeWF5Mndtb3UteXpOWWFhbWh3N0J4aWU4MklNZzZWWV9McENYdnM3bFVFVXhSWnB1VUZoWUtSaTRQdXgxdlJJTWlDcFNUTzNLM0FiV3kyTU93QnVoR0xYOVRJZlZfT2VKOFNyZWxOVjI3SGVlTGZyX05qMFNpMlhQblZnSFQxdnd2aTBhSFBoclU3UHc?oc=5",
+   "source": "CNA",
+   "ts": 1798288425.0,
+   "desc": "",
+   "n": 210,
+   "id": "b3f828a124",
    "date": "2026-12-26",
    "summary": "",
    "status": "draft"
@@ -422,5 +434,5 @@
    "status": "draft"
   }
  ],
- "updated": "2026-12-26"
+ "updated": "2026-12-27"
 }
