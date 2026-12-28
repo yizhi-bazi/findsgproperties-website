@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-27",
+"updated": "2026-12-28",
 "projects": [
 {
 "id": "52114381",
@@ -4733,73 +4733,69 @@
 "MRT / LRT": [
 [
 "Pandan Reservoir (JE7)",
-"1.06KM"
+"0.96KM"
 ],
 [
 "Jurong Town Hall (JE6)",
-"1.07KM"
+"0.97KM"
 ],
 [
 "West Coast (CR18)",
-"1.32KM"
+"1.35KM"
 ],
 [
 "Clementi (CR17|WE23)",
-"1.47KM"
+"1.56KM"
 ]
 ],
 "Schools": [
 [
 "BLOSSOM BLISSPARKLE CENTRE PTE LTD",
-"0.37KM"
+"0.48KM"
 ],
 [
 "STAR LEARNERS @ JURONG PTE. LTD.",
-"0.57KM"
+"0.55KM"
 ],
 [
 "TOTS N TOYS PTE LTD",
-"0.62KM"
+"0.63KM"
 ],
 [
-"First Steps Preschol @ Jurong",
-"0.71KM"
-],
-[
-"ILHAM CHILD CARE PTE. LTD.",
-"0.71KM"
+"ELITE KIDZ PRESCHOOL",
+"0.63KM"
 ]
 ],
 "Supermarkets": [
 [
 "NTUC FAIRPRICE CO-OPERATIVE LTD",
-"1.29KM"
-],
-[
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"1.46KM"
+"1.19KM"
 ],
 [
 "SHAFEN SUPERMARKET & TRADING (S) PTE. LTD.",
-"1.58KM"
+"1.55KM"
+],
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"1.57KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "Mindchamps Medical Clinic",
-"0.76KM"
+"0.83KM"
 ],
 [
 "E. L. CHIN FAMILY CLINIC & SURGERY PTE. LTD.",
-"1.33KM"
+"1.42KM"
 ],
 [
 "The Chong Family Clinic Pte Ltd",
-"1.48KM"
+"1.57KM"
 ]
 ]
 },
-"address_full": "56 Faber Walk",
+"address_full": "70 Faber Walk",
 "psf_from": 1975,
 "plans_count": 47,
 "developer": "GuocoLand",
