@@ -453,6 +453,22 @@ home = f"""
 </div></section>
 <!--HOME_LAUNCH-->
 
+<section class="section feat-vid feat-month" aria-labelledby="fm-h">
+  <div class="wrap fv-in">
+    <div class="fv-txt">
+      <p class="fv-eye">Feature of the month · January 2027</p>
+      <h2 id="fm-h">Belgravia Ace, freehold semi-Ds you can view today</h2>
+      <p>The final phase of the Belgravia collection in Seletar Hills is completed. Tour the houses in 360&deg;, explore the estate in 3D, and walk through a Type C house with the sun feature.</p>
+      <ul class="fv-facts"><li><b>13</b> semi-detached houses left</li><li><b>From $5.19m</b> as at 27 Dec 2026</li><li><b>Freehold</b> strata landed</li></ul>
+      <p class="fv-actions"><a class="btn red" href="feature.html">See the feature</a> <a class="btn ghost" href="feature.html#explore-3d">Explore in 3D</a></p>
+    </div>
+    <figure class="fv-media">
+      <a href="feature.html"><img src="images/p/15981-1.jpg" alt="Belgravia Ace, artist's impression of the lap pool between the houses" loading="lazy"></a>
+      <figcaption>Artist's impression from the developer, for reference only.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="section feat-vid" aria-labelledby="fv-h">
   <div class="wrap fv-in">
     <div class="fv-txt">
@@ -2598,7 +2614,7 @@ with open(_f, "w", encoding="utf-8") as fh:
     fh.write(_h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,nofollow">', 1))
 
 # ---------------------------------------------------------------- sitemap, robots, redirects
-pages = ["", "find-a-home", "listings", "transactions", "new-launches", "executive-condominiums", "calculators", "sell", "news", "feo-deals"] + (["upcoming-launches"] if _ld else []) + (["market-update"] + MARKET_PAGES if MARKET_PAGES else []) + [f"listings/{l['id']}" for l in LISTINGS] + LAUNCH_PAGES + TOWN_PAGES + KB_PAGES
+pages = ["", "feature", "find-a-home", "listings", "transactions", "new-launches", "executive-condominiums", "calculators", "sell", "news", "feo-deals"] + (["upcoming-launches"] if _ld else []) + (["market-update"] + MARKET_PAGES if MARKET_PAGES else []) + [f"listings/{l['id']}" for l in LISTINGS] + LAUNCH_PAGES + TOWN_PAGES + KB_PAGES
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f"  <url><loc>{S['url']}/{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in pages) + "</urlset>\n")
@@ -2669,4 +2685,156 @@ Prices are in Singapore dollars (S$). HDB town figures cover the latest 12 compl
 - [New launch projects]({S['url']}/new-launches): {len(LAUNCH_PAGES)} project pages with prices, unit types and site plans.
 - [Sitemap]({S['url']}/sitemap.xml)
 """)
+
+# ---------------- Feature of the month
+def feature_page():
+    P = next((x for x in ((load_launches() or {}).get("projects", [])) if x.get("name") == "Belgravia Ace"), None)
+    if not P:
+        return
+    root = ""
+    name = "Belgravia Ace"
+    photos = [x for x in [P.get("image")] + (P.get("gallery") or []) if x]
+    slides = [{"src": x, "alt": f"{name}, artist's impression {i + 1}"} for i, x in enumerate(photos)]
+    D = "images/feature/belgravia-ace/"
+    slides.append({"src": D + "site-plan.jpg", "alt": f"{name} site plan"})
+    PLANS = [("A", "3,929 sq ft", "3 storeys plus attic, car porch at street level", "type-a.jpg"),
+             ("B", "4,370 sq ft", "3 storeys plus basement car porch and roof terrace", "type-b.jpg"),
+             ("C", "4,058 sq ft", "3 storeys plus basement car porch and roof terrace", "type-c.jpg")]
+    plan0 = len(slides)
+    for t, *_rest, f in PLANS:
+        slides.append({"src": D + f, "alt": f"{name} Type {t} semi-detached floor plan"})
+    plan_cards = "".join(f'<li><button type="button" data-lb="{plan0 + i}" aria-label="Open the Type {t} floor plan"><img src="{D}thumb-{f}" alt="Type {t} floor plan" loading="lazy"><span><b>Type {t}</b> · {sz}<br><small>{lay}</small></span></button></li>' for i, (t, sz, lay, f) in enumerate(PLANS))
+    gal = "".join(f'<button type="button" data-lb="{i}" aria-label="Open image {i + 1} of {len(slides)}"><img src="{x["src"]}" alt="{e(x["alt"])}"{" loading=\"lazy\"" if i else ""}></button>' for i, x in enumerate(slides[:5]))
+    wa_msg = wa("Hi, I saw Belgravia Ace on FindSGProperties.com. Could I have the latest price list and arrange a viewing?")
+    facts = [("Freehold", "Tenure"), ("107", "homes: 104 semi-detached, 3 terrace"), ("3,649–4,370", "sq ft per house"),
+             ("5", "bedrooms, with a private lift"), ("TOP", "obtained in 2026: ready to move in")]
+    nearby = P.get("nearby") or {}
+    def near(k):
+        return "".join(f"<li><span>{e(n.title() if n.isupper() else n)}{' · under construction' if '(CR' in n else ''}</span><b>{e(d.lower())}</b></li>" for n, d in nearby.get(k, [])[:3])
+    body = f"""
+<section class="feat-hero">
+  <div class="wrap fh-in">
+    <div class="fh-txt">
+      <p class="fh-eye">Feature of the month · January 2027</p>
+      <h1>Belgravia Ace</h1>
+      <p class="fh-sub">Freehold strata semi-detached homes in the Seletar Hills landed estate. Completed, so you can view the actual house before you buy.</p>
+      <p class="fh-left"><b>13 semi-detached houses left</b> · from $5,190,000</p>
+      <p class="btn-row"><a class="btn wa" href="{wa_msg}" target="_blank" rel="noopener">Ask for the price list</a><a class="btn ghost" href="#what-is-it">What is strata landed?</a></p>
+    </div>
+    <button type="button" class="fh-img" data-lb="1" aria-label="Enlarge image"><img src="{photos[1] if len(photos) > 1 else photos[0]}" alt="Belgravia Ace, artist's impression of the lap pool between the houses"></button>
+  </div>
+  <div class="wrap"><ul class="fh-facts">{"".join(f"<li><b>{e(a)}</b><span>{e(b)}</span></li>" for a, b in facts)}</ul></div>
+</section>
+
+<section class="section feat-body">
+  <div class="wrap feat-cols">
+    <div class="feat-main">
+      <h2 id="what-is-it">What is it?</h2>
+      <p>Belgravia Ace is a gated estate of 107 three-storey houses on Belgravia Drive, off Ang Mo Kio Avenue 5, in District 28. It is the third and final phase of the Belgravia collection by Fairview Developments, part of Tong Eng Group. The first two phases, Belgravia Villas and Belgravia Green, are fully sold.</p>
+      <p>The houses are <b>strata landed</b>, built to a three-storey envelope with a roof terrace and, for most types, a basement car porch. You own your own house, with its own front door, car porch and private lift, but the estate is managed like a condo: owners share the land, the facilities and the maintenance, through a management corporation (MCST). It is landed living with a 50 m pool and clubhouse at your doorstep.</p>
+
+      <h2>Why it stands out</h2>
+      <ul class="feat-why">
+        <li><h3>Freehold</h3><p>No lease running down. Freehold land holds its appeal for the next generation, and it is uncommon for new landed homes this close to the city.</p></li>
+        <li><h3>Ready now</h3><p>The project is completed. Walk through the actual house, check the finishes and the facing, and move in without waiting years for construction.</p></li>
+        <li><h3>Space that condos rarely offer</h3><p>From 3,649 to 4,370 sq ft over three storeys plus a basement, attic or roof terrace, with 5 bedrooms plus a study, and 4.5 m ceilings in the living and dining areas.</p></li>
+        <li><h3>Private lift and car porch</h3><p>Every house has its own home lift and a private car porch for two to three cars, with an EV charger. Most porches are in the basement; 18 houses have them at street level, like a conventional semi-D.</p></li>
+        <li><h3>Landed privacy, condo facilities</h3><p>A 50 m lap pool, family pool and jacuzzi, a clubhouse with gym, BBQ pavilions, a playground and themed gardens, with a guardhouse at the gate.</p></li>
+        <li><h3>Low density, rare supply</h3><p>107 homes on a site of about 290,500 sq ft, with around a quarter of it given to greenery. Since 2014, rules require a much bigger share of each strata landed site to be kept for shared facilities and greenery, so new projects of this size are rare.</p></li>
+      </ul>
+
+      <h2>The houses</h2>
+      <div class="table-wrap"><table class="feat-table">
+        <thead><tr><th>Type</th><th>Houses</th><th>Size</th><th>Layout</th></tr></thead>
+        <tbody>
+          <tr><td>Semi-detached</td><td>104</td><td>3,929 to 4,370 sq ft</td><td>3 storeys plus basement and roof terrace, or plus attic; 5 bedrooms</td></tr>
+          <tr><td>Terrace</td><td>3</td><td>3,649 to 4,058 sq ft</td><td>Fully sold</td></tr>
+        </tbody></table></div>
+      <p class="small muted">Sizes are strata areas from the developer's floor plans.</p>
+
+      <h2 id="floor-plans">Floor plans</h2>
+      <p>The houses still available are semi-detached, in three main layouts. Tap a plan to see it full size; ask us which houses are available in each type.</p>
+      <ul class="feat-plans">{plan_cards}</ul>
+      <p class="small muted">Plans from the developer's sales materials, not to scale and subject to change. (M) types are mirror images of the same layout.</p>
+      <p><button type="button" class="btn ghost" data-lb="{plan0 - 1}">View the site plan</button></p>
+
+      <h2 id="virtual-tour">Virtual tours</h2>
+      <p>360&deg; photos of the completed houses, room by room.</p>
+      <div class="feat-tour-tabs" role="tablist" aria-label="Choose a tour">
+        <button type="button" role="tab" aria-selected="true" data-tour="https://www.theasys.io/viewer/MVLtIzoHTo9X06zEKBonWc9kA237SM/">Type A house</button>
+        <button type="button" role="tab" aria-selected="false" data-tour="https://www.theasys.io/viewer/RXaomqqiK6TfEh7MJgY87upYG1H0UF/">Type B house</button>
+        <button type="button" role="tab" aria-selected="false" data-tour="https://www.theasys.io/viewer/RbjPjnKH3LYpJmRyX1rRkEpEu7TyVJ/">Type C house</button>
+      </div>
+      <div class="feat-tour"><iframe id="feat-tour-frame" src="https://www.theasys.io/viewer/MVLtIzoHTo9X06zEKBonWc9kA237SM/" title="Belgravia Ace virtual tour" loading="lazy" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe></div>
+      <p class="small muted" style="margin-top:8px"><a id="feat-tour-open" href="https://www.theasys.io/viewer/MVLtIzoHTo9X06zEKBonWc9kA237SM/" target="_blank" rel="noopener">Open this tour full screen</a></p>
+      <script>(function(){{var f=document.getElementById("feat-tour-frame"),o=document.getElementById("feat-tour-open"),bs=document.querySelectorAll(".feat-tour-tabs button");bs.forEach(function(b){{b.addEventListener("click",function(){{bs.forEach(function(x){{x.setAttribute("aria-selected",x===b)}});f.src=b.dataset.tour;o.href=b.dataset.tour;}});}});}})();</script>
+      <p class="small muted">Tours of completed houses, as handed over.</p>
+
+      <h2>Facilities</h2>
+      <ul class="feat-tags"><li>50 m lap pool with hydrotherapy jets</li><li>Family pool and jacuzzi</li><li>Water play area</li><li>Clubhouse with function room</li><li>Gym and fitness corner</li><li>BBQ and grand pavilions</li><li>Party lawn</li><li>Children's playground</li><li>Putting green</li><li>Reading pods and hammock lawn</li><li>Maze garden and Whispering Pond</li><li>Eight themed garden zones</li><li>100 m tree-lined entrance boulevard</li><li>Guardhouse at the entrance</li></ul>
+
+      <h2>Location</h2>
+      <p>Belgravia Drive sits inside Seletar Hills, one of Singapore's established landed estates, with Greenwich V, The Seletar Mall, AMK Hub and Chomp Chomp Food Centre a short drive away. The CTE, TPE and SLE are close by, and the North-South Corridor will add another route to the city. Tavistock station on the upcoming Cross Island Line will be the nearest MRT.</p>
+      <div class="feat-near">
+        <div><h3>MRT stations</h3><ul>{near("MRT / LRT")}</ul></div>
+        <div><h3>Supermarkets</h3><ul>{near("Supermarkets")}</ul></div>
+        <div><h3>Preschools</h3><ul>{near("Schools")}</ul></div>
+      </div>
+      <p class="small muted">Straight-line distances.</p>
+      <div class="feat-near feat-near2">
+        <div><h3>Schools nearby</h3><p>Rosyth, Hougang Primary, Anderson Secondary, Nan Chiau High, Anderson Serangoon JC, Nanyang JC, Nanyang Polytechnic, ITE College Central</p></div>
+        <div><h3>Shopping and food</h3><p>Greenwich V, The Seletar Mall, AMK Hub, Hougang 1, NEX, Jalan Kayu, Chomp Chomp, MyVillage at Serangoon Garden</p></div>
+        <div><h3>Parks</h3><p>Hampstead Wetlands Park, Lower Seletar Reservoir, Sengkang Riverside Park, Seletar Country Club, Bishan Park</p></div>
+      </div>
+      <p class="small muted">For primary school places, check the distance to each school on MOE's school finder; ask us for the home's exact address.</p>
+
+      <h2>Good to know before you buy</h2>
+      <ul class="feat-know">
+        <li><b>Maintenance fees.</b> As a strata development, owners pay monthly fees for the shared facilities, security and upkeep.</li>
+        <li><b>Who can buy.</b> Singapore citizens can buy. Permanent residents and foreigners generally need approval from the Singapore Land Authority to buy landed homes; ask us before you commit.</li>
+        <li><b>Getting around.</b> The nearest MRT stations are over a kilometre away, so most residents drive. Tavistock station will help once the Cross Island Line opens.</li>
+        <li><b>Stamp duties.</b> Buyer's and additional buyer's stamp duty apply as for any private home. Our <a href="calculators.html">calculators</a> work them out.</li>
+      </ul>
+    </div>
+    <aside class="feat-side">
+      <div class="panel sticky-card">
+        <h3>13 houses left</h3>
+        <p class="feat-price">From <b>$5,190,000</b></p>
+        <p class="small muted">Semi-detached, 3,929 to 4,370 sq ft. Developer availability as at 27 Dec 2026. Ask us for the latest list and a viewing of a completed home.</p>
+        <a class="btn wa" style="width:100%" href="{wa_msg}" target="_blank" rel="noopener">Ask us on WhatsApp</a>
+        <a class="btn ghost" style="width:100%;margin-top:10px" href="new-launches/belgravia-ace.html">Project page and site plan</a>
+        <dl class="feat-dl"><dt>Developer</dt><dd>Fairview Developments (Tong Eng Group)</dd><dt>Address</dt><dd>Belgravia Drive, District 28</dd><dt>Tenure</dt><dd>Freehold</dd><dt>Site area</dt><dd>About 290,500 sq ft</dd><dt>Architect</dt><dd>JGP Architecture</dd></dl>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section tight feat-3d-sec"><div class="wrap">
+      <h2 id="explore-3d">Explore in 3D</h2>
+      <p>Turn the whole estate and 1 km of Seletar Hills around it. Or open the Type C house: look inside level by level, walk through it room by room at eye level, and use the sun feature to see which rooms get sunlight at any date and time.</p>
+      <div class="feat-tour-tabs" role="tablist" aria-label="Choose a 3D model">
+        <button type="button" role="tab" aria-selected="true" data-m3="new-launches/belgravia-ace-3d/model.html">Estate and surroundings</button>
+        <button type="button" role="tab" aria-selected="false" data-m3="new-launches/belgravia-ace-3d/house-c.html?embed">Type C house: walk-through and sun</button>
+      </div>
+      <div class="feat-tour feat-3d"><iframe id="feat-3d-frame" src="new-launches/belgravia-ace-3d/model.html" title="Belgravia Ace 3D model" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
+      <p class="small muted" style="margin-top:8px"><a id="feat-3d-open" href="new-launches/belgravia-ace-3d/model.html" target="_blank" rel="noopener">Open full screen</a></p>
+      <p class="small muted"><b>3D illustration, not the actual design.</b> Indicative models: house outlines and surroundings from &copy; OpenStreetMap contributors, house types and layouts from the developer's floor plans. Heights, scale and finishes are approximate, and furniture is not included in the sale.</p>
+      <script>(function(){{var f=document.getElementById("feat-3d-frame"),o=document.getElementById("feat-3d-open"),bs=document.querySelectorAll("[data-m3]");bs.forEach(function(b){{b.addEventListener("click",function(){{bs.forEach(function(x){{x.setAttribute("aria-selected",x===b)}});f.src=b.dataset.m3;o.href=b.dataset.m3.replace("?embed","");}});}});}})();</script>
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <h2>Gallery</h2>
+  <div class="gallery g5">{gal}</div>
+  <p class="small muted ad-note">Images are artist&#8217;s impressions and plans from the developer, for reference only.</p>
+  <p class="small muted" style="margin-top:18px">Information compiled from the developer's materials and public sources as at December 2026, for reference only. Availability and prices change; please check the latest details with us.</p>
+  <p class="cea small">{e(cea_line())}</p>
+</div></section>
+<script>window.GALLERY={json.dumps(slides)};</script>
+"""
+    page("feature.html", "Feature of the month: Belgravia Ace, freehold strata landed in Seletar Hills | FindSGProperties.com",
+         "January 2027 feature: Belgravia Ace, 107 freehold strata semi-detached homes on Belgravia Drive, completed and ready to view. 13 houses left, from $5,190,000.",
+         body, None, root, image=photos[0])
+
+feature_page()
+
 print("built", len(pages), "pages")
