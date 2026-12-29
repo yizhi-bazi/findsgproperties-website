@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-28",
+"updated": "2026-12-29",
 "projects": [
 {
 "id": "52114381",
@@ -297,104 +297,6 @@
 ]
 },
 {
-"id": "52114375",
-"name": "One Chuan Grove",
-"price": null,
-"district": "D19",
-"area": "Hougang / Punggol / Sengkang",
-"address": "",
-"beds": "",
-"type": "Condo",
-"tenure": "99 yrs Leasehold",
-"description": "",
-"unit_mix": [],
-"nearby": {
-"MRT / LRT": [
-[
-"Lorong Chuan (CC14)",
-"0.53KM"
-],
-[
-"Bishan (CC15|NS17)",
-"1.14KM"
-],
-[
-"Serangoon (CC13|NE12)",
-"1.49KM"
-],
-[
-"Braddell (NS18)",
-"1.88KM"
-]
-],
-"Schools": [
-[
-"MINDCHAMPS PRESCHOOL @ SERANGOON PTE. LIMITED",
-"0.15KM"
-],
-[
-"SHAWS CDLC @LORONG CHUAN PTE. LTD",
-"0.32KM"
-],
-[
-"St. Gabriel's Primary School",
-"0.43KM"
-],
-[
-"Kuo Chuan Presbyterian Secondary School",
-"0.52KM"
-],
-[
-"Kuo Chuan Presbyterian Primary School",
-"0.55KM"
-]
-],
-"Supermarkets": [
-[
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"1.08KM"
-],
-[
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"1.12KM"
-],
-[
-"LIN POH LING",
-"1.36KM"
-]
-],
-"Clinics and hospitals": [
-[
-"GARDEN CLINIC",
-"0.96KM"
-],
-[
-"Tan & Yik Clinic & Surgery",
-"1.20KM"
-],
-[
-"LIFELINE BISHAN MEDICAL CLINIC",
-"1.20KM"
-]
-]
-},
-"address_full": "D19 Hougang / Punggol / Sengkang",
-"psf_from": null,
-"plans_count": 1,
-"developer": "Sing Holdings / Sunway Development",
-"units": 1055,
-"top": "Q4 of 2029",
-"top_year": 2029,
-"image": "images/p/52114375.jpg",
-"gallery": [
-"images/p/52114375-1.jpg",
-"images/p/52114375-2.jpg",
-"images/p/52114375-3.jpg",
-"images/p/52114375-4.jpg"
-],
-"plan": "images/p/52114375-plan.jpg"
-},
-{
 "id": "136346015",
 "name": "The River Opus",
 "price": null,
@@ -656,6 +558,104 @@
 "gallery": [
 "images/p/146139322-1.jpg"
 ]
+},
+{
+"id": "52114375",
+"name": "One Chuan Grove",
+"price": null,
+"district": "D19",
+"area": "Hougang / Punggol / Sengkang",
+"address": "",
+"beds": "",
+"type": "Condo",
+"tenure": "99 yrs Leasehold",
+"description": "",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Lorong Chuan (CC14)",
+"0.53KM"
+],
+[
+"Bishan (CC15|NS17)",
+"1.14KM"
+],
+[
+"Serangoon (CC13|NE12)",
+"1.49KM"
+],
+[
+"Braddell (NS18)",
+"1.88KM"
+]
+],
+"Schools": [
+[
+"MINDCHAMPS PRESCHOOL @ SERANGOON PTE. LIMITED",
+"0.15KM"
+],
+[
+"SHAWS CDLC @LORONG CHUAN PTE. LTD",
+"0.32KM"
+],
+[
+"St. Gabriel's Primary School",
+"0.43KM"
+],
+[
+"Kuo Chuan Presbyterian Secondary School",
+"0.52KM"
+],
+[
+"Kuo Chuan Presbyterian Primary School",
+"0.55KM"
+]
+],
+"Supermarkets": [
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"1.08KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"1.12KM"
+],
+[
+"LIN POH LING",
+"1.36KM"
+]
+],
+"Clinics and hospitals": [
+[
+"GARDEN CLINIC",
+"0.96KM"
+],
+[
+"Tan & Yik Clinic & Surgery",
+"1.20KM"
+],
+[
+"LIFELINE BISHAN MEDICAL CLINIC",
+"1.20KM"
+]
+]
+},
+"address_full": "D19 Hougang / Punggol / Sengkang",
+"psf_from": null,
+"plans_count": 1,
+"developer": "Sing Holdings / Sunway Development",
+"units": 1055,
+"top": "Q4 of 2029",
+"top_year": 2029,
+"image": "images/p/52114375.jpg",
+"gallery": [
+"images/p/52114375-1.jpg",
+"images/p/52114375-2.jpg",
+"images/p/52114375-3.jpg",
+"images/p/52114375-4.jpg"
+],
+"plan": "images/p/52114375-plan.jpg"
 },
 {
 "id": "11737678",
@@ -10432,126 +10432,6 @@
 "images/p/15918-4.jpg"
 ],
 "plan": "images/p/15918-plan.jpg"
-},
-{
-"id": "15915",
-"name": "Terra Hill",
-"price": 1563000,
-"district": "D05",
-"area": "Buona Vista / West Coast / Clementi New Town",
-"address": "Yew Siang Road",
-"beds": "2,3,4,5",
-"type": "Condo",
-"tenure": "Freehold",
-"description": "Terra Hill is a proposed residential flat development comprising 9 Blocks of 5-Storey building (total: 270 units) with Attic, 1 Level of basement carpark, swimming pool and communal facilities on LOT 02062L MK03 at Yew Siang Road (Queenstown Planning Area).",
-"unit_mix": [
-{
-"type": "2 Bedroom",
-"size": "624-840 sqft",
-"price": "$1,563,000 - $2,082,000"
-},
-{
-"type": "2BR+Study",
-"size": "807 sqft",
-"price": "$2,080,000 - $2,330,000"
-},
-{
-"type": "3 Bedroom",
-"size": "904-1,335 sqft",
-"price": "$2,140,000 - $3,205,000"
-},
-{
-"type": "4 Bedroom",
-"size": "1,302-1,894 sqft",
-"price": "$3,222,000 - $5,585,000"
-},
-{
-"type": "5 Bedroom",
-"size": "2,120-3,035 sqft",
-"price": "$4,200,000 - $8,779,000"
-}
-],
-"nearby": {
-"MRT / LRT": [
-[
-"Pasir Panjang (CC26)",
-"0.33KM"
-],
-[
-"Haw Par Villa (CC25)",
-"1.27KM"
-],
-[
-"Labrador Park (CC27)",
-"1.34KM"
-],
-[
-"Kent Ridge (CC24)",
-"1.85KM"
-]
-],
-"Schools": [
-[
-"Little Kinder Montessori @ PP LLP",
-"0.42KM"
-],
-[
-"MAPLEBEAR EARLY ACHIEVERS PTE LTD",
-"0.47KM"
-],
-[
-"LEARNING VISION @ WORK PTE LTD",
-"0.47KM"
-],
-[
-"JHS Montessori",
-"0.48KM"
-]
-],
-"Supermarkets": [
-[
-"HONESTBEE PTE. LTD.",
-"0.60KM"
-],
-[
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"1.11KM"
-],
-[
-"THE QUALITYMART DEPOT PTE. LTD.",
-"1.21KM"
-]
-],
-"Clinics and hospitals": [
-[
-"RafflesMedical",
-"1.75KM"
-],
-[
-"TENG CLINIC",
-"1.81KM"
-],
-[
-"Elyon Family Clinic And Surgery",
-"1.85KM"
-]
-]
-},
-"address_full": "22B Yew Siang Road",
-"psf_from": 1933,
-"plans_count": 26,
-"developer": "Hoi Hup Sunway Kent Ridge Pte Ltd",
-"units": 270,
-"top": "Q1 of 2028",
-"top_year": 2028,
-"image": "images/p/15915.jpg",
-"gallery": [
-"images/p/15915-1.jpg",
-"images/p/15915-2.jpg",
-"images/p/15915-3.jpg",
-"images/p/15915-4.jpg"
-],
-"plan": "images/p/15915-plan.jpg"
 },
 {
 "id": "15924",
