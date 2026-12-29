@@ -109,7 +109,11 @@ const host=document.getElementById('view');
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;host.appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xdfe8ee,1400,2600);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xc9d6de,700,2400);
+// sky: soft blue fading to a hazy horizon, so distant blocks melt into the haze like an aerial photo
+{const cv=document.createElement('canvas');cv.width=4;cv.height=256;const g=cv.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);
+ gr.addColorStop(0,'#7fa9cf');gr.addColorStop(.5,'#b9cfdf');gr.addColorStop(1,'#d6e0e6');g.fillStyle=gr;g.fillRect(0,0,4,256);
+ const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;scene.background=t}
 const camera=new THREE.PerspectiveCamera(40,1,1,6000);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.495;controls.minDistance=20;controls.maxDistance=2600;controls.zoomSpeed=0.35;
 /* Wheel zoom handled here so any mouse or touchpad zooms the same, gentle amount: OrbitControls never sees the wheel. */
@@ -117,19 +121,19 @@ const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamp
 el.parentElement.addEventListener('wheel',ev=>{if(ev.target!==el)return;ev.preventDefault();ev.stopPropagation();goal=null;
 let dy=ev.deltaY*(ev.deltaMode===1?40:ev.deltaMode===2?800:1);if(ev.ctrlKey)dy*=4;want+=Math.max(-150,Math.min(150,dy));want=Math.max(-450,Math.min(450,want))},{capture:true,passive:false});
 const step=()=>{if(Math.abs(want)>.5){const take=want*.2;want-=take;dir.subVectors(camera.position,controls.target);const d=dir.length(),nd=Math.max(controls.minDistance,Math.min(controls.maxDistance,d*Math.exp(take*.0016)));dir.setLength(nd);camera.position.copy(controls.target).add(dir)}requestAnimationFrame(step)};requestAnimationFrame(step)}
-const hemi=new THREE.HemisphereLight(0xffffff,0xd8d2c4,1.25);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xfff1dc,2.4);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);
+const hemi=new THREE.HemisphereLight(0xe8f1fb,0x8ea576,1.15);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff1dc,2.7);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);
 Object.assign(sun.shadow.camera,{left:-1150,right:1150,top:1150,bottom:-1150,near:10,far:4000});sun.shadow.bias=-0.0004;sun.shadow.normalBias=.6;
 scene.add(sun,sun.target);
 const V=(x,y,h=0)=>new THREE.Vector3(x,h,-y);  // plan metres (east, north) -> world
 const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.9,...o});
 
 // ground, rings
-const ground=new THREE.Mesh(new THREE.CircleGeometry(1250,96),M(0xd3d5c9));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-for(const r of[500,1000]){const g=new THREE.Mesh(new THREE.RingGeometry(r-1.5,r+1.5,160),new THREE.MeshBasicMaterial({color:0xa8763e,transparent:true,opacity:.55}));g.rotation.x=-Math.PI/2;g.position.y=.6;scene.add(g)}
+const ground=new THREE.Mesh(new THREE.CircleGeometry(2600,96),M(0x9dbf7c,{roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+for(const r of[500,1000]){const g=new THREE.Mesh(new THREE.RingGeometry(r-2.2,r+2.2,200),new THREE.MeshBasicMaterial({color:0x2f7de1,transparent:true,opacity:.75,fog:false}));g.rotation.x=-Math.PI/2;g.position.y=.6;scene.add(g)}
 const flat=(rings,y,mat,shadow=true)=>{const gs=[];for(const c of rings){const pts=[];for(let i=0;i<c.length;i+=2)pts.push(new THREE.Vector2(c[i],c[i+1]));if(pts.length<3)continue;const g=new THREE.ShapeGeometry(new THREE.Shape(pts));g.rotateX(-Math.PI/2);gs.push(g)}
   if(!gs.length)return;const m=new THREE.Mesh(mergeGeometries(gs),mat);m.position.y=y;m.receiveShadow=shadow;scene.add(m)};
-flat(D.p,.15,M(0x87ad63));flat(D.w,.3,M(0x5e7f78,{roughness:.2,metalness:.15}));flat(D.pool,.5,M(0x47c1d2,{roughness:.15}));
+flat(D.p,.15,M(0x79a957,{roughness:1}));flat(D.w,.3,M(0x5e7f78,{roughness:.2,metalness:.15}));flat(D.pool,.5,M(0x47c1d2,{roughness:.15}));
 
 // roads as ribbons
 const roadCol={primary:0x63676b,primary_link:0x63676b,secondary:0x6e7276,secondary_link:0x6e7276,residential:0x7d8083,service:0x95979a,footway:0xcdc4b3,cycleway:0xb9a58c,pedestrian:0xcdc4b3};
@@ -166,7 +170,7 @@ scene.add(bGeo(D.b));
 // trees
 {const n=D.t.length/2,geo=new THREE.IcosahedronGeometry(1,1),leaf=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({roughness:.95,flatShading:true}),n);
  const trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.25,.35,1,6),M(0x6b5440),n);
- const m=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),p=new THREE.Vector3(),c=new THREE.Color();const greens=[0x4c7a3a,0x5c8a43,0x3e6a33,0x6d9650,0x557f3e];
+ const m=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),p=new THREE.Vector3(),c=new THREE.Color();const greens=[0x5b8f3c,0x6a9d45,0x4d8034,0x7aab52,0x5f9440,0x86b35c];
  let r=12345;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
  for(let i=0;i<n;i++){const x=D.t[i*2],y=D.t[i*2+1],rad=2.6+rnd()*2.4,th=2+rnd()*2;
   m.compose(p.set(x,th+rad*.8,-y),q,s.set(rad,rad*(.8+rnd()*.3),rad));leaf.setMatrixAt(i,m);leaf.setColorAt(i,c.set(greens[Math.floor(rnd()*greens.length)]));

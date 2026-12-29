@@ -1084,7 +1084,7 @@ def threed_html(p, name):
     tabs = [("3D story", f"{d}/index.html", "", "Scroll inside the box to move through the story."),
             ("3D model", f"{d}/model.html", "", "Drag to rotate, scroll or pinch to zoom."),
             ("Fly-through", f"{d}/flythrough.html", "", "Scroll inside the box to fly over the site."),
-            ("Video", "", f"{d}/videos/wynwood-grand-flythrough-16x9.mp4", "23-second video.")]
+            ("Video", "", f"{d}/videos/wynwood-grand-video-1080p.mp4", "63-second video tour.")]
     btns = "".join(f'<button type="button" role="tab" id="wg3d-t{i}" aria-controls="wg3d-box" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}" data-src="{src}" data-video="{vid}" data-hint="{e(h)}">{e(t)}</button>'
                    for i, (t, src, vid, h) in enumerate(tabs))
     return f"""<section class="wg3d" id="wynwood-grand-3d" aria-labelledby="wg3d-title">
@@ -1116,7 +1116,7 @@ def threed_html(p, name):
 var box=document.getElementById('wg3d-box'),hint=document.getElementById('wg3d-hint'),tabs=[].slice.call(document.querySelectorAll('#wynwood-grand-3d [role=tab]'));
 function pick(t){{tabs.forEach(function(o){{var on=o===t;o.setAttribute('aria-selected',on);o.tabIndex=on?0:-1}});
 box.setAttribute('aria-labelledby',t.id);box.innerHTML='';
-if(t.dataset.video){{var v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.poster='{d}/videos/poster.jpg';v.src=t.dataset.video;box.appendChild(v)}}
+if(t.dataset.video){{var v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.poster='{d}/videos/video-poster.jpg';v.src=t.dataset.video;box.appendChild(v)}}
 else{{var f=document.createElement('iframe');f.src=t.dataset.src;f.title=t.textContent+' of {e(name)}';f.setAttribute('allow','fullscreen');box.appendChild(f)}}
 hint.textContent=t.dataset.hint}}
 tabs.forEach(function(t,i){{t.addEventListener('click',function(){{pick(t)}});t.addEventListener('keydown',function(ev){{var k=ev.key==='ArrowRight'?1:ev.key==='ArrowLeft'?-1:0;if(!k)return;ev.preventDefault();var n=tabs[(i+k+tabs.length)%tabs.length];n.focus();pick(n)}})}});
