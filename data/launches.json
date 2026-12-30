@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-29",
+"updated": "2026-12-30",
 "projects": [
 {
 "id": "52114381",
@@ -3432,39 +3432,39 @@
 "MRT / LRT": [
 [
 "Tampines West (DT31)",
-"0.12KM"
+"0.14KM"
 ],
 [
 "Bedok Reservoir (DT30)",
-"1.12KM"
+"1.10KM"
 ],
 [
 "Tampines (EW2|DT32)",
-"1.27KM"
+"1.29KM"
 ],
 [
 "Simei (EW3)",
-"1.58KM"
+"1.60KM"
 ]
 ],
 "Schools": [
 [
 "MY FIRST SKOOL",
-"0.22KM"
+"0.21KM"
 ],
 [
 "Junyuan Primary School",
-"0.44KM"
+"0.45KM"
 ],
 [
 "Soka Kindergarten",
-"0.47KM"
+"0.49KM"
 ]
 ],
 "Supermarkets": [
 [
 "NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.70KM"
+"0.72KM"
 ],
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
@@ -3472,13 +3472,13 @@
 ],
 [
 "PRIME SUPERMARKET LIMITED",
-"0.79KM"
+"0.78KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "Little Cross Family Clinic Pte Ltd",
-"0.28KM"
+"0.30KM"
 ],
 [
 "TAMPINES MEDILIFE CLINIC",
@@ -3486,11 +3486,11 @@
 ],
 [
 "TAMPINES CLINIC AND SURGERY PTE LTD",
-"0.64KM"
+"0.67KM"
 ]
 ]
 },
-"address_full": "932 Bedok Reservoir Road",
+"address_full": "928 Bedok Reservoir Road",
 "psf_from": 2340,
 "plans_count": 35,
 "developer": "Hoi Hup Realty /Sunway Developments",
@@ -9498,18 +9498,18 @@
 "address_full": "2 Jurong East Central 1",
 "psf_from": 2212,
 "plans_count": 15,
-"developer": "Tanglin R.E Holdings Pte Ltd",
-"units": 368,
-"top": "Q4 of 2028",
-"top_year": 2028,
-"image": "images/p/866827.jpg",
 "gallery": [
 "images/p/866827-1.jpg",
 "images/p/866827-2.jpg",
 "images/p/866827-3.jpg",
 "images/p/866827-4.jpg"
 ],
-"plan": "images/p/866827-plan.jpg"
+"plan": "images/p/866827-plan.jpg",
+"developer": "Tanglin R.E Holdings Pte Ltd",
+"units": 368,
+"top": "Q4 of 2028",
+"top_year": 2028,
+"image": "images/p/866827.jpg"
 },
 {
 "id": "145496855",
