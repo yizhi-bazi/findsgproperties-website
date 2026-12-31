@@ -11546,19 +11546,19 @@
 "address": "265/267/269/271 Outram Road,",
 "beds": "",
 "type": "Residential",
-"tenure": "Freehold",
+"tenure": "",
 "description": "A 4 Storey Conservation Building Comprising of Residential (17 units)\nand Commercial (2 shops and 2 Restaurants) at 1st Storey.",
 "unit_mix": [],
 "nearby": {},
 "address_full": "D03 Alexandra / Commonwealth • 265/267/269/271 Outram Road,",
 "psf_from": null,
 "plans_count": 0,
+"gallery": [],
 "developer": "Chiu Teng Group",
 "units": 21,
 "top": "Q1 of 2019",
 "top_year": 2019,
-"image": "",
-"gallery": []
+"image": ""
 },
 {
 "id": "124372635",
@@ -16687,19 +16687,19 @@
 "address": "38 Carpmael Road 429781",
 "beds": "",
 "type": "Residential",
-"tenure": "Freehold",
+"tenure": "",
 "description": "A rare collection of only 16 luxury residences. Rising 5 stories over Carpmael Road, Carpmael Thirty-Eight is like a breath of fresh air that offers a unique experience of Peranakan inspired living. A true blue resplendent legacy amidst Singapore’s choicest acreage, offering the realization of a dream – that of experiencing the pride and pleasure of owning a truly pedigree address within the Katong enclave. A home where traditions are created for an eternity.",
 "unit_mix": [],
 "nearby": {},
 "address_full": "D27 Sembawang / Yishun • 38 Carpmael Road 429781",
 "psf_from": null,
 "plans_count": 0,
+"gallery": [],
 "developer": "LWH Carpmael Pte Ltd",
 "units": 16,
 "top": "",
 "top_year": null,
-"image": "",
-"gallery": []
+"image": ""
 },
 {
 "id": "145514927",
@@ -16710,19 +16710,19 @@
 "address": "33 Tan Kim Cheng Road",
 "beds": "",
 "type": "Residential",
-"tenure": "99 yrs Leasehold",
+"tenure": "",
 "description": "Far East SO/HO presents another trend setting development offering creative spatial designs that celebrate flexible spaces, excellent connectivity and strategic location for the avid urbanite. The Siena, located at Farrer Road, will define a new era of SOHO-living offering an integrated lifestyle concept where living, leisure, working and connectivity converge in one address. Nestled within the prestigious Bukit Timah residential precinct, the development is within an area of lush greenery, upmarket residential developments, quaint shophouses, great dining options and numerous good local and international schools as well as expatriate clubs.",
 "unit_mix": [],
 "nearby": {},
 "address_full": "D27 Sembawang / Yishun • 33 Tan Kim Cheng Road",
 "psf_from": null,
 "plans_count": 0,
+"gallery": [],
 "developer": "Far East Soho Private Limited",
 "units": 54,
 "top": "",
 "top_year": null,
-"image": "",
-"gallery": []
+"image": ""
 },
 {
 "id": "145514928",
@@ -16733,19 +16733,19 @@
 "address": "Yishun Central 1",
 "beds": "",
 "type": "Residential",
-"tenure": "99 yrs Leasehold",
+"tenure": "",
 "description": "$5d",
 "unit_mix": [],
 "nearby": {},
 "address_full": "D27 Sembawang / Yishun • Yishun Central 1",
 "psf_from": null,
 "plans_count": 0,
+"gallery": [],
 "developer": "North Gem Development Pte Ltd",
 "units": 920,
 "top": "",
 "top_year": null,
-"image": "",
-"gallery": []
+"image": ""
 }
 ]
 }
