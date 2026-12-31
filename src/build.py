@@ -429,21 +429,20 @@ districts = sorted({l["district"] for l in LISTINGS})
 dist_opts = "".join(f'<option value="{d}">{d} {next(l["area"] for l in LISTINGS if l["district"] == d)}</option>' for d in districts)
 hero_l = LISTINGS[5]
 home = f"""
-<section class="hero">
+<section class="hero hero-tasks">
   <div class="wrap">
     <div>
-      <h1>Find your next<br><span class="rotw" id="rotw"><em class="on">HDB flat</em><em>private home</em><em>executive condo</em></span><br>in Singapore.</h1>
-      <p class="lede">HDB flats, condos and landed homes, with the stamp duty, loan and eligibility numbers worked out before you view.</p>
-      <form class="quick-search" id="quick-search" action="find-a-home.html" data-decoy="1" role="search" aria-label="Search listings">
-        <div><label for="qs-type">Type</label><select id="qs-type" name="type"><option value="">Any</option><option value="hdb">HDB</option><option value="condo">Condo</option><option value="landed">Landed</option></select></div>
-        <div><label for="qs-dist">District</label><select id="qs-dist" name="district"><option value="">Any</option>{dist_opts}</select></div>
-        <div><label for="qs-beds">Bedrooms</label><select id="qs-beds" name="beds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
-        <button class="btn red" type="submit">Search homes</button>
-      </form>
-      <p style="margin:18px 0 0"><a class="btn cta-pro" id="cta-pro" href="find-a-home.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Tell us what you need</a></p>
+      <h1>Buying or selling a home in Singapore? Start here.</h1>
+      <p class="lede">Free tools and plain-English guides, built on HDB and URA data. No sign-up needed.</p>
+      <div class="task-cards">
+        <a class="task" href="hdb-valuation.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span><b>What's my HDB flat worth?</b><small>An estimate from recent resale prices in your block and town</small></span></a>
+        <a class="task" href="calculators.html#proceeds-calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M16 15v2"/></svg><span><b>How much cash will I get from selling?</b><small>After your loan, CPF refund and fees</small></span></a>
+        <a class="task" href="knowledge.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 8h6M9 12h6"/></svg><span><b>Buying or selling? Read our guides</b><small>Fees, loans and the HDB resale process, step by step</small></span></a>
+      </div>
+      <p class="hero-more">Looking for a home? <a href="find-a-home.html">Search homes for sale</a> or <a href="new-launches.html">see new launches</a>.</p>
     </div>
     <div class="hero-photo">
-      <img src="images/hero-family.png" onerror="this.onerror=null;this.src='https://files2.heygen.ai/gen_os/generated_images/e61c2e90543c432fa2782276b37242cb/17074362f3f34a338e4c3bdd3742230f.png?Expires=1797175789&Signature=AEWZDduV4tA3KMGjlMg~wGEqyer8beg7ochsLiJ2afpRrXxPXapHET8mw6E0SNeG1Dj9o9ZqseKHnruTEqJVG4SrWdEHlOuYGOFhoGNYwA1cn9OAgATPvI-cELxQKBWI8WEks4IEeW68-n9QobWBnjkvQQru0lmC2oikNNENS1CVQ4veNFzjcj9Vsemeg4JmWA6PElUyk8Vin0Ll24WC0hcpycHwvzCWZg1Gpee2tryoytxVIdtgr6NvucbKYccTmYZHjWGkhbP2Qqh1-HL6fucHB6liPSOcS-wqt6jB3S~ixirAo-SBD1UvWmeob-HhFA8uMrWmvYAxYVcgRb8q-g__&Key-Pair-Id=K3H8X2ML80PLF9'" alt="A Singaporean family of four laughing over a board game in their living room" width="1024" height="768">
+      <img src="images/hero-family.jpg" srcset="images/hero-family-768.jpg 768w, images/hero-family.jpg 1024w" sizes="(max-width:900px) 92vw, 48vw" alt="A Singaporean family of four laughing over a board game in their living room" width="1024" height="768" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -492,6 +491,12 @@ home = f"""
   <div class="wrap">
     <div class="section-head"><div><h2>Homes for sale</h2><p>Resale HDB flats, condos and landed homes we're marketing now. Save the ones you like and send us your shortlist.</p></div>
     <a class="btn ghost" href="listings.html">See all listings</a></div>
+    <form class="quick-search" id="quick-search" action="find-a-home.html" data-decoy="1" role="search" aria-label="Search listings">
+        <div><label for="qs-type">Type</label><select id="qs-type" name="type"><option value="">Any</option><option value="hdb">HDB</option><option value="condo">Condo</option><option value="landed">Landed</option></select></div>
+        <div><label for="qs-dist">District</label><select id="qs-dist" name="district"><option value="">Any</option>{dist_opts}</select></div>
+        <div><label for="qs-beds">Bedrooms</label><select id="qs-beds" name="beds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+        <button class="btn red" type="submit">Search homes</button>
+      </form>
     <div class="grid cols-3">{''.join(listing_card(l, '', i) for i, l in enumerate(LISTINGS[:6]))}</div>
   </div>
 </section>

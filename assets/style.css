@@ -1132,3 +1132,17 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 
 .fv-media img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:0 12px 32px rgba(15,30,50,.18)}
 .feat-month+.feat-vid{padding-top:0}
+
+/* home: task-first hero */
+.hero-tasks h1{max-width:16ch;font-size:clamp(2rem,4.2vw,3.1rem)}
+.task-cards{display:grid;gap:12px;margin-top:26px}
+.task{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:var(--radius-m);padding:16px 18px;color:var(--ink);text-decoration:none;box-shadow:0 6px 18px rgba(23,32,42,.07);transition:transform .15s,box-shadow .15s}
+.task:hover,.task:focus-visible{transform:translateY(-2px);box-shadow:0 10px 26px rgba(23,32,42,.13)}
+.task svg{flex:0 0 40px;width:40px;height:40px;padding:8px;border-radius:10px;background:#FBE9E9;color:var(--red)}
+.task b{display:block;font-size:1.12rem;line-height:1.3}
+.task small{display:block;color:var(--muted);font-size:.92rem;margin-top:2px}
+.hero-more{margin:18px 0 0;color:var(--ink-2)}
+.hero-more a{font-weight:600}
+#quick-search{margin:0 0 24px}
+@media (max-width:900px){.hero-tasks .hero-photo{display:none}.task{padding:14px}.task b{font-size:1.05rem}}
+@media (prefers-reduced-motion:reduce){.task{transition:none}.task:hover{transform:none}}
