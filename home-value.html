@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=a03ce717">
+<link rel="stylesheet" href="assets/style.css?v=9ba1daeb">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FindSGProperties.com", "item": "https://findsgproperties.com/"}, {"@type": "ListItem", "position": 2, "name": "What's My Home Worth? Free Price Review for HDB, Condo & Landed", "item": "https://findsgproperties.com/home-value"}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E757ES5RF8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-E757ES5RF8');</script>
 </head>
@@ -37,7 +37,7 @@
 </header>
 <main id="main">
 
-<section class="page-head"><div class="wrap"><h1>What's my home worth?</h1><p>Two free ways to find out, for HDB flats, condos, ECs and landed homes. Each one opens WhatsApp with your details filled in, and we reply with the numbers, usually within a day.</p></div></section>
+<section class="page-head"><div class="wrap"><h1>What's my home worth?</h1><p>Two free ways to find out, for HDB flats, condos, ECs and landed homes: ask us for a price review of your home on WhatsApp, or see the latest sales in your estate right now.</p></div></section>
 <section class="section"><div class="wrap hv-grid">
   <form class="panel review-form hv-form" id="hv-review" data-wa="Hi, I'd like a free price review of my home." novalidate>
     <p class="hv-step">Option 1</p>
@@ -55,10 +55,10 @@
     <button class="btn wa" type="submit" style="width:100%">Send on WhatsApp</button>
   </form>
   <div class="hv-or" aria-hidden="true"><span>Or</span></div>
-  <form class="panel review-form hv-form" id="hv-estate" data-wa="Hi, please send me the sales in my estate over the last 3 years, with charts." novalidate>
+  <form class="panel review-form hv-form" id="hv-estate" novalidate>
     <p class="hv-step">Option 2</p>
     <h2>Just show me recent sales in my estate</h2>
-    <p class="small muted">Rather not share your address? Tell us only the type of home and the estate. We'll send you the last 3 years of sales there, with charts of how prices have moved.</p>
+    <p class="small muted">Rather not share your address? Choose the type of home and the estate, and see the latest sales there right away. No WhatsApp needed.</p>
     
       <fieldset class="hv-kind"><legend>Your home is</legend>
         <label><input type="radio" name="kind" value="HDB flat" data-label="Property" checked> HDB flat</label>
@@ -66,11 +66,12 @@
       </fieldset>
       <div class="field"><label for="e-type">Type of property</label><select id="e-type" name="type" data-label="Type" required></select></div>
       <div class="field hv-hdb"><label for="e-town">HDB town</label><select id="e-town" name="estate" data-label="Estate"><option value="">Choose your town</option><option>Ang Mo Kio</option><option>Bedok</option><option>Bishan</option><option>Bukit Batok</option><option>Bukit Merah</option><option>Bukit Panjang</option><option>Bukit Timah</option><option>Central Area</option><option>Choa Chu Kang</option><option>Clementi</option><option>Geylang</option><option>Hougang</option><option>Jurong East</option><option>Jurong West</option><option>Kallang/Whampoa</option><option>Marine Parade</option><option>Pasir Ris</option><option>Punggol</option><option>Queenstown</option><option>Sembawang</option><option>Sengkang</option><option>Serangoon</option><option>Tampines</option><option>Toa Payoh</option><option>Woodlands</option><option>Yishun</option></select></div>
-      <div class="field hv-pte" hidden><label for="e-area">Estate, area or condo name</label><input id="e-area" data-label="Estate" placeholder="e.g. Seletar Hills, Bishan, Bedok Reservoir"></div>
-    <button class="btn wa" type="submit" style="width:100%">Send on WhatsApp</button>
+      <div class="field hv-pte" hidden><label for="e-area">Estate, area or condo name</label><input id="e-area" data-label="Estate" placeholder="Condo name or area, e.g. Bishan, Seletar"></div>
+    <button class="btn red" type="submit" style="width:100%">Show recent sales</button>
   </form>
-  <p class="small muted hv-note">Nothing is sent until you press send in WhatsApp. We use your details only to prepare what you asked for. Figures come from HDB resale records (data.gov.sg) and URA caveat records; they are estimates from past sales, not a formal valuation by a licensed valuer.</p>
+  <p class="small muted hv-note">For Option 1, nothing is sent until you press send in WhatsApp. We use your details only to prepare what you asked for. Figures come from HDB resale records (data.gov.sg) and URA caveat records; they are estimates from past sales, not a formal valuation by a licensed valuer.</p>
 </div></section>
+<section class="section hv-out" id="hv-out" hidden aria-live="polite" data-wa-number="6596666653" data-districts='[["01", "Raffles Place, Marina"], ["02", "Tanjong Pagar, Chinatown"], ["03", "Tiong Bahru, Queenstown"], ["04", "Telok Blangah, HarbourFront"], ["05", "Pasir Panjang, Clementi"], ["06", "City Hall, Clarke Quay"], ["07", "Beach Road, Bugis"], ["08", "Farrer Park, Little India"], ["09", "Orchard, River Valley"], ["10", "Bukit Timah, Holland"], ["11", "Novena, Newton"], ["12", "Balestier, Toa Payoh"], ["13", "Macpherson, Potong Pasir"], ["14", "Geylang, Eunos"], ["15", "Katong, Marine Parade"], ["16", "Bedok, Upper East Coast"], ["17", "Changi, Loyang"], ["18", "Tampines, Pasir Ris"], ["19", "Serangoon, Hougang, Punggol"], ["20", "Bishan, Ang Mo Kio"], ["21", "Upper Bukit Timah, Clementi Park"], ["22", "Jurong, Boon Lay"], ["23", "Bukit Batok, Bukit Panjang"], ["24", "Lim Chu Kang, Tengah"], ["25", "Kranji, Woodlands"], ["26", "Upper Thomson, Springleaf"], ["27", "Yishun, Sembawang"], ["28", "Seletar, Yio Chu Kang"]]'></section>
 <script>(function(){
 var T={"HDB flat":["2-room flat","3-room flat","4-room flat","5-room flat","Executive flat","Multi-generation flat"],"Private property":["Condo or apartment","Executive condo (EC)","Terrace house","Semi-detached house","Detached house (bungalow)","Strata landed (cluster house)"]};
 document.querySelectorAll(".hv-form").forEach(function(f){
@@ -136,6 +137,6 @@ document.querySelectorAll(".hv-form").forEach(function(f){
 </aside>
 <script src="assets/listings.js"></script>
 <script src="assets/app.js?v=9317566b"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script><script src="assets/home-value.js?v=c3e1ab46"></script>
 </body>
 </html>
