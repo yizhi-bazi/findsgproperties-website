@@ -452,6 +452,7 @@ hv_body = f"""
     <div class="field"><label for="r-name">Your name (optional)</label><input id="r-name" name="name" data-label="Name" autocomplete="name"></div>
     <button class="btn wa" type="submit" style="width:100%">Send on WhatsApp</button>
   </form>
+  <div class="hv-or" aria-hidden="true"><span>Or</span></div>
   <form class="panel review-form hv-form" id="hv-estate" data-wa="Hi, please send me the sales in my estate over the last 3 years, with charts." novalidate>
     <p class="hv-step">Option 2</p>
     <h2>Just show me recent sales in my estate</h2>
