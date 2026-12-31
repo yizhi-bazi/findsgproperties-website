@@ -1146,3 +1146,14 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 #quick-search{margin:0 0 24px}
 @media (max-width:900px){.hero-tasks .hero-photo{display:none}.task{padding:14px}.task b{font-size:1.05rem}}
 @media (prefers-reduced-motion:reduce){.task{transition:none}.task:hover{transform:none}}
+
+/* home value page */
+.hv-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.hv-step{margin:0 0 4px;font-weight:700;color:var(--red);font-size:.9rem}
+.hv-form h2{font-size:1.45rem;margin:0 0 6px}
+.hv-kind{border:0;padding:0;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.hv-kind legend{font-weight:600;font-size:.92rem;margin-bottom:6px;padding:0}
+.hv-kind label{display:flex;gap:8px;align-items:center;font-weight:500}
+.hv-kind input{width:auto}
+.hv-note{grid-column:1/-1;margin:0}
+@media (max-width:860px){.hv-grid{grid-template-columns:1fr}}

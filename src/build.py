@@ -424,6 +424,65 @@ AGENT_SCHEMA = {
     "sameAs": [S["facebook"], S["instagram"], S["tiktok"]],
 }
 
+
+# ---------------------------------------------------------------- home value (WhatsApp request page)
+HDB_TOWNS = ["Ang Mo Kio", "Bedok", "Bishan", "Bukit Batok", "Bukit Merah", "Bukit Panjang", "Bukit Timah", "Central Area", "Choa Chu Kang", "Clementi", "Geylang", "Hougang", "Jurong East", "Jurong West", "Kallang/Whampoa", "Marine Parade", "Pasir Ris", "Punggol", "Queenstown", "Sembawang", "Sengkang", "Serangoon", "Tampines", "Toa Payoh", "Woodlands", "Yishun"]
+def hv_fields(px, need_addr):
+    towns = "".join(f"<option>{t}</option>" for t in HDB_TOWNS)
+    addr = f"""
+      <div class="field"><label for="{px}-addr">Block and street, or condo name</label><input id="{px}-addr" name="addr" data-label="Address" required placeholder="e.g. Blk 679 Choa Chu Kang Crescent"></div>
+      <div class="field"><label for="{px}-unit">Unit number</label><input id="{px}-unit" name="unit" data-label="Unit number" required placeholder="e.g. #08-123"><span class="hint">Used only to find sales of similar units in your block. We never publish it.</span></div>""" if need_addr else f"""
+      <div class="field hv-hdb"><label for="{px}-town">HDB town</label><select id="{px}-town" name="estate" data-label="Estate"><option value="">Choose your town</option>{towns}</select></div>
+      <div class="field hv-pte" hidden><label for="{px}-area">Estate, area or condo name</label><input id="{px}-area" data-label="Estate" placeholder="e.g. Seletar Hills, Bishan, Bedok Reservoir"></div>"""
+    return f"""
+      <fieldset class="hv-kind"><legend>Your home is</legend>
+        <label><input type="radio" name="kind" value="HDB flat" data-label="Property" checked> HDB flat</label>
+        <label><input type="radio" name="kind" value="Private property" data-label="Property"> Private: condo, EC or landed</label>
+      </fieldset>
+      <div class="field"><label for="{px}-type">Type of property</label><select id="{px}-type" name="type" data-label="Type" required></select></div>{addr}"""
+
+hv_body = f"""
+<section class="page-head"><div class="wrap"><h1>What's my home worth?</h1><p>Two free ways to find out, for HDB flats, condos, ECs and landed homes. Each one opens WhatsApp with your details filled in, and we reply with the numbers, usually within a day.</p></div></section>
+<section class="section"><div class="wrap hv-grid">
+  <form class="panel review-form hv-form" id="hv-review" data-wa="Hi, I'd like a free price review of my home." novalidate>
+    <p class="hv-step">Option 1</p>
+    <h2>Get a price review of my home</h2>
+    <p class="small muted">We look at recent sales of similar units in your block or development and send you a likely price range and a short report.</p>
+    {hv_fields("r", True)}
+    <div class="field"><label for="r-name">Your name (optional)</label><input id="r-name" name="name" data-label="Name" autocomplete="name"></div>
+    <button class="btn wa" type="submit" style="width:100%">Send on WhatsApp</button>
+  </form>
+  <form class="panel review-form hv-form" id="hv-estate" data-wa="Hi, please send me the sales in my estate over the last 3 years, with charts." novalidate>
+    <p class="hv-step">Option 2</p>
+    <h2>Just show me recent sales in my estate</h2>
+    <p class="small muted">Rather not share your address? Tell us only the type of home and the estate. We'll send you the last 3 years of sales there, with charts of how prices have moved.</p>
+    {hv_fields("e", False)}
+    <button class="btn wa" type="submit" style="width:100%">Send on WhatsApp</button>
+  </form>
+  <p class="small muted hv-note">Nothing is sent until you press send in WhatsApp. We use your details only to prepare what you asked for. Figures come from HDB resale records (data.gov.sg) and URA caveat records; they are estimates from past sales, not a formal valuation by a licensed valuer.</p>
+</div></section>
+<script>(function(){{
+var T={{"HDB flat":["2-room flat","3-room flat","4-room flat","5-room flat","Executive flat","Multi-generation flat"],"Private property":["Condo or apartment","Executive condo (EC)","Terrace house","Semi-detached house","Detached house (bungalow)","Strata landed (cluster house)"]}};
+document.querySelectorAll(".hv-form").forEach(function(f){{
+  var sel=f.querySelector("select[name=type]");
+  function sync(){{
+    var k=f.querySelector("input[name=kind]:checked").value,cur=sel.value;
+    sel.innerHTML=T[k].map(function(t){{return "<option"+(t===cur?" selected":"")+">"+t+"</option>";}}).join("");
+    if(k==="HDB flat"&&T[k].indexOf(cur)<0)sel.value="4-room flat";
+    var h=f.querySelector(".hv-hdb"),p=f.querySelector(".hv-pte");
+    if(h&&p){{var hs=h.querySelector("select"),pi=p.querySelector("input"),isH=k==="HDB flat";
+      h.hidden=!isH;p.hidden=isH;
+      if(isH){{hs.name="estate";hs.required=true;pi.removeAttribute("name");pi.required=false;}}
+      else{{pi.name="estate";pi.required=true;hs.removeAttribute("name");hs.required=false;}}}}
+  }}
+  f.addEventListener("change",function(e){{if(e.target.name==="kind")sync();}});sync();
+}});
+}})();</script>
+"""
+page("home-value.html", "What's My Home Worth? Free Price Review for HDB, Condo & Landed | FindSGProperties.com",
+     "Find out what your HDB flat, condo, EC or landed home is worth: a free price review, or the last 3 years of sales in your estate with charts, sent to you on WhatsApp.",
+     hv_body, "sell.html")
+
 # ---------------------------------------------------------------- home
 districts = sorted({l["district"] for l in LISTINGS})
 dist_opts = "".join(f'<option value="{d}">{d} {next(l["area"] for l in LISTINGS if l["district"] == d)}</option>' for d in districts)
@@ -435,7 +494,7 @@ home = f"""
       <h1>Buying or selling a home in Singapore? Start here.</h1>
       <p class="lede">Free tools and plain-English guides, built on HDB and URA data. No sign-up needed.</p>
       <div class="task-cards">
-        <a class="task" href="hdb-valuation.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span><b>What's my HDB flat worth?</b><small>An estimate from recent resale prices in your block and town</small></span></a>
+        <a class="task" href="home-value.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span><b>What's my home worth?</b><small>HDB or private: a free price review, or recent sales in your estate</small></span></a>
         <a class="task" href="calculators.html#proceeds-calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M16 15v2"/></svg><span><b>How much cash will I get from selling?</b><small>After your loan, CPF refund and fees</small></span></a>
         <a class="task" href="knowledge.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 8h6M9 12h6"/></svg><span><b>Buying or selling? Read our guides</b><small>Fees, loans and the HDB resale process, step by step</small></span></a>
       </div>
@@ -2619,7 +2678,7 @@ with open(_f, "w", encoding="utf-8") as fh:
     fh.write(_h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,nofollow">', 1))
 
 # ---------------------------------------------------------------- sitemap, robots, redirects
-pages = ["", "feature", "find-a-home", "listings", "transactions", "new-launches", "executive-condominiums", "calculators", "sell", "news", "feo-deals"] + (["upcoming-launches"] if _ld else []) + (["market-update"] + MARKET_PAGES if MARKET_PAGES else []) + [f"listings/{l['id']}" for l in LISTINGS] + LAUNCH_PAGES + TOWN_PAGES + KB_PAGES
+pages = ["", "home-value", "feature", "find-a-home", "listings", "transactions", "new-launches", "executive-condominiums", "calculators", "sell", "news", "feo-deals"] + (["upcoming-launches"] if _ld else []) + (["market-update"] + MARKET_PAGES if MARKET_PAGES else []) + [f"listings/{l['id']}" for l in LISTINGS] + LAUNCH_PAGES + TOWN_PAGES + KB_PAGES
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f"  <url><loc>{S['url']}/{p}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in pages) + "</urlset>\n")
