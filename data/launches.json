@@ -532,6 +532,99 @@
 "plan": "images/p/52114375-plan.jpg"
 },
 {
+"id": "136346015",
+"name": "The River Opus",
+"price": null,
+"district": "D10",
+"area": "Tanglin / Holland / Bukit Timah",
+"address": "",
+"beds": "",
+"type": "Condo",
+"tenure": "999 yrs Leasehold",
+"description": "🏙️ THE PROJECT AT A GLANCE\n📍 Former Valley Point, 491 River Valley Road\n🏗️ Frasers Property × Mitsubishi Estate\n💎 999-Year Leasehold, possibly the only 999-yr new launch in 2027\n🏠 ~407 residences + serviced residences + refreshed retail podium\n🚇 Near Great World MRT, Singapore River, Orchard & CBD\n📅 Target launch: Feb 2027\n💡 WHY THIS IS AN EASY SELL\n✅ Legacy angle: 999-yr tenure is a strong talking point with parents buying for the next generation\n✅ D10 address: River Valley is still one of the most sought-after CCR enclaves\n✅ Trusted developers: Frasers Property × Mitsubishi Estate\n✅ Limited supply: only 407 units, so serious buyers have to move early",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Great World (TE15)",
+"0.78KM"
+],
+[
+"Tiong Bahru (EW17)",
+"0.79KM"
+],
+[
+"Havelock (TE16)",
+"0.97KM"
+],
+[
+"Orchard Boulevard (TE13)",
+"1.08KM"
+]
+],
+"Schools": [
+[
+"JHS Montessori Kindergarten",
+"0.02KM"
+],
+[
+"BRIGHTON MONTESSORI CENTRES PTE LTD",
+"0.11KM"
+],
+[
+"SAM'S EARLY LEARNING CENTRE PTE LTD",
+"0.28KM"
+],
+[
+"THE LITTLE SKOOL-HOUSE INTERNATIONAL PTE LTD",
+"0.29KM"
+]
+],
+"Supermarkets": [
+[
+"LITTLE FARMS PTE. LTD.",
+"0.02KM"
+],
+[
+"NTUC FAIRPRICE CO-OPERATIVE LTD",
+"0.02KM"
+],
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.55KM"
+]
+],
+"Clinics and hospitals": [
+[
+"Dr Gary's Family Clinic",
+"0.23KM"
+],
+[
+"Frontier Medical Associates",
+"0.37KM"
+],
+[
+"HAVELOCK FAMILY CLINIC",
+"0.54KM"
+]
+]
+},
+"address_full": "D10 Tanglin / Holland / Bukit Timah",
+"psf_from": null,
+"plans_count": 0,
+"developer": "Fraser Property",
+"units": 407,
+"top": "Q2 of 2031",
+"top_year": 2031,
+"image": "images/p/136346015.jpg",
+"gallery": [
+"images/p/136346015-1.jpg",
+"images/p/136346015-2.jpg",
+"images/p/136346015-3.jpg",
+"images/p/136346015-4.jpg"
+]
+},
+{
 "id": "141550799",
 "name": "Lentor Signature",
 "price": null,
@@ -699,99 +792,6 @@
 "image": "",
 "gallery": [
 "images/p/146139322-1.jpg"
-]
-},
-{
-"id": "136346015",
-"name": "The River Opus",
-"price": null,
-"district": "D10",
-"area": "Tanglin / Holland / Bukit Timah",
-"address": "",
-"beds": "",
-"type": "Condo",
-"tenure": "999 yrs Leasehold",
-"description": "🏙️ THE PROJECT AT A GLANCE\n📍 Former Valley Point, 491 River Valley Road\n🏗️ Frasers Property × Mitsubishi Estate\n💎 999-Year Leasehold, possibly the only 999-yr new launch in 2027\n🏠 ~407 residences + serviced residences + refreshed retail podium\n🚇 Near Great World MRT, Singapore River, Orchard & CBD\n📅 Target launch: Feb 2027\n💡 WHY THIS IS AN EASY SELL\n✅ Legacy angle: 999-yr tenure is a strong talking point with parents buying for the next generation\n✅ D10 address: River Valley is still one of the most sought-after CCR enclaves\n✅ Trusted developers: Frasers Property × Mitsubishi Estate\n✅ Limited supply: only 407 units, so serious buyers have to move early",
-"unit_mix": [],
-"nearby": {
-"MRT / LRT": [
-[
-"Great World (TE15)",
-"0.78KM"
-],
-[
-"Tiong Bahru (EW17)",
-"0.79KM"
-],
-[
-"Havelock (TE16)",
-"0.97KM"
-],
-[
-"Orchard Boulevard (TE13)",
-"1.08KM"
-]
-],
-"Schools": [
-[
-"JHS Montessori Kindergarten",
-"0.02KM"
-],
-[
-"BRIGHTON MONTESSORI CENTRES PTE LTD",
-"0.11KM"
-],
-[
-"SAM'S EARLY LEARNING CENTRE PTE LTD",
-"0.28KM"
-],
-[
-"THE LITTLE SKOOL-HOUSE INTERNATIONAL PTE LTD",
-"0.29KM"
-]
-],
-"Supermarkets": [
-[
-"LITTLE FARMS PTE. LTD.",
-"0.02KM"
-],
-[
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.02KM"
-],
-[
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.55KM"
-]
-],
-"Clinics and hospitals": [
-[
-"Dr Gary's Family Clinic",
-"0.23KM"
-],
-[
-"Frontier Medical Associates",
-"0.37KM"
-],
-[
-"HAVELOCK FAMILY CLINIC",
-"0.54KM"
-]
-]
-},
-"address_full": "D10 Tanglin / Holland / Bukit Timah",
-"psf_from": null,
-"plans_count": 0,
-"developer": "Fraser Property",
-"units": 407,
-"top": "Q2 of 2031",
-"top_year": 2031,
-"image": "images/p/136346015.jpg",
-"gallery": [
-"images/p/136346015-1.jpg",
-"images/p/136346015-2.jpg",
-"images/p/136346015-3.jpg",
-"images/p/136346015-4.jpg"
 ]
 },
 {
@@ -14388,6 +14388,96 @@
 "images/p/51156-4.jpg"
 ],
 "plan": "images/p/51156-plan.jpg"
+},
+{
+"id": "157592439",
+"name": "Senang Crescent",
+"price": null,
+"district": "D14",
+"area": "Eunos / Geylang / Paya Lebar",
+"address": "56, 58, 60, 62 Senang Crescent",
+"beds": "",
+"type": "Industrial",
+"tenure": "Freehold",
+"description": "",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Bedok North (DT29)",
+"0.82KM"
+],
+[
+"Kembangan (EW6)",
+"0.87KM"
+],
+[
+"Bedok (EW5)",
+"1.40KM"
+],
+[
+"Kaki Bukit (DT28)",
+"1.41KM"
+]
+],
+"Schools": [
+[
+"MINI WORLD CHILD CARE & DEVELOPMENT CENTRE PTE LTD",
+"0.26KM"
+],
+[
+"PCF Sparkletots Preschool @ Kembangan Chai Chee Blk 59 (KN",
+"0.38KM"
+],
+[
+"PCF Sparkletots Preschool @ Kembangan Chai Chee Blk 59 (KN)",
+"0.38KM"
+],
+[
+"LEAP KIDS PRESCHOOL @JALAN LANA PTE. LTD.",
+"0.42KM"
+]
+],
+"Supermarkets": [
+[
+"SONG FISH DEALER PTE LTD",
+"0.62KM"
+],
+[
+"CHUA & NG PTE. LTD.",
+"0.67KM"
+],
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.71KM"
+]
+],
+"Clinics and hospitals": [
+[
+"K L TAY CLINIC & SURGERY",
+"0.67KM"
+],
+[
+"PAN ISLAND CLINIC & SURGERY",
+"0.67KM"
+],
+[
+"EASTERN MEDICAL CENTRE",
+"0.71KM"
+]
+]
+},
+"address_full": "D14 Eunos / Geylang / Paya Lebar • 56, 58, 60, 62 Senang Crescent",
+"psf_from": null,
+"plans_count": 0,
+"developer": "Soon Hock Group",
+"units": 4,
+"top": "Q4 of 2028",
+"top_year": 2028,
+"image": "",
+"gallery": [
+"images/p/157592439-1.jpg"
+]
 },
 {
 "id": "16266",
