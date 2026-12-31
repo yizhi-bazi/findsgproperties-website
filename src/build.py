@@ -427,13 +427,14 @@ AGENT_SCHEMA = {
 
 # ---------------------------------------------------------------- home value (WhatsApp request page)
 HDB_TOWNS = ["Ang Mo Kio", "Bedok", "Bishan", "Bukit Batok", "Bukit Merah", "Bukit Panjang", "Bukit Timah", "Central Area", "Choa Chu Kang", "Clementi", "Geylang", "Hougang", "Jurong East", "Jurong West", "Kallang/Whampoa", "Marine Parade", "Pasir Ris", "Punggol", "Queenstown", "Sembawang", "Sengkang", "Serangoon", "Tampines", "Toa Payoh", "Woodlands", "Yishun"]
+DISTRICTS_HV = [('01', 'Raffles Place, Marina'), ('02', 'Tanjong Pagar, Chinatown'), ('03', 'Tiong Bahru, Queenstown'), ('04', 'Telok Blangah, HarbourFront'), ('05', 'Pasir Panjang, Clementi'), ('06', 'City Hall, Clarke Quay'), ('07', 'Beach Road, Bugis'), ('08', 'Farrer Park, Little India'), ('09', 'Orchard, River Valley'), ('10', 'Bukit Timah, Holland'), ('11', 'Novena, Newton'), ('12', 'Balestier, Toa Payoh'), ('13', 'Macpherson, Potong Pasir'), ('14', 'Geylang, Eunos'), ('15', 'Katong, Marine Parade'), ('16', 'Bedok, Upper East Coast'), ('17', 'Changi, Loyang'), ('18', 'Tampines, Pasir Ris'), ('19', 'Serangoon, Hougang, Punggol'), ('20', 'Bishan, Ang Mo Kio'), ('21', 'Upper Bukit Timah, Clementi Park'), ('22', 'Jurong, Boon Lay'), ('23', 'Bukit Batok, Bukit Panjang'), ('24', 'Lim Chu Kang, Tengah'), ('25', 'Kranji, Woodlands'), ('26', 'Upper Thomson, Springleaf'), ('27', 'Yishun, Sembawang'), ('28', 'Seletar, Yio Chu Kang')]
 def hv_fields(px, need_addr):
     towns = "".join(f"<option>{t}</option>" for t in HDB_TOWNS)
     addr = f"""
       <div class="field"><label for="{px}-addr">Block and street, or condo name</label><input id="{px}-addr" name="addr" data-label="Address" required placeholder="e.g. Blk 679 Choa Chu Kang Crescent"></div>
       <div class="field"><label for="{px}-unit">Unit number</label><input id="{px}-unit" name="unit" data-label="Unit number" required placeholder="e.g. #08-123"><span class="hint">Used only to find sales of similar units in your block. We never publish it.</span></div>""" if need_addr else f"""
       <div class="field hv-hdb"><label for="{px}-town">HDB town</label><select id="{px}-town" name="estate" data-label="Estate"><option value="">Choose your town</option>{towns}</select></div>
-      <div class="field hv-pte" hidden><label for="{px}-area">Estate, area or condo name</label><input id="{px}-area" data-label="Estate" placeholder="e.g. Seletar Hills, Bishan, Bedok Reservoir"></div>"""
+      <div class="field hv-pte" hidden><label for="{px}-area">Estate, area or condo name</label><input id="{px}-area" data-label="Estate" placeholder="Condo name or area, e.g. Bishan, Seletar"></div>"""
     return f"""
       <fieldset class="hv-kind"><legend>Your home is</legend>
         <label><input type="radio" name="kind" value="HDB flat" data-label="Property" checked> HDB flat</label>
@@ -442,7 +443,7 @@ def hv_fields(px, need_addr):
       <div class="field"><label for="{px}-type">Type of property</label><select id="{px}-type" name="type" data-label="Type" required></select></div>{addr}"""
 
 hv_body = f"""
-<section class="page-head"><div class="wrap"><h1>What's my home worth?</h1><p>Two free ways to find out, for HDB flats, condos, ECs and landed homes. Each one opens WhatsApp with your details filled in, and we reply with the numbers, usually within a day.</p></div></section>
+<section class="page-head"><div class="wrap"><h1>What's my home worth?</h1><p>Two free ways to find out, for HDB flats, condos, ECs and landed homes: ask us for a price review of your home on WhatsApp, or see the latest sales in your estate right now.</p></div></section>
 <section class="section"><div class="wrap hv-grid">
   <form class="panel review-form hv-form" id="hv-review" data-wa="Hi, I'd like a free price review of my home." novalidate>
     <p class="hv-step">Option 1</p>
@@ -453,15 +454,16 @@ hv_body = f"""
     <button class="btn wa" type="submit" style="width:100%">Send on WhatsApp</button>
   </form>
   <div class="hv-or" aria-hidden="true"><span>Or</span></div>
-  <form class="panel review-form hv-form" id="hv-estate" data-wa="Hi, please send me the sales in my estate over the last 3 years, with charts." novalidate>
+  <form class="panel review-form hv-form" id="hv-estate" novalidate>
     <p class="hv-step">Option 2</p>
     <h2>Just show me recent sales in my estate</h2>
-    <p class="small muted">Rather not share your address? Tell us only the type of home and the estate. We'll send you the last 3 years of sales there, with charts of how prices have moved.</p>
+    <p class="small muted">Rather not share your address? Choose the type of home and the estate, and see the latest sales there right away. No WhatsApp needed.</p>
     {hv_fields("e", False)}
-    <button class="btn wa" type="submit" style="width:100%">Send on WhatsApp</button>
+    <button class="btn red" type="submit" style="width:100%">Show recent sales</button>
   </form>
-  <p class="small muted hv-note">Nothing is sent until you press send in WhatsApp. We use your details only to prepare what you asked for. Figures come from HDB resale records (data.gov.sg) and URA caveat records; they are estimates from past sales, not a formal valuation by a licensed valuer.</p>
+  <p class="small muted hv-note">For Option 1, nothing is sent until you press send in WhatsApp. We use your details only to prepare what you asked for. Figures come from HDB resale records (data.gov.sg) and URA caveat records; they are estimates from past sales, not a formal valuation by a licensed valuer.</p>
 </div></section>
+<section class="section hv-out" id="hv-out" hidden aria-live="polite" data-wa-number="{S["wa"]}" data-districts='{json.dumps(DISTRICTS_HV)}'></section>
 <script>(function(){{
 var T={{"HDB flat":["2-room flat","3-room flat","4-room flat","5-room flat","Executive flat","Multi-generation flat"],"Private property":["Condo or apartment","Executive condo (EC)","Terrace house","Semi-detached house","Detached house (bungalow)","Strata landed (cluster house)"]}};
 document.querySelectorAll(".hv-form").forEach(function(f){{
@@ -482,7 +484,7 @@ document.querySelectorAll(".hv-form").forEach(function(f){{
 """
 page("home-value.html", "What's My Home Worth? Free Price Review for HDB, Condo & Landed | FindSGProperties.com",
      "Find out what your HDB flat, condo, EC or landed home is worth: a free price review, or the last 3 years of sales in your estate with charts, sent to you on WhatsApp.",
-     hv_body, "sell.html")
+     hv_body, "sell.html", extra_js='<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script><script src="assets/home-value.js?v='+_ver("assets/home-value.js")+'"></script>')
 
 # ---------------------------------------------------------------- home
 districts = sorted({l["district"] for l in LISTINGS})
