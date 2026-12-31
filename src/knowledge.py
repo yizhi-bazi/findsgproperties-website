@@ -6,6 +6,7 @@ CHECKED = "8 Dec 2026"
 GROUPS = [
     ("buy", "Buying an HDB flat"),
     ("sell", "Selling an HDB flat"),
+    ("private", "Buying private property and ECs"),
     ("money", "Loans and legal fees"),
     ("own", "Owning a home"),
     ("life", "Life events"),
@@ -42,6 +43,29 @@ SRC = {
     "cpf_sd": ("CPF Board: Property fees you can pay with CPF, including stamp duty", "https://www.cpf.gov.sg/service/article/which-property-related-fees-can-i-use-my-cpf-savings-for"),
     "cpf_fees": ("CPF Board: HDB option fee and housing expenses", "https://www.cpf.gov.sg/member/infohub/educational-resources/hdb-option-fee-and-housing-expenses-you-should-know"),
     "mylegacy": ("MyLegacy: What happens to a jointly owned property", "https://ask.gov.sg/mylegacy/questions/clof41iut007n5v0xjysbo3qe"),
+    "iras_rates": ('IRAS: Stamp duty rates (BSD, ABSD, SSD)', 'https://www.iras.gov.sg/quick-links/tax-rates/stamp-duty'),
+    "iras_absd": ("IRAS: Additional Buyer's Stamp Duty (ABSD)", "https://www.iras.gov.sg/taxes/stamp-duty/for-property/buying-or-acquiring-property/additional-buyer's-stamp-duty-(absd)"),
+    "iras_ssd": ("IRAS: Seller's Stamp Duty (SSD) for residential property", 'https://www.iras.gov.sg/taxes/stamp-duty/for-property/selling-or-disposing-property/seller%27s-stamp-duty-(ssd)-for-residential-property'),
+    "iras_couple": ('IRAS: Remission of ABSD for a married couple', 'https://www.iras.gov.sg/taxes/stamp-duty/for-property/appeals-refunds-reliefs-and-remissions/common-stamp-duty-remissions-and-reliefs-for-property/remission-of-absd-for-a-married-couple'),
+    "iras_seniors": ('IRAS: ABSD concession for single Singapore Citizen seniors', 'https://www.iras.gov.sg/taxes/stamp-duty/for-property/appeals-refunds-reliefs-and-remissions/common-stamp-duty-remissions-and-reliefs-for-property/absd-concession-for-single-singapore-citizen-(sc)-seniors'),
+    "mas_ssd25": ('MAS, MOF and MND: Higher SSD rates and 4-year holding period, 3 July 2025', 'https://www.mas.gov.sg/news/media-releases/2025/extension-of-the-holding-period-of-sellers-stamp-duty-and-higher-ssd-rates'),
+    "mnd_absd": ('MND: ABSD revisions to support seniors and the built environment sector', 'https://www.mnd.gov.sg/newsroom/speeches/view/absd-revisions-to-support-seniors-and-the-built-environment-sector'),
+    "mas_ltv": ('MAS: Loan tenure and loan-to-value limits', 'https://www.mas.gov.sg/regulation/explainers/new-housing-loans/loan-tenure-and-loan-to-value-limits'),
+    "mas_macro": ('MAS: Macroprudential policies in Singapore (LTV, TDSR, tenure)', 'https://www.mas.gov.sg/publications/macroprudential-policies-in-singapore'),
+    "mas_floor": ('MAS: Reply on the 4% medium-term interest rate floor, October 2022', 'https://www.mas.gov.sg/news/parliamentary-replies/2022/reply-to-parliamentary-question-on-setting-total-debt-servicing-ratio-medium-term-interest-rate-floor-at-4-per-cent-per-annum'),
+    "moneysense": ('MoneySense: Buying a property, how much can you afford?', 'https://www.moneysense.gov.sg/buying-a-property-how-much-can-you-afford/'),
+    "hdb_ec_elig": ('HDB: Eligibility to buy an Executive Condominium', 'https://www.hdb.gov.sg/cs/infoweb/residential/buying-a-flat/executive-condominium/eligibility'),
+    "hdb_ec_after": ('HDB: Conditions after buying an Executive Condominium', 'https://www.hdb.gov.sg/residential/buying-a-flat/executive-condominium/conditions-after-buying-for-ec'),
+    "gov_ndr26": ('gov.sg: National Day Rally 2026, higher income ceiling for new ECs', 'https://www.gov.sg/ndr2026/families/'),
+    "hdb_ec_sites": ('HDB: Upcoming EC developments and tender dates', 'https://www.hdb.gov.sg/-/media/buying-a-flat/executive-condominiums/finding-an-ec/Upcoming-EC-development.pdf'),
+    "edgeprop_ec26": ('EdgeProp: 10-year MOP and no Deferred Payment Scheme for new EC sites, 8 May 2026', 'https://www.edgeprop.sg/property-news/government-tightens-ec-rules-10-year-mop-deferred-payment-scheme-removal-and-higher-first-timer'),
+    "dbs_ec": ('DBS: Is an executive condo worth buying? (2026 rule changes)', 'https://www.dbs.com.sg/personal/articles/nav/my-home/is-an-executive-condo-worth-buying'),
+    "ura_buy": ('URA: Buying property, including uncompleted homes', 'https://www.ura.gov.sg/guidelines/property-and-business-owners/property/buying-property/'),
+    "ura_otp": ('URA: Standard Option to Purchase, delivery and exercise periods', 'https://www.ura.gov.sg/Corporate/Guidelines/Circulars/coh08-02'),
+    "ura_reissue": ('URA: Restriction on re-issuing an Option to Purchase', 'https://www.ura.gov.sg/guidelines/archived-circulars/coh20-03/'),
+    "ura_hdr26": ('URA: Strengthening the Housing Developers Rules, from 31 Dec 2026', 'https://www.ura.gov.sg/guidelines/circulars/coh26-03/'),
+    "ura_stages": ('URA: Stages of completion in the standard Sale and Purchase Agreement', 'https://www.ura.gov.sg/guidelines/archived-circulars/coh97-01/'),
+    "pg_pps": ('PropertyGuru: Condo progressive payment schedule, all stages', 'https://www.propertyguru.com.sg/property-guides/condo-payment-schedule-97560'),
 }
 
 GUIDES = [
@@ -528,4 +552,127 @@ GUIDES = [
 <p>When indicative prices are out, register with us and we'll send you an estimated price for every unit that fits your budget, ranked, so you can choose quickly when your number is called.</p>
 """,
   "sources": ["fp_jv", "fp_fht", "ura_tx"]},
+ {"slug": 'stamp-duties-explained', "group": 'private', "icon": 'receipt', "checked": '31 Dec 2026', "title": 'Stamp duties when you buy or sell a home: BSD, ABSD and SSD', "short": 'Stamp duties: BSD, ABSD, SSD', "summary": "Every buyer pays Buyer's Stamp Duty. Some buyers also pay Additional Buyer's Stamp Duty, depending on citizenship and how many homes they own. A private home sold within 3 or 4 years of buying it attracts Seller's Stamp Duty.", "body": """
+<h2>Buyer's Stamp Duty (BSD): every buyer pays it</h2>
+<p>BSD is charged in bands on the purchase price or the market value, whichever is higher, and rounded down to the nearest dollar.</p>
+<table><thead><tr><th>Part of the price</th><th>BSD rate</th></tr></thead><tbody>
+<tr><td>First $180,000</td><td>1%</td></tr><tr><td>Next $180,000</td><td>2%</td></tr><tr><td>Next $640,000</td><td>3%</td></tr>
+<tr><td>Next $500,000</td><td>4%</td></tr><tr><td>Next $1,500,000</td><td>5%</td></tr><tr><td>Above $3,000,000</td><td>6%</td></tr></tbody></table>
+<p>For example, a $1,800,000 home has BSD of $59,600: $1,800 + $3,600 + $19,200 + $20,000 + $15,000.</p>
+
+<h2>Additional Buyer's Stamp Duty (ABSD): depends on who is buying</h2>
+<p>ABSD is paid on top of BSD, also on the higher of the price or market value. These are the rates for purchases from 27 April 2023.</p>
+<table><thead><tr><th>Buyer</th><th>First home</th><th>Second home</th><th>Third and later</th></tr></thead><tbody>
+<tr><td>Singapore Citizen</td><td>None</td><td>20%</td><td>30%</td></tr>
+<tr><td>Singapore PR</td><td>5%</td><td>30%</td><td>35%</td></tr>
+<tr><td>Foreigner</td><td>60%</td><td>60%</td><td>60%</td></tr>
+<tr><td>Company (entity)</td><td>65%</td><td>65%</td><td>65%</td></tr></tbody></table>
+<p>When people buy together, the highest rate among them applies to the whole purchase. For example, a Citizen buying a second home with a PR buying a first home pays 20%.</p>
+
+<h2>Upgrading? You may get the ABSD back</h2>
+<ul>
+<li><b>Married couples</b> with at least one Citizen spouse who buy a second home together can claim the ABSD back if they sell their first home within 6 months. The 6 months count from the purchase of a completed home, or from the TOP or CSC (whichever is earlier) of an uncompleted one. You still pay the ABSD first, within the stamping deadline.</li>
+<li><b>Single Citizens aged 55 and above</b> buying a cheaper replacement home (purchases from 16 February 2024) can claim a refund on similar terms.</li>
+<li><b>HDB flats and new ECs</b>: buyers don't pay ABSD if any joint buyer is a Citizen, because they already have to sell their first home within 6 months.</li>
+</ul>
+<p>Every condition must be met, or the refund is refused. Start marketing your first home early.</p>
+
+<h2>When stamp duty is due</h2>
+<p>BSD and any ABSD must be paid within 14 days of signing, which for a resale home is when you exercise the Option to Purchase. CPF savings can be used for stamp duty, but you usually pay in cash first and ask CPF to refund you.</p>
+
+<h2>Seller's Stamp Duty (SSD): selling a private home too soon</h2>
+<p>SSD is charged on the higher of the selling price or market value if you sell within the holding period. The rates depend on when you bought.</p>
+<table><thead><tr><th>Sold within</th><th>Bought on or after 4 Jul 2025</th><th>Bought 11 Mar 2017 to 3 Jul 2025</th></tr></thead><tbody>
+<tr><td>1 year</td><td>16%</td><td>12%</td></tr><tr><td>2 years</td><td>12%</td><td>8%</td></tr>
+<tr><td>3 years</td><td>8%</td><td>4%</td></tr><tr><td>4 years</td><td>4%</td><td>None</td></tr></tbody></table>
+<p>The holding period runs from the date you accepted the Option to Purchase (or signed the Sale and Purchase Agreement) to the date your buyer accepts your Option. HDB flats and ECs aren't affected in practice, because their minimum occupation period is longer.</p>
+<p>Work out your own figures with our <a href="../calculators.html#stamp-duty-calc">stamp duty calculator</a>, and see what you'd take home after any SSD with our <a href="../calculators.html#proceeds-calc">sale proceeds calculator</a>.</p>
+""", "sources": ['iras_rates', 'iras_absd', 'iras_couple', 'iras_seniors', 'mnd_absd', 'iras_ssd', 'mas_ssd25', 'cpf_sd']},
+ {"slug": 'how-much-can-you-borrow-private-property', "group": 'private', "icon": 'bank', "checked": '31 Dec 2026', "title": 'How much can you borrow for a private home?', "short": 'How much you can borrow', "summary": 'Two limits decide your bank loan: the loan-to-value limit caps the loan against the price, and the Total Debt Servicing Ratio caps your monthly debts at 55% of your income. Whichever is lower sets your budget.', "body": """
+<h2>Limit 1: the loan-to-value (LTV) limit</h2>
+<p>This caps the loan as a share of the price or valuation. It falls with every housing loan you already have.</p>
+<table><thead><tr><th>Housing loans you already have</th><th>Maximum loan</th><th>Minimum cash down payment</th></tr></thead><tbody>
+<tr><td>None</td><td>75%</td><td>5%</td></tr>
+<tr><td>One</td><td>45%</td><td>25%</td></tr>
+<tr><td>Two or more</td><td>35%</td><td>25%</td></tr></tbody></table>
+<p>The limits drop to 55%, 25% and 15% if the loan runs more than 30 years for a private home, or past age 65. With a 55% first loan, the cash part rises to 10%. The rest of the down payment can come from cash or your CPF Ordinary Account. The longest loan for a private home is 35 years.</p>
+
+<h2>Limit 2: the Total Debt Servicing Ratio (TDSR)</h2>
+<p>All your monthly debt payments, including the new home loan, car loans and other credit, must stay within 55% of your gross monthly income.</p>
+<p>The bank doesn't use today's interest rate for this check. It uses at least 4% a year for a home loan, so your budget still holds if rates rise.</p>
+<p>For example, a household earning $10,000 a month with no other debts can spend up to $5,500 a month on the loan. At 4% over 30 years, that supports a loan of about $1.15 million. Car loans and other debts reduce this.</p>
+
+<h2>HDB flats and new ECs have one more limit</h2>
+<p>For an HDB flat or a new EC bought from the developer, the home loan instalment alone can't exceed 30% of gross monthly income. This is the Mortgage Servicing Ratio.</p>
+
+<h2>Before you look at homes</h2>
+<ul>
+<li>Get an In-Principle Approval from a bank. It shows the loan the bank is prepared to give you.</li>
+<li>Work out the cash you need on day one: the booking or option fee and stamp duty.</li>
+<li>Check your figures with our <a href="../calculators.html#afford-calc">borrowing limit calculator</a>.</li>
+</ul>
+""", "sources": ['mas_ltv', 'mas_macro', 'mas_floor', 'moneysense', 'financing']},
+ {"slug": 'who-can-buy-an-ec', "group": 'private', "icon": 'family', "checked": '31 Dec 2026', "title": 'Who can buy a new executive condo, and the rules after you buy', "short": 'Who can buy an EC', "summary": "New ECs are sold only to Singaporean households that meet an income ceiling and don't own private property. The income ceiling and the rules after you buy depend on when the EC's land tender closed, so check which rules apply to the project you want.", "body": """
+<h2>Who can buy</h2>
+<ul>
+<li><b>Citizenship</b>: you must be a Singapore Citizen, with at least one other Citizen or PR in the application. Two to four singles buying together must all be Citizens.</li>
+<li><b>Who you buy with</b>: your fiancé(e), your spouse and children, your parents and siblings, your children under your custody if you're widowed or divorced, or orphaned siblings.</li>
+<li><b>Age</b>: at least 21, or at least 35 for singles buying together.</li>
+<li><b>Income</b>: household income within the ceiling for that EC (below).</li>
+<li><b>No private home</b>: no one in the application can own a private home in Singapore or overseas, or have sold one in the last 30 months.</li>
+<li><b>HDB owners</b> can buy once their flat's minimum occupation period is over, but must sell the flat within 6 months of completing the EC purchase.</li>
+<li><b>Earlier subsidies</b>: if you've bought a subsidised flat or EC before, you're a second-timer and may pay a resale levy. Anyone who has had two housing subsidies can't buy.</li>
+</ul>
+
+<h2>The income ceiling: $16,000 or $18,000</h2>
+<p>The ceiling is $18,000 a month for new units in ECs whose land tender closed on or after 24 August 2026. It stays at $16,000 for ECs on land sold before that, which covers the ECs on sale today.</p>
+
+<h2>After you buy: 5 or 10 years</h2>
+<table><thead><tr><th></th><th>Land tender closed before 8 May 2026</th><th>Land tender closed on or after 8 May 2026</th></tr></thead><tbody>
+<tr><td>Minimum occupation period (from TOP)</td><td>5 years</td><td>10 years</td></tr>
+<tr><td>Sell to anyone, including foreigners</td><td>After 10 years</td><td>After 15 years</td></tr>
+<tr><td>Deferred Payment Scheme</td><td>Developer may offer it</td><td>Not available</td></tr>
+<tr><td>Units for first-timers</td><td>70% in the first month</td><td>90% for the first 2 years</td></tr></tbody></table>
+<p>During the minimum occupation period you must live in the unit, and you can't sell it on the open market, rent out the whole unit, or buy a private home.</p>
+<p>ECs on sale now, such as Wynwood Grand in Woodlands, are on land sold before 8 May 2026, so they follow the older rules. Always check the land tender date for the project you're considering.</p>
+<p>Use the quick eligibility check on our <a href="../executive-condominiums.html">EC page</a>, then confirm with the developer before you book.</p>
+""", "sources": ['hdb_ec_elig', 'hdb_ec_after', 'gov_ndr26', 'hdb_ec_sites', 'edgeprop_ec26', 'dbs_ec']},
+ {"slug": 'buying-a-new-launch-step-by-step', "group": 'launch', "icon": 'steps', "checked": '31 Dec 2026', "title": 'Buying a new launch condo, step by step', "short": 'Buying a new launch, step by step', "summary": 'You pay a booking fee for an Option to Purchase, sign within about five weeks, and bring your payment to 20% within 8 weeks. The rest is paid in stages as the building goes up, mostly from your bank loan.', "body": """
+<h2>1. Before you book</h2>
+<ul>
+<li>Get an In-Principle Approval from a bank, so you know your loan.</li>
+<li>Read the developer's project information (the PDI) before you pay. For projects launched from 31 December 2026, and unsold units in earlier projects, the developer must give it to you before taking the booking fee. You lose nothing if you walk away after reading it.</li>
+<li>Have the cash ready for the booking fee and stamp duty.</li>
+</ul>
+
+<h2>2. Book the unit</h2>
+<p>You pay a booking fee, usually 5% of the price and in cash, and the developer gives you an Option to Purchase.</p>
+
+<h2>3. Sign within about five weeks</h2>
+<ul>
+<li>The developer sends the Sale and Purchase Agreement within 2 weeks of the Option.</li>
+<li>You then have 3 weeks to sign it. If you don't sign in time, the Option lapses and the developer can keep 25% of the booking fee.</li>
+<li>The next 15% of the price is due within 8 weeks of the Option date, bringing you to 20%. It can come from cash or CPF, within your loan limits.</li>
+</ul>
+
+<h2>4. Pay stamp duty within 14 days</h2>
+<p>Buyer's Stamp Duty, and any Additional Buyer's Stamp Duty, is due within 14 days of signing. See our <a href="stamp-duties-explained.html">stamp duty guide</a>.</p>
+
+<h2>5. Pay in stages as it's built</h2>
+<table><thead><tr><th>Stage</th><th>Share of the price</th></tr></thead><tbody>
+<tr><td>Booking fee and signing</td><td>20%</td></tr>
+<tr><td>Foundation work</td><td>10%</td></tr>
+<tr><td>Reinforced concrete framework</td><td>10%</td></tr>
+<tr><td>Partition walls</td><td>5%</td></tr>
+<tr><td>Roofing and ceiling</td><td>5%</td></tr>
+<tr><td>Door and window frames, wiring, plastering and plumbing</td><td>5%</td></tr>
+<tr><td>Car park, roads and drains</td><td>5%</td></tr>
+<tr><td>Temporary Occupation Permit (TOP)</td><td>25%</td></tr>
+<tr><td>Completion, after the Certificate of Statutory Completion</td><td>15%</td></tr></tbody></table>
+<p>Your bank pays each stage as it comes due, so your monthly instalments start small and grow as the building goes up. The biggest jumps come at TOP and completion.</p>
+
+<h2>6. Get your keys</h2>
+<p>At TOP you collect your keys. The developer must fix defects in your unit reported within 12 months of handover, and maintenance charges start around the same time.</p>
+<p>New ECs follow the same stages. For EC sites sold from 8 May 2026, the developer can no longer let you defer payments until TOP. See <a href="who-can-buy-an-ec.html">who can buy an EC</a>.</p>
+""", "sources": ['ura_buy', 'ura_otp', 'ura_reissue', 'ura_hdr26', 'ura_stages', 'pg_pps', 'iras_absd']},
 ]

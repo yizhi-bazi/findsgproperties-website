@@ -603,6 +603,7 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .kb-btns{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .kb-group{--c:#1D4F91;--bg:#EAF1FB}
 .kb-sell{--c:#15803D;--bg:#E8F7EE}
+.kb-private{--c:#0E7490;--bg:#E6F6F9}
 .kb-money{--c:#6D28D9;--bg:#F1EBFD}
 .kb-own{--c:#B45309;--bg:#FEF3E2}
 .kb-life{--c:#BE123C;--bg:#FDEBEF}
@@ -618,6 +619,11 @@ button.plan img{width:100%;height:auto;max-height:560px;object-fit:contain;displ
 .kb-meta{margin:8px 0 0;color:var(--muted);font-size:.95rem}
 .kb-article{font-size:1.08rem;line-height:1.7}
 .kb-article h2{margin:34px 0 10px;font-size:1.4rem}
+.kb-article table{width:100%;border-collapse:collapse;margin:14px 0 16px;font-size:.98rem;line-height:1.45}
+.kb-article th,.kb-article td{text-align:left;padding:9px 12px;border-bottom:1px solid #E3E6EA;vertical-align:top}
+.kb-article thead th{background:#F2F4F7;font-weight:700;border-bottom:2px solid #CFD5DC}
+.kb-article tbody tr:nth-child(even){background:#FAFBFC}
+@media(max-width:600px){.kb-article table{font-size:.9rem}.kb-article th,.kb-article td{padding:7px 8px}}
 .kb-article ul,.kb-article ol{padding-left:22px}.kb-article li{margin:6px 0}
 .kb-short{background:#EAF1FB;border-left:5px solid #1D4F91;border-radius:10px;padding:16px 20px;margin:0 0 10px}
 .kb-short p{margin:6px 0 0}

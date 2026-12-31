@@ -496,7 +496,7 @@ home = f"""
       <div class="task-cards">
         <a class="task" href="home-value.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span><b>What's my home worth?</b><small>HDB or private: a free price review, or recent sales in your estate</small></span></a>
         <a class="task" href="calculators.html#proceeds-calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M16 15v2"/></svg><span><b>How much cash will I get from selling?</b><small>After your loan, CPF refund and fees</small></span></a>
-        <a class="task" href="knowledge.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 8h6M9 12h6"/></svg><span><b>Buying or selling? Read our guides</b><small>Fees, loans and the HDB resale process, step by step</small></span></a>
+        <a class="task" href="knowledge.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 8h6M9 12h6"/></svg><span><b>Buying or selling? Read our guides</b><small>Stamp duties, loans, ECs, new launches and HDB resale, step by step</small></span></a>
       </div>
       <p class="hero-more">Looking for a home? <a href="find-a-home.html">Search homes for sale</a> or <a href="new-launches.html">see new launches</a>.</p>
     </div>
@@ -1416,6 +1416,11 @@ def proceeds_html(heading_tag="h2"):
           <div class="field"><label for="pr-comm">Agent fee (% of price)</label><input id="pr-comm" name="comm" inputmode="decimal" value="2"><label class="inline-check"><input type="checkbox" name="gst" checked> Add 9% GST</label></div>
           <div class="field"><label for="pr-legal">Legal and other fees (S$)</label><input id="pr-legal" name="legal" inputmode="numeric" value="3000"><span class="hint">Conveyancing, loan redemption, etc.</span></div>
         </div>
+        <label class="inline-check"><input type="checkbox" name="pte" id="pr-pte"> It's a private home (condo or landed) and I may sell within 4 years of buying</label>
+        <div class="form-grid" id="pr-ssd-f" hidden>
+          <div class="field"><label for="pr-buy">Date you bought</label><input id="pr-buy" name="buy" type="date"><span class="hint">When you exercised the Option, or signed the S&amp;P for a new launch</span></div>
+          <div class="field"><label for="pr-sell">Date you'll sell</label><input id="pr-sell" name="sell" type="date"><span class="hint">When your buyer exercises your Option</span></div>
+        </div>
       </div>
       <div class="output" aria-live="polite">
         <div id="pr-label">Estimated cash to you</div><div class="big" id="pr-cash">–</div>
@@ -1426,8 +1431,10 @@ def proceeds_html(heading_tag="h2"):
           <tr><td id="pr-o-int-l">of which accrued interest</td><td id="pr-o-int"></td></tr>
           <tr><td>Agent fee</td><td id="pr-o-comm"></td></tr>
           <tr><td>Legal and other fees</td><td id="pr-o-legal"></td></tr>
+          <tr id="pr-o-ssd-r" hidden><td id="pr-o-ssd-l">Seller's Stamp Duty</td><td id="pr-o-ssd"></td></tr>
         </table>
-        <p class="note">An estimate only. The CPF refund isn't lost: it goes back into your Ordinary Account for your next home. If the sale price doesn't cover the full refund, CPF generally limits the refund to what's left after the loan when the flat is sold at market value. Check your exact figures with CPF and your bank.</p>
+        <p class="note" id="pr-ssd-note" hidden></p>
+        <p class="note">An estimate only. The CPF refund isn't lost: it goes back into your Ordinary Account for your next home. If the sale price doesn't cover the full refund, CPF generally limits the refund to what's left after the loan when the flat is sold at market value. Check your exact figures with CPF and your bank. HDB flats and ECs aren't affected by Seller's Stamp Duty in practice, because their minimum occupation period is longer than the SSD holding period.</p>
       </div>
     </form>"""
 
@@ -1449,7 +1456,7 @@ ec = f"""
   <div class="wrap split">
     <div>
       <h2>What is an EC?</h2>
-      <p>An executive condominium is a condo built and sold by a private developer, but only to eligible Singaporean households. There are eligibility conditions and ownership restrictions in the first 5 years, after which an EC gradually opens up to a wider pool of buyers.</p>
+      <p>An executive condominium is a condo built and sold by a private developer, but only to eligible Singaporean households. There are eligibility conditions and ownership restrictions: you must live in it for at least 5 years, or 10 years for ECs on land sold from 8 May 2026, after which an EC gradually opens up to a wider pool of buyers.</p>
       <p>New ECs are typically priced around 15% to 20% below comparable new condos.</p>
     </div>
     <img src="{asset('lumina-grand---hero-perspective-with-ai-mnl9rMR9jKhMNx1g.jpg', 900)}" alt="Artist's impression of Lumina Grand EC" loading="lazy">
@@ -1481,7 +1488,7 @@ ec = f"""
       <div><h3>No ABSD for HDB owners</h3><p>If you own an HDB flat, you don't pay 20% ABSD upfront and then claim it back, as you would when buying a private condo.</p></div>
       <div><h3>Keep your flat until the EC is ready</h3><p>You can stay in your HDB flat after signing for the EC, and sell it within 6 months after the EC gets its TOP.</p></div>
       <div><h3>CPF housing grants</h3><p>First-time buyers may get CPF housing grants of up to $30,000, depending on household income and citizenship.</p></div>
-      <div><h3>Deferred payment</h3><p>Where the developer offers the Deferred Payment Scheme, you pay the 5% and 15% down payment first, then the rest when the EC gets its TOP. Nothing in between.</p></div>
+      <div><h3>Deferred payment</h3><p>Where the developer offers the Deferred Payment Scheme, you pay the 5% and 15% down payment first, then the rest when the EC gets its TOP. Nothing in between. The scheme isn't available for ECs on land sold from 8 May 2026.</p></div>
       <div><h3>Lower entry price</h3><p>New ECs usually cost 15% to 20% less than similar new condos nearby.</p></div>
       <div><h3>Bank loan without second-loan limits</h3><p>Bank loans for a new EC aren't counted as a second housing loan, even if you still have an HDB mortgage, so you may borrow up to 75%.</p></div>
     </div>
@@ -2075,13 +2082,13 @@ def kb_grid(root, current=None, compact=False):
     return f'<div class="kb-grid{" compact" if compact else ""}">' + "".join(out) + "</div>"
 
 kb_hub = f"""
-<section class="page-head news-hero kb-hero"><div class="wrap"><h1>Property knowledge</h1><p>Plain-English guides to buying and selling HDB flats in Singapore, and to upcoming new launches: fees, loans, the resale process, and what to expect at each step. Pick a topic.</p></div><span class="hero-credit">Photo: Unsplash</span></section>
+<section class="page-head news-hero kb-hero"><div class="wrap"><h1>Property knowledge</h1><p>Plain-English guides to buying and selling homes in Singapore, from HDB flats to ECs, condos and new launches: stamp duties, loans, the resale process, and what to expect at each step. Pick a topic.</p></div><span class="hero-credit">Photo: Unsplash</span></section>
 <section class="section tight"><div class="wrap">{kb_tabs("knowledge.html", "")}{kb_grid("")}
 <p class="small muted" style="margin-top:28px">Each guide is written in our own words from HDB, IRAS, CPF Board, MAS, URA and developer sources, which are linked at the end of each guide. Rules change, so each guide shows the date we last checked it. This is general information, not legal or financial advice.</p></div></section>
 {contact_section('', 'Have a question about your own case?', "Tell us your situation on WhatsApp and we'll walk you through it.")}
 """
-page("knowledge.html", "Property Knowledge: HDB Buying & Selling Guides | FindSGProperties.com",
-     "Plain-English guides on HDB resale: fees when buying and selling, HDB loan eligibility, bank loans, HDB vs private lawyer, valuation, ethnic quotas, vacant possession and inheritance.",
+page("knowledge.html", "Property Knowledge: HDB, EC & Condo Buying Guides | FindSGProperties.com",
+     "Plain-English guides to buying and selling homes in Singapore: stamp duties (BSD, ABSD, SSD), loan limits, who can buy an EC, buying a new launch, HDB resale fees, HDB loans and more.",
      kb_hub, "news.html")
 
 KB_PAGES = ["knowledge"]

@@ -552,6 +552,20 @@
   }
 
 
+  /* Seller's Stamp Duty rate from IRAS's schedule (bought on/after 4 Jul 2025: 16/12/8/4% over 4 years;
+     11 Mar 2017 to 3 Jul 2025: 12/8/4% over 3 years; 14 Jan 2011 to 10 Mar 2017: 16/12/8/4% over 4 years). */
+  function ssdRate(buy, sell) {
+    if (!buy || !sell) return { rate: 0, note: "Enter both dates." };
+    var bd = new Date(buy + "T00:00:00"), sd = new Date(sell + "T00:00:00");
+    if (sd < bd) return { rate: 0, note: "The selling date is before the buying date." };
+    var rates = buy >= "2025-07-04" ? [16, 12, 8, 4] : buy >= "2017-03-11" ? [12, 8, 4] : [16, 12, 8, 4];
+    var yr = 0;
+    while (yr < rates.length) { var lim = new Date(bd); lim.setFullYear(lim.getFullYear() + yr + 1); if (sd < lim) break; yr++; }
+    if (yr >= rates.length) return { rate: 0, note: "No Seller's Stamp Duty: you'll have held the home for more than " + rates.length + " years." };
+    var free = new Date(bd); free.setFullYear(free.getFullYear() + rates.length);
+    return { rate: rates[yr], note: "Seller's Stamp Duty is " + rates[yr] + "% because you'd sell in year " + (yr + 1) + " of owning the home. None is payable if you sell from " + free.toLocaleDateString("en-SG", { day: "numeric", month: "short", year: "numeric" }) + ". IRAS charges it on the higher of the price or market value." };
+  }
+
   /* ---------- cash from selling (sale proceeds) ---------- */
   var pr = $("#proceeds");
   if (pr) {
@@ -562,7 +576,20 @@
       $("#pr-years-f").hidden = known;
       var left = Math.max(0, price - loan), refund = Math.min(cpf + interest, left);
       var comm = price * num(f.comm.value) / 100 * (f.gst.checked ? 1.09 : 1), legal = num(f.legal.value);
-      var cash = left - refund - comm - legal;
+      var ssdAmt = 0, sr = $("#pr-o-ssd-r"), sn = $("#pr-ssd-note");
+      $("#pr-ssd-f").hidden = !f.pte.checked;
+      if (f.pte.checked) {
+        var iso = function (d) { return d.toISOString().slice(0, 10); };
+        if (!f.sell.value) f.sell.value = iso(new Date());
+        if (!f.buy.value) { var b0 = new Date(); b0.setFullYear(b0.getFullYear() - 2); f.buy.value = iso(b0); }
+        var r = ssdRate(f.buy.value, f.sell.value);
+        ssdAmt = r.rate ? Math.floor(price * r.rate / 100) : 0;
+        sr.hidden = false; sn.hidden = false;
+        $("#pr-o-ssd-l").textContent = "Seller's Stamp Duty" + (r.rate ? " (" + r.rate + "%)" : "");
+        $("#pr-o-ssd").textContent = r.rate ? "− " + money(ssdAmt) : money(0);
+        sn.textContent = r.note;
+      } else { sr.hidden = true; sn.hidden = true; }
+      var cash = left - refund - comm - legal - ssdAmt;
       $("#pr-label").textContent = cash >= 0 ? "Estimated cash to you" : "Estimated cash you'd need to top up";
       $("#pr-cash").textContent = money(Math.abs(cash));
       $("#pr-o-price").textContent = money(price);
