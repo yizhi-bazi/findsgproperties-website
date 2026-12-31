@@ -1,7 +1,144 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-30",
+"updated": "2026-12-31",
 "projects": [
+{
+"id": "145503344",
+"name": "Vila Natura",
+"price": null,
+"district": "D27",
+"area": "Sembawang / Yishun",
+"address": "20 Tung Po Avenue",
+"beds": "",
+"type": "Landed",
+"tenure": "Freehold",
+"description": "",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Lentor (TE5)",
+"0.62KM"
+],
+[
+"Mayflower (TE6)",
+"1.11KM"
+],
+[
+"Yio Chu Kang (NS15)",
+"1.46KM"
+],
+[
+"Bright Hill (TE7|CR13)",
+"1.98KM"
+]
+],
+"Schools": [
+[
+"LITTLE FOOTPRINTS PRESCHOOL PTE LTD",
+"0.07KM"
+],
+[
+"PLAY@THOMSON HILLS PTE. LTD.",
+"0.26KM"
+],
+[
+"Agape Montessori House Kindergarten",
+"0.36KM"
+],
+[
+"MY FIRST SKOOL",
+"0.37KM"
+]
+],
+"Supermarkets": [
+[
+"HAO MART PTE. LTD.",
+"0.98KM"
+],
+[
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"1.18KM"
+],
+[
+"SHENG SIONG SUPERMARKET PTE LTD",
+"1.65KM"
+]
+],
+"Clinics and hospitals": [
+[
+"Eterna Medical Clinic",
+"0.97KM"
+],
+[
+"TAN MEDICARE CLINIC PTE LTD",
+"0.97KM"
+],
+[
+"THE CHUNGKIAW FAMILY PRACTICE PTE LTD",
+"0.98KM"
+]
+]
+},
+"address_full": "D27 Sembawang / Yishun • 20 Tung Po Avenue",
+"psf_from": null,
+"plans_count": 1,
+"developer": "Aurum Gravis",
+"units": 11,
+"top": "Q1 of 2029",
+"top_year": 2029,
+"image": "",
+"gallery": [],
+"plan": "images/p/145503344-plan.jpg"
+},
+{
+"id": "133637734",
+"name": "Upper Thomson Residences",
+"price": null,
+"district": "D26",
+"area": "Mandai / Upper Thomson",
+"address": "Upper Thomson Road",
+"beds": "",
+"type": "Condo",
+"tenure": "99 yrs Leasehold",
+"description": "",
+"unit_mix": [],
+"nearby": {
+"MRT / LRT": [
+[
+"Springleaf (TE4)",
+"0.08KM"
+]
+],
+"Schools": [
+[
+"Maplebear Little Campus Pte Ltd",
+"0.55KM"
+],
+[
+"Mindchamps Preschool @ The Brooks II Pte Limited",
+"0.64KM"
+],
+[
+"CHERIE HEARTS @ UPPER THOMSON PTE. LTD.",
+"1.68KM"
+],
+[
+"SUNNY BUNNY MONTESSORI PTE. LTD.",
+"1.75KM"
+]
+]
+},
+"address_full": "18 Lentor Central",
+"psf_from": null,
+"plans_count": 0,
+"developer": "Wee Hur Holdings",
+"units": 595,
+"top": "Q3 of 2028",
+"top_year": 2028,
+"image": "images/p/133637734.jpg",
+"gallery": []
+},
 {
 "id": "52114381",
 "name": "Solano Grand",
@@ -297,97 +434,102 @@
 ]
 },
 {
-"id": "136346015",
-"name": "The River Opus",
+"id": "52114375",
+"name": "One Chuan Grove",
 "price": null,
-"district": "D10",
-"area": "Tanglin / Holland / Bukit Timah",
+"district": "D19",
+"area": "Hougang / Punggol / Sengkang",
 "address": "",
 "beds": "",
 "type": "Condo",
-"tenure": "999 yrs Leasehold",
-"description": "🏙️ THE PROJECT AT A GLANCE\n📍 Former Valley Point, 491 River Valley Road\n🏗️ Frasers Property × Mitsubishi Estate\n💎 999-Year Leasehold, possibly the only 999-yr new launch in 2027\n🏠 ~407 residences + serviced residences + refreshed retail podium\n🚇 Near Great World MRT, Singapore River, Orchard & CBD\n📅 Target launch: Feb 2027\n💡 WHY THIS IS AN EASY SELL\n✅ Legacy angle: 999-yr tenure is a strong talking point with parents buying for the next generation\n✅ D10 address: River Valley is still one of the most sought-after CCR enclaves\n✅ Trusted developers: Frasers Property × Mitsubishi Estate\n✅ Limited supply: only 407 units, so serious buyers have to move early",
+"tenure": "99 yrs Leasehold",
+"description": "",
 "unit_mix": [],
 "nearby": {
 "MRT / LRT": [
 [
-"Great World (TE15)",
-"0.78KM"
+"Lorong Chuan (CC14)",
+"0.53KM"
 ],
 [
-"Tiong Bahru (EW17)",
-"0.79KM"
+"Bishan (CC15|NS17)",
+"1.14KM"
 ],
 [
-"Havelock (TE16)",
-"0.97KM"
+"Serangoon (CC13|NE12)",
+"1.49KM"
 ],
 [
-"Orchard Boulevard (TE13)",
-"1.08KM"
+"Braddell (NS18)",
+"1.88KM"
 ]
 ],
 "Schools": [
 [
-"JHS Montessori Kindergarten",
-"0.02KM"
+"MINDCHAMPS PRESCHOOL @ SERANGOON PTE. LIMITED",
+"0.15KM"
 ],
 [
-"BRIGHTON MONTESSORI CENTRES PTE LTD",
-"0.11KM"
+"SHAWS CDLC @LORONG CHUAN PTE. LTD",
+"0.32KM"
 ],
 [
-"SAM'S EARLY LEARNING CENTRE PTE LTD",
-"0.28KM"
+"St. Gabriel's Primary School",
+"0.43KM"
 ],
 [
-"THE LITTLE SKOOL-HOUSE INTERNATIONAL PTE LTD",
-"0.29KM"
+"Kuo Chuan Presbyterian Secondary School",
+"0.52KM"
+],
+[
+"Kuo Chuan Presbyterian Primary School",
+"0.55KM"
 ]
 ],
 "Supermarkets": [
 [
-"LITTLE FARMS PTE. LTD.",
-"0.02KM"
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"1.08KM"
 ],
 [
 "NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.02KM"
+"1.12KM"
 ],
 [
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"0.55KM"
+"LIN POH LING",
+"1.36KM"
 ]
 ],
 "Clinics and hospitals": [
 [
-"Dr Gary's Family Clinic",
-"0.23KM"
+"GARDEN CLINIC",
+"0.96KM"
 ],
 [
-"Frontier Medical Associates",
-"0.37KM"
+"Tan & Yik Clinic & Surgery",
+"1.20KM"
 ],
 [
-"HAVELOCK FAMILY CLINIC",
-"0.54KM"
+"LIFELINE BISHAN MEDICAL CLINIC",
+"1.20KM"
 ]
 ]
 },
-"address_full": "D10 Tanglin / Holland / Bukit Timah",
+"address_full": "D19 Hougang / Punggol / Sengkang",
 "psf_from": null,
-"plans_count": 0,
-"developer": "Fraser Property",
-"units": 407,
-"top": "Q2 of 2031",
-"top_year": 2031,
-"image": "images/p/136346015.jpg",
+"plans_count": 1,
+"developer": "Sing Holdings / Sunway Development",
+"units": 1055,
+"top": "Q4 of 2029",
+"top_year": 2029,
+"image": "images/p/52114375.jpg",
 "gallery": [
-"images/p/136346015-1.jpg",
-"images/p/136346015-2.jpg",
-"images/p/136346015-3.jpg",
-"images/p/136346015-4.jpg"
-]
+"images/p/52114375-1.jpg",
+"images/p/52114375-2.jpg",
+"images/p/52114375-3.jpg",
+"images/p/52114375-4.jpg"
+],
+"plan": "images/p/52114375-plan.jpg"
 },
 {
 "id": "141550799",
@@ -560,102 +702,97 @@
 ]
 },
 {
-"id": "52114375",
-"name": "One Chuan Grove",
+"id": "136346015",
+"name": "The River Opus",
 "price": null,
-"district": "D19",
-"area": "Hougang / Punggol / Sengkang",
+"district": "D10",
+"area": "Tanglin / Holland / Bukit Timah",
 "address": "",
 "beds": "",
 "type": "Condo",
-"tenure": "99 yrs Leasehold",
-"description": "",
+"tenure": "999 yrs Leasehold",
+"description": "🏙️ THE PROJECT AT A GLANCE\n📍 Former Valley Point, 491 River Valley Road\n🏗️ Frasers Property × Mitsubishi Estate\n💎 999-Year Leasehold, possibly the only 999-yr new launch in 2027\n🏠 ~407 residences + serviced residences + refreshed retail podium\n🚇 Near Great World MRT, Singapore River, Orchard & CBD\n📅 Target launch: Feb 2027\n💡 WHY THIS IS AN EASY SELL\n✅ Legacy angle: 999-yr tenure is a strong talking point with parents buying for the next generation\n✅ D10 address: River Valley is still one of the most sought-after CCR enclaves\n✅ Trusted developers: Frasers Property × Mitsubishi Estate\n✅ Limited supply: only 407 units, so serious buyers have to move early",
 "unit_mix": [],
 "nearby": {
 "MRT / LRT": [
 [
-"Lorong Chuan (CC14)",
-"0.53KM"
+"Great World (TE15)",
+"0.78KM"
 ],
 [
-"Bishan (CC15|NS17)",
-"1.14KM"
+"Tiong Bahru (EW17)",
+"0.79KM"
 ],
 [
-"Serangoon (CC13|NE12)",
-"1.49KM"
+"Havelock (TE16)",
+"0.97KM"
 ],
 [
-"Braddell (NS18)",
-"1.88KM"
+"Orchard Boulevard (TE13)",
+"1.08KM"
 ]
 ],
 "Schools": [
 [
-"MINDCHAMPS PRESCHOOL @ SERANGOON PTE. LIMITED",
-"0.15KM"
+"JHS Montessori Kindergarten",
+"0.02KM"
 ],
 [
-"SHAWS CDLC @LORONG CHUAN PTE. LTD",
-"0.32KM"
+"BRIGHTON MONTESSORI CENTRES PTE LTD",
+"0.11KM"
 ],
 [
-"St. Gabriel's Primary School",
-"0.43KM"
+"SAM'S EARLY LEARNING CENTRE PTE LTD",
+"0.28KM"
 ],
 [
-"Kuo Chuan Presbyterian Secondary School",
-"0.52KM"
-],
-[
-"Kuo Chuan Presbyterian Primary School",
-"0.55KM"
+"THE LITTLE SKOOL-HOUSE INTERNATIONAL PTE LTD",
+"0.29KM"
 ]
 ],
 "Supermarkets": [
 [
-"COLD STORAGE SINGAPORE (1983) PTE LTD",
-"1.08KM"
+"LITTLE FARMS PTE. LTD.",
+"0.02KM"
 ],
 [
 "NTUC FAIRPRICE CO-OPERATIVE LTD",
-"1.12KM"
+"0.02KM"
 ],
 [
-"LIN POH LING",
-"1.36KM"
+"COLD STORAGE SINGAPORE (1983) PTE LTD",
+"0.55KM"
 ]
 ],
 "Clinics and hospitals": [
 [
-"GARDEN CLINIC",
-"0.96KM"
+"Dr Gary's Family Clinic",
+"0.23KM"
 ],
 [
-"Tan & Yik Clinic & Surgery",
-"1.20KM"
+"Frontier Medical Associates",
+"0.37KM"
 ],
 [
-"LIFELINE BISHAN MEDICAL CLINIC",
-"1.20KM"
+"HAVELOCK FAMILY CLINIC",
+"0.54KM"
 ]
 ]
 },
-"address_full": "D19 Hougang / Punggol / Sengkang",
+"address_full": "D10 Tanglin / Holland / Bukit Timah",
 "psf_from": null,
-"plans_count": 1,
-"developer": "Sing Holdings / Sunway Development",
-"units": 1055,
-"top": "Q4 of 2029",
-"top_year": 2029,
-"image": "images/p/52114375.jpg",
+"plans_count": 0,
+"developer": "Fraser Property",
+"units": 407,
+"top": "Q2 of 2031",
+"top_year": 2031,
+"image": "images/p/136346015.jpg",
 "gallery": [
-"images/p/52114375-1.jpg",
-"images/p/52114375-2.jpg",
-"images/p/52114375-3.jpg",
-"images/p/52114375-4.jpg"
-],
-"plan": "images/p/52114375-plan.jpg"
+"images/p/136346015-1.jpg",
+"images/p/136346015-2.jpg",
+"images/p/136346015-3.jpg",
+"images/p/136346015-4.jpg"
+]
 },
 {
 "id": "11737678",
@@ -3432,39 +3569,39 @@
 "MRT / LRT": [
 [
 "Tampines West (DT31)",
-"0.14KM"
+"0.12KM"
 ],
 [
 "Bedok Reservoir (DT30)",
-"1.10KM"
+"1.12KM"
 ],
 [
 "Tampines (EW2|DT32)",
-"1.29KM"
+"1.27KM"
 ],
 [
 "Simei (EW3)",
-"1.60KM"
+"1.58KM"
 ]
 ],
 "Schools": [
 [
 "MY FIRST SKOOL",
-"0.21KM"
+"0.22KM"
 ],
 [
 "Junyuan Primary School",
-"0.45KM"
+"0.44KM"
 ],
 [
 "Soka Kindergarten",
-"0.49KM"
+"0.47KM"
 ]
 ],
 "Supermarkets": [
 [
 "NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.72KM"
+"0.70KM"
 ],
 [
 "COLD STORAGE SINGAPORE (1983) PTE LTD",
@@ -3472,13 +3609,13 @@
 ],
 [
 "PRIME SUPERMARKET LIMITED",
-"0.78KM"
+"0.79KM"
 ]
 ],
 "Clinics and hospitals": [
 [
 "Little Cross Family Clinic Pte Ltd",
-"0.30KM"
+"0.28KM"
 ],
 [
 "TAMPINES MEDILIFE CLINIC",
@@ -3486,11 +3623,11 @@
 ],
 [
 "TAMPINES CLINIC AND SURGERY PTE LTD",
-"0.67KM"
+"0.64KM"
 ]
 ]
 },
-"address_full": "928 Bedok Reservoir Road",
+"address_full": "932 Bedok Reservoir Road",
 "psf_from": 2340,
 "plans_count": 35,
 "developer": "Hoi Hup Realty /Sunway Developments",
@@ -4947,7 +5084,7 @@
 },
 "address_full": "8 Sin Ming Road",
 "psf_from": 2104,
-"plans_count": 39,
+"plans_count": 38,
 "developer": "Apex Asia (2) Pte Ltd",
 "units": 34,
 "top": "Q2 of 2027",
@@ -7410,7 +7547,7 @@
 ]
 ]
 },
-"address_full": "1B Sophia Road",
+"address_full": "1A Sophia Road",
 "psf_from": 2631,
 "plans_count": 28,
 "developer": "Sophia Residential Pte. Ltd.",
@@ -9376,140 +9513,6 @@
 "images/p/3743505-4.jpg"
 ],
 "plan": "images/p/3743505-plan.jpg"
-},
-{
-"id": "866827",
-"name": "J'Den",
-"price": 1401000,
-"district": "D22",
-"area": "Boon Lay / Jurong / Tuas",
-"address": "Jurong East Central 1",
-"beds": "1,2,3,4",
-"type": "Condo",
-"tenure": "99 yrs Leasehold",
-"description": "J’den condo is an upcoming modern mixed-use development located in the vibrant Jurong East neighbourhood in District 22 of Singapore.",
-"unit_mix": [
-{
-"type": "1 Bedroom",
-"size": "527 sqft",
-"price": "$1,401,000 - $1,488,000"
-},
-{
-"type": "1 Bedroom+Study",
-"size": "624 sqft",
-"price": "$1,649,000 - $1,748,000"
-},
-{
-"type": "2 Bedroom",
-"size": "710-721 sqft",
-"price": "$1,820,000 - $1,868,000"
-},
-{
-"type": "2 Bedroom+Study",
-"size": "818-850 sqft",
-"price": "$2,051,000 - $2,317,000"
-},
-{
-"type": "3 Bedroom",
-"size": "1,141-1,184 sqft",
-"price": "$2,619,000 - $3,102,000"
-},
-{
-"type": "3 Bedroom+Study (Premium)",
-"size": "1,259 sqft",
-"price": "$2,976,000 - $3,333,000"
-},
-{
-"type": "4 Bedroom (Premium)",
-"size": "1,485 sqft",
-"price": "$3,371,000 - $3,859,000"
-}
-],
-"nearby": {
-"MRT / LRT": [
-[
-"Jurong East (JE5|EW24|NS1)",
-"0.22KM"
-],
-[
-"Jurong Lake District (CR19)",
-"0.69KM"
-],
-[
-"Toh Guan (JE4)",
-"0.74KM"
-],
-[
-"Jurong Town Hall (JE6)",
-"0.98KM"
-]
-],
-"Schools": [
-[
-"MAPLEBEAR DISCOVERY PTE LTD",
-"0.17KM"
-],
-[
-"MINDCHAMPS PRESCHOOL @ JTC SUMMIT PTE. LTD.",
-"0.28KM"
-],
-[
-"MY FIRST SKOOL",
-"0.30KM"
-],
-[
-"Seventh-day Adventist Kindergarten",
-"0.34KM"
-],
-[
-"SEVENTH-DAY ADVENTIST CONFERENCE (SINGAPORE) - ADVENTIST SCHOOLHOUSE",
-"0.34KM"
-]
-],
-"Supermarkets": [
-[
-"NTUC FAIRPRICE CO-OPERATIVE LTD",
-"0.01KM"
-],
-[
-"MCP FAIRMART PTE LTD",
-"0.10KM"
-],
-[
-"SONG FISH DEALER PTE LTD",
-"0.33KM"
-]
-],
-"Clinics and hospitals": [
-[
-"RafflesMedical",
-"0.13KM"
-],
-[
-"Minmed Clinic (Jurong East)",
-"0.34KM"
-],
-[
-"E.J. TAN CLINIC & SURGERY",
-"0.46KM"
-]
-]
-},
-"address_full": "2 Jurong East Central 1",
-"psf_from": 2212,
-"plans_count": 15,
-"gallery": [
-"images/p/866827-1.jpg",
-"images/p/866827-2.jpg",
-"images/p/866827-3.jpg",
-"images/p/866827-4.jpg"
-],
-"plan": "images/p/866827-plan.jpg",
-"developer": "Tanglin R.E Holdings Pte Ltd",
-"units": 368,
-"top": "Q4 of 2028",
-"top_year": 2028,
-"image": "images/p/866827.jpg"
 },
 {
 "id": "145496855",
@@ -15035,7 +15038,7 @@
 {
 "id": "13449",
 "name": "Eden Residences Capitol",
-"price": 6900000,
+"price": 1050000,
 "district": "D06",
 "area": "City Hall / Clarke Quay",
 "address": "Stamford Road",
@@ -15057,7 +15060,7 @@
 {
 "type": "Camellia",
 "size": "3,003-5,802 sqft",
-"price": "$11,294,850 - $24,197,250"
+"price": "$1,050,000 - $24,197,250"
 },
 {
 "type": "Daffodil",
@@ -15141,7 +15144,7 @@
 ]
 },
 "address_full": "11 Stamford Road",
-"psf_from": 3255,
+"psf_from": 350,
 "plans_count": 20,
 "developer": "CAPITOL HOTEL MANAGEMENT PTE LTD/CAPITOL RESIDENTIAL DEVELOPMENT PTE LTD/CAPITOL RETAIL MANAGEMENT PTE LTD",
 "units": 39,
