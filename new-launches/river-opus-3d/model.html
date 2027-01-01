@@ -34,7 +34,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .sun input{width:110px;accent-color:var(--acc)}
 .sun output{min-width:44px;font-variant-numeric:tabular-nums}
 .sep{width:1px;align-self:stretch;background:var(--line);margin:4px 2px}
-#note{right:14px;top:14px;max-width:280px;padding:10px 12px;font-size:12px;opacity:.9}
+#note{right:14px;top:84px;max-width:280px;padding:10px 12px;font-size:12px;opacity:.9}
 #note b{color:var(--acc)}
 .lbl{position:fixed;left:0;top:0;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 2px 8px #0000001f}
 .lbl.road,.lbl.water,.lbl.ring{background:none;border:0;box-shadow:none;font-weight:600;opacity:.75}
@@ -43,6 +43,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .lbl.mrt::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#c2410c;margin-right:6px;vertical-align:1px}
 #load{position:fixed;inset:0;display:grid;place-items:center;font-weight:600;opacity:.7}
 .hide{display:none!important}
+/* compass: turns with the view; tap to face north */
+#compass{position:fixed;top:10px;right:10px;width:62px;height:62px;padding:0;min-height:0;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px #0000002a;backdrop-filter:blur(6px);display:grid;place-items:center}
+#compass svg{width:56px;height:56px;display:block}
+#compass .rose{transform-origin:50% 50%}
+@media(max-width:600px){#compass{width:50px;height:50px;top:auto;bottom:56px}#compass svg{width:44px;height:44px}}
 /* panels step out of the way while the model is being moved */
 .card{transition:opacity .25s}body.moving .card{opacity:.12}
 @media(max-width:1000px){#note{display:none}}
@@ -64,6 +69,17 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   </dl>
 </div>
 <div id="note" class="card"><b>Indicative massing only.</b> The River Opus is modelled from published facts only (the developer has not released artist’s impressions); tower shapes, positions and look are not to scale and do not show the final design. Surrounding buildings from © OpenStreetMap contributors; <span id="estpct">some</span> of their heights are estimated; colours, windows and trees are illustrative.</div>
+<button id="compass" class="card" aria-label="Compass. Tap to turn the view so north is up" title="Tap to face north">
+  <svg viewBox="0 0 56 56" aria-hidden="true"><g class="rose">
+    <circle cx="28" cy="28" r="25" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="1.5"/>
+    <path d="M28 14 L32.5 28 L28 26 L23.5 28 Z" fill="#c62828"/>
+    <path d="M28 42 L32.5 28 L28 30 L23.5 28 Z" fill="currentColor" fill-opacity=".35"/>
+    <text x="28" y="12" text-anchor="middle" font-size="9" font-weight="800" fill="#c62828">N</text>
+    <text x="47.5" y="30.5" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" fill-opacity=".7">E</text>
+    <text x="28" y="50.5" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" fill-opacity=".7">S</text>
+    <text x="8.5" y="30.5" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" fill-opacity=".7">W</text>
+  </g></svg>
+</button>
 <div id="bar" class="card" role="toolbar" aria-label="View controls">
   <button id="v-over" aria-pressed="true">Overview</button>
   <button id="v-river" aria-pressed="false">Across the river</button>
@@ -91,6 +107,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=
 renderer.toneMapping=THREE.ACESFilmicToneMapping;host.appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xe6ded2,900,2500);
 const camera=new THREE.PerspectiveCamera(40,1,1,6000);
+const roseEl=document.querySelector('#compass .rose');
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.495;controls.minDistance=20;controls.maxDistance=2600;
 const hemi=new THREE.HemisphereLight(0xe6eefa,0x8ea576,1.1);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffdfb8,2.8);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);
@@ -197,10 +214,10 @@ hour.oninput=setSun;month.onchange=setSun;setSun();
 
 // views
 const views={over:[V(-520,-640,520),V(0,-40,20)],river:[V(-175,-140,22),V(5,-40,45)],gw:[V(600,60,190),V(0,-50,40)],top:[V(0,-1,1700),V(0,0,0)]};
-let goal=null;const setView=k=>{goal=views[k];for(const b of['over','river','gw','top'])document.getElementById('v-'+b).setAttribute('aria-pressed',b===k)};
+let goal=null,spin=null;const setView=k=>{goal=views[k];for(const b of['over','river','gw','top'])document.getElementById('v-'+b).setAttribute('aria-pressed',b===k)};
 camera.position.copy(views.over[0]);controls.target.copy(views.over[1]);
 for(const k of['over','river','gw','top'])document.getElementById('v-'+k).onclick=()=>setView(k);
-controls.addEventListener('start',()=>{goal=null});
+controls.addEventListener('start',()=>{goal=null;spin=null});
 const tb=document.getElementById('t-old');tb.onclick=()=>{const on=tb.getAttribute('aria-pressed')!=='true';tb.setAttribute('aria-pressed',on);old.visible=on;opus.visible=!on;tb.textContent=on?'The River Opus':'Today’s buildings'};
 
 const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<600?58:40;camera.updateProjectionMatrix()};
@@ -208,12 +225,18 @@ new ResizeObserver(resize).observe(host);resize();
 const tmp=new THREE.Vector3();
 renderer.setAnimationLoop(()=>{
   if(goal){camera.position.lerp(goal[0],.07);controls.target.lerp(goal[1],.07);if(camera.position.distanceTo(goal[0])<.5)goal=null}
+  if(spin){spin.t=Math.min(1,spin.t+.04);const k=1-(1-spin.t)**3,az=spin.a0*(1-k),t=controls.target,o=camera.position.clone().sub(t),r=Math.max(Math.hypot(o.x,o.z),1e-3);
+    camera.position.set(t.x+r*Math.sin(az),camera.position.y,t.z+r*Math.cos(az));if(spin.t>=1)spin=null}
   controls.update();renderer.render(scene,camera);
+  // compass: screen-up direction on the ground; north is -Z in this model
+  {const e=camera.matrixWorld.elements,ux=e[4],uz=e[6],fx=-e[8],fz=-e[10];const hx=Math.abs(ux)+Math.abs(uz)>1e-3?ux:fx,hz=Math.abs(ux)+Math.abs(uz)>1e-3?uz:fz;
+   const hd=Math.atan2(hx,-hz)*180/Math.PI;roseEl.style.transform=`rotate(${-hd}deg)`}
   const w=host.clientWidth,h=host.clientHeight;
   for(const l of labels){tmp.copy(l.v).project(camera);const vis=tmp.z<1&&Math.abs(tmp.x)<1.1&&Math.abs(tmp.y)<1.1&&camera.position.distanceTo(l.v)<2400;
     l.d.style.display=vis?'':'none';if(vis)l.d.style.transform=`translate(${(tmp.x*.5+.5)*w}px,${(-tmp.y*.5+.5)*h}px) translate(-50%,-100%)`}
 });
 window.__X={scene,camera,controls,renderer,setView};
+document.getElementById('compass').onclick=()=>{goal=null;spin={a0:controls.getAzimuthalAngle(),t:0}};
 document.getElementById('load').remove();
 }
 </script>
