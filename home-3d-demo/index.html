@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3D walkthrough and sun analysis demo</title>
 <meta name="description" content="Demo: a 3D walkthrough of a 5-room HDB point-block flat, with a sun analysis for any date and time in Singapore.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm architectural model, like a presentation maquette
    IDEA: a white card model on a studio table, room tags pinned on
    PICTURE: the 3D apartment itself fills the screen
-   COLOUR and TYPE: off-white table, black wall poche, warm oak; Hanken Grotesk
+   COLOUR and TYPE: off-white table, black wall poche, warm oak; Archivo
    LAYOUT: full-bleed canvas, title card top-left, plan inset top-right, toolbar bottom */
 :root{color-scheme:light dark;--bg:light-dark(#efede8,#16181a);--ink:light-dark(#151515,#f1efea);--card:light-dark(#ffffffee,#22262aee);--line:light-dark(#d8d4cc,#3a3f44);--acc:#c2410c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(circle at 50% 40%,light-dark(#fbfaf7,#23272b),var(--bg) 70%);color:var(--ink);font:15px/1.45 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:radial-gradient(ellipse at 50% 38%,#2c323b,#15181c 55%,#0c0d10 100%);color:var(--ink);font:15px/1.45 Archivo,system-ui,sans-serif;overflow:hidden}
 #view{position:fixed;inset:0}
 #view canvas{display:block;width:100%;height:100%;touch-action:none}
 .card{position:fixed;background:var(--card);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(6px);box-shadow:0 6px 24px #0000001a}
@@ -31,7 +31,7 @@ body{margin:0;background:radial-gradient(circle at 50% 40%,light-dark(#fbfaf7,#2
 .compass text{fill:#151515}
 #plan span{font-size:12px;opacity:.7;display:block;margin-top:4px}
 #bar{left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 28px)}
-button{font:600 14px "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button{font:600 14px Archivo,system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .lbl{position:fixed;left:0;top:0;pointer-events:none;transform:translate(-50%,-100%);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 2px 8px #0000001f}
@@ -86,7 +86,7 @@ body.embed #title{display:none}body.embed #plan{width:150px}
   <b id="area">—</b>
   <p>Demo for illustration only. Approx. area incl. balcony; scale is estimated.</p>
 </div>
-<div id="plan" class="card"><div class="pwrap"><img src="plan.png" alt="Original 2D floor plan"><svg class="compass" viewBox="-20 -20 40 40" aria-label="Compass: north arrow"><circle r="18" fill="#fff" stroke="#151515" stroke-width="1.2"/><g id="cneedle"><path d="M0-10 4 0H-4Z" fill="#c2410c"/><path d="M0 10 4 0H-4Z" fill="#151515" opacity=".35"/></g><text id="cN" text-anchor="middle" dominant-baseline="central" font-size="8" font-weight="800" font-family=""Hanken Grotesk",system-ui,sans-serif">N</text></svg></div><span>Original 2D plan</span></div>
+<div id="plan" class="card"><div class="pwrap"><img src="plan.png" alt="Original 2D floor plan"><svg class="compass" viewBox="-20 -20 40 40" aria-label="Compass: north arrow"><circle r="18" fill="#fff" stroke="#151515" stroke-width="1.2"/><g id="cneedle"><path d="M0-10 4 0H-4Z" fill="#c2410c"/><path d="M0 10 4 0H-4Z" fill="#151515" opacity=".35"/></g><text id="cN" text-anchor="middle" dominant-baseline="central" font-size="8" font-weight="800" font-family="Archivo,system-ui,sans-serif">N</text></svg></div><span>Original 2D plan</span></div>
 <div id="cmp" class="card hide"><img alt=""><p></p><div><button id="cbig">Bigger</button><button id="cx">Hide photo</button></div></div>
 <div id="bar" class="card" role="toolbar" aria-label="View controls">
   <button id="b3d" aria-pressed="true">3D view</button>
@@ -172,15 +172,18 @@ const camera=new THREE.PerspectiveCamera(40,1,.1,200);
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;controls.maxPolarAngle=Math.PI*0.49;controls.minDistance=4;controls.maxDistance=45;
 
-const hemi=new THREE.HemisphereLight(0xffffff,0xcfc6b8,1.4);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xfff4e6,2.2);
+const hemi=new THREE.HemisphereLight(0xdfe7f2,0x3a352f,.85);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffe3c2,2.5);
 const C=new THREE.Vector3(545*S,0,475*S);
 sun.position.set(C.x-8,18,C.z-10);sun.target.position.copy(C);
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:60});sun.shadow.bias=-0.0005;
 scene.add(sun,sun.target);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.ShadowMaterial({opacity:.12}));
-ground.rotation.x=-Math.PI/2;ground.position.set(C.x,-.16,C.z);ground.receiveShadow=true;scene.add(ground);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.ShadowMaterial({opacity:.45}));
+ground.rotation.x=-Math.PI/2;ground.position.set(C.x,-.47,C.z);ground.receiveShadow=true;scene.add(ground);
+// dark studio plinth under the flat (matches the photoreal renders)
+{const pl=new THREE.Mesh(new RoundedBoxGeometry(884*S+.6,.32,690*S+.6,4,.06),new THREE.MeshStandardMaterial({color:0x141619,roughness:.55,metalness:.1}));
+ pl.position.set(548*S,-.32,470*S);pl.receiveShadow=true;pl.castShadow=true;scene.add(pl)}
 
 /* ---------- materials ---------- */
 const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.8,...o});
@@ -338,8 +341,8 @@ const ceil=new THREE.Group();scene.add(ceil);
 // a warm ceiling light in each room (inside views only) so light falls off into corners instead of a flat wash
 const roomLights=new THREE.Group();scene.add(roomLights);
 for(const r of rooms){let cx=0,cz=0;for(const[x,y]of r.p){cx+=x;cz+=y}cx/=r.p.length;cz/=r.p.length;
-  const big=r.area>20,L=new THREE.PointLight(0xfff1df,big?9:5,big?9:5.5,1.6);L.position.set(cx*S,HF-.35,cz*S);roomLights.add(L);
-  if(big){for(const[x,y]of[[600,300],[470,440]]){const l2=new THREE.PointLight(0xfff1df,8,8,1.6);l2.position.set(x*S,HF-.35,y*S);roomLights.add(l2)}}}
+  const big=r.area>20,L=new THREE.PointLight(0xffd6a8,big?9:5,big?9:5.5,1.6);L.position.set(cx*S,HF-.35,cz*S);roomLights.add(L);
+  if(big){for(const[x,y]of[[600,300],[470,440]]){const l2=new THREE.PointLight(0xffd6a8,8,8,1.6);l2.position.set(x*S,HF-.35,y*S);roomLights.add(l2)}}}
 // taupe curtains at both ends of the balcony's sliding windows
 {const a=new THREE.Vector3(985*S,0,522*S),b=new THREE.Vector3(838*S,0,672*S),d=b.clone().sub(a),L=d.length();d.normalize();let nn=new THREE.Vector3(-d.z,0,d.x);if(nn.dot(new THREE.Vector3(860*S,0,520*S).sub(a))<0)nn.negate();
  const cm=M(0x8c7f70,{roughness:1});for(const t of[.32,L-.32]){const c=F.curtainR(.55,2.25,cm);c.position.copy(a).addScaledVector(d,t).addScaledVector(nn,.14);c.position.y=.15;c.rotation.y=Math.atan2(d.x,d.z)-Math.PI/2;furn.add(c)}}
@@ -460,7 +463,7 @@ function drawMini(){const W=mcv.width,H=mcv.height,k=Math.min(W/MB.w,H/MB.h),ox=
    mg.fillStyle='#fff';mg.strokeStyle='#151515';mg.lineWidth=1.5;mg.beginPath();mg.arc(cx,cy,R,0,7);mg.fill();mg.stroke();
    mg.fillStyle='#c2410c';mg.beginPath();mg.moveTo(...pt(0,-14));mg.lineTo(...pt(5,0));mg.lineTo(...pt(-5,0));mg.fill();
    mg.fillStyle='#15151559';mg.beginPath();mg.moveTo(...pt(0,14));mg.lineTo(...pt(5,0));mg.lineTo(...pt(-5,0));mg.fill();
-   mg.fillStyle='#151515';mg.font='800 11px "Hanken Grotesk",system-ui,sans-serif';mg.textAlign='center';mg.textBaseline='middle';mg.fillText('N',...pt(0,-24))}
+   mg.fillStyle='#151515';mg.font='800 11px Archivo,system-ui,sans-serif';mg.textAlign='center';mg.textBaseline='middle';mg.fillText('N',...pt(0,-24))}
   const r=roomAt(wpos);mroom.textContent=r?r.n:'';mini._map={k,ox,oy}}
 const lookAt=(t)=>{const dx=t[0]-wpos[0],dy=t[1]-wpos[1];return Math.atan2(-dx,-dy)};// yaw so the camera faces t
 function goTo(stop){const st=STOPS.find(s=>s.n===stop);if(!st)return;
@@ -575,7 +578,7 @@ const tmp=new THREE.Vector3();
 renderer.setAnimationLoop(()=>{
   if(goal){camera.position.lerp(goal,.08);controls.target.lerp(goalT,.08);if(camera.position.distanceTo(goal)<.02)goal=null}
   if(zoomGoal!=null&&!walkOn){const v=camera.position.clone().sub(controls.target),d=v.length(),nd=d+(zoomGoal-d)*.2;camera.position.copy(controls.target).addScaledVector(v.normalize(),nd);if(Math.abs(zoomGoal-nd)<.01)zoomGoal=null}
-  const inside=camera.position.y<HF-.05&&!cut;ceil.visible=inside;hemi.intensity=inside?.75:1.4;renderer.toneMappingExposure=inside?1.08:1.05;roomLights.visible=inside;{const so=document.getElementById('bsun').getAttribute('aria-pressed')==='true';arcs.visible=so&&!inside;sunBall.visible=so&&!inside&&!!sunBall.userData.up}lblHost.classList.toggle('inside',inside);
+  const inside=camera.position.y<HF-.05&&!cut;ceil.visible=inside;hemi.intensity=inside?.75:.85;renderer.toneMappingExposure=inside?1.08:1.05;roomLights.visible=true;{const so=document.getElementById('bsun').getAttribute('aria-pressed')==='true';arcs.visible=so&&!inside;sunBall.visible=so&&!inside&&!!sunBall.userData.up}lblHost.classList.toggle('inside',inside);
   if(walkOn)updateWalk();else controls.update();renderer.render(scene,camera);
   const w=host.clientWidth,h=host.clientHeight;
   for(const P of camPins){tmp.copy(P.v);tmp.y=1;tmp.project(camera);if(tmp.z>1||inside){P.d.style.display='none';continue}P.d.style.display='';P.d.style.transform=`translate(${(tmp.x*.5+.5)*w}px,${(-tmp.y*.5+.5)*h}px) translate(-50%,-50%)`}

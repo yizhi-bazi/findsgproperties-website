@@ -1,0 +1,31 @@
+<!-- ===== The River Opus in 3D =====
+     Paste this block into new-launches/the-river-opus.html, straight after the
+     "Around The River Opus" section. It expects the folder "river-opus-3d" to sit next to
+     the-river-opus.html, i.e. new-launches/river-opus-3d/
+     Everything stays inside one box on the page (max 960 px); nothing opens full screen. -->
+<section class="ro3d" id="river-opus-3d" aria-labelledby="ro3d-title">
+  <style>
+    .ro3d{max-width:960px;margin:48px auto;padding:0 16px;box-sizing:border-box;font-family:inherit;color:inherit}
+    .ro3d *{box-sizing:border-box}
+    .ro3d h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 6px}
+    .ro3d .ro3d-lead{margin:0 0 16px;opacity:.8;max-width:640px}
+    .ro3d-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+    .ro3d-tabs button{font:inherit;font-weight:600;font-size:14px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #1d1d1b;background:#fff;color:#1d1d1b;cursor:pointer}
+    .ro3d-tabs button[aria-selected=true]{background:#1d1d1b;color:#fff}
+    .ro3d-tabs button:focus-visible{outline:3px solid #b8864f;outline-offset:2px}
+    .ro3d-box{position:relative;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#e6eef2;box-shadow:0 8px 30px #0000001f}
+    .ro3d-box iframe,.ro3d-box img,.ro3d-box video{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .ro3d-box img{object-fit:contain;background:#111}
+    .ro3d-box video{object-fit:contain;background:#111}
+    .ro3d-hint{margin:8px 0 0;font-size:13px;opacity:.7}
+    .ro3d small{display:block;margin-top:10px;font-size:12px;opacity:.65;line-height:1.5}
+    @media(max-width:640px){.ro3d-box{aspect-ratio:2/3}.ro3d-tabs button{font-size:13px;padding:0 12px}}
+  </style>
+  <h2 id="ro3d-title">The River Opus in 3D</h2>
+  <p class="ro3d-lead">See where the towers sit beside the Singapore River, the sun and shadows through the day, and the River Valley neighbourhood within 1 km.</p>
+  <div class="ro3d-box" id="ro3d-box">
+    <iframe src="river-opus-3d/model.html" title="The River Opus 3D model" loading="lazy" allow="fullscreen"></iframe>
+  </div>
+  <p class="ro3d-hint" id="ro3d-hint">Drag to rotate, scroll or pinch to zoom.</p>
+  <small>Indicative massing only, based on published facts (site, tower count and storeys). The developer has not released artist's impressions; tower shapes, positions and colours are not to scale and do not show the final design. Surrounding buildings and map data &copy; OpenStreetMap contributors; some heights are estimated.</small>
+</section>

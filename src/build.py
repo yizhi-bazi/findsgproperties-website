@@ -334,6 +334,9 @@ def area_fig(f, cap, root):
     return (f'<figure class="area-fig"><img src="{root}images/area/{f}" alt="{e(cap)}" loading="lazy">'
             f'<figcaption>{e(cap)}<span>{area_credit(f)}</span></figcaption></figure>')
 
+# The River Opus 3D surroundings block, pasted as supplied (src/snippets/river-opus-3d.html)
+RO3D = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets", "river-opus-3d.html"), encoding="utf-8").read()
+
 def area_gallery(p, name, root):
     ph = [x for x in (p.get("area_photos") or []) if x[0] in AREA]
     if not ph:
@@ -373,7 +376,7 @@ def home_launch_band():
       <h2 id="lb-h"><span>{e(name)}</span></h2>
       <p class="lb-line">{e(h["line"])}</p>
       <ul class="lb-stats">{stats}</ul>
-      <p class="lb-actions"><a class="btn red" href="new-launches/{p["slug"]}.html">See {e(name)}</a> <a class="btn lb-ghost" href="{reg}" target="_blank" rel="noopener">Register interest on WhatsApp</a></p>
+      <p class="lb-actions"><a class="btn red" href="new-launches/{p["slug"]}.html">See {e(name)}</a> <a class="btn lb-ghost" href="{reg}" target="_blank" rel="noopener">Register interest on WhatsApp</a>{f' <a class="btn lb-ghost" href="new-launches/{p["slug"]}.html#river-opus-3d">Explore in 3D</a>' if p["slug"] == "the-river-opus" else ""}</p>
     </div>
     {f'<p class="lb-big" aria-hidden="true">{big}</p>' if big else ""}
   </div>
@@ -1315,6 +1318,7 @@ def launch_page(p):
       {units_html}
       {about}
       {area_gallery(p, name, root)}
+      {RO3D if p["slug"] == "the-river-opus" else ""}
       {sister_html(p, name)}
       {('<h2>' + e(name) + ': common questions</h2><div class="faq">' + "".join(f'<details class="faq-item"><summary>{e(q)}</summary><p>{e(x)}</p></details>' for q, x in p["faq"]) + '</div>' + (f'<p class="small"><a href="{root}{p["guide"]}">Read our full guide to {e(name)}</a></p>' if p.get("guide") else "")) if p.get("faq") else ""}
       {plan}
@@ -1674,6 +1678,18 @@ sell = f"""
       <li><h3>Seen by more buyers</h3><p>Listed on the major property portals and shared with our agency's network of agents and their buyers.</p></li>
       <li><h3>Viewings and paperwork handled</h3><p>We arrange viewings and take you through the Option to Purchase, the HDB resale steps and completion.</p></li>
     </ul>
+    <div class="pr-wrap" id="sell-photoreal" style="margin-top:8px">
+      <p class="pr-kicker">What buyers see</p>
+      <h3 class="pr-h">Your home, presented in photoreal 3D</h3>
+      <figure class="pr-fig"><img src="/photoreal-renders/home-in-3d-dollhouse.jpg" width="1600" height="900" loading="lazy"
+        alt="Artist's impression of a 5-room HDB flat shown as a 3D dollhouse with every room visible"></figure>
+      <div class="pr-grid3">
+        <figure><img src="/photoreal-renders/interior-living-room.jpg" width="1600" height="900" loading="lazy" alt="Artist's impression of the living room"><figcaption>Living room</figcaption></figure>
+        <figure><img src="/photoreal-renders/interior-master-bedroom.jpg" width="1600" height="900" loading="lazy" alt="Artist's impression of the master bedroom"><figcaption>Master bedroom</figcaption></figure>
+        <figure><img src="/photoreal-renders/interior-kitchen.jpg" width="1600" height="900" loading="lazy" alt="Artist's impression of the kitchen"><figcaption>Kitchen</figcaption></figure>
+      </div>
+      <p class="pr-cap">Artist's impression of an HDB 5-room Model A layout. Furniture, finishes and window views are illustrative.</p>
+    </div>
     <div class="why-demo">
       <h3>Try it: a 3D walkthrough with sun analysis</h3>
       <p class="muted">This is a demo of a 5-room point-block flat. Press <b>Walk through</b> to go room by room, or move the <b>Sun</b> sliders to see when sunlight reaches each window.</p>

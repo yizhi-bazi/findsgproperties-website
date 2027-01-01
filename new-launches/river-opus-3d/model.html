@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River Opus 3D surroundings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm architect's site model for buyers
+   IDEA: a white study model of the neighbourhood with the new project cast in bronze
+   PICTURE: full-screen 1 km massing model, sun and shadows, distance rings
+   COLOUR and TYPE: chalk white city, river blue, one bronze accent; Plus Jakarta Sans
+   LAYOUT: full-bleed canvas, title card top-left, controls bottom, note bottom-left */
+:root{color-scheme:light dark;--bg:light-dark(#eceae4,#15181a);--ink:light-dark(#171717,#f2f0ea);--card:light-dark(#ffffffeb,#22262aeb);--line:light-dark(#d8d4cc,#3a3f44);--acc:#a8763e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,light-dark(#8fb0cc,#1c2733) 0%,light-dark(#f1e3cf,#15181a) 62%);color:var(--ink);font:15px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+#view{position:fixed;inset:0}#view canvas{display:block;width:100%;height:100%;touch-action:none}
+.card{position:fixed;background:var(--card);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(6px);box-shadow:0 6px 24px #0000001a}
+#title{top:14px;left:14px;padding:14px 16px;max-width:340px}
+#title h1{font-size:22px;line-height:1.1;margin:0 0 6px;font-weight:800}
+#title p{margin:0;font-size:13px;opacity:.8}
+#title dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:10px 0 0;font-size:13px}
+#title dt{opacity:.65}#title dd{margin:0;font-weight:600}
+#bar{left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;flex-wrap:wrap;justify-content:center;align-items:center;width:max-content;max-width:calc(100% - 28px)}
+button,select{font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;min-height:44px;padding:0 13px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sun{display:flex;align-items:center;gap:8px;padding:0 8px;font-size:13px;font-weight:600}
+.sun input{width:130px;accent-color:var(--acc)}
+.sun output{min-width:44px;font-variant-numeric:tabular-nums}
+.sep{width:1px;align-self:stretch;background:var(--line);margin:4px 2px}
+#note{right:14px;top:14px;max-width:280px;padding:10px 12px;font-size:12px;opacity:.9}
+#note b{color:var(--acc)}
+.lbl{position:fixed;left:0;top:0;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 2px 8px #0000001f}
+.lbl.road,.lbl.water,.lbl.ring{background:none;border:0;box-shadow:none;font-weight:600;opacity:.75}
+.lbl.water{color:#2f6f8f;font-style:italic}.lbl.ring{color:var(--acc)}
+.lbl.main{background:var(--acc);color:#fff;border-color:var(--acc);font-size:14px;padding:4px 10px}
+.lbl.mrt::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#c2410c;margin-right:6px;vertical-align:1px}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-weight:600;opacity:.7}
+.hide{display:none!important}
+@media(max-width:1000px){#note{display:none}}
+@media(max-width:600px){#title{right:14px;max-width:none;padding:10px 12px}#title h1{font-size:18px}#title dl{display:none}button,select{padding:0 9px;font-size:13px}.sun input{width:90px}.sep{display:none}}
+</style>
+</head>
+<body>
+<div id="load">Building the neighbourhood…</div>
+<div id="view"></div>
+<div id="labels"></div>
+<div id="title" class="card">
+  <h1>The River Opus and its surroundings</h1>
+  <p>1 km around the site. Drag to rotate, scroll or pinch to zoom, right-drag to pan.</p>
+  <dl>
+    <dt>Address</dt><dd>489–497 River Valley Road</dd>
+    <dt>Towers</dt><dd>26, 20 and 20 storeys, plus a lower block</dd>
+    <dt>Homes</dt><dd>≈407, over a retail podium</dd>
+    <dt>Tenure</dt><dd>999-year leasehold</dd>
+  </dl>
+</div>
+<div id="note" class="card"><b>Indicative massing only.</b> The River Opus is modelled from published facts only (the developer has not released artist’s impressions); tower shapes, positions and look are not to scale and do not show the final design. Surrounding buildings from © OpenStreetMap contributors; <span id="estpct">some</span> of their heights are estimated; colours, windows and trees are illustrative.</div>
+<div id="bar" class="card" role="toolbar" aria-label="View controls">
+  <button id="v-over" aria-pressed="true">Overview</button>
+  <button id="v-river" aria-pressed="false">Across the river</button>
+  <button id="v-gw" aria-pressed="false">From Great World</button>
+  <button id="v-top" aria-pressed="false">Top view</button>
+  <span class="sep"></span>
+  <button id="t-old" aria-pressed="false">Show today’s buildings</button>
+  <span class="sep"></span>
+  <label class="sun">Sun <input id="hour" type="range" min="7" max="19" step=".25" value="16"><output id="hourOut">4:00 pm</output></label>
+  <select id="month" aria-label="Season"><option value="-23.4">December</option><option value="0">March / September</option><option value="23.4">June</option></select>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+{
+const D=await fetch('area.json').then(r=>r.json());
+const host=document.getElementById('view');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xe6ded2,900,2500);
+const camera=new THREE.PerspectiveCamera(40,1,1,6000);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.495;controls.minDistance=20;controls.maxDistance=2600;
+const hemi=new THREE.HemisphereLight(0xe6eefa,0x8ea576,1.1);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffdfb8,2.8);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);
+Object.assign(sun.shadow.camera,{left:-1150,right:1150,top:1150,bottom:-1150,near:10,far:4000});sun.shadow.bias=-0.0004;sun.shadow.normalBias=.6;
+scene.add(sun,sun.target);
+const V=(x,y,h=0)=>new THREE.Vector3(x,h,-y);  // plan metres (east, north) -> world
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.9,...o});
+
+// ground, rings
+const ground=new THREE.Mesh(new THREE.CircleGeometry(1250,96),M(0x97ac78));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+for(const r of[500,1000]){const g=new THREE.Mesh(new THREE.RingGeometry(r-1.5,r+1.5,160),new THREE.MeshBasicMaterial({color:0xa8763e,transparent:true,opacity:.55}));g.rotation.x=-Math.PI/2;g.position.y=.6;scene.add(g)}
+const flat=(rings,y,mat,shadow=true)=>{const gs=[];for(const c of rings){const pts=[];for(let i=0;i<c.length;i+=2)pts.push(new THREE.Vector2(c[i],c[i+1]));if(pts.length<3)continue;const g=new THREE.ShapeGeometry(new THREE.Shape(pts));g.rotateX(-Math.PI/2);gs.push(g)}
+  if(!gs.length)return;const m=new THREE.Mesh(mergeGeometries(gs),mat);m.position.y=y;m.receiveShadow=shadow;scene.add(m)};
+flat(D.p,.15,M(0x6f9a4a));flat(D.w,.3,M(0x3d6670,{roughness:.12,metalness:.2}));flat(D.pool,.5,M(0x47c1d2,{roughness:.15}));
+
+// roads as ribbons
+const roadCol={primary:0x63676b,primary_link:0x63676b,secondary:0x6e7276,secondary_link:0x6e7276,residential:0x7d8083,service:0x95979a,footway:0xcdc4b3,cycleway:0xb9a58c,pedestrian:0xcdc4b3};
+const order=['footway','cycleway','pedestrian','service','residential','secondary_link','secondary','primary_link','primary'];
+order.forEach((t,ti)=>{const lines=D.r[t];if(!lines)return;const w=(D.rw[t]||4)/2,pos=[];
+  for(const c of lines)for(let i=0;i+3<c.length;i+=2){const x1=c[i],y1=c[i+1],x2=c[i+2],y2=c[i+3],dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,nx=-dy/l*w,ny=dx/l*w;
+    const a=[x1+nx,y1+ny],b=[x1-nx,y1-ny],cc=[x2-nx,y2-ny],d=[x2+nx,y2+ny];for(const p of[a,b,cc,a,cc,d])pos.push(p[0],0,-p[1])}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:roadCol[t]||0xd6d3cc,roughness:1,side:THREE.DoubleSide}));m.position.y=.35+ti*.04;m.receiveShadow=true;scene.add(m)});
+
+// buildings: walls with a facade texture per type (generic, HDB, condo, office), roofs in their own colour
+const facadeTex=(draw)=>{const cv=document.createElement('canvas');cv.width=64;cv.height=64;draw(cv.getContext('2d'));const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/3.6,1/3.3);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+const TEX={
+ g:facadeTex(g=>{g.fillStyle='#fff';g.fillRect(0,0,64,64);g.fillStyle='#7f8b94';g.fillRect(10,14,44,30);g.fillStyle='#d9d9d9';g.fillRect(0,56,64,8)}),
+ h:facadeTex(g=>{g.fillStyle='#f7f2ea';g.fillRect(0,0,64,64);g.fillStyle='#76828c';g.fillRect(14,16,36,26);g.fillStyle='#c4615e';g.fillRect(0,0,9,64);g.fillStyle='#dcd5cb';g.fillRect(0,54,64,5)}),
+ k:facadeTex(g=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,64,64);g.fillStyle='#76828c';g.fillRect(14,16,36,26);g.fillStyle='#4fa597';g.fillRect(0,0,8,64);g.fillStyle='#dcd5cb';g.fillRect(0,54,64,5)}),
+ v:facadeTex(g=>{g.fillStyle='#eef1ef';g.fillRect(0,0,64,64);g.fillStyle='#6fa59b';g.fillRect(4,6,56,40);g.fillStyle='#d7dcda';g.fillRect(0,48,64,10)}),
+ y:facadeTex(g=>{g.fillStyle='#f5f3ee';g.fillRect(0,0,64,64);g.fillStyle='#b3bec5';g.fillRect(14,8,44,36);g.fillStyle='#ece7de';g.fillRect(0,0,9,64);g.fillStyle='#d4d4d0';g.fillRect(0,48,64,10)}),
+ c:facadeTex(g=>{g.fillStyle='#fff';g.fillRect(0,0,64,64);g.fillStyle='#b3bec5';g.fillRect(6,8,52,36);g.fillStyle='#cfd2d2';g.fillRect(0,48,64,12);g.fillStyle='#f4f4f4';g.fillRect(0,46,64,3)}),
+ o:facadeTex(g=>{g.fillStyle='#f3f3f1';g.fillRect(0,0,64,64);g.fillStyle='#a9b6be';g.fillRect(0,10,64,34)})};
+const WCLAY=new THREE.Color('#f3f0ea'),RCLAY=new THREE.Color('#e2ded6');
+const bGeo=(list)=>{const sides={},cap={p:[],n:[],c:[]};const cw=new THREE.Color(),cr=new THREE.Color();
+  for(const b of list){const pts=[];for(let i=0;i<b.c.length;i+=2)pts.push(new THREE.Vector2(b.c[i],b.c[i+1]));
+    const g=new THREE.ExtrudeGeometry(new THREE.Shape(pts),{depth:b.h-b.m,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,b.m,0);
+    const side=sides[b.x||'g']??={p:[],n:[],u:[],c:[]};
+    cw.set(b.w||'#eeeeee').lerp(WCLAY,.86);cr.set(b.r||'#a0a0a0').lerp(RCLAY,.82);const P=g.attributes.position.array,N=g.attributes.normal.array,U=g.attributes.uv.array;
+    for(const gr of g.groups){const isCap=gr.materialIndex===0,T=isCap?cap:side,col=isCap?cr:cw;
+      for(let v=gr.start;v<gr.start+gr.count;v++){T.p.push(P[v*3],P[v*3+1],P[v*3+2]);T.n.push(N[v*3],N[v*3+1],N[v*3+2]);T.c.push(col.r,col.g,col.b);if(!isCap)T.u.push(U[v*2],U[v*2+1])}}
+    g.dispose()}
+  const mk=(T,mat)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(T.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(T.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(T.c,3));if(T.u)g.setAttribute('uv',new THREE.Float32BufferAttribute(T.u,2));const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;return m};
+  const grp=new THREE.Group();
+  for(const k in sides)grp.add(mk(sides[k],new THREE.MeshStandardMaterial({vertexColors:true,map:TEX[k],roughness:k==='o'?.4:.75,metalness:k==='o'?.15:0})));
+  if(cap.p.length)grp.add(mk(cap,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9})));return grp};
+scene.add(bGeo(D.b));
+const old=bGeo(D.old);old.visible=false;scene.add(old);
+// trees
+{const n=D.t.length/2,geo=new THREE.IcosahedronGeometry(1,1),leaf=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({roughness:.95,flatShading:true}),n);
+ const trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.25,.35,1,6),M(0x6b5440),n);
+ const m=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),p=new THREE.Vector3(),c=new THREE.Color();const greens=[0x2f5f26,0x4c7f35,0x5e9440,0x7aa64a,0x3f7430];
+ let r=12345;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+ for(let i=0;i<n;i++){const x=D.t[i*2],y=D.t[i*2+1],rad=2.6+rnd()*2.4,th=2+rnd()*2;
+  m.compose(p.set(x,th+rad*.8,-y),q,s.set(rad,rad*(.8+rnd()*.3),rad));leaf.setMatrixAt(i,m);leaf.setColorAt(i,c.set(greens[Math.floor(rnd()*greens.length)]));
+  m.compose(p.set(x,th/2+.3,-y),q,s.set(1,th+.6,1));trunk.setMatrixAt(i,m)}
+ leaf.castShadow=leaf.receiveShadow=true;trunk.castShadow=true;scene.add(leaf,trunk)}
+document.getElementById('estpct').textContent=Math.round(D.stats.estimated/D.stats.buildings*100)+'%';
+
+// The River Opus (indicative massing)
+const opus=new THREE.Group();scene.add(opus);
+// facade: bronze vertical fins, white floor slabs, glass, scattered balcony planters (tile = 2 bays x 2 floors)
+const facade=(()=>{const cv=document.createElement('canvas');cv.width=128;cv.height=128;const g=cv.getContext('2d');
+  g.fillStyle='#c9a77a';g.fillRect(0,0,128,128);   // neutral massing: no facade design until official images are released
+  for(const y of[0,64]){g.fillStyle='#b4bfc5';g.fillRect(10,y+12,44,40);g.fillRect(74,y+12,44,40);g.fillStyle='#f3ede2';g.fillRect(0,y+58,128,6)}
+  const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t})();
+const bronze=M(0xc4a47a,{roughness:.8});
+const POD=6;
+{const pts=[];for(let i=0;i<D.site.length;i+=2)pts.push(new THREE.Vector2(D.site[i],D.site[i+1]));
+ const g=new THREE.ExtrudeGeometry(new THREE.Shape(pts),{depth:POD,bevelEnabled:false});g.rotateX(-Math.PI/2);
+ const pod=new THREE.Mesh(g,[M(0x88a866),M(0xf0d9b0,{roughness:.3,emissive:0x6a4a20,emissiveIntensity:.25})]);pod.castShadow=pod.receiveShadow=true;opus.add(pod);
+ const edge=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts.map(p=>V(p.x,p.y,POD+.3))),new THREE.LineBasicMaterial({color:0x9a6a44}));opus.add(edge)}
+const tower=(x,y,w,d,floors,rot,crown=false)=>{crown=false;const H=floors*3.3,t=facade.clone();t.needsUpdate=true;
+  const g=new THREE.Group();const mat=(n)=>{const tt=t.clone();tt.needsUpdate=true;tt.repeat.set(n/7.2,floors/2);return M(0xffffff,{map:tt,roughness:.6})};
+  const body=new THREE.Mesh(new THREE.BoxGeometry(w,H,d),[mat(d),mat(d),M(0x9aa09a),bronze,mat(w),mat(w)]);
+  body.position.y=POD+H/2;body.castShadow=body.receiveShadow=true;g.add(body);
+  if(crown){for(let i=-2;i<=2;i++){const f=new THREE.Mesh(new THREE.BoxGeometry(.8,7,d*.8),bronze);f.position.set(i*w/5.5,POD+H+3.5,0);f.castShadow=true;g.add(f)}
+    const cap=new THREE.Mesh(new THREE.BoxGeometry(w*.92,.8,d*.85),bronze);cap.position.y=POD+H+6.8;g.add(cap)}
+  g.position.copy(V(x,y));g.rotation.y=rot*Math.PI/180;opus.add(g)};
+const ROT=5.8;
+tower(-55,-55,22,24,26,ROT);        // tower 1: 26 storeys, west, tallest
+tower(-2,-49,20,22,20,ROT);         // tower 2: 20 storeys, middle
+tower(-14,-12,20,20,20,ROT);        // tower 3: 20 storeys, set back towards River Valley Road
+tower(52,-50,38,20,11,ROT,false);   // lower block on the east (as in the artist's impression)
+
+// labels
+const L=[['The River Opus',-20,-45,108,'main'],['Great World City',520,-10,48,''],['Great World MRT (TE15)',636,45,10,'mrt'],['Havelock MRT (TE16)',740,-430,10,'mrt'],['Tiong Bahru MRT (EW17)',4,-845,10,'mrt'],
+ ['Tiong Bahru Plaza',33,-772,30,''],['Gan Eng Seng School',-359,-408,18,''],['The Marq on Paterson Hill',217,763,104,''],['Delta Sports Hall',-733,-341,16,''],
+ ['River Valley Road',230,190,2,'road'],['Delta Road',-112,-200,2,'road'],['Alexandra Road',-520,-276,2,'road'],['Singapore River (Alexandra Canal)',-260,-146,2,'water'],['500 m',0,-500,2,'ring'],['1 km',0,-1000,2,'ring']];
+const lh=document.getElementById('labels');
+const labels=L.map(([t,x,y,h,c])=>{const d=document.createElement('div');d.className='lbl '+c;d.textContent=t;lh.append(d);return{d,v:V(x,y,h)}});
+
+// sun
+const hour=document.getElementById('hour'),out=document.getElementById('hourOut'),month=document.getElementById('month');
+function setSun(){const t=+hour.value,dec=+month.value*Math.PI/180,lat=1.29*Math.PI/180,H=(t-13.1)*15*Math.PI/180;
+  const el=Math.asin(Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(H));
+  const az=Math.atan2(-Math.sin(H),Math.tan(dec)*Math.cos(lat)-Math.sin(lat)*Math.cos(H));
+  const e=Math.sin(az)*Math.cos(el),n=Math.cos(az)*Math.cos(el),u=Math.max(.04,Math.sin(el));
+  sun.position.set(e*2000,u*2000,-n*2000);sun.target.position.set(0,0,0);
+  const warm=Math.min(1,u*2.5);sun.color.setRGB(1,.78+.2*warm,.6+.35*warm);sun.intensity=.6+2*Math.min(1,u*2);
+  const hh=Math.floor(t),mm=Math.round((t-hh)*60);out.textContent=`${(hh+11)%12+1}:${String(mm).padStart(2,'0')} ${hh<12?'am':'pm'}`}
+hour.oninput=setSun;month.onchange=setSun;setSun();
+
+// views
+const views={over:[V(-520,-640,520),V(0,-40,20)],river:[V(-175,-140,22),V(5,-40,45)],gw:[V(600,60,190),V(0,-50,40)],top:[V(0,-1,1700),V(0,0,0)]};
+let goal=null;const setView=k=>{goal=views[k];for(const b of['over','river','gw','top'])document.getElementById('v-'+b).setAttribute('aria-pressed',b===k)};
+camera.position.copy(views.over[0]);controls.target.copy(views.over[1]);
+for(const k of['over','river','gw','top'])document.getElementById('v-'+k).onclick=()=>setView(k);
+controls.addEventListener('start',()=>{goal=null});
+const tb=document.getElementById('t-old');tb.onclick=()=>{const on=tb.getAttribute('aria-pressed')!=='true';tb.setAttribute('aria-pressed',on);old.visible=on;opus.visible=!on;tb.textContent=on?'Show The River Opus':'Show today’s buildings'};
+
+const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<600?58:40;camera.updateProjectionMatrix()};
+new ResizeObserver(resize).observe(host);resize();
+const tmp=new THREE.Vector3();
+renderer.setAnimationLoop(()=>{
+  if(goal){camera.position.lerp(goal[0],.07);controls.target.lerp(goal[1],.07);if(camera.position.distanceTo(goal[0])<.5)goal=null}
+  controls.update();renderer.render(scene,camera);
+  const w=host.clientWidth,h=host.clientHeight;
+  for(const l of labels){tmp.copy(l.v).project(camera);const vis=tmp.z<1&&Math.abs(tmp.x)<1.1&&Math.abs(tmp.y)<1.1&&camera.position.distanceTo(l.v)<2400;
+    l.d.style.display=vis?'':'none';if(vis)l.d.style.transform=`translate(${(tmp.x*.5+.5)*w}px,${(-tmp.y*.5+.5)*h}px) translate(-50%,-100%)`}
+});
+window.__X={scene,camera,controls,renderer,setView};
+document.getElementById('load').remove();
+}
+</script>
+</body>
+</html>
