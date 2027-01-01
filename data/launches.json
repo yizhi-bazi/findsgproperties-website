@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2026-12-31",
+"updated": "2027-01-01",
 "projects": [
 {
 "id": "145503344",
@@ -11538,29 +11538,6 @@
 "plan": "images/p/12890-plan.jpg"
 },
 {
-"id": "145514931",
-"name": "265 Outram Road",
-"price": null,
-"district": "D03",
-"area": "Alexandra / Commonwealth",
-"address": "265/267/269/271 Outram Road,",
-"beds": "",
-"type": "Residential",
-"tenure": "",
-"description": "A 4 Storey Conservation Building Comprising of Residential (17 units)\nand Commercial (2 shops and 2 Restaurants) at 1st Storey.",
-"unit_mix": [],
-"nearby": {},
-"address_full": "D03 Alexandra / Commonwealth • 265/267/269/271 Outram Road,",
-"psf_from": null,
-"plans_count": 0,
-"gallery": [],
-"developer": "Chiu Teng Group",
-"units": 21,
-"top": "Q1 of 2019",
-"top_year": 2019,
-"image": ""
-},
-{
 "id": "124372635",
 "name": "Anagram Homes - Kheam Hock Road",
 "price": null,
@@ -12976,7 +12953,7 @@
 "units": 1249,
 "top": "Q2 of 2023",
 "top_year": 2023,
-"image": "",
+"image": "images/p/152545337.jpg",
 "gallery": [
 "images/p/152545337-1.jpg"
 ]
@@ -14574,33 +14551,6 @@
 "images/p/16266-4.jpg"
 ],
 "plan": "images/p/16266-plan.jpg"
-},
-{
-"id": "51109",
-"name": "The Index",
-"price": null,
-"district": "D22",
-"area": "Boon Lay / Jurong / Tuas",
-"address": "110 Tuas South Avenue 3",
-"beds": "",
-"type": "Commercial",
-"tenure": "30 yrs Leasehold",
-"description": "$59",
-"unit_mix": [],
-"nearby": {},
-"address_full": "D22 Boon Lay / Jurong / Tuas • 110 Tuas South Avenue 3",
-"psf_from": null,
-"plans_count": 0,
-"gallery": [
-"images/p/51109-1.jpg",
-"images/p/51109-2.jpg",
-"images/p/51109-3.jpg"
-],
-"developer": "Grow-Tech Properties Pte Ltd",
-"units": 99,
-"top": "Q4 of 2016",
-"top_year": 2016,
-"image": "images/p/51109.jpg"
 },
 {
 "id": "50082",
@@ -16564,57 +16514,6 @@
 "plan": "images/p/13373-plan.jpg"
 },
 {
-"id": "50306",
-"name": "Enterprise One",
-"price": null,
-"district": "D14",
-"area": "Eunos / Geylang / Paya Lebar",
-"address": "1 Kaki Bukit Road 1",
-"beds": "",
-"type": "Commercial",
-"tenure": "60 yrs Leasehold",
-"description": "Enterprise One is located beside the bustling Kaki Bukit Industrial Estate. This 5-storey ramp-up development prominently fronts Eunos Link and Kaki Bukit Avenue 1.\nDesignated for Clean and Light industries, the development is suitable for light manufacturing, warehousing and ancillary office use. Apart from standard factory units, there are also showroom units available. The modern architectural design of Enterprise One is both aesthetically pleasing yet practical, as most units are column free and have their own attached toilet. Ample facilities such as loading and unloading bays, cargo/passenger lifts and car/lorry parking lots allow businesses to operate efficiently within the development.\nA canteen with unit size of 10,409 sq ft is also available for sale in Enterprise One, which houses 12 food stalls and a drinks stall.",
-"unit_mix": [],
-"nearby": {},
-"address_full": "D14 Eunos / Geylang / Paya Lebar • 1 Kaki Bukit Road 1",
-"psf_from": null,
-"plans_count": 0,
-"gallery": [
-"images/p/50306-1.jpg",
-"images/p/50306-2.jpg"
-],
-"developer": "Eunos Link Technology Park Ltd",
-"units": 226,
-"top": "Q4 of 2006",
-"top_year": 2006,
-"image": ""
-},
-{
-"id": "50315",
-"name": "Eunos Technolink",
-"price": null,
-"district": "D14",
-"area": "Eunos / Geylang / Paya Lebar",
-"address": "5 Kaki Bukit Road 1",
-"beds": "",
-"type": "Commercial",
-"tenure": "60 yrs Leasehold",
-"description": "Eunos Technolink is an industrial ramp-up development with excellent location and functionality.\nWith vehicular access to every level, businesses enjoy ground floor convenience no matter which level they are located on. Each unit comes with its own private carpark / container lots and its own attached toilet.\nDesignated for Clean and Light industries, the development is suitable for light manufacturing, warehousing and ancillary office use. Apart from standard factory units, there are also AVA approved food processing units located on the 5th storey.",
-"unit_mix": [],
-"nearby": {},
-"address_full": "D14 Eunos / Geylang / Paya Lebar • 5 Kaki Bukit Road 1",
-"psf_from": null,
-"plans_count": 0,
-"gallery": [
-"images/p/50315-1.jpg"
-],
-"developer": "Eunos Link Technology Park Ltd",
-"units": 291,
-"top": "Q4 of 2004",
-"top_year": 2004,
-"image": "images/p/50315.jpg"
-},
-{
 "id": "50599",
 "name": "Lucky Plaza",
 "price": 1450829,
@@ -16709,75 +16608,6 @@
 "gallery": [
 "images/p/50599-1.jpg"
 ]
-},
-{
-"id": "145514926",
-"name": "Carpmael Thirty-Eight",
-"price": null,
-"district": "D27",
-"area": "Sembawang / Yishun",
-"address": "38 Carpmael Road 429781",
-"beds": "",
-"type": "Residential",
-"tenure": "",
-"description": "A rare collection of only 16 luxury residences. Rising 5 stories over Carpmael Road, Carpmael Thirty-Eight is like a breath of fresh air that offers a unique experience of Peranakan inspired living. A true blue resplendent legacy amidst Singapore’s choicest acreage, offering the realization of a dream – that of experiencing the pride and pleasure of owning a truly pedigree address within the Katong enclave. A home where traditions are created for an eternity.",
-"unit_mix": [],
-"nearby": {},
-"address_full": "D27 Sembawang / Yishun • 38 Carpmael Road 429781",
-"psf_from": null,
-"plans_count": 0,
-"gallery": [],
-"developer": "LWH Carpmael Pte Ltd",
-"units": 16,
-"top": "",
-"top_year": null,
-"image": ""
-},
-{
-"id": "145514927",
-"name": "The Siena",
-"price": null,
-"district": "D27",
-"area": "Sembawang / Yishun",
-"address": "33 Tan Kim Cheng Road",
-"beds": "",
-"type": "Residential",
-"tenure": "",
-"description": "Far East SO/HO presents another trend setting development offering creative spatial designs that celebrate flexible spaces, excellent connectivity and strategic location for the avid urbanite. The Siena, located at Farrer Road, will define a new era of SOHO-living offering an integrated lifestyle concept where living, leisure, working and connectivity converge in one address. Nestled within the prestigious Bukit Timah residential precinct, the development is within an area of lush greenery, upmarket residential developments, quaint shophouses, great dining options and numerous good local and international schools as well as expatriate clubs.",
-"unit_mix": [],
-"nearby": {},
-"address_full": "D27 Sembawang / Yishun • 33 Tan Kim Cheng Road",
-"psf_from": null,
-"plans_count": 0,
-"gallery": [],
-"developer": "Far East Soho Private Limited",
-"units": 54,
-"top": "",
-"top_year": null,
-"image": ""
-},
-{
-"id": "145514928",
-"name": "North Park Residences",
-"price": null,
-"district": "D27",
-"area": "Sembawang / Yishun",
-"address": "Yishun Central 1",
-"beds": "",
-"type": "Residential",
-"tenure": "",
-"description": "$5d",
-"unit_mix": [],
-"nearby": {},
-"address_full": "D27 Sembawang / Yishun • Yishun Central 1",
-"psf_from": null,
-"plans_count": 0,
-"gallery": [],
-"developer": "North Gem Development Pte Ltd",
-"units": 920,
-"top": "",
-"top_year": null,
-"image": ""
 }
 ]
 }
