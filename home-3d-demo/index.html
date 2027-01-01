@@ -17,8 +17,10 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(ellipse at 50% 38%,#2c323b,#15181c 55%,#0c0d10 100%);color:var(--ink);font:15px/1.45 Archivo,system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:radial-gradient(ellipse at 50% 38%,#2c323b,#15181c 55%,#0c0d10 100%);transition:background .4s;color:var(--ink);font:15px/1.45 Archivo,system-ui,sans-serif;overflow:hidden}
 #view{position:fixed;inset:0}
+/* Sun on: bright daylight backdrop so the sunlight and shadows read clearly */
+body.daylight{background:radial-gradient(ellipse at 50% 38%,#ffffff,#f3f5f7 55%,#e3e7eb 100%)}
 #view canvas{display:block;width:100%;height:100%;touch-action:none}
 .card{position:fixed;background:var(--card);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(6px);box-shadow:0 6px 24px #0000001a}
 #title{top:14px;left:14px;padding:14px 16px;max-width:330px}
@@ -182,8 +184,9 @@ scene.add(sun,sun.target);
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.ShadowMaterial({opacity:.45}));
 ground.rotation.x=-Math.PI/2;ground.position.set(C.x,-.47,C.z);ground.receiveShadow=true;scene.add(ground);
 // dark studio plinth under the flat (matches the photoreal renders)
-{const pl=new THREE.Mesh(new RoundedBoxGeometry(884*S+.6,.32,690*S+.6,4,.06),new THREE.MeshStandardMaterial({color:0x141619,roughness:.55,metalness:.1}));
- pl.position.set(548*S,-.32,470*S);pl.receiveShadow=true;pl.castShadow=true;scene.add(pl)}
+const plinth=new THREE.Mesh(new RoundedBoxGeometry(884*S+.6,.32,690*S+.6,4,.06),new THREE.MeshStandardMaterial({color:0x141619,roughness:.55,metalness:.1}));
+plinth.position.set(548*S,-.32,470*S);plinth.receiveShadow=true;plinth.castShadow=true;scene.add(plinth);
+const SUN0={pos:sun.position.clone(),int:sun.intensity,col:sun.color.getHex(),hemi:.85};
 
 /* ---------- materials ---------- */
 const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.8,...o});
@@ -561,6 +564,10 @@ function applySun(){sDoy=+sd.value;sHrs=+st.value/60;
     const P=[W.A.clone().addScaledVector(d,run(W.s)),W.B.clone().addScaledVector(d,run(W.s)),W.B.clone().addScaledVector(d,run(W.hd)),W.A.clone().addScaledVector(d,run(W.hd))];
     const cp=clipTo(P.map(q=>[q.x,q.z]),W.hull).slice(0,12);for(let i=0;i<12;i++){const q=cp[Math.min(i,cp.length-1)]||[0,0];pos.setXYZ(i,q[0],y,q[1])}
     W.patch.geometry.setDrawRange(0,Math.max(0,cp.length-2)*3);pos.needsUpdate=true;W.patch.geometry.computeBoundingSphere()}
+  // daylight mode: white backdrop and base, and the model's sunlight follows the chosen date and time
+  document.body.classList.toggle('daylight',on);plinth.material.color.setHex(on?0xeceae5:0x141619);ground.material.opacity=on?.28:.45;
+  if(on){sun.position.copy(C).addScaledVector(v,30);const k=up?Math.sin(p.alt):0;sun.intensity=up?.6+2.6*Math.min(1,k*1.6):0;sun.color.setHex(p.alt<15*R?0xffc58a:0xfff1dc);sun.castShadow=up}
+  else{sun.position.copy(SUN0.pos);sun.intensity=SUN0.int;sun.color.setHex(SUN0.col);sun.castShadow=true}
   const dir=compass16[Math.round(p.az/22.5)%16];
   sout.innerHTML=up?`Sun ${Math.round(p.alt/R)}° high, in the ${dir}.<br><b class="${lit.size?'on':''}">${lit.size?'☀ Sun coming in: '+[...lit].join(', '):'No direct sun through the windows'}</b>`:`<b>Sun has set</b>`}
 let playing=null;

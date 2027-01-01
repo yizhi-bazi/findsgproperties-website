@@ -19,17 +19,19 @@ html,body{height:100%}
 body{margin:0;background:linear-gradient(180deg,light-dark(#8fb0cc,#1c2733) 0%,light-dark(#f1e3cf,#15181a) 62%);color:var(--ink);font:15px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
 #view{position:fixed;inset:0}#view canvas{display:block;width:100%;height:100%;touch-action:none}
 .card{position:fixed;background:var(--card);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(6px);box-shadow:0 6px 24px #0000001a}
-#title{top:14px;left:14px;padding:14px 16px;max-width:340px}
-#title h1{font-size:22px;line-height:1.1;margin:0 0 6px;font-weight:800}
-#title p{margin:0;font-size:13px;opacity:.8}
-#title dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:10px 0 0;font-size:13px}
+#title{top:10px;left:10px;padding:7px 8px 7px 12px;max-width:300px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}
+#title h1{font-size:15px;line-height:1.2;margin:0;font-weight:800}
+#title p{margin:0;font-size:12.5px;opacity:.8;grid-column:1/-1}
+#title p,#title dl{display:none}#title.open p{display:block}#title.open dl{display:grid}
+#tmore{min-height:30px;padding:0 10px;font-size:12.5px}
+#title dl{grid-template-columns:auto 1fr;gap:2px 12px;margin:4px 0 2px;font-size:12.5px;grid-column:1/-1}
 #title dt{opacity:.65}#title dd{margin:0;font-weight:600}
-#bar{left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;flex-wrap:wrap;justify-content:center;align-items:center;width:max-content;max-width:calc(100% - 28px)}
-button,select{font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;min-height:44px;padding:0 13px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+#bar{left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;flex-wrap:wrap;justify-content:center;align-items:center;width:max-content;max-width:calc(100% - 28px)}
+button,select{font:600 13px "Plus Jakarta Sans",system-ui,sans-serif;min-height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .sun{display:flex;align-items:center;gap:8px;padding:0 8px;font-size:13px;font-weight:600}
-.sun input{width:130px;accent-color:var(--acc)}
+.sun input{width:110px;accent-color:var(--acc)}
 .sun output{min-width:44px;font-variant-numeric:tabular-nums}
 .sep{width:1px;align-self:stretch;background:var(--line);margin:4px 2px}
 #note{right:14px;top:14px;max-width:280px;padding:10px 12px;font-size:12px;opacity:.9}
@@ -41,8 +43,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .lbl.mrt::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#c2410c;margin-right:6px;vertical-align:1px}
 #load{position:fixed;inset:0;display:grid;place-items:center;font-weight:600;opacity:.7}
 .hide{display:none!important}
+/* panels step out of the way while the model is being moved */
+.card{transition:opacity .25s}body.moving .card{opacity:.12}
 @media(max-width:1000px){#note{display:none}}
-@media(max-width:600px){#title{right:14px;max-width:none;padding:10px 12px}#title h1{font-size:18px}#title dl{display:none}button,select{padding:0 9px;font-size:13px}.sun input{width:90px}.sep{display:none}}
+@media(max-width:600px){#title{max-width:calc(100% - 20px)}#title h1{font-size:14px}button,select{padding:0 8px;font-size:12px;min-height:32px}.sun input{width:80px}.sep{display:none}#bar{gap:3px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:calc(100% - 20px);max-width:none;scrollbar-width:none}#bar>*{flex:none}}
 </style>
 </head>
 <body>
@@ -50,7 +54,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div id="view"></div>
 <div id="labels"></div>
 <div id="title" class="card">
-  <h1>The River Opus and its surroundings</h1>
+  <h1>The River Opus and its surroundings</h1><button id="tmore" aria-expanded="false" aria-controls="title">Details</button>
   <p>1 km around the site. Drag to rotate, scroll or pinch to zoom, right-drag to pan.</p>
   <dl>
     <dt>Address</dt><dd>489–497 River Valley Road</dd>
@@ -66,7 +70,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   <button id="v-gw" aria-pressed="false">From Great World</button>
   <button id="v-top" aria-pressed="false">Top view</button>
   <span class="sep"></span>
-  <button id="t-old" aria-pressed="false">Show today’s buildings</button>
+  <button id="t-old" aria-pressed="false">Today’s buildings</button>
   <span class="sep"></span>
   <label class="sun">Sun <input id="hour" type="range" min="7" max="19" step=".25" value="16"><output id="hourOut">4:00 pm</output></label>
   <select id="month" aria-label="Season"><option value="-23.4">December</option><option value="0">March / September</option><option value="23.4">June</option></select>
@@ -197,7 +201,7 @@ let goal=null;const setView=k=>{goal=views[k];for(const b of['over','river','gw'
 camera.position.copy(views.over[0]);controls.target.copy(views.over[1]);
 for(const k of['over','river','gw','top'])document.getElementById('v-'+k).onclick=()=>setView(k);
 controls.addEventListener('start',()=>{goal=null});
-const tb=document.getElementById('t-old');tb.onclick=()=>{const on=tb.getAttribute('aria-pressed')!=='true';tb.setAttribute('aria-pressed',on);old.visible=on;opus.visible=!on;tb.textContent=on?'Show The River Opus':'Show today’s buildings'};
+const tb=document.getElementById('t-old');tb.onclick=()=>{const on=tb.getAttribute('aria-pressed')!=='true';tb.setAttribute('aria-pressed',on);old.visible=on;opus.visible=!on;tb.textContent=on?'The River Opus':'Today’s buildings'};
 
 const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<600?58:40;camera.updateProjectionMatrix()};
 new ResizeObserver(resize).observe(host);resize();
@@ -212,6 +216,15 @@ renderer.setAnimationLoop(()=>{
 window.__X={scene,camera,controls,renderer,setView};
 document.getElementById('load').remove();
 }
+</script>
+<script>
+(function(){var t=document.getElementById("title"),b=document.getElementById("tmore");
+b.onclick=function(){var o=!t.classList.contains("open");t.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.textContent=o?"Hide":"Details"};
+var v=document.getElementById("view"),tm;
+function on(){clearTimeout(tm);document.body.classList.add("moving")}
+function off(){clearTimeout(tm);tm=setTimeout(function(){document.body.classList.remove("moving")},350)}
+v.addEventListener("pointerdown",on);addEventListener("pointerup",off);addEventListener("pointercancel",off);
+v.addEventListener("wheel",function(){on();off()},{passive:true});})();
 </script>
 </body>
 </html>
