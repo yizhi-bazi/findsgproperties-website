@@ -1,6 +1,6 @@
 {
 "source": "https://r058874e.eraagent.sg/projects",
-"updated": "2027-01-01",
+"updated": "2027-01-02",
 "projects": [
 {
 "id": "145503344",
@@ -9399,7 +9399,7 @@
 {
 "type": "2 Bedroom + Study",
 "size": "764 sqft",
-"price": "$1,978,000 - $2,197,000"
+"price": "$1,978,000 - $2,190,000"
 },
 {
 "type": "3 Bedroom",
@@ -9499,7 +9499,7 @@
 ]
 },
 "address_full": "2 Saint Barnabas Lane",
-"psf_from": 2419,
+"psf_from": 2418,
 "plans_count": 17,
 "developer": "KSH Holdings Ultra Unity(JV)",
 "units": 172,
