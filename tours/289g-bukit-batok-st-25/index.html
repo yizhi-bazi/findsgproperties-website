@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>289G Bukit Batok St 25 · 360° tour with Fili</title>
+<style>
+:root{--c:#4fe3ff;--ink:#eafdff;--glass:rgba(6,26,34,.8)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0f12;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#view{position:fixed;inset:0;touch-action:none;cursor:grab}#view:active{cursor:grabbing}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.holo{position:fixed;z-index:6;background:linear-gradient(160deg,rgba(14,44,58,.8),rgba(5,20,28,.84));border:1.5px solid rgba(120,238,255,.95);border-radius:18px;box-shadow:0 0 22px rgba(70,220,255,.5),inset 0 0 22px rgba(70,220,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hide{display:none!important}
+#title{left:14px;top:14px;padding:10px 14px;max-width:min(360px,calc(100% - 28px))}
+#title h1{margin:0;font-size:16px;letter-spacing:.01em}#title p{margin:3px 0 0;font-size:12.5px;opacity:.85}
+#bub{left:50%;top:14px;transform:translateX(-50%);width:min(560px,calc(100% - 420px));padding:10px 16px}
+#bub b{color:var(--c);font-size:11px;letter-spacing:.08em}
+.kw{color:rgba(234,253,255,.5);transition:color .15s,text-shadow .15s}.kw.said{color:#f2feff}.kw.now{color:#ffd84a;text-shadow:0 0 10px rgba(255,200,40,.75)}#bub p{margin:3px 0 0;font-size:15px;line-height:1.4}
+#card{right:14px;top:50%;transform:translateY(-50%);width:270px;padding:14px 16px 10px}
+#card h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid rgba(120,238,255,.35);font-size:19px}
+#card svg,#ask svg{width:26px;height:26px;flex:none;fill:none;stroke:#c9f8ff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(80,220,255,.7))}
+#card h3 svg{width:30px;height:30px}
+.row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(120,238,255,.22)}
+.row p{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;line-height:1.25}
+.row span{font-size:13.5px;color:#d7f6fb}.row span::after{content:':'}
+.row b{font-size:16px;color:#5fe6ff;text-shadow:0 0 8px rgba(80,220,255,.5)}
+.row small{flex-basis:100%;font-size:11.5px;color:#a9dbe4}
+#card em{display:block;margin-top:7px;font-size:10.5px;font-style:normal;opacity:.6}
+#map{left:14px;top:84px;width:176px;padding:8px}
+#map .wrap{position:relative;border-radius:10px;overflow:hidden;background:#fff}
+#map img{display:block;width:100%;filter:invert(.92) hue-rotate(180deg) saturate(.4) brightness(1.05)}
+#map i{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgba(79,227,255,.35),0 0 14px var(--c);transition:left .6s,top .6s}
+#map small{display:block;margin-top:5px;font-size:10.5px;opacity:.7}
+#nextc{left:14px;bottom:82px;padding:9px 14px;display:flex;align-items:center;gap:10px;cursor:pointer}
+#nextc small{display:block;font-size:10.5px;opacity:.75;text-transform:uppercase;letter-spacing:.08em}#nextc b{font-size:16px}
+#nextc span{color:var(--c);font-weight:800;letter-spacing:-2px;animation:bl 1.2s infinite}
+@keyframes bl{0%,100%{opacity:.35}50%{opacity:1}}
+#bar{left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 20px);width:max-content}
+#bar button{min-height:40px;padding:0 12px;border-radius:12px;border:1px solid rgba(120,238,255,.35);background:rgba(79,227,255,.07);font-size:14px}
+#bar button[aria-pressed=true]{background:rgba(79,227,255,.25)}#bar .pri{background:var(--c);color:#04222b;font-weight:700;border-color:var(--c)}
+#ask{right:14px;bottom:82px;width:290px;padding:10px;display:flex;flex-direction:column;gap:6px;max-height:calc(100% - 110px);overflow:auto;z-index:8}
+#ask p{margin:4px 2px 0;font-size:11px;color:var(--c);text-transform:uppercase;letter-spacing:.08em}
+#ask button{text-align:left;background:rgba(79,227,255,.08);border:1px solid rgba(79,227,255,.35);min-height:38px;border-radius:10px;padding:6px 10px;font-size:14px}
+#ask .go{display:flex;flex-wrap:wrap;gap:6px}#ask .go button{min-height:32px;font-size:12.5px}
+#start{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(4,20,28,.55),rgba(0,0,0,.8))}
+#start .box{text-align:center;padding:26px 28px;max-width:420px}
+#start h2{margin:0 0 6px;font-size:24px}#start p{margin:0 0 18px;opacity:.85;line-height:1.45}
+#start button{background:var(--c);color:#04222b;font-weight:800;font-size:17px;padding:14px 26px;border-radius:14px;box-shadow:0 0 24px rgba(79,227,255,.6)}
+#start small{display:block;margin-top:14px;font-size:11.5px;opacity:.65}
+#load{position:fixed;right:14px;top:14px;z-index:7;font-size:12px;padding:6px 10px}
+#note{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--barH,56px) + 22px);z-index:5;font-size:11px;color:#dff8fc;white-space:nowrap;padding:3px 10px;border-radius:999px;background:rgba(4,16,22,.62);max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}
+#pins{position:fixed;inset:0;pointer-events:none;z-index:4}
+.pin{position:fixed;left:0;top:0;pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:4px;transition:opacity .3s}
+.pin i{width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:radial-gradient(circle,rgba(79,227,255,.9) 0 30%,rgba(79,227,255,.25) 32%);box-shadow:0 0 16px var(--c);animation:pp 1.6s infinite}
+.pin span{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--glass);border:1px solid rgba(120,238,255,.8);white-space:nowrap;box-shadow:0 0 10px rgba(70,220,255,.45)}
+.pin:hover i{transform:scale(1.15)}
+@keyframes pp{0%,100%{box-shadow:0 0 0 0 rgba(79,227,255,.6),0 0 16px var(--c)}50%{box-shadow:0 0 0 10px rgba(79,227,255,0),0 0 16px var(--c)}}
+.mlab{position:fixed;left:0;top:0;z-index:4;pointer-events:none;display:flex;flex-direction:column;align-items:center;padding:6px 14px;border-radius:12px;background:rgba(8,34,46,.78);border:1.5px solid rgba(120,238,255,.95);box-shadow:0 0 16px rgba(70,220,255,.55);transition:opacity .3s}
+.mlab b{font-size:20px;color:#5fe6ff;text-shadow:0 0 8px rgba(80,220,255,.6)}.mlab small{font-size:11.5px;opacity:.85}
+@media(max-width:760px){
+ #bub{width:calc(100% - 20px);top:auto;bottom:calc(var(--barH,90px) + 50px)}#bub p{font-size:13.5px}
+ #card{top:auto;bottom:calc(var(--barH,90px) + var(--bubH,100px) + 62px);right:10px;left:10px;width:auto;transform:none;padding:10px 12px 6px}
+ #card h3{font-size:16px;padding-bottom:6px}.row{padding:5px 0}.row b{font-size:14px}
+ #card .row:nth-of-type(n+4){display:none}
+ #map{display:none}#nextc{display:none}#title{padding:8px 10px}#title h1{font-size:14px}
+ #ask{left:10px;right:10px;width:auto;bottom:calc(var(--barH,90px) + 22px)}
+ #note{font-size:9.5px;white-space:normal;text-align:center;width:max-content}
+ #bar button{min-height:38px;padding:0 9px;font-size:13px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="view" aria-label="360° photo of the flat. Drag to look around."></div>
+<div id="pins"></div>
+
+<div id="title" class="holo"><h1>289G Bukit Batok St 25</h1><p>4-room flat · Ground floor · ≈ 1,087 sq ft · 3 bed · 2 bath</p></div>
+<div id="bub" class="holo hide" role="status" aria-live="polite"><b>FILI · YOUR PROPERTY GUIDE</b><p></p></div>
+<div id="card" class="holo hide" aria-live="polite"></div>
+<div id="map" class="holo"><div class="wrap"><img src="plan.jpg" alt="Floor plan, 4-room Model A (ground)"><i id="dot"></i></div><small>You are here · HDB floor plan</small></div>
+<div id="nextc" class="holo hide" role="button" tabindex="0"></div>
+<div id="ask" class="holo hide" role="menu" aria-label="Ask Fili">
+ <p>Ask Fili</p>
+ <button data-q="q_size">How big is the flat?</button>
+ <button data-q="q_mrt">Which MRT stations are nearby?</button>
+ <button data-q="q_schools">Any schools nearby?</button>
+ <button data-q="q_ground">Why the ground floor?</button>
+ <button data-q="q_extras">What's included?</button>
+ <button data-q="q_price">What's the price?</button>
+ <button data-q="q_viewing">How do I arrange a viewing?</button>
+ <p>Take me to</p><div class="go" id="gol"></div>
+</div>
+<div id="bar" class="holo">
+ <button id="bBack">‹ Back</button><button id="bPause" aria-pressed="false">❚❚ Pause</button><button id="bNext" class="pri">Next ›</button>
+ <button id="bAsk">Ask Fili</button><button id="bAuto" aria-pressed="true">Guided tour: on</button><button id="bCC" aria-pressed="true" aria-label="Captions">CC</button><button id="bSnd" aria-pressed="true" aria-label="Sound">🔊</button>
+ <button id="bContact" onclick="window.open('https://wa.me/6596666653?text=Hi%2C%20I%20watched%20the%20360%C2%B0%20tour%20of%20this%20listing%3A%0A-%20289G%20Bukit%20Batok%20Street%2025%20%28D23%2C%20Bukit%20Batok%29%0AIs%20it%20still%20available%3F%20I%27d%20like%20to%20arrange%20a%20viewing.%0A%28Sent%20from%20findsgproperties.com%29','_blank','noopener')">Contact Daniel</button>
+</div>
+<div id="note">Real photos of the unit · Fili &amp; guides are illustrative · Sizes ≈ from the HDB floor plan</div>
+<div id="load" class="holo hide">Loading…</div>
+<div id="start"><div class="box holo" style="position:static"><h2>Tour with Fili</h2><p>Fili will walk you through this 4-room flat at 289G Bukit Batok St 25, room by room. Drag to look around 360° at any time.</p><button id="go">▶ Start the tour</button><small>Sound on for Fili's voice · Daniel Ho, ERA Realty Network · CEA R058874E</small></div></div>
+
+<script type="module">
+import * as THREE from 'three';
+const LINES=await fetch('voice/lines.json').then(r=>r.json());
+const D2R=Math.PI/180, CAMH=1.0;   // the 360 camera stood about 1 m off the floor (worked out from door heights in the photos)
+// ---------- stops ----------
+// Points are [yaw, pitch] in degrees as seen in each 360 photo (0 = photo centre; pitch < 0 = down to the floor).
+// fili: where Fili stands. links: doorways you can tap (room key -> floor point). via: floor points Fili walks through so she stays on open floor.
+// Sizes from the HDB floor plan (wall centre to centre), approximate.
+const M=(a,b)=>`≈ ${a} × ${b} m`, SQ=(a,b)=>`≈ ${Math.round(a*b)} sqm gross`;
+const STOPS=[
+ {k:'entrance',v:'entrance',t:'Welcome',ic:'home',look:20,fili:[0,-26],links:{living:[12,-14],dining:[-36,-32],kitchen:[-22,-13]},via:{living:[[6,-18]]},next:'living',map:[155,440],
+  rows:[['area','Size','≈ 1,087 sq ft','4-room Model A'],['bed','Bedrooms','3'],['bath','Bathrooms','2'],['building','Floor','Ground','Easy access, no lifts'],['key','Move-in','Immediate','No ethnic quota restriction']]},
+ {k:'living',v:'living',t:'Living room',ic:'sofa',look:-10,fili:[-5,-24],links:{dining:[-84,-12,1],kitchen:[-50,-12,1],master:[10,-14],corridor:[27,-10]},via:{dining:[[-30,-14]],kitchen:[[-30,-14]]},next:'dining',map:[215,365],
+  fg:[[-180,-48,-90,-4],[-48,-37,-60,-19]],measure:{a:[-63.0,-9.82],b:[24.0,-16.05],label:'≈ 6.4 m',sub:'Living room length'},
+  rows:[['area','Room',M(6.4,4.7),SQ(6.45,4.7)],['ruler','Length','≈ 6.4 m','Shown on the floor'],['window','Windows','Both sides','Bright and airy'],['building','Floor','Ground','No waiting for lifts']]},
+ {k:'dining',v:'dining',t:'Dining',ic:'table',look:58,fili:[44,-30],links:{kitchen:[-2,-11,1],entrance:[82,-34],living:[52,-16,1]},via:{kitchen:[[32,-17]],living:[[47,-26]]},next:'kitchen',map:[112,395],
+  rows:[['table','Next to','Main door & kitchen'],['pot','Serving','Easy','Kitchen is steps away']]},
+ {k:'kitchen',v:'kitchen',t:'Kitchen',ic:'pot',look:-2,fili:[-14,-26],links:{dining:[-12,-20],yard:[180,-30]},via:{yard:[[-60,-50],[-130,-50]]},next:'yard',map:[118,222],
+  rows:[['area','Room',M(3.4,3.1),SQ(3.45,3.1)],['pot','Cabinets','Both sides','Plenty of counter space']]},
+ {k:'yard',v:'yard',t:'Service yard',ic:'wash',look:30,fili:[5,-25],links:{cbath:[132,-55],kitchen:[0,-13]},via:{cbath:[[22,-50],[78,-62],[115,-58]]},next:'cbath',map:[145,118],
+  rows:[['area','Yard',M(1.8,2.9)],['wash','Laundry','Washer space'],['bath','Common bath','Right next door']]},
+ {k:'cbath',v:'cbath',t:'Common bathroom',ic:'bath',look:-8,fili:[-34,-30],links:{yard:[-34,-20]},exit:'yard',next:'corridor',map:[76,108],
+  rows:[['area','Room',M(1.6,2.9)],['bath','Shower','Yes']]},
+ {k:'corridor',v:'corridor',t:'Bedroom corridor',ic:'door',look:-62,fili:[-100,-24],links:{master:[-24,-22],bed2:[55,-24],bed3:[128,-24],living:[-150,-28]},via:{master:[[-60,-30]],bed2:[[-40,-40],[10,-40]],bed3:[[-40,-40],[60,-40]]},next:'master',map:[312,300],
+  rows:[['bed','Leads to','3 bedrooms'],['door','Store room','≈ 1.8 × 1.2 m','Door straight ahead']]},
+ {k:'master',v:'master',t:'Main bedroom',ic:'bed',look:10,fili:[-20,-22],links:{mbath:[-52,-34],corridor:[-3,-10]},next:'mbath',map:[238,205],
+  rows:[['area','Room',M(3.0,5.6),SQ(3.0,5.6)],['bath','Bathroom','Attached'],['window','Windows','Natural light']]},
+ {k:'mbath',v:'mbath',t:'Attached bathroom',ic:'bath',look:-2,fili:[-30,-21],links:{master:[-30,-13]},exit:'master',next:'bed2',map:[326,112],
+  rows:[['area','Room',M(1.8,2.7)],['bath','Shower','Enclosure'],['window','Window','Yes']]},
+ {k:'bed2',v:'bed2',t:'Bedroom 2',ic:'bed',look:95,fili:[75,-27],links:{bed3:[160,-28],corridor:[175,-26]},via:{bed3:[[120,-34]],corridor:[[120,-34]]},next:'bed3',map:[368,212],
+  rows:[['area','Room',M(3.7,3.3),SQ(3.75,3.3)],['window','Window','Yes'],['sofa','Ideal for','Child or study']]},
+ {k:'bed3',v:'bed3',t:'Bedroom 3',ic:'bed',look:50,fili:[30,-30],links:{corridor:[-6,-15]},map:[368,400],
+  rows:[['area','Room',M(3.7,3.5),SQ(3.75,3.5)],['window','Windows','Two sides','Corner room']]},
+];
+const IDX=Object.fromEntries(STOPS.map((s,n)=>[s.k,n]));
+const NAME={entrance:'Entrance',living:'Living',dining:'Dining',kitchen:'Kitchen',yard:'Service yard',cbath:'Common bath',corridor:'Corridor',master:'Main bedroom',mbath:'Master bath',bed2:'Bedroom 2',bed3:'Bedroom 3'};
+const IC={bed:'<path d="M3 19v-8h18v8M3 15h18M5 11V7h6v4M13 11V7h6v4"/>',bath:'<path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/>',
+ area:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M4 4l5 5M20 4l-5 5M4 20l5-5M20 20l-5-5"/>',building:'<path d="M3 21V9l6-3v15M9 21V3h11v18M12 7h5M12 11h5M12 15h5M2 21h20"/>',
+ window:'<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M12 4v16M4 12h16"/>',sofa:'<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 17v2M19 17v2"/>',
+ pot:'<path d="M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM2 10h2M20 10h2M9 7c0-1.2 1-1.2 1-2.4M14 7c0-1.2 1-1.2 1-2.4"/>',door:'<path d="M6 21V3h12v18M3 21h18M14 12h1"/>',
+ table:'<path d="M3 9h18M5 9v10M19 9v10M7 14h10"/>',home:'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>',key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
+ wash:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M7 6h2"/>',ruler:'<path d="M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/>'};
+const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+// ---------- renderer + 360 sphere with cross-fade ----------
+const host=document.getElementById('view');
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.domElement.style.cssText='display:block;width:100%;height:100%';host.appendChild(renderer.domElement);
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(95,1,.05,200);camera.rotation.order='YXZ';
+const TL=new THREE.TextureLoader();
+const blank=new THREE.DataTexture(new Uint8Array([20,24,28,255]),1,1);blank.needsUpdate=true;
+const SU={tA:{value:blank},tB:{value:blank},uMix:{value:0}};
+const sky=new THREE.Mesh(new THREE.SphereGeometry(60,64,32),new THREE.ShaderMaterial({uniforms:SU,side:THREE.BackSide,depthWrite:false,
+ vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`uniform sampler2D tA,tB;uniform float uMix;varying vec3 vD;
+  vec2 eq(vec3 d){d=normalize(d);return vec2(atan(d.x,-d.z)/6.2831853+.5,asin(clamp(d.y,-1.,1.))/3.14159265+.5);}
+  void main(){vec2 uv=eq(vD);vec4 a=texture2D(tA,uv),b=texture2D(tB,uv);gl_FragColor=mix(a,b,uMix);
+  #include <colorspace_fragment>
+  }`}));
+sky.renderOrder=-1;scene.add(sky);
+const FGU={tA:SU.tA,uOn:{value:0},uR:{value:Array.from({length:4},()=>new THREE.Vector4(0,0,0,0))}};
+const fg=new THREE.Mesh(new THREE.SphereGeometry(59,64,32),new THREE.ShaderMaterial({uniforms:FGU,side:THREE.BackSide,depthTest:false,depthWrite:false,transparent:true,
+ vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`uniform sampler2D tA;uniform float uOn;uniform vec4 uR[4];varying vec3 vD;
+  void main(){vec3 d=normalize(vD);float yw=degrees(atan(d.x,-d.z)),pt=degrees(asin(clamp(d.y,-1.,1.)));float m=0.;
+   for(int k=0;k<4;k++){vec4 r=uR[k];if(yw>=r.x&&yw<=r.y&&pt>=r.z&&pt<=r.w)m=1.;}
+   if(m<.5||uOn<.5)discard;gl_FragColor=texture2D(tA,vec2(atan(d.x,-d.z)/6.2831853+.5,asin(clamp(d.y,-1.,1.))/3.14159265+.5));
+   #include <colorspace_fragment>
+  }`}));
+fg.renderOrder=20;scene.add(fg);
+function setFG(S){FGU.uR.value.forEach((v,n)=>{const r=(S.fg||[])[n];v.set(r?r[0]:0,r?r[1]:0,r?r[2]:0,r?r[3]:0)})}
+const texCache={};
+function loadPano(k){if(texCache[k])return texCache[k];
+ texCache[k]=new Promise((res,rej)=>TL.load(`pano/${k}.jpg`,t=>{t.colorSpace=THREE.SRGBColorSpace;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.wrapS=THREE.RepeatWrapping;t.anisotropy=4;res(t)},undefined,rej));return texCache[k]}
+// a point on the floor seen at [yaw, pitch] in the photo
+const fp=([yd,pd],y=-CAMH)=>{const d=CAMH/Math.tan(Math.max(3,-pd)*D2R);return new THREE.Vector3(Math.sin(yd*D2R)*d,y,-Math.cos(yd*D2R)*d)};
+
+// ---------- looking around ----------
+let yaw=0,pitch=-.05,fov=95,yawGoal=null,dragging=null,moved=false;
+host.addEventListener('pointerdown',e=>{dragging={x:e.clientX,y:e.clientY,yaw,pitch};moved=false;yawGoal=null;host.setPointerCapture(e.pointerId)});
+host.addEventListener('pointermove',e=>{if(!dragging)return;const k=camera.fov/75*.0042;if(Math.hypot(e.clientX-dragging.x,e.clientY-dragging.y)>4)moved=true;
+ yaw=dragging.yaw-(e.clientX-dragging.x)*k;pitch=Math.max(-1.3,Math.min(1.2,dragging.pitch+(e.clientY-dragging.y)*k))});
+host.addEventListener('pointerup',()=>dragging=null);host.addEventListener('pointercancel',()=>dragging=null);
+const tps=new Map();let pinch0=null;
+host.addEventListener('touchstart',e=>{if(e.touches.length===2){const[a,b]=e.touches;pinch0={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),fov};dragging=null}},{passive:true});
+host.addEventListener('touchmove',e=>{if(pinch0&&e.touches.length===2){const[a,b]=e.touches;fov=Math.max(38,Math.min(100,pinch0.fov*pinch0.d/Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)))}},{passive:true});
+host.addEventListener('touchend',()=>{pinch0=null});
+host.addEventListener('wheel',e=>{e.preventDefault();fov=Math.max(38,Math.min(100,fov+e.deltaY*.04))},{passive:false});
+
+// ---------- Fili ----------
+const VIEWS=[['front',.4042],['q_front',.3569],['side',.1764],['q_back',.2736],['back',.3375],['present',.4736]];
+const TEX=VIEWS.map(([n])=>{const t=TL.load('fili_'+n+'.webp');t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t});
+const U={map:{value:TEX[5]},uT:{value:0},uFade:{value:0},uFlip:{value:0}};
+const holoMat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthTest:false,depthWrite:false,side:THREE.DoubleSide,
+ vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`uniform sampler2D map;uniform float uT,uFade,uFlip;varying vec2 vUv;
+  void main(){vec2 uv=vec2(mix(vUv.x,1.-vUv.x,uFlip),vUv.y);vec4 c=texture2D(map,uv);if(c.a<.35)discard;
+   gl_FragColor=vec4(c.rgb+vec3(.05,.35,.45)*.08*(1.-smoothstep(0.,.25,vUv.y)),c.a*uFade);
+   #include <colorspace_fragment>
+  }`});
+const HH=1.55,bot=new THREE.Group();scene.add(bot);
+const fig=new THREE.Group();bot.add(fig);
+const card3=new THREE.Mesh(new THREE.PlaneGeometry(1,1),holoMat);card3.position.y=.035+HH/2;card3.renderOrder=7;fig.add(card3);
+let viewIdx=-1;const setFig=(k,flip)=>{if(k!==viewIdx){viewIdx=k;U.map.value=TEX[k];card3.scale.set(HH*VIEWS[k][1],HH,1)}U.uFlip.value=flip?1:0};setFig(5,false);
+const mkMat=(o)=>new THREE.MeshBasicMaterial({transparent:true,depthTest:false,depthWrite:false,...o});
+{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),gr=g.createRadialGradient(64,64,6,64,64,62);gr.addColorStop(0,'rgba(0,0,0,.5)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
+ var shadowM=mkMat({map:new THREE.CanvasTexture(c)});const sh=new THREE.Mesh(new THREE.PlaneGeometry(.9,.9),shadowM);sh.rotation.x=-Math.PI/2;sh.position.y=.004;sh.renderOrder=2;bot.add(sh)}
+const disc=new THREE.Mesh(new THREE.CircleGeometry(.28,40),mkMat({color:0x0b3440,opacity:.85}));disc.rotation.x=-Math.PI/2;disc.position.y=.01;disc.renderOrder=3;bot.add(disc);
+const ring=new THREE.Mesh(new THREE.RingGeometry(.26,.31,48),mkMat({color:0x3fe3ff,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.012;ring.renderOrder=4;bot.add(ring);
+const beamMat=new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:{uT:U.uT,uF:U.uFade},
+ vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`uniform float uT,uF;varying vec2 vUv;float h(float x){return fract(sin(x*91.7)*43758.5);}
+  void main(){float x=vUv.x*40.,id=floor(x),f=fract(x);float streak=smoothstep(.5,.0,abs(f-.5))*step(.45,h(id));
+   float flow=.55+.45*sin(vUv.y*14.-uT*(3.+h(id+3.)*3.)+h(id)*6.28);float a=(streak*flow*.9+.16)*pow(1.-vUv.y,1.6)*uF;
+   gl_FragColor=vec4(vec3(.1,.7,1.)*a*1.3,a);}`});
+const beam=new THREE.Mesh(new THREE.CylinderGeometry(.38,.32,1.95,48,1,true),beamMat);beam.position.y=.975;beam.renderOrder=8;bot.add(beam);
+const NP=70,pGeo=new THREE.BufferGeometry(),pPos=new Float32Array(NP*3),pSeed=[];for(let k=0;k<NP;k++)pSeed.push([Math.random()*6.28,.08+Math.random()*.28,Math.random(),.25+Math.random()*.45]);
+pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+const spark=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'#fff');r.addColorStop(.35,'rgba(160,240,255,.8)');r.addColorStop(1,'rgba(0,160,255,0)');g.fillStyle=r;g.fillRect(0,0,32,32);return new THREE.CanvasTexture(c)})();
+const pMat=new THREE.PointsMaterial({color:0x36d8ff,size:.024,map:spark,transparent:true,blending:THREE.AdditiveBlending,depthTest:false,depthWrite:false});
+const sparks=new THREE.Points(pGeo,pMat);sparks.frustumCulled=false;sparks.renderOrder=9;bot.add(sparks);
+
+// ---------- floor guides: flashing chevrons along Fili's route, and the living-room length line ----------
+const chev=(w,th,len)=>{const s=new THREE.Shape([[-w,0],[0,len],[w,0],[w,th],[0,len+th*1.25],[-w,th]].map(p=>new THREE.Vector2(p[0],p[1])));const g=new THREE.ShapeGeometry(s);g.rotateX(-Math.PI/2);return g};
+const arrows=new THREE.Group();scene.add(arrows);const AR=[];
+const coreG=chev(.22,.075,.15),glowG=chev(.28,.14,.18);glowG.translate(0,-.001,.035);
+function arrowPts(S,to,pts){return S.links[to]&&S.links[to][2]?pts.slice(0,-1):pts}
+function routeFor(S,to){const pts=[fp(S.fili)];for(const v of(S.via&&S.via[to])||[])pts.push(fp(v));pts.push(fp(S.links[to]));return pts}
+function setArrows(pts){arrows.clear();AR.length=0;if(!pts)return;let acc=.55,g=0;
+ for(let n=1;n<pts.length;n++){const A=pts[n-1],B=pts[n],d=A.distanceTo(B),h=Math.atan2(B.x-A.x,-(B.z-A.z));
+  while(acc<d-.15){const p=A.clone().lerp(B,acc/d);p.y=-CAMH+.01;const gm=mkMat({color:0x2fd4ff,opacity:.7}),cm=mkMat({color:0xffffff});
+   const a=new THREE.Mesh(glowG,gm),b=new THREE.Mesh(coreG,cm);for(const m of[a,b]){m.position.copy(p);m.rotation.y=-h;m.renderOrder=m===a?5:6;arrows.add(m)}AR.push({g:g++,gm,cm,a,b});acc+=.42}acc-=d}}
+const meas=new THREE.Group();scene.add(meas);const measEl=document.createElement('div');measEl.className='mlab hide';document.body.appendChild(measEl);let measMid=null;
+function setMeasure(S){meas.clear();measEl.classList.add('hide');measMid=null;if(!S.measure)return;
+ const A=fp(S.measure.a),B=fp(S.measure.b);   // fitted to the wall's skirting line, 35 cm in front of itA.y=B.y=-CAMH+.015;
+ const d=B.clone().sub(A),L=d.length(),dir=d.clone().normalize(),nrm=new THREE.Vector3(-dir.z,0,dir.x);
+ const bar=(len,w,col,op,pos,rot)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(len,w),mkMat({color:col,opacity:op,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;m.rotation.z=rot;m.position.copy(pos);m.renderOrder=6;meas.add(m);return m};
+ const rot=Math.atan2(-d.z,d.x),mid=A.clone().lerp(B,.5);
+ bar(L,.09,0x2fd4ff,.45,mid,rot);bar(L,.025,0xffffff,1,mid,rot);
+ for(const E of[A,B]){bar(.34,.03,0xffffff,1,E,rot+Math.PI/2)}
+ for(const[E,s]of[[A,1],[B,-1]]){const tip=new THREE.Mesh(new THREE.CircleGeometry(.09,3),mkMat({color:0xffffff}));tip.rotation.x=-Math.PI/2;tip.rotation.z=rot+(s>0?Math.PI:0);tip.position.copy(E.clone().addScaledVector(dir,.06*s));tip.renderOrder=7;meas.add(tip)}
+ measEl.innerHTML=`<b>${esc(S.measure.label)}</b><small>${esc(S.measure.sub)} · HDB plan</small>`;measMid=mid}
+
+// ---------- UI ----------
+const $=id=>document.getElementById(id);
+const bub=$('bub'),card=$('card'),nextc=$('nextc'),ask=$('ask'),dot=$('dot'),pinsEl=$('pins');
+$('gol').innerHTML=STOPS.map((s,n)=>`<button data-go="${n}">${esc(s.t)}</button>`).join('');
+let soundOn=true,ccOn=true,paused=false,talking=false,tok=0,auto=true;const audio=new Audio();audio.preload='auto';
+// karaoke captions: each word lights up in time with Fili's voice (timing estimated from word length, numbers and pauses)
+let KW=[],KT=0,kCur=-1;
+function wordWeight(w){let n=w.replace(/[^\p{L}\p{N}]/gu,'').length;if(/\d/.test(w))n=Math.max(n*3.2,8);if(w==='×')n=4;if(/^(m|sq|ft)[,.]?$/.test(w))n=6;let p=/[.!?]$/.test(w)?7:/[,;:]$/.test(w)?4:0;return Math.max(2,n)+1.5+p}
+function setCaption(text){const P=bub.querySelector('p');P.innerHTML='';KW=[];let acc=0;
+ for(const w of text.split(/\s+/)){const sp=document.createElement('span');sp.className='kw';sp.textContent=w+' ';P.appendChild(sp);const wt=wordWeight(w);KW.push({sp,a:acc,b:acc+wt});acc+=wt}KT=acc;kCur=-1}
+function karaoke(){if(!KW.length)return;const d=audio.duration&&isFinite(audio.duration)?audio.duration:0;if(!d||!talking)return;
+ const x=Math.min(1,Math.max(0,(audio.currentTime-.12)/(d-.35)))*KT;let cur=-1;for(let n=0;n<KW.length;n++){if(x>=KW[n].a)cur=n}
+ if(cur===kCur)return;kCur=cur;KW.forEach((w,n)=>{w.sp.className='kw'+(n<cur?' said':n===cur?' now':'')})}
+function say(key,done){const L=LINES[key];const my=++tok;setCaption(L.cap);bub.classList.toggle('hide',!ccOn);talking=true;
+ const fin=()=>{if(my!==tok)return;if(paused){setTimeout(fin,400);return}tok++;talking=false;KW.forEach(w=>w.sp.className='kw said');done&&done()};
+ audio.pause();audio.src='voice/'+key+'.mp3';audio.muted=!soundOn;audio.onended=fin;audio.play().catch(()=>{});
+ setTimeout(()=>{if(my===tok&&(audio.paused||audio.ended)&&!paused)fin()},(L.dur+1.2)*1000)}
+function showCard(S){card.innerHTML=`<h3>${icon(S.ic)}<span>${esc(S.t)}</span></h3>`+S.rows.map(([k,l,v,n])=>`<div class="row">${icon(k)}<p><span>${esc(l)}</span><b>${esc(v)}</b>${n?`<small>${esc(n)}</small>`:''}</p></div>`).join('')+`<em>${S.k==='entrance'?'From the listing':'From the HDB floor plan · approximate'}</em>`;card.classList.remove('hide')}
+function showNext(){const S=STOPS[i],N=S.next&&STOPS[IDX[S.next]];if(!N||!auto){nextc.classList.add('hide');return}nextc.innerHTML=`<div><small>Next stop</small><b>${esc(N.t)}</b></div><span>›››</span>`;nextc.classList.remove('hide')}
+const setPause=()=>{$('bPause').textContent=paused?'▶ Resume':'❚❚ Pause';$('bPause').setAttribute('aria-pressed',paused)};
+const setAuto=v=>{auto=v;$('bAuto').setAttribute('aria-pressed',auto);$('bAuto').textContent=auto?'Guided tour: on':'Guided tour: off';showNext()};
+// doorway hotspots: tap to go there, Fili walks ahead of you
+let PINS=[];
+function setPins(S){pinsEl.innerHTML='';PINS=[];for(const[to,pt]of Object.entries(S.links)){const el=document.createElement('button');el.className='pin';el.innerHTML=`<i></i><span>${esc(NAME[to])}</span>`;
+ el.onclick=e=>{e.stopPropagation();if(phase==='leave')return;setAuto(false);go(IDX[to],to)};pinsEl.appendChild(el);const fy=Math.atan2(Math.sin((pt[0]-S.fili[0])*D2R),Math.cos((pt[0]-S.fili[0])*D2R))/D2R,lift=Math.abs(fy)<14?1.9:0;   // lift the pin above Fili when the doorway is behind her
+ PINS.push({el,dir:new THREE.Vector3(Math.sin(pt[0]*D2R)*5,lift,-Math.cos(pt[0]*D2R)*5)})}}
+
+// ---------- tour state ----------
+let i=-1,phase='idle',fade=0,fPos=new THREE.Vector3(),route=null,waitT=0,tr=null;
+async function enter(k){i=k;const S=STOPS[i];$('load').classList.remove('hide');
+ const t=await loadPano(S.k).catch(()=>null);$('load').classList.add('hide');
+ SU.tA.value=t||SU.tA.value;SU.uMix.value=0;yawGoal=null;yaw=S.look*D2R;pitch=-.12;fov=95;
+ fPos.copy(fp(S.fili));fade=0;route=null;setArrows(null);setMeasure(S);setFG(S);setPins(S);card.classList.add('hide');nextc.classList.add('hide');
+ dot.style.left=(S.map[0]/510*100)+'%';dot.style.top=(S.map[1]/520*100)+'%';
+ document.querySelectorAll('#gol button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.go===i));
+ phase='appear';waitT=.5;if(S.next)loadPano(S.next)}
+function guideTo(S){const to=S.next&&S.links[S.next]?S.next:S.exit;return to&&S.links[to]?arrowPts(S,to,routeFor(S,to)):null}
+function present(){const S=STOPS[i];phase='talk';showCard(S);showNext();if(auto)setArrows(guideTo(S));say(S.v,()=>{phase='wait';waitT=auto&&S.next?1.6:1e9})}
+function go(k,via){if(k==null||k<0||k>=STOPS.length||phase==='leave')return;audio.pause();tok++;talking=false;
+ bub.classList.add('hide');card.classList.add('hide');nextc.classList.add('hide');ask.classList.add('hide');measEl.classList.add('hide');
+ const S=STOPS[i],key=STOPS[k].k,use=S.links[key]?key:(via&&S.links[via]?via:(S.exit&&S.links[S.exit]?S.exit:null));
+ const pts=use?arrowPts(S,use,routeFor(S,use)):[fPos.clone(),fPos.clone().add(new THREE.Vector3(Math.sin(yaw),0,-Math.cos(yaw)).multiplyScalar(1.5))];
+ pts[0]=fPos.clone();let total=0;for(let n=1;n<pts.length;n++)total+=pts[n].distanceTo(pts[n-1]);
+ route={pts,seg:1,done:0,total};setArrows(use?arrowPts(S,use,pts):pts);yawGoal=Math.atan2(pts.at(-1).x,-pts.at(-1).z);phase='leave';
+ tr={t:0,k,ready:null};loadPano(STOPS[k].k).then(t=>{if(tr&&tr.k===k)tr.ready=t})}
+$('go').onclick=()=>{$('start').remove();audio.play().catch(()=>{});enter(Math.min(STOPS.length-1,+(new URLSearchParams(location.search).get('s'))||0))};
+const nextStop=()=>{const S=STOPS[i];return S&&S.next?IDX[S.next]:null};
+$('bNext').onclick=()=>{paused=false;setPause();go(nextStop(),STOPS[i].next)};nextc.onclick=$('bNext').onclick;
+$('bBack').onclick=()=>{paused=false;setPause();const prev=STOPS.findIndex(s=>s.next===STOPS[i].k);go(prev)};
+$('bAuto').onclick=()=>{setAuto(!auto);if(auto&&phase==='wait')waitT=.8};
+$('bPause').onclick=()=>{paused=!paused;setPause();if(paused)audio.pause();else if(talking)audio.play().catch(()=>{})};
+$('bCC').onclick=()=>{ccOn=!ccOn;$('bCC').setAttribute('aria-pressed',ccOn);bub.classList.toggle('hide',!ccOn||!talking)};
+$('bSnd').onclick=()=>{soundOn=!soundOn;audio.muted=!soundOn;$('bSnd').setAttribute('aria-pressed',soundOn);$('bSnd').textContent=soundOn?'🔊':'🔇'};
+$('bAsk').onclick=()=>ask.classList.toggle('hide');
+ask.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ask.classList.add('hide');if(phase==='leave')return;phase='qa';say(b.dataset.q,()=>{phase='wait';waitT=auto&&STOPS[i].next?3:1e9})});
+$('gol').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ask.classList.add('hide');paused=false;setPause();setAuto(false);if(+b.dataset.go!==i)go(+b.dataset.go)});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('bNext').click();if(e.key==='ArrowLeft')$('bBack').click();if(e.key===' '){e.preventDefault();$('bPause').click()}});
+
+// ---------- per frame ----------
+function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(host);
+new ResizeObserver(()=>document.documentElement.style.setProperty('--barH',$('bar').offsetHeight+'px')).observe($('bar'));
+new ResizeObserver(()=>document.documentElement.style.setProperty('--bubH',($('bub').offsetHeight||0)+'px')).observe($('bub'));addEventListener('resize',resize);resize();
+const wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));let last=performance.now();const tv=new THREE.Vector3();
+window.__tour=()=>{const v=fPos.clone().project(camera);return{i,phase,yaw:yaw/D2R,view:viewIdx,auto,flip:U.uFlip.value,sx:+v.x.toFixed(3)}};
+const place=(el,v,dx='-50%',dy='-50%')=>{tv.copy(v).applyMatrix4(camera.matrixWorldInverse);if(tv.z>-.1){el.style.opacity=0;return false}
+ tv.applyMatrix4(camera.projectionMatrix);const R=renderer.domElement.getBoundingClientRect();if(Math.abs(tv.x)>1.1||Math.abs(tv.y)>1.1){el.style.opacity=0;return false}
+ el.style.opacity=1;el.style.transform=`translate(${R.left+(tv.x+1)/2*R.width}px,${R.top+(1-tv.y)/2*R.height}px) translate(${dx},${dy})`;return true};
+renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.1,(now-last)/1000);last=now;const t=now/1000;U.uT.value=t;
+ if(yawGoal!=null){const d=wrap(yawGoal-yaw);yaw+=d*Math.min(1,dt*2.6);if(Math.abs(d)<.002)yawGoal=null}
+ if(!paused){
+  if(phase==='appear'){fade=Math.min(1,fade+dt*1.6);waitT-=dt;if(waitT<=0&&fade>=1)present()}
+  if(phase==='wait'&&auto){waitT-=dt;if(waitT<=0&&STOPS[i].next)go(nextStop(),STOPS[i].next)}}
+ if(phase==='leave'&&tr){tr.t+=dt;
+  // Fili walks the route on the open floor, fading out as she reaches the doorway
+  if(route){let step=1.15*dt;while(step>0&&route.seg<route.pts.length){const B=route.pts[route.seg],d=B.distanceTo(fPos);if(d<=step){fPos.copy(B);step-=d;route.done+=d;route.seg++}else{fPos.addScaledVector(B.clone().sub(fPos).normalize(),step);route.done+=step;step=0}}}
+  const prog=route?route.done/Math.max(.01,route.total):1;fade=Math.max(0,Math.min(1,(1-prog)/.35));
+  if((prog>=.85||tr.t>4)&&tr.ready){SU.tB.value=tr.ready;SU.uMix.value=Math.min(1,SU.uMix.value+dt/.8);fov=95-SU.uMix.value*20;
+   if(SU.uMix.value>=1){const k=tr.k,tex=tr.ready;tr=null;SU.tA.value=tex;SU.uMix.value=0;enter(k)}}}
+ // Fili faces you while presenting; shows her back or side while walking
+ bot.position.copy(fPos);const toCam=Math.atan2(-fPos.x,-fPos.z);fig.rotation.y=toCam;
+ if(phase==='leave'&&route&&route.seg<route.pts.length){const B=route.pts[route.seg],hd=Math.atan2(B.x-fPos.x,B.z-fPos.z),rel=wrap(hd-toCam),k=Math.min(4,Math.round(Math.abs(rel)/(Math.PI/4)));setFig(k,rel<0)}
+ else if(phase!=='leave')setFig(5,false);
+ const near=Math.min(1,Math.max(0,(Math.hypot(fPos.x,fPos.z)-.5)/.4));
+ U.uFade.value=fade*near;ring.material.opacity=(.7+.3*Math.sin(t*3))*fade*near;disc.material.opacity=.85*fade*near;pMat.opacity=.85*fade*near;shadowM.opacity=fade*near;
+ for(let k=0;k<NP;k++){const[a,r,o,sp]=pSeed[k],y=((t*sp+o)%1)*1.9;pPos[k*3]=Math.cos(a+t*.6)*r;pPos[k*3+1]=y;pPos[k*3+2]=Math.sin(a+t*.6)*r}pGeo.attributes.position.needsUpdate=true;
+ for(const A of AR){const ph=((t*2.4-A.g*.3)%1.8+1.8)%1.8,v=ph<.5?Math.sin(ph/.5*Math.PI):0;A.cm.opacity=.35+.65*v;A.gm.opacity=.25+.6*v;const z=.9+.2*v;A.a.scale.set(z,1,z);A.b.scale.set(z,1,z)}
+ camera.fov=camera.fov+(fov-camera.fov)*Math.min(1,dt*6);camera.updateProjectionMatrix();camera.rotation.set(pitch,-yaw,0);camera.updateMatrixWorld();
+ const showUI=phase!=='leave'&&phase!=='idle';
+ for(const P of PINS){if(!showUI){P.el.style.opacity=0;P.el.style.pointerEvents='none';continue}P.el.style.pointerEvents='';place(P.el,P.dir)}
+ if(measMid&&showUI){measEl.classList.remove('hide');place(measEl,measMid.clone().add(new THREE.Vector3(0,.02,0)),'-50%','-130%')}else measEl.classList.add('hide');
+ meas.visible=showUI;FGU.uOn.value=showUI&&SU.uMix.value===0?1:0;
+ karaoke();renderer.render(scene,camera)});
+loadPano(STOPS[0].k).then(t=>{if(i<0){SU.tA.value=t;yaw=STOPS[0].look*D2R;pitch=-.12;fPos.copy(fp(STOPS[0].fili))}});
+</script>
+</body>
+</html>

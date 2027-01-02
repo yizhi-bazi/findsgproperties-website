@@ -335,6 +335,7 @@ def area_fig(f, cap, root):
             f'<figcaption>{e(cap)}<span>{area_credit(f)}</span></figcaption></figure>')
 
 # The River Opus 3D surroundings block, pasted as supplied (src/snippets/river-opus-3d.html)
+FILI289 = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets", "fili-289g.html"), encoding="utf-8").read()
 OC3D = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets", "one-chuan-grove-3d.html"), encoding="utf-8").read()
 RO3D = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets", "river-opus-3d.html"), encoding="utf-8").read()
 
@@ -546,6 +547,21 @@ home = f"""
     <figure class="fv-media">
       <a href="new-launches/one-chuan-grove.html#one-chuan-grove-3d"><img src="images/one-chuan-grove-3d-still.jpg" srcset="images/one-chuan-grove-3d-still-768.jpg 768w, images/one-chuan-grove-3d-still.jpg 1280w" sizes="(max-width: 860px) 100vw, 560px" width="1280" height="800" alt="3D illustration of One Chuan Grove's five blocks beside Lorong Chuan MRT and the Central Expressway" loading="lazy"></a>
       <figcaption><b>3D illustration, not the actual design.</b> Blocks traced to scale from the developer's official site plan; surroundings &copy; OpenStreetMap contributors. Please refer to the developer's latest sales materials.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="section feat-vid" aria-labelledby="fr-h">
+  <div class="wrap fv-in">
+    <div class="fv-txt">
+      <p class="fv-eye">Featured resale · HDB in Bukit Batok</p>
+      <h2 id="fr-h">289G Bukit Batok Street 25, in a 360° tour</h2>
+      <p>Walk through this ground-floor 4-room flat from your phone. Fili, our virtual guide, shows you each room in 360° photos of the actual home.</p>
+      <ul class="fv-facts"><li><b>1,087</b> sqft, 4-room (Model A)</li><li><b>3</b> bedrooms, 2 bathrooms</li><li><b>Ground</b> floor, no waiting for lifts</li></ul>
+      <p class="fv-actions"><a class="btn red" href="tours/289g-bukit-batok-st-25/index.html" target="_blank" rel="noopener">Start the 360° tour</a> <a class="btn ghost" href="listings/d23-289g-bukit-batok-st-25.html">See the listing</a></p>
+    </div>
+    <figure class="fv-media">
+      <a href="tours/289g-bukit-batok-st-25/index.html" target="_blank" rel="noopener"><img src="tours/289g-bukit-batok-st-25/poster.jpg" width="1280" height="720" alt="Fili, our virtual guide, in the living room of 289G Bukit Batok Street 25" loading="lazy"></a>
+      <figcaption>Real photos of the unit. Fili and the on-screen guides are illustrative. Room sizes are approximate, from the HDB floor plan.</figcaption>
     </figure>
   </div>
 </section>
@@ -800,6 +816,7 @@ for l in LISTINGS:
       <dl class="keyfacts">{keyfacts}</dl>
       <p style="font-size:1.15rem">{e(l['summary'])}</p>
       {''.join(f'<p>{e(p)}</p>' for p in l['body'])}
+      {FILI289 if lid == 'd23-289g-bukit-batok-st-25' else ''}
       {sales_html}
       {nearby}
       {(f'<p><a class="btn ghost" href="../hdb/{town_slug(l["sales"]["town"])}.html">{e(town_title(l["sales"]["town"]))} HDB prices and recent sales</a></p>' if l.get("sales", {}).get("kind") == "hdb" and l["sales"]["town"] in hdb_towns() else "")}

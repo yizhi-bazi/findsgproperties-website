@@ -1,0 +1,74 @@
+{
+"entrance": {
+"cap": "Hi, I'm Fili, Daniel's property guide. Welcome to 289G Bukit Batok St 25! This is a 4-room flat on the ground floor, about 1,087 sq ft, with 3 bedrooms and 2 bathrooms. Come on in, let me show you around.",
+"dur": 16.6
+},
+"living": {
+"cap": "Here's the living room. It's about 6.4 \u00d7 4.7 m, with windows on both sides, so it feels bright and airy. And being on the ground floor, there's no waiting for lifts. Great for families and elderly parents.",
+"dur": 14.23
+},
+"dining": {
+"cap": "The dining area sits right by the main door and the kitchen, so serving meals is easy.",
+"dur": 4.91
+},
+"kitchen": {
+"cap": "This is the kitchen, about 3.4 \u00d7 3.1 m, with cabinets along both sides and plenty of counter space.",
+"dur": 8.06
+},
+"yard": {
+"cap": "Just behind the kitchen is the service yard, with room for your washing machine. The common bathroom is right here too.",
+"dur": 6.89
+},
+"cbath": {
+"cap": "This is the common bathroom, next to the service yard, with its own shower area.",
+"dur": 4.59
+},
+"corridor": {
+"cap": "This corridor leads to the three bedrooms. The wooden door straight ahead is the store room.",
+"dur": 4.95
+},
+"master": {
+"cap": "This is the main bedroom, about 3.0 \u00d7 5.6 m. It has its own attached bathroom, and windows for lots of natural light.",
+"dur": 8.77
+},
+"mbath": {
+"cap": "The attached bathroom has a shower enclosure and a window for ventilation.",
+"dur": 4.25
+},
+"bed2": {
+"cap": "Bedroom 2 is about 3.7 \u00d7 3.3 m. A nice size for a child's room or a study.",
+"dur": 7.1
+},
+"bed3": {
+"cap": "And Bedroom 3 is about 3.7 \u00d7 3.5 m, a corner room with windows on two sides. That's the tour! If you'd like to view it in person, just tap Contact Daniel.",
+"dur": 11.61
+},
+"q_size": {
+"cap": "It's a 4-room Model A flat of about 1,087 sq ft, with 3 bedrooms, 2 bathrooms, a kitchen, a service yard and a store room.",
+"dur": 9.56
+},
+"q_mrt": {
+"cap": "The nearest MRT stations are Bukit Batok and Bukit Gombak on the North-South Line, and Hume on the Downtown Line.",
+"dur": 7.45
+},
+"q_schools": {
+"cap": "Nearby schools include Keming Primary and Bukit View Primary.",
+"dur": 3.82
+},
+"q_ground": {
+"cap": "Being on the ground floor means easy access with no lifts, which is great for young families and elderly parents.",
+"dur": 6.7
+},
+"q_extras": {
+"cap": "The air-conditioners and water heater are included, and it's ready for you to move in right away.",
+"dur": 5.06
+},
+"q_price": {
+"cap": "For the latest asking price, please contact Daniel directly. He'll be happy to help.",
+"dur": 4.91
+},
+"q_viewing": {
+"cap": "To arrange a viewing, just contact Daniel Ho from ERA. He'll be happy to show you around in person.",
+"dur": 6.25
+}
+}
