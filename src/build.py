@@ -335,6 +335,7 @@ def area_fig(f, cap, root):
             f'<figcaption>{e(cap)}<span>{area_credit(f)}</span></figcaption></figure>')
 
 # The River Opus 3D surroundings block, pasted as supplied (src/snippets/river-opus-3d.html)
+OC3D = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets", "one-chuan-grove-3d.html"), encoding="utf-8").read()
 RO3D = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets", "river-opus-3d.html"), encoding="utf-8").read()
 
 def area_gallery(p, name, root):
@@ -536,17 +537,15 @@ home = f"""
 <section class="section feat-vid" aria-labelledby="fv-h">
   <div class="wrap fv-in">
     <div class="fv-txt">
-      <p class="fv-eye">Featured · Executive condo in Woodlands</p>
-      <h2 id="fv-h">Wynwood Grand, from space to the site</h2>
-      <p>See where Wynwood Grand sits: we zoom in from Earth to Woodlands Drive 17, then fly through an illustrative 3D model of the 14 blocks.</p>
-      <ul class="fv-facts"><li><b>430</b> homes by CDL</li><li><b>5 min</b> walk to Woodlands South MRT</li><li><b>16 Jan 2027</b> booking day</li></ul>
-      <p class="fv-actions"><a class="btn red" href="new-launches/wynwood-grand.html">See Wynwood Grand</a> <a class="btn ghost" href="new-launches/wynwood-grand.html#wynwood-grand-3d">Explore in 3D</a></p>
+      <p class="fv-eye">Featured · New condo at Lorong Chuan</p>
+      <h2 id="fv-h">One Chuan Grove, now in 3D</h2>
+      <p>See the five blocks to scale on the official site plan, the sun and shadows through the day, and everything within 1 km, from Lorong Chuan MRT to the schools nearby.</p>
+      <ul class="fv-facts"><li><b>1,000+</b> homes by Sing Holdings and Sunway</li><li><b>99-year</b> leasehold</li><li><b>Q4 2029</b> expected completion</li></ul>
+      <p class="fv-actions"><a class="btn red" href="new-launches/one-chuan-grove.html">See One Chuan Grove</a> <a class="btn ghost" href="new-launches/one-chuan-grove.html#one-chuan-grove-3d">Explore in 3D</a></p>
     </div>
     <figure class="fv-media">
-      <video id="fv-video" controls muted playsinline loop preload="none" poster="new-launches/wynwood-grand-3d/videos/poster-earth.jpg">
-        <source src="new-launches/wynwood-grand-3d/videos/wynwood-grand-flythrough-16x9.mp4" type="video/mp4">
-      </video>
-      <figcaption><b>3D illustration, not the actual design.</b> The 3D model is indicative and not to scale. Satellite imagery: Google Earth. Please refer to the developer's latest sales materials.</figcaption>
+      <a href="new-launches/one-chuan-grove.html#one-chuan-grove-3d"><img src="images/one-chuan-grove-3d-still.jpg" srcset="images/one-chuan-grove-3d-still-768.jpg 768w, images/one-chuan-grove-3d-still.jpg 1280w" sizes="(max-width: 860px) 100vw, 560px" width="1280" height="800" alt="3D illustration of One Chuan Grove's five blocks beside Lorong Chuan MRT and the Central Expressway" loading="lazy"></a>
+      <figcaption><b>3D illustration, not the actual design.</b> Blocks traced to scale from the developer's official site plan; surroundings &copy; OpenStreetMap contributors. Please refer to the developer's latest sales materials.</figcaption>
     </figure>
   </div>
 </section>
@@ -1322,6 +1321,7 @@ def launch_page(p):
       {sister_html(p, name)}
       {('<h2>' + e(name) + ': common questions</h2><div class="faq">' + "".join(f'<details class="faq-item"><summary>{e(q)}</summary><p>{e(x)}</p></details>' for q, x in p["faq"]) + '</div>' + (f'<p class="small"><a href="{root}{p["guide"]}">Read our full guide to {e(name)}</a></p>' if p.get("guide") else "")) if p.get("faq") else ""}
       {plan}
+      {OC3D if p["slug"] == "one-chuan-grove" else ""}
       {map_html(p, name)}
       {nearby}
       {past}

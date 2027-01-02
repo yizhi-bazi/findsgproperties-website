@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Chuan Grove 3D surroundings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm architect's site model for buyers
+   IDEA: a white study model of the neighbourhood with the new project cast in bronze
+   PICTURE: full-screen 1 km massing model, sun and shadows, distance rings
+   COLOUR and TYPE: chalk white city, river blue, one bronze accent; Plus Jakarta Sans
+   LAYOUT: full-bleed canvas, title card top-left, controls bottom, note bottom-left */
+:root{color-scheme:light dark;--bg:light-dark(#eceae4,#15181a);--ink:light-dark(#171717,#f2f0ea);--card:light-dark(#ffffffeb,#22262aeb);--line:light-dark(#d8d4cc,#3a3f44);--acc:#a8763e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,light-dark(#8fb0cc,#1c2733) 0%,light-dark(#f1e3cf,#15181a) 62%);color:var(--ink);font:15px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+#view{position:fixed;left:0;right:0;top:0;bottom:var(--barH,52px)}#view canvas{display:block;width:100%;height:100%;touch-action:none}
+.card{position:fixed;background:var(--card);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(6px);box-shadow:0 6px 24px #0000001a}
+#title{top:10px;left:10px;padding:8px 8px 8px 14px;max-width:360px}
+.thead{display:flex;align-items:center;gap:8px}.ttxt{flex:1;display:flex;flex-direction:column;line-height:1.2}.ttxt b{font-size:15px;font-weight:800}.ttxt small{font-size:11.5px;opacity:.65;margin-top:2px}
+#tToggle{min-height:34px;padding:0 12px;border-radius:999px}#tClose{min-height:34px;min-width:34px;padding:0;border:0;font-size:15px;opacity:.7}
+#tBody{padding:8px 6px 4px 0;font-size:13.5px}#tBody p{margin:0 0 8px}.tnote{font-size:11.5px;opacity:.75;border-top:1px solid var(--line);padding-top:8px;margin-top:8px!important}.tnote b{color:var(--acc)}
+#tOpen{top:10px;left:10px;border-radius:999px;min-height:34px;padding:0 14px;font-weight:700}
+#compass{top:10px;right:10px;width:60px;height:60px;min-height:0;padding:3px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}#compass svg{display:block;overflow:visible}#needle{transform-origin:32px 32px}
+body.drag .card{opacity:.22;transition:opacity .25s}.card{transition:opacity .4s}
+#title h1{font-size:22px;line-height:1.1;margin:0 0 6px;font-weight:800}
+#title p{margin:0;font-size:13px;opacity:.8}
+#title dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:10px 0 0;font-size:13px}
+#title dt{opacity:.65}#title dd{margin:0;font-weight:600}
+#bar{left:0;right:0;bottom:0;border-radius:0;border-width:1px 0 0;box-shadow:0 -4px 16px #00000012;display:flex;gap:4px;padding:6px 8px;flex-wrap:wrap;justify-content:center;align-items:center;}
+button,select{font:600 13px "Plus Jakarta Sans",system-ui,sans-serif;min-height:36px;padding:0 9px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sun{display:flex;align-items:center;gap:8px;padding:0 8px;font-size:13px;font-weight:600}
+.sun input{width:96px;accent-color:var(--acc)}
+.sun output{min-width:44px;font-variant-numeric:tabular-nums}
+.sep{width:1px;align-self:stretch;background:var(--line);margin:4px 2px}
+#note{right:14px;top:14px;max-width:280px;padding:10px 12px;font-size:12px;opacity:.9}
+#note b{color:var(--acc)}
+.lbl{position:fixed;left:0;top:0;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 2px 8px #0000001f}
+.lbl.road,.lbl.water,.lbl.ring{background:none;border:0;box-shadow:none;font-weight:600;opacity:.75}
+.lbl.water{color:#2f6f8f;font-style:italic}.lbl.ring{color:var(--acc)}
+.lbl.main{background:var(--acc);color:#fff;border-color:var(--acc);font-size:14px;padding:4px 10px}
+.lbl.mrt::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#c2410c;margin-right:6px;vertical-align:1px}
+#load{position:fixed;left:0;right:0;top:0;bottom:var(--barH,52px);display:grid;place-items:center;font-weight:600;opacity:.7}
+.hide{display:none!important}
+@media(max-width:1000px){#note{display:none}}
+@media(max-width:600px){#title{max-width:calc(100% - 84px)}#compass{width:50px;height:50px}#compass svg{width:42px;height:42px}button,select{padding:0 9px;font-size:13px}.sun input{width:90px}.sep{display:none}}
+.lbl.blk{font-size:11px;font-weight:700;padding:2px 7px;opacity:.92}
+
+/* phone fit (findsgproperties.com): roomier info box title, one swipeable control row */
+@media(max-width:600px){.ttxt b{font-size:13.5px}.ttxt small{display:none}.ttxt{min-width:0}#tToggle{padding:0 8px;font-size:12px;min-height:32px}#tClose{min-height:32px;padding:0 8px}
+#bar{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}#bar::-webkit-scrollbar{display:none}#bar>*{flex:none}}
+</style>
+</head>
+<body>
+<div id="load">Building the neighbourhood…</div>
+<div id="view"></div>
+<div id="labels"></div>
+<div id="title" class="card">
+  <div class="thead"><div class="ttxt"><b>One Chuan Grove and its surroundings</b><small>Blocks to scale from the official site plan</small></div>
+    <button id="tToggle" aria-expanded="false" aria-controls="tBody">Details</button>
+    <button id="tClose" aria-label="Close this box" title="Close">✕</button></div>
+  <div id="tBody" hidden>
+  
+  <p>1 km around the site. Drag to rotate, scroll or pinch to zoom, right-drag to pan.</p>
+  <dl>
+    <dt>Address</dt><dd>Chuan Grove / Lorong Chuan, District 19</dd>
+    <dt>Blocks</dt><dd>5 blocks: Block 3 has 24 storeys; Blocks 1, 7, 9 and 11 have 27</dd>
+    <dt>Homes</dt><dd>1,056 (1- to 5-bedroom), plus 7 shops and a childcare centre</dd>
+    <dt>Site</dt><dd>30,345.8 m²</dd>
+    <dt>Tenure</dt><dd>99-year leasehold</dd>
+    <dt>Developers</dt><dd>Sing Holdings &amp; Sunway MCL</dd>
+  </dl>
+  <p class="tnote"><b>Artist's impression.</b> Block shapes, stacks and positions are traced to scale from the developer's official site plan (CG approval 10 Dec 2026); storeys from the developer's unit distribution schematic; facade colours follow the developer's artist's impressions. Preliminary and subject to final approval. Surroundings © OpenStreetMap contributors; <span id="estpct">some</span> of their heights are estimated. Trees, clouds and traffic are illustrative.</p>
+  </div>
+</div>
+<button id="tOpen" class="card hide" aria-label="Show One Chuan Grove details">ⓘ One Chuan Grove</button>
+<button id="compass" class="card" aria-label="Compass. Tap for a north-up top view" title="North-up view">
+  <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+  <g id="needle"><path d="M32 8 L39 32 L32 29 L25 32Z" fill="#c8342b"/><path d="M32 56 L39 32 L32 35 L25 32Z" fill="currentColor" fill-opacity=".55"/>
+  <text x="32" y="6.5" font-size="9" font-weight="800" text-anchor="middle" fill="#c8342b" dominant-baseline="hanging" transform="translate(0,-5)">N</text></g></svg>
+</button>
+<div id="bar" class="card" role="toolbar" aria-label="View controls">
+  <button id="v-over" aria-pressed="true">Overview</button>
+  <button id="v-river" aria-pressed="false">From the MRT</button>
+  <button id="v-gw" aria-pressed="false">Block view</button>
+  <button id="v-top" aria-pressed="false">Top view</button>
+  <span class="sep"></span>
+  <button id="t-old" aria-pressed="false">Show today’s site</button>
+  <span class="sep"></span>
+  <label class="sun">Sun <input id="hour" type="range" min="7" max="19" step=".25" value="16"><output id="hourOut">4:00 pm</output></label>
+  <select id="month" aria-label="Season"><option value="-23.4">December</option><option value="0">Mar / Sep</option><option value="23.4">June</option></select>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+{
+const D=await fetch('area.json').then(r=>r.json());
+const host=document.getElementById('view');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;host.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xe6ded2,900,2500);
+const camera=new THREE.PerspectiveCamera(40,1,1,6000);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.495;controls.minDistance=20;controls.maxDistance=2600;
+const hemi=new THREE.HemisphereLight(0xe6eefa,0x8ea576,1.1);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffdfb8,2.8);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);
+Object.assign(sun.shadow.camera,{left:-1150,right:1150,top:1150,bottom:-1150,near:10,far:4000});sun.shadow.bias=-0.0004;sun.shadow.normalBias=.6;
+scene.add(sun,sun.target);
+const V=(x,y,h=0)=>new THREE.Vector3(x,h,-y);
+// sky dome: gradient, sun glow and slow-drifting clouds lit by the sun (follows the sun slider)
+const SKY={uSun:{value:new THREE.Vector3(.5,.5,0)},uT:{value:0},uWarm:{value:1}};
+const skyDome=new THREE.Mesh(new THREE.SphereGeometry(4200,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,toneMapped:false,uniforms:SKY,
+ vertexShader:'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`varying vec3 vD;uniform vec3 uSun;uniform float uT,uWarm;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<6;i++){v+=a*nz(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+ void main(){vec3 d=normalize(vD);float y=max(d.y,0.);vec3 s=normalize(uSun);float sd=max(dot(d,s),0.);
+  vec3 zen=mix(vec3(.36,.52,.72),vec3(.40,.58,.80),uWarm);vec3 hor=mix(vec3(.98,.80,.62),vec3(.93,.90,.86),uWarm);
+  vec3 col=mix(hor,zen,smoothstep(0.,.35,pow(y,.6)));col+=vec3(1.,.72,.42)*pow(sd,10.)*.45*(1.2-uWarm)+vec3(1.,.9,.7)*pow(sd,200.)*.6;
+  if(d.y>0.){vec2 uv=d.xz/(d.y+.07)*.75+vec2(uT*.010,uT*.004);float n=fbm(uv);float n2=fbm(uv*2.1+vec2(3.1,1.7)-vec2(uT*.006,0.));
+   float cov=smoothstep(.46,.74,n*.78+n2*.32);cov*=smoothstep(.0,.035,d.y)*(1.-.35*smoothstep(.02,.0,d.y));
+   float lit=clamp(.55+.45*dot(normalize(vec3(d.x,0.,d.z)),normalize(vec3(s.x,0.,s.z)))+ (n2-.5)*.6,0.,1.);
+   vec3 cLit=mix(vec3(1.,.93,.86),vec3(1.,.74,.50),1.-uWarm);vec3 cSh=mix(vec3(.72,.76,.82),vec3(.62,.55,.60),1.-uWarm);
+   col=mix(col,mix(cSh,cLit,lit)+pow(sd,6.)*vec3(.35,.2,.05),cov*.92);}
+  gl_FragColor=vec4(col,1.);}`}));
+skyDome.renderOrder=-1;skyDome.frustumCulled=false;scene.add(skyDome);  // plan metres (east, north) -> world
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.9,...o});
+
+// ground, rings
+const ground=new THREE.Mesh(new THREE.CircleGeometry(1250,96),M(0x97ac78));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+for(const r of[500,1000]){const g=new THREE.Mesh(new THREE.RingGeometry(r-1.5,r+1.5,160),new THREE.MeshBasicMaterial({color:0xa8763e,transparent:true,opacity:.55}));g.rotation.x=-Math.PI/2;g.position.y=.6;scene.add(g)}
+const flat=(rings,y,mat,shadow=true)=>{const gs=[];for(const c of rings){const pts=[];for(let i=0;i<c.length;i+=2)pts.push(new THREE.Vector2(c[i],c[i+1]));if(pts.length<3)continue;const g=new THREE.ShapeGeometry(new THREE.Shape(pts));g.rotateX(-Math.PI/2);gs.push(g)}
+  if(!gs.length)return;const m=new THREE.Mesh(mergeGeometries(gs),mat);m.position.y=y;m.receiveShadow=shadow;scene.add(m)};
+flat(D.p,.15,M(0x6f9a4a));flat(D.w,.3,M(0x3d6670,{roughness:.12,metalness:.2}));flat(D.pool,.5,M(0x47c1d2,{roughness:.15}));
+
+// roads as ribbons
+const roadCol={primary:0x63676b,primary_link:0x63676b,secondary:0x6e7276,secondary_link:0x6e7276,residential:0x7d8083,service:0x95979a,footway:0xcdc4b3,cycleway:0xb9a58c,pedestrian:0xcdc4b3};
+const order=['footway','cycleway','pedestrian','service','residential','secondary_link','secondary','primary_link','primary'];
+order.forEach((t,ti)=>{const lines=D.r[t];if(!lines)return;const w=(D.rw[t]||4)/2,pos=[];
+  for(const c of lines)for(let i=0;i+3<c.length;i+=2){const x1=c[i],y1=c[i+1],x2=c[i+2],y2=c[i+3],dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,nx=-dy/l*w,ny=dx/l*w;
+    const a=[x1+nx,y1+ny],b=[x1-nx,y1-ny],cc=[x2-nx,y2-ny],d=[x2+nx,y2+ny];for(const p of[a,b,cc,a,cc,d])pos.push(p[0],0,-p[1])}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:roadCol[t]||0xd6d3cc,roughness:1,side:THREE.DoubleSide}));m.position.y=.35+ti*.04;m.receiveShadow=true;scene.add(m)});
+
+// traffic: small cars on the main roads, driving on the left
+const CARS=[];{const paths=[];for(const t of['primary','primary_link','secondary','tertiary'])for(const c of(D.r[t]||[])){const P=[],Ls=[0];
+   for(let i=0;i<c.length;i+=2)P.push([c[i],c[i+1]]);for(let i=1;i<P.length;i++)Ls.push(Ls[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+   if(Ls[Ls.length-1]>70&&Math.hypot(P[0][0],P[0][1])<1300)paths.push({P,Ls,len:Ls[Ls.length-1],w:(D.rw[t]||8)/2})}
+ let r=777;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+ const tot=paths.reduce((a,b)=>a+b.len,0),nC=Math.min(170,Math.round(tot/45));
+ const body=new THREE.InstancedMesh(new THREE.BoxGeometry(4.4,1.1,1.8).translate(0,.75,0),new THREE.MeshStandardMaterial({roughness:.35,metalness:.3}),nC);
+ const cab=new THREE.InstancedMesh(new THREE.BoxGeometry(2.3,.7,1.6).translate(-.2,1.6,0),new THREE.MeshStandardMaterial({color:0x27303a,roughness:.15,metalness:.4}),nC);
+ const cols=[0xf2f2f0,0xf2f2f0,0xc8ccd0,0x2b2e33,0x9ea4aa,0xb3262b,0x2d4f8a,0xe9e4d8],cc=new THREE.Color();
+ for(let k=0;k<nC;k++){let x=rnd()*tot,pi=0;while(x>paths[pi].len){x-=paths[pi].len;pi++}
+   const dir=rnd()<.5?1:-1;CARS.push({p:paths[pi],s:x,dir,v:(9+rnd()*6)*dir,lane:Math.max(1.6,paths[pi].w*.45)});body.setColorAt(k,cc.set(cols[Math.floor(rnd()*cols.length)]))}
+ body.castShadow=true;body.frustumCulled=cab.frustumCulled=false;scene.add(body,cab);
+ const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),one=new THREE.Vector3(1,1,1),pos=new THREE.Vector3();
+ CARS.step=(dt)=>{CARS.forEach((c,k)=>{const P=c.p.P,Ls=c.p.Ls;c.s+=c.v*dt;if(c.s>c.p.len)c.s-=c.p.len;if(c.s<0)c.s+=c.p.len;
+   let i=1;while(i<Ls.length-1&&Ls[i]<c.s)i++;const a=P[i-1],b=P[i],f=(c.s-Ls[i-1])/((Ls[i]-Ls[i-1])||1);
+   let dx=(b[0]-a[0])*c.dir,dy=(b[1]-a[1])*c.dir;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;
+   const x=a[0]+(b[0]-a[0])*f-dy*c.lane,y=a[1]+(b[1]-a[1])*f+dx*c.lane;   // left-hand traffic: offset to the left of travel
+   q.setFromEuler(e.set(0,Math.atan2(dy,dx),0));m.compose(pos.set(x,.72,-y),q,one);body.setMatrixAt(k,m);cab.setMatrixAt(k,m)});
+  body.instanceMatrix.needsUpdate=true;cab.instanceMatrix.needsUpdate=true}}
+
+// buildings: walls with a facade texture per type (generic, HDB, condo, office), roofs in their own colour
+const facadeTex=(draw)=>{const cv=document.createElement('canvas');cv.width=64;cv.height=64;draw(cv.getContext('2d'));const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/3.6,1/3.3);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+const TEX={
+ g:facadeTex(g=>{g.fillStyle='#fff';g.fillRect(0,0,64,64);g.fillStyle='#7f8b94';g.fillRect(10,14,44,30);g.fillStyle='#d9d9d9';g.fillRect(0,56,64,8)}),
+ h:facadeTex(g=>{g.fillStyle='#f7f2ea';g.fillRect(0,0,64,64);g.fillStyle='#76828c';g.fillRect(14,16,36,26);g.fillStyle='#c4615e';g.fillRect(0,0,9,64);g.fillStyle='#dcd5cb';g.fillRect(0,54,64,5)}),
+ k:facadeTex(g=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,64,64);g.fillStyle='#76828c';g.fillRect(14,16,36,26);g.fillStyle='#4fa597';g.fillRect(0,0,8,64);g.fillStyle='#dcd5cb';g.fillRect(0,54,64,5)}),
+ v:facadeTex(g=>{g.fillStyle='#eef1ef';g.fillRect(0,0,64,64);g.fillStyle='#6fa59b';g.fillRect(4,6,56,40);g.fillStyle='#d7dcda';g.fillRect(0,48,64,10)}),
+ y:facadeTex(g=>{g.fillStyle='#f5f3ee';g.fillRect(0,0,64,64);g.fillStyle='#b3bec5';g.fillRect(14,8,44,36);g.fillStyle='#ece7de';g.fillRect(0,0,9,64);g.fillStyle='#d4d4d0';g.fillRect(0,48,64,10)}),
+ c:facadeTex(g=>{g.fillStyle='#fff';g.fillRect(0,0,64,64);g.fillStyle='#b3bec5';g.fillRect(6,8,52,36);g.fillStyle='#cfd2d2';g.fillRect(0,48,64,12);g.fillStyle='#f4f4f4';g.fillRect(0,46,64,3)}),
+ o:facadeTex(g=>{g.fillStyle='#f3f3f1';g.fillRect(0,0,64,64);g.fillStyle='#a9b6be';g.fillRect(0,10,64,34)})};
+const WCLAY=new THREE.Color('#f3f0ea'),RCLAY=new THREE.Color('#e2ded6');
+const bGeo=(list)=>{const sides={},cap={p:[],n:[],c:[]};const cw=new THREE.Color(),cr=new THREE.Color();
+  for(const b of list){const pts=[];for(let i=0;i<b.c.length;i+=2)pts.push(new THREE.Vector2(b.c[i],b.c[i+1]));
+    const g=new THREE.ExtrudeGeometry(new THREE.Shape(pts),{depth:b.h-b.m,bevelEnabled:false});g.rotateX(-Math.PI/2);g.translate(0,b.m,0);
+    const side=sides[b.x||'g']??={p:[],n:[],u:[],c:[]};
+    cw.set(b.w||'#eeeeee').lerp(WCLAY,.86);cr.set(b.r||'#a0a0a0').lerp(RCLAY,.82);const P=g.attributes.position.array,N=g.attributes.normal.array,U=g.attributes.uv.array;
+    for(const gr of g.groups){const isCap=gr.materialIndex===0,T=isCap?cap:side,col=isCap?cr:cw;
+      for(let v=gr.start;v<gr.start+gr.count;v++){T.p.push(P[v*3],P[v*3+1],P[v*3+2]);T.n.push(N[v*3],N[v*3+1],N[v*3+2]);T.c.push(col.r,col.g,col.b);if(!isCap)T.u.push(U[v*2],U[v*2+1])}}
+    g.dispose()}
+  const mk=(T,mat)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(T.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(T.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(T.c,3));if(T.u)g.setAttribute('uv',new THREE.Float32BufferAttribute(T.u,2));const m=new THREE.Mesh(g,mat);m.castShadow=m.receiveShadow=true;return m};
+  const grp=new THREE.Group();
+  for(const k in sides)grp.add(mk(sides[k],new THREE.MeshStandardMaterial({vertexColors:true,map:TEX[k],roughness:k==='o'?.4:.75,metalness:k==='o'?.15:0})));
+  if(cap.p.length)grp.add(mk(cap,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9})));return grp};
+scene.add(bGeo(D.b));
+const old=bGeo(D.old);old.visible=false;scene.add(old);
+// trees: leafy clusters (round + wide rain-tree shapes), a few pink flowering trees, gentle sway
+const SWAY={value:0};
+{let r=12345;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+ const canopy=(lumps,spread,flat)=>{const P=[],N=[],C=[];
+  for(let k=0;k<lumps;k++){const a=rnd()*6.283,rr=Math.pow(rnd(),.6)*spread,rad=.42+rnd()*.28,cx=Math.cos(a)*rr,cz=Math.sin(a)*rr,cy=(rnd()-.35)*flat*(1-rr*.5);
+   const g=new THREE.IcosahedronGeometry(rad,1),pa=g.attributes.position.array;
+   for(let v=0;v<pa.length;v+=3){const x=pa[v],y=pa[v+1],z=pa[v+2],l=Math.hypot(x,y,z)||1,j=1+(rnd()-.5)*.22;
+     P.push(cx+x*j,cy+y*j*.85,cz+z*j);N.push(x/l,y/l,z/l);const sh=.62+.38*Math.min(1,Math.max(0,(cy+y+.6)/1.4));C.push(sh,sh,sh)}
+   g.dispose()}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));return g};
+ const leafMat=new THREE.MeshStandardMaterial({roughness:.92,vertexColors:true});
+ leafMat.onBeforeCompile=sh=>{sh.uniforms.uT=SWAY;sh.vertexShader='uniform float uT;\n'+sh.vertexShader.replace('#include <begin_vertex>',
+  `#include <begin_vertex>
+   #ifdef USE_INSTANCING
+   float ph=instanceMatrix[3].x*.07+instanceMatrix[3].z*.05;
+   float k=max(position.y+.6,0.)*.07;transformed.x+=sin(uT*1.4+ph)*k;transformed.z+=cos(uT*1.1+ph*1.3)*k*.7;
+   #endif`)};
+ const geoA=canopy(7,.62,.55),geoB=canopy(9,.95,.28);
+ const greens=[0x2f5f26,0x3f7430,0x4c7f35,0x5e9440,0x6e9f45,0x7aa64a],pinks=[0xe48fb5,0xf0a3c4,0xd97aa6];
+ const n=D.t.length/2,ids=[[],[]];for(let i=0;i<n;i++)ids[rnd()<.42?1:0].push(i);
+ const trunkAll=new THREE.InstancedMesh(new THREE.CylinderGeometry(.22,.32,1,6),M(0x5e4a3a),n);
+ const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),sc=new THREE.Vector3(),p=new THREE.Vector3(),c=new THREE.Color();let ti=0;
+ [geoA,geoB].forEach((geo,gi)=>{const L=ids[gi],leaf=new THREE.InstancedMesh(geo,leafMat,L.length);
+  L.forEach((i,k)=>{const x=D.t[i*2],y=D.t[i*2+1],big=gi?1.25:1,rad=(2.4+rnd()*2.2)*big,th=(2.2+rnd()*2.2)*(gi?1.2:1);
+   q.setFromEuler(e.set(0,rnd()*6.28,0));m.compose(p.set(x,th+rad*.55,-y),q,sc.set(rad,rad*(gi?.75:.95),rad));leaf.setMatrixAt(k,m);
+   const bloom=rnd()<.06;c.set(bloom?pinks[Math.floor(rnd()*3)]:greens[Math.floor(rnd()*greens.length)]);c.offsetHSL(0,0,(rnd()-.5)*.05);leaf.setColorAt(k,c);
+   m.compose(p.set(x,th/2+.3,-y),q.identity(),sc.set(1,th+.6,1));trunkAll.setMatrixAt(ti++,m)});
+  leaf.castShadow=leaf.receiveShadow=true;scene.add(leaf)});
+ trunkAll.castShadow=true;scene.add(trunkAll)}
+document.getElementById('estpct').textContent=Math.round(D.stats.estimated/D.stats.buildings*100)+'%';
+
+// One Chuan Grove: blocks traced from the developer's official site plan; official site plan on the ground and roofs
+const opus=new THREE.Group();scene.add(opus);
+const FH=3.15,CROWN=3.4;
+const TB=D.sitetex.bounds,stex=new THREE.TextureLoader().load(D.sitetex.src);stex.colorSpace=THREE.SRGBColorSpace;stex.anisotropy=8;
+const worldUV=g=>{const p=g.attributes.position,uv=new Float32Array(p.count*2);
+  for(let i=0;i<p.count;i++){uv[i*2]=(p.getX(i)-TB[0])/(TB[2]-TB[0]);uv[i*2+1]=(-p.getZ(i)-TB[1])/(TB[3]-TB[1])}g.setAttribute('uv',new THREE.BufferAttribute(uv,2));return g};
+const shapeOf=c=>{const pts=[];for(let i=0;i<c.length;i+=2)pts.push(new THREE.Vector2(c[i],c[i+1]));return new THREE.Shape(pts)};
+const flatAt=(c,y)=>{const g=new THREE.ShapeGeometry(shapeOf(c));g.rotateX(-Math.PI/2);g.translate(0,y,0);return worldUV(g)};
+const planMat=new THREE.MeshStandardMaterial({map:stex,roughness:.95});
+{const site=new THREE.Mesh(flatAt(D.site,.95),planMat);site.receiveShadow=true;opus.add(site)}
+// facade from the artist's impressions: warm greige walls, stacked balconies with light edges, dark glass (tile = 1 bay x 1 floor)
+const mk=(fn)=>{const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');fn(g);const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+const facTex=mk(g=>{g.fillStyle='#b8aa97';g.fillRect(0,0,256,256);g.fillStyle='#a99a87';g.fillRect(0,0,22,256);g.fillRect(234,0,22,256);
+  g.fillStyle='#4e5c65';g.fillRect(40,26,176,190);g.fillStyle='#63727a';for(let x=40;x<216;x+=44)g.fillRect(x,26,3,190);
+  g.fillStyle='rgba(205,220,224,.55)';g.fillRect(40,150,176,66);g.fillStyle='#ece6db';g.fillRect(28,216,200,22)});
+const litTex=mk(g=>{g.fillStyle='#000';g.fillRect(0,0,256,256);let r=99;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;   // 8 bays x 8 floors, random homes lit
+  for(let i=0;i<8;i++)for(let j=0;j<8;j++){const v=rnd();if(v<.45)continue;g.fillStyle=v>.85?'#fff0d6':'#ffc98a';g.globalAlpha=.55+rnd()*.45;g.fillRect(i*32+6,j*32+4,20,22)}});
+litTex.repeat.set(1/8,1/8);
+const NIGHT={value:0};
+const facMat=new THREE.MeshStandardMaterial({map:facTex,roughness:.7,emissive:0xffb86b,emissiveMap:litTex,emissiveIntensity:0});
+const crownMat=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,color:0xe8dfcf,roughness:.6,emissive:0xffc88a,emissiveIntensity:0});
+// (simple, explicit wall builder)
+const wallGeo=(c,y0,y1,bay,floorUV)=>{const P=[],UV=[],N=[];let run=0;const n=c.length/2;let ar=0;
+  for(let i=0;i<n;i++){const j=(i+1)%n;ar+=c[i*2]*c[j*2+1]-c[j*2]*c[i*2+1]}const sg=ar>0?1:-1;
+  for(let i=0;i<n;i++){const j=(i+1)%n,xa=c[i*2],ya=c[i*2+1],xb=c[j*2],yb=c[j*2+1],L=Math.hypot(xb-xa,yb-ya);if(L<.05)continue;
+    const nx=sg*(yb-ya)/L,ny=-sg*(xb-xa)/L,u0=run/bay,u1=(run+L)/bay,v0=floorUV?y0/FH:0,v1=floorUV?y1/FH:1;
+    const q=[[xa,y0,-ya,u0,v0],[xb,y0,-yb,u1,v0],[xb,y1,-yb,u1,v1],[xa,y0,-ya,u0,v0],[xb,y1,-yb,u1,v1],[xa,y1,-ya,u0,v1]];
+    for(const [x,y,z,u,v] of q){P.push(x,y,z);UV.push(u,v);N.push(nx,0,-ny)}run+=L}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));return g};
+const BLK=[];
+for(const b of D.blocks){const H=b.floors*FH+1.2,g=new THREE.Group();
+  const body=new THREE.Mesh(wallGeo(b.outline,0,H,7,true),facMat);body.material.side=THREE.DoubleSide;
+  const crown=new THREE.Mesh(wallGeo(b.outline,H,H+CROWN,7,false),crownMat);
+  const roof=new THREE.Mesh(flatAt(b.outline,H+CROWN),planMat);
+  for(const m of[body,crown,roof]){m.castShadow=m.receiveShadow=true;g.add(m)}
+  g.userData=b;opus.add(g);
+  let cx=0,cy=0;const n=b.outline.length/2;for(let i=0;i<n;i++){cx+=b.outline[i*2];cy+=b.outline[i*2+1]}BLK.push({n:b.n,floors:b.floors,x:cx/n,y:cy/n,h:H+CROWN})}
+
+// labels
+const L=[['One Chuan Grove',0,0,112,'main'],['Lorong Chuan MRT (CC14)',318,74,10,'mrt'],['NTP+',194,67,34,''],
+ ['Australian International School',-63,-257,20,''],["St Gabriel's Primary School",220,-187,18,''],['Kuo Chuan Presbyterian Pri & Sec',-585,-140,18,''],
+ ['Lorong Chuan',117,-114,2,'road'],['Central Expressway (CTE)',-193,-153,2,'road'],['Ang Mo Kio Ave 1',145,369,2,'road'],['Braddell Road',33,-815,2,'road'],['Serangoon Ave 3',279,69,2,'road'],
+ ['500 m',0,-500,2,'ring'],['1 km',0,-1000,2,'ring'],...BLK.map(b=>['Block '+b.n+' · '+b.floors+' storeys',b.x,b.y,b.h+2,'blk'])];
+const lh=document.getElementById('labels');
+const labels=L.map(([t,x,y,h,c])=>{const d=document.createElement('div');d.className='lbl '+c;d.textContent=t;lh.append(d);return{d,v:V(x,y,h),c}});
+
+// sun
+const hour=document.getElementById('hour'),out=document.getElementById('hourOut'),month=document.getElementById('month');
+function setSun(){const t=+hour.value,dec=+month.value*Math.PI/180,lat=1.352*Math.PI/180,H=(t-13.1)*15*Math.PI/180;
+  const el=Math.asin(Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(H));
+  const az=Math.atan2(-Math.sin(H),Math.tan(dec)*Math.cos(lat)-Math.sin(lat)*Math.cos(H));
+  const e=Math.sin(az)*Math.cos(el),n=Math.cos(az)*Math.cos(el),u=Math.max(.04,Math.sin(el));
+  sun.position.set(e*2000,u*2000,-n*2000);sun.target.position.set(0,0,0);
+  const warm=Math.min(1,u*2.5);sun.color.setRGB(1,.78+.2*warm,.6+.35*warm);sun.intensity=.6+2*Math.min(1,u*2);SKY.uSun.value.set(e,Math.max(u,.02),-n).normalize();SKY.uWarm.value=warm;facMat.emissiveIntensity=Math.max(0,1-warm*1.6)*.9;crownMat.emissiveIntensity=Math.max(0,1-warm*1.4)*1.1;
+  const hh=Math.floor(t),mm=Math.round((t-hh)*60);out.textContent=`${(hh+11)%12+1}:${String(mm).padStart(2,'0')} ${hh<12?'am':'pm'}`}
+hour.oninput=setSun;month.onchange=setSun;setSun();
+
+// views
+const PROJ=V(0,0,40);let RECENTRE=false;
+const views={over:[V(-460,-560,300),PROJ],river:[V(360,110,40),V(0,0,55)],gw:[V(-170,-210,120),V(0,0,45)],top:[V(0,-1,1500),V(0,0,0)]};
+let goal=null;const setView=k=>{goal=views[k];for(const b of['over','river','gw','top'])document.getElementById('v-'+b).setAttribute('aria-pressed',b===k)};
+camera.position.copy(views.over[0]);controls.target.copy(views.over[1]);
+for(const k of['over','river','gw','top'])document.getElementById('v-'+k).onclick=()=>setView(k);
+controls.addEventListener('start',()=>{goal=null;clearTimeout(window.__dt);document.body.classList.add('drag')});
+controls.addEventListener('end',()=>{window.__dt=setTimeout(()=>document.body.classList.remove('drag'),700)});
+{const tt=document.getElementById('tToggle'),tb=document.getElementById('tBody'),tc=document.getElementById('title'),to=document.getElementById('tOpen');
+ tt.onclick=()=>{const o=tt.getAttribute('aria-expanded')!=='true';tt.setAttribute('aria-expanded',o);tb.hidden=!o;tt.textContent=o?'Less':'Details'};
+ document.getElementById('tClose').onclick=()=>{tc.classList.add('hide');to.classList.remove('hide');to.focus()};
+ to.onclick=()=>{to.classList.add('hide');tc.classList.remove('hide');tt.focus()};
+ document.getElementById('compass').onclick=()=>setView('top');
+ const bar=document.getElementById('bar'),setBH=()=>document.documentElement.style.setProperty('--barH',bar.offsetHeight+'px');new ResizeObserver(setBH).observe(bar);setBH();
+ const rc=()=>{RECENTRE=true};renderer.domElement.addEventListener('wheel',rc,{passive:true});renderer.domElement.addEventListener('touchmove',e=>{if(e.touches.length>1)rc()},{passive:true})}
+const tb=document.getElementById('t-old');tb.onclick=()=>{const on=tb.getAttribute('aria-pressed')!=='true';tb.setAttribute('aria-pressed',on);old.visible=on;opus.visible=!on;tb.textContent=on?'Show One Chuan Grove':'Show today’s site'};
+
+const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<600?58:40;camera.updateProjectionMatrix()};
+new ResizeObserver(resize).observe(host);resize();
+const tmp=new THREE.Vector3();
+const NEEDLE=document.getElementById('needle');let lastT=performance.now();
+renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.1,(now-lastT)/1000);lastT=now;
+  SKY.uT.value+=dt;SWAY.value+=dt;if(CARS.step)CARS.step(dt);skyDome.position.copy(camera.position);
+  if(RECENTRE&&!goal){controls.target.lerp(PROJ,.1);if(controls.target.distanceTo(PROJ)<.5)RECENTRE=false}
+  {const fx=controls.target.x-camera.position.x,fz=controls.target.z-camera.position.z;NEEDLE.style.transform=`rotate(${Math.atan2(-fx,-fz)}rad)`}
+  if(goal){camera.position.lerp(goal[0],.07);controls.target.lerp(goal[1],.07);if(camera.position.distanceTo(goal[0])<.5)goal=null}
+  controls.update();renderer.render(scene,camera);
+  const w=host.clientWidth,h=host.clientHeight;
+  for(const l of labels){tmp.copy(l.v).project(camera);const dd=camera.position.distanceTo(l.v);const vis=tmp.z<1&&Math.abs(tmp.x)<1.1&&Math.abs(tmp.y)<1.1&&dd<2400&&(l.c!=='blk'||dd<430)&&(l.c!=='main'||dd>330);
+    l.d.style.display=vis?'':'none';if(vis)l.d.style.transform=`translate(${(tmp.x*.5+.5)*w}px,${(-tmp.y*.5+.5)*h}px) translate(-50%,-100%)`}
+});
+window.__X={scene,camera,controls,renderer,setView};
+document.getElementById('load').remove();
+}
+</script>
+</body>
+</html>

@@ -17,41 +17,42 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:linear-gradient(180deg,light-dark(#8fb0cc,#1c2733) 0%,light-dark(#f1e3cf,#15181a) 62%);color:var(--ink);font:15px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
-#view{position:fixed;inset:0}#view canvas{display:block;width:100%;height:100%;touch-action:none}
+#view{position:fixed;left:0;right:0;top:0;bottom:var(--barH,52px)}#view canvas{display:block;width:100%;height:100%;touch-action:none}
 .card{position:fixed;background:var(--card);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(6px);box-shadow:0 6px 24px #0000001a}
-#title{top:10px;left:10px;padding:7px 8px 7px 12px;max-width:300px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}
-#title h1{font-size:15px;line-height:1.2;margin:0;font-weight:800}
-#title p{margin:0;font-size:12.5px;opacity:.8;grid-column:1/-1}
-#title p,#title dl{display:none}#title.open p{display:block}#title.open dl{display:grid}
-#tmore{min-height:30px;padding:0 10px;font-size:12.5px}
-#title dl{grid-template-columns:auto 1fr;gap:2px 12px;margin:4px 0 2px;font-size:12.5px;grid-column:1/-1}
+#title{top:10px;left:10px;padding:8px 8px 8px 14px;max-width:360px}
+.thead{display:flex;align-items:center;gap:8px}.ttxt{flex:1;display:flex;flex-direction:column;line-height:1.2}.ttxt b{font-size:15px;font-weight:800}.ttxt small{font-size:11.5px;opacity:.65;margin-top:2px}
+#tToggle{min-height:34px;padding:0 12px;border-radius:999px}#tClose{min-height:34px;min-width:34px;padding:0;border:0;font-size:15px;opacity:.7}
+#tBody{padding:8px 6px 4px 0;font-size:13.5px}#tBody p{margin:0 0 8px}.tnote{font-size:11.5px;opacity:.75;border-top:1px solid var(--line);padding-top:8px;margin-top:8px!important}.tnote b{color:var(--acc)}
+#tOpen{top:10px;left:10px;border-radius:999px;min-height:34px;padding:0 14px;font-weight:700}
+#compass{top:10px;right:10px;width:60px;height:60px;min-height:0;padding:3px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}#compass svg{display:block;overflow:visible}#needle{transform-origin:32px 32px}
+body.drag .card{opacity:.22;transition:opacity .25s}.card{transition:opacity .4s}
+#title h1{font-size:22px;line-height:1.1;margin:0 0 6px;font-weight:800}
+#title p{margin:0;font-size:13px;opacity:.8}
+#title dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:10px 0 0;font-size:13px}
 #title dt{opacity:.65}#title dd{margin:0;font-weight:600}
-#bar{left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;flex-wrap:wrap;justify-content:center;align-items:center;width:max-content;max-width:calc(100% - 28px)}
-button,select{font:600 13px "Plus Jakarta Sans",system-ui,sans-serif;min-height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+#bar{left:0;right:0;bottom:0;border-radius:0;border-width:1px 0 0;box-shadow:0 -4px 16px #00000012;display:flex;gap:4px;padding:6px 8px;flex-wrap:wrap;justify-content:center;align-items:center;}
+button,select{font:600 13px "Plus Jakarta Sans",system-ui,sans-serif;min-height:36px;padding:0 9px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .sun{display:flex;align-items:center;gap:8px;padding:0 8px;font-size:13px;font-weight:600}
-.sun input{width:110px;accent-color:var(--acc)}
+.sun input{width:96px;accent-color:var(--acc)}
 .sun output{min-width:44px;font-variant-numeric:tabular-nums}
 .sep{width:1px;align-self:stretch;background:var(--line);margin:4px 2px}
-#note{right:14px;top:84px;max-width:280px;padding:10px 12px;font-size:12px;opacity:.9}
+#note{right:14px;top:14px;max-width:280px;padding:10px 12px;font-size:12px;opacity:.9}
 #note b{color:var(--acc)}
 .lbl{position:fixed;left:0;top:0;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 2px 8px #0000001f}
 .lbl.road,.lbl.water,.lbl.ring{background:none;border:0;box-shadow:none;font-weight:600;opacity:.75}
 .lbl.water{color:#2f6f8f;font-style:italic}.lbl.ring{color:var(--acc)}
 .lbl.main{background:var(--acc);color:#fff;border-color:var(--acc);font-size:14px;padding:4px 10px}
 .lbl.mrt::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#c2410c;margin-right:6px;vertical-align:1px}
-#load{position:fixed;inset:0;display:grid;place-items:center;font-weight:600;opacity:.7}
+#load{position:fixed;left:0;right:0;top:0;bottom:var(--barH,52px);display:grid;place-items:center;font-weight:600;opacity:.7}
 .hide{display:none!important}
-/* compass: turns with the view; tap to face north */
-#compass{position:fixed;top:10px;right:10px;width:62px;height:62px;padding:0;min-height:0;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px #0000002a;backdrop-filter:blur(6px);display:grid;place-items:center}
-#compass svg{width:56px;height:56px;display:block}
-#compass .rose{transform-origin:50% 50%}
-@media(max-width:600px){#compass{width:50px;height:50px;top:auto;bottom:56px}#compass svg{width:44px;height:44px}}
-/* panels step out of the way while the model is being moved */
-.card{transition:opacity .25s}body.moving .card{opacity:.12}
 @media(max-width:1000px){#note{display:none}}
-@media(max-width:600px){#title{max-width:calc(100% - 20px)}#title h1{font-size:14px}button,select{padding:0 8px;font-size:12px;min-height:32px}.sun input{width:80px}.sep{display:none}#bar{gap:3px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:calc(100% - 20px);max-width:none;scrollbar-width:none}#bar>*{flex:none}}
+@media(max-width:600px){#title{max-width:calc(100% - 84px)}#compass{width:50px;height:50px}#compass svg{width:42px;height:42px}button,select{padding:0 9px;font-size:13px}.sun input{width:90px}.sep{display:none}}
+
+/* phone fit (findsgproperties.com): roomier info box title, one swipeable control row */
+@media(max-width:600px){.ttxt b{font-size:13.5px}.ttxt small{display:none}.ttxt{min-width:0}#tToggle{padding:0 8px;font-size:12px;min-height:32px}#tClose{min-height:32px;padding:0 8px}
+#bar{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}#bar::-webkit-scrollbar{display:none}#bar>*{flex:none}}
 </style>
 </head>
 <body>
@@ -59,7 +60,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div id="view"></div>
 <div id="labels"></div>
 <div id="title" class="card">
-  <h1>The River Opus and its surroundings</h1><button id="tmore" aria-expanded="false" aria-controls="title">Details</button>
+  <div class="thead"><div class="ttxt"><b>The River Opus and its surroundings</b><small>Indicative massing only</small></div>
+    <button id="tToggle" aria-expanded="false" aria-controls="tBody">Details</button>
+    <button id="tClose" aria-label="Close this box" title="Close">✕</button></div>
+  <div id="tBody" hidden>
+  
   <p>1 km around the site. Drag to rotate, scroll or pinch to zoom, right-drag to pan.</p>
   <dl>
     <dt>Address</dt><dd>489–497 River Valley Road</dd>
@@ -67,29 +72,24 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
     <dt>Homes</dt><dd>≈407, over a retail podium</dd>
     <dt>Tenure</dt><dd>999-year leasehold</dd>
   </dl>
+  <p class="tnote"><b>Indicative massing only.</b> The River Opus is modelled from published facts only (the developer has not released artist’s impressions); tower shapes, positions and look are not to scale and do not show the final design. Surrounding buildings from © OpenStreetMap contributors; <span id="estpct">some</span> of their heights are estimated; colours, windows, trees, clouds and traffic are illustrative.</p></div>
 </div>
-<div id="note" class="card"><b>Indicative massing only.</b> The River Opus is modelled from published facts only (the developer has not released artist’s impressions); tower shapes, positions and look are not to scale and do not show the final design. Surrounding buildings from © OpenStreetMap contributors; <span id="estpct">some</span> of their heights are estimated; colours, windows and trees are illustrative.</div>
-<button id="compass" class="card" aria-label="Compass. Tap to turn the view so north is up" title="Tap to face north">
-  <svg viewBox="0 0 56 56" aria-hidden="true"><g class="rose">
-    <circle cx="28" cy="28" r="25" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="1.5"/>
-    <path d="M28 14 L32.5 28 L28 26 L23.5 28 Z" fill="#c62828"/>
-    <path d="M28 42 L32.5 28 L28 30 L23.5 28 Z" fill="currentColor" fill-opacity=".35"/>
-    <text x="28" y="12" text-anchor="middle" font-size="9" font-weight="800" fill="#c62828">N</text>
-    <text x="47.5" y="30.5" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" fill-opacity=".7">E</text>
-    <text x="28" y="50.5" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" fill-opacity=".7">S</text>
-    <text x="8.5" y="30.5" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" fill-opacity=".7">W</text>
-  </g></svg>
+<button id="tOpen" class="card hide" aria-label="Show The River Opus details">ⓘ The River Opus</button>
+<button id="compass" class="card" aria-label="Compass. Tap for a north-up top view" title="North-up view">
+  <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+  <g id="needle"><path d="M32 8 L39 32 L32 29 L25 32Z" fill="#c8342b"/><path d="M32 56 L39 32 L32 35 L25 32Z" fill="currentColor" fill-opacity=".55"/>
+  <text x="32" y="6.5" font-size="9" font-weight="800" text-anchor="middle" fill="#c8342b" dominant-baseline="hanging" transform="translate(0,-5)">N</text></g></svg>
 </button>
 <div id="bar" class="card" role="toolbar" aria-label="View controls">
   <button id="v-over" aria-pressed="true">Overview</button>
-  <button id="v-river" aria-pressed="false">Across the river</button>
-  <button id="v-gw" aria-pressed="false">From Great World</button>
+  <button id="v-river" aria-pressed="false">Across river</button>
+  <button id="v-gw" aria-pressed="false">Great World</button>
   <button id="v-top" aria-pressed="false">Top view</button>
   <span class="sep"></span>
-  <button id="t-old" aria-pressed="false">Today’s buildings</button>
+  <button id="t-old" aria-pressed="false">Show today’s buildings</button>
   <span class="sep"></span>
   <label class="sun">Sun <input id="hour" type="range" min="7" max="19" step=".25" value="16"><output id="hourOut">4:00 pm</output></label>
-  <select id="month" aria-label="Season"><option value="-23.4">December</option><option value="0">March / September</option><option value="23.4">June</option></select>
+  <select id="month" aria-label="Season"><option value="-23.4">December</option><option value="0">Mar / Sep</option><option value="23.4">June</option></select>
 </div>
 
 <script type="importmap">
@@ -107,13 +107,30 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=
 renderer.toneMapping=THREE.ACESFilmicToneMapping;host.appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xe6ded2,900,2500);
 const camera=new THREE.PerspectiveCamera(40,1,1,6000);
-const roseEl=document.querySelector('#compass .rose');
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.maxPolarAngle=Math.PI*.495;controls.minDistance=20;controls.maxDistance=2600;
 const hemi=new THREE.HemisphereLight(0xe6eefa,0x8ea576,1.1);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffdfb8,2.8);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);
 Object.assign(sun.shadow.camera,{left:-1150,right:1150,top:1150,bottom:-1150,near:10,far:4000});sun.shadow.bias=-0.0004;sun.shadow.normalBias=.6;
 scene.add(sun,sun.target);
-const V=(x,y,h=0)=>new THREE.Vector3(x,h,-y);  // plan metres (east, north) -> world
+const V=(x,y,h=0)=>new THREE.Vector3(x,h,-y);
+// sky dome: gradient, sun glow and slow-drifting clouds lit by the sun (follows the sun slider)
+const SKY={uSun:{value:new THREE.Vector3(.5,.5,0)},uT:{value:0},uWarm:{value:1}};
+const skyDome=new THREE.Mesh(new THREE.SphereGeometry(4200,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,toneMapped:false,uniforms:SKY,
+ vertexShader:'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`varying vec3 vD;uniform vec3 uSun;uniform float uT,uWarm;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<6;i++){v+=a*nz(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+ void main(){vec3 d=normalize(vD);float y=max(d.y,0.);vec3 s=normalize(uSun);float sd=max(dot(d,s),0.);
+  vec3 zen=mix(vec3(.36,.52,.72),vec3(.40,.58,.80),uWarm);vec3 hor=mix(vec3(.98,.80,.62),vec3(.93,.90,.86),uWarm);
+  vec3 col=mix(hor,zen,smoothstep(0.,.35,pow(y,.6)));col+=vec3(1.,.72,.42)*pow(sd,10.)*.45*(1.2-uWarm)+vec3(1.,.9,.7)*pow(sd,200.)*.6;
+  if(d.y>0.){vec2 uv=d.xz/(d.y+.07)*.75+vec2(uT*.010,uT*.004);float n=fbm(uv);float n2=fbm(uv*2.1+vec2(3.1,1.7)-vec2(uT*.006,0.));
+   float cov=smoothstep(.46,.74,n*.78+n2*.32);cov*=smoothstep(.0,.035,d.y)*(1.-.35*smoothstep(.02,.0,d.y));
+   float lit=clamp(.55+.45*dot(normalize(vec3(d.x,0.,d.z)),normalize(vec3(s.x,0.,s.z)))+ (n2-.5)*.6,0.,1.);
+   vec3 cLit=mix(vec3(1.,.93,.86),vec3(1.,.74,.50),1.-uWarm);vec3 cSh=mix(vec3(.72,.76,.82),vec3(.62,.55,.60),1.-uWarm);
+   col=mix(col,mix(cSh,cLit,lit)+pow(sd,6.)*vec3(.35,.2,.05),cov*.92);}
+  gl_FragColor=vec4(col,1.);}`}));
+skyDome.renderOrder=-1;skyDome.frustumCulled=false;scene.add(skyDome);  // plan metres (east, north) -> world
 const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.9,...o});
 
 // ground, rings
@@ -131,6 +148,26 @@ order.forEach((t,ti)=>{const lines=D.r[t];if(!lines)return;const w=(D.rw[t]||4)/
     const a=[x1+nx,y1+ny],b=[x1-nx,y1-ny],cc=[x2-nx,y2-ny],d=[x2+nx,y2+ny];for(const p of[a,b,cc,a,cc,d])pos.push(p[0],0,-p[1])}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();
   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:roadCol[t]||0xd6d3cc,roughness:1,side:THREE.DoubleSide}));m.position.y=.35+ti*.04;m.receiveShadow=true;scene.add(m)});
+
+// traffic: small cars on the main roads, driving on the left
+const CARS=[];{const paths=[];for(const t of['primary','primary_link','secondary','tertiary'])for(const c of(D.r[t]||[])){const P=[],Ls=[0];
+   for(let i=0;i<c.length;i+=2)P.push([c[i],c[i+1]]);for(let i=1;i<P.length;i++)Ls.push(Ls[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+   if(Ls[Ls.length-1]>70&&Math.hypot(P[0][0],P[0][1])<1300)paths.push({P,Ls,len:Ls[Ls.length-1],w:(D.rw[t]||8)/2})}
+ let r=777;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+ const tot=paths.reduce((a,b)=>a+b.len,0),nC=Math.min(170,Math.round(tot/45));
+ const body=new THREE.InstancedMesh(new THREE.BoxGeometry(4.4,1.1,1.8).translate(0,.75,0),new THREE.MeshStandardMaterial({roughness:.35,metalness:.3}),nC);
+ const cab=new THREE.InstancedMesh(new THREE.BoxGeometry(2.3,.7,1.6).translate(-.2,1.6,0),new THREE.MeshStandardMaterial({color:0x27303a,roughness:.15,metalness:.4}),nC);
+ const cols=[0xf2f2f0,0xf2f2f0,0xc8ccd0,0x2b2e33,0x9ea4aa,0xb3262b,0x2d4f8a,0xe9e4d8],cc=new THREE.Color();
+ for(let k=0;k<nC;k++){let x=rnd()*tot,pi=0;while(x>paths[pi].len){x-=paths[pi].len;pi++}
+   const dir=rnd()<.5?1:-1;CARS.push({p:paths[pi],s:x,dir,v:(9+rnd()*6)*dir,lane:Math.max(1.6,paths[pi].w*.45)});body.setColorAt(k,cc.set(cols[Math.floor(rnd()*cols.length)]))}
+ body.castShadow=true;body.frustumCulled=cab.frustumCulled=false;scene.add(body,cab);
+ const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),one=new THREE.Vector3(1,1,1),pos=new THREE.Vector3();
+ CARS.step=(dt)=>{CARS.forEach((c,k)=>{const P=c.p.P,Ls=c.p.Ls;c.s+=c.v*dt;if(c.s>c.p.len)c.s-=c.p.len;if(c.s<0)c.s+=c.p.len;
+   let i=1;while(i<Ls.length-1&&Ls[i]<c.s)i++;const a=P[i-1],b=P[i],f=(c.s-Ls[i-1])/((Ls[i]-Ls[i-1])||1);
+   let dx=(b[0]-a[0])*c.dir,dy=(b[1]-a[1])*c.dir;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;
+   const x=a[0]+(b[0]-a[0])*f-dy*c.lane,y=a[1]+(b[1]-a[1])*f+dx*c.lane;   // left-hand traffic: offset to the left of travel
+   q.setFromEuler(e.set(0,Math.atan2(dy,dx),0));m.compose(pos.set(x,.72,-y),q,one);body.setMatrixAt(k,m);cab.setMatrixAt(k,m)});
+  body.instanceMatrix.needsUpdate=true;cab.instanceMatrix.needsUpdate=true}}
 
 // buildings: walls with a facade texture per type (generic, HDB, condo, office), roofs in their own colour
 const facadeTex=(draw)=>{const cv=document.createElement('canvas');cv.width=64;cv.height=64;draw(cv.getContext('2d'));const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/3.6,1/3.3);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
@@ -157,15 +194,35 @@ const bGeo=(list)=>{const sides={},cap={p:[],n:[],c:[]};const cw=new THREE.Color
   if(cap.p.length)grp.add(mk(cap,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9})));return grp};
 scene.add(bGeo(D.b));
 const old=bGeo(D.old);old.visible=false;scene.add(old);
-// trees
-{const n=D.t.length/2,geo=new THREE.IcosahedronGeometry(1,1),leaf=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({roughness:.95,flatShading:true}),n);
- const trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.25,.35,1,6),M(0x6b5440),n);
- const m=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),p=new THREE.Vector3(),c=new THREE.Color();const greens=[0x2f5f26,0x4c7f35,0x5e9440,0x7aa64a,0x3f7430];
- let r=12345;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
- for(let i=0;i<n;i++){const x=D.t[i*2],y=D.t[i*2+1],rad=2.6+rnd()*2.4,th=2+rnd()*2;
-  m.compose(p.set(x,th+rad*.8,-y),q,s.set(rad,rad*(.8+rnd()*.3),rad));leaf.setMatrixAt(i,m);leaf.setColorAt(i,c.set(greens[Math.floor(rnd()*greens.length)]));
-  m.compose(p.set(x,th/2+.3,-y),q,s.set(1,th+.6,1));trunk.setMatrixAt(i,m)}
- leaf.castShadow=leaf.receiveShadow=true;trunk.castShadow=true;scene.add(leaf,trunk)}
+// trees: leafy clusters (round + wide rain-tree shapes), a few pink flowering trees, gentle sway
+const SWAY={value:0};
+{let r=12345;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+ const canopy=(lumps,spread,flat)=>{const P=[],N=[],C=[];
+  for(let k=0;k<lumps;k++){const a=rnd()*6.283,rr=Math.pow(rnd(),.6)*spread,rad=.42+rnd()*.28,cx=Math.cos(a)*rr,cz=Math.sin(a)*rr,cy=(rnd()-.35)*flat*(1-rr*.5);
+   const g=new THREE.IcosahedronGeometry(rad,1),pa=g.attributes.position.array;
+   for(let v=0;v<pa.length;v+=3){const x=pa[v],y=pa[v+1],z=pa[v+2],l=Math.hypot(x,y,z)||1,j=1+(rnd()-.5)*.22;
+     P.push(cx+x*j,cy+y*j*.85,cz+z*j);N.push(x/l,y/l,z/l);const sh=.62+.38*Math.min(1,Math.max(0,(cy+y+.6)/1.4));C.push(sh,sh,sh)}
+   g.dispose()}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));return g};
+ const leafMat=new THREE.MeshStandardMaterial({roughness:.92,vertexColors:true});
+ leafMat.onBeforeCompile=sh=>{sh.uniforms.uT=SWAY;sh.vertexShader='uniform float uT;\n'+sh.vertexShader.replace('#include <begin_vertex>',
+  `#include <begin_vertex>
+   #ifdef USE_INSTANCING
+   float ph=instanceMatrix[3].x*.07+instanceMatrix[3].z*.05;
+   float k=max(position.y+.6,0.)*.07;transformed.x+=sin(uT*1.4+ph)*k;transformed.z+=cos(uT*1.1+ph*1.3)*k*.7;
+   #endif`)};
+ const geoA=canopy(7,.62,.55),geoB=canopy(9,.95,.28);
+ const greens=[0x2f5f26,0x3f7430,0x4c7f35,0x5e9440,0x6e9f45,0x7aa64a],pinks=[0xe48fb5,0xf0a3c4,0xd97aa6];
+ const n=D.t.length/2,ids=[[],[]];for(let i=0;i<n;i++)ids[rnd()<.42?1:0].push(i);
+ const trunkAll=new THREE.InstancedMesh(new THREE.CylinderGeometry(.22,.32,1,6),M(0x5e4a3a),n);
+ const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),sc=new THREE.Vector3(),p=new THREE.Vector3(),c=new THREE.Color();let ti=0;
+ [geoA,geoB].forEach((geo,gi)=>{const L=ids[gi],leaf=new THREE.InstancedMesh(geo,leafMat,L.length);
+  L.forEach((i,k)=>{const x=D.t[i*2],y=D.t[i*2+1],big=gi?1.25:1,rad=(2.4+rnd()*2.2)*big,th=(2.2+rnd()*2.2)*(gi?1.2:1);
+   q.setFromEuler(e.set(0,rnd()*6.28,0));m.compose(p.set(x,th+rad*.55,-y),q,sc.set(rad,rad*(gi?.75:.95),rad));leaf.setMatrixAt(k,m);
+   const bloom=rnd()<.06;c.set(bloom?pinks[Math.floor(rnd()*3)]:greens[Math.floor(rnd()*greens.length)]);c.offsetHSL(0,0,(rnd()-.5)*.05);leaf.setColorAt(k,c);
+   m.compose(p.set(x,th/2+.3,-y),q.identity(),sc.set(1,th+.6,1));trunkAll.setMatrixAt(ti++,m)});
+  leaf.castShadow=leaf.receiveShadow=true;scene.add(leaf)});
+ trunkAll.castShadow=true;scene.add(trunkAll)}
 document.getElementById('estpct').textContent=Math.round(D.stats.estimated/D.stats.buildings*100)+'%';
 
 // The River Opus (indicative massing)
@@ -208,46 +265,44 @@ function setSun(){const t=+hour.value,dec=+month.value*Math.PI/180,lat=1.29*Math
   const az=Math.atan2(-Math.sin(H),Math.tan(dec)*Math.cos(lat)-Math.sin(lat)*Math.cos(H));
   const e=Math.sin(az)*Math.cos(el),n=Math.cos(az)*Math.cos(el),u=Math.max(.04,Math.sin(el));
   sun.position.set(e*2000,u*2000,-n*2000);sun.target.position.set(0,0,0);
-  const warm=Math.min(1,u*2.5);sun.color.setRGB(1,.78+.2*warm,.6+.35*warm);sun.intensity=.6+2*Math.min(1,u*2);
+  const warm=Math.min(1,u*2.5);sun.color.setRGB(1,.78+.2*warm,.6+.35*warm);sun.intensity=.6+2*Math.min(1,u*2);SKY.uSun.value.set(e,Math.max(u,.02),-n).normalize();SKY.uWarm.value=warm;
   const hh=Math.floor(t),mm=Math.round((t-hh)*60);out.textContent=`${(hh+11)%12+1}:${String(mm).padStart(2,'0')} ${hh<12?'am':'pm'}`}
 hour.oninput=setSun;month.onchange=setSun;setSun();
 
 // views
-const views={over:[V(-520,-640,520),V(0,-40,20)],river:[V(-175,-140,22),V(5,-40,45)],gw:[V(600,60,190),V(0,-50,40)],top:[V(0,-1,1700),V(0,0,0)]};
-let goal=null,spin=null;const setView=k=>{goal=views[k];for(const b of['over','river','gw','top'])document.getElementById('v-'+b).setAttribute('aria-pressed',b===k)};
+const PROJ=V(-5,-40,30);let RECENTRE=false;
+const views={over:[V(-520,-640,330),PROJ],river:[V(-175,-140,22),V(-5,-40,45)],gw:[V(600,60,190),PROJ],top:[V(-5,-41,1700),V(-5,-40,0)]};
+let goal=null;const setView=k=>{goal=views[k];for(const b of['over','river','gw','top'])document.getElementById('v-'+b).setAttribute('aria-pressed',b===k)};
 camera.position.copy(views.over[0]);controls.target.copy(views.over[1]);
 for(const k of['over','river','gw','top'])document.getElementById('v-'+k).onclick=()=>setView(k);
-controls.addEventListener('start',()=>{goal=null;spin=null});
-const tb=document.getElementById('t-old');tb.onclick=()=>{const on=tb.getAttribute('aria-pressed')!=='true';tb.setAttribute('aria-pressed',on);old.visible=on;opus.visible=!on;tb.textContent=on?'The River Opus':'Today’s buildings'};
+controls.addEventListener('start',()=>{goal=null;clearTimeout(window.__dt);document.body.classList.add('drag')});
+controls.addEventListener('end',()=>{window.__dt=setTimeout(()=>document.body.classList.remove('drag'),700)});
+{const tt=document.getElementById('tToggle'),tb=document.getElementById('tBody'),tc=document.getElementById('title'),to=document.getElementById('tOpen');
+ tt.onclick=()=>{const o=tt.getAttribute('aria-expanded')!=='true';tt.setAttribute('aria-expanded',o);tb.hidden=!o;tt.textContent=o?'Less':'Details'};
+ document.getElementById('tClose').onclick=()=>{tc.classList.add('hide');to.classList.remove('hide');to.focus()};
+ to.onclick=()=>{to.classList.add('hide');tc.classList.remove('hide');tt.focus()};
+ document.getElementById('compass').onclick=()=>setView('top');
+ const bar=document.getElementById('bar'),setBH=()=>document.documentElement.style.setProperty('--barH',bar.offsetHeight+'px');new ResizeObserver(setBH).observe(bar);setBH();
+ const rc=()=>{RECENTRE=true};renderer.domElement.addEventListener('wheel',rc,{passive:true});renderer.domElement.addEventListener('touchmove',e=>{if(e.touches.length>1)rc()},{passive:true})}
+const tb=document.getElementById('t-old');tb.onclick=()=>{const on=tb.getAttribute('aria-pressed')!=='true';tb.setAttribute('aria-pressed',on);old.visible=on;opus.visible=!on;tb.textContent=on?'Show The River Opus':'Show today’s buildings'};
 
 const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<600?58:40;camera.updateProjectionMatrix()};
 new ResizeObserver(resize).observe(host);resize();
 const tmp=new THREE.Vector3();
-renderer.setAnimationLoop(()=>{
+const NEEDLE=document.getElementById('needle');let lastT=performance.now();
+renderer.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min(.1,(now-lastT)/1000);lastT=now;
+  SKY.uT.value+=dt;SWAY.value+=dt;if(CARS.step)CARS.step(dt);skyDome.position.copy(camera.position);
+  if(RECENTRE&&!goal){controls.target.lerp(PROJ,.1);if(controls.target.distanceTo(PROJ)<.5)RECENTRE=false}
+  {const fx=controls.target.x-camera.position.x,fz=controls.target.z-camera.position.z;NEEDLE.style.transform=`rotate(${Math.atan2(-fx,-fz)}rad)`}
   if(goal){camera.position.lerp(goal[0],.07);controls.target.lerp(goal[1],.07);if(camera.position.distanceTo(goal[0])<.5)goal=null}
-  if(spin){spin.t=Math.min(1,spin.t+.04);const k=1-(1-spin.t)**3,az=spin.a0*(1-k),t=controls.target,o=camera.position.clone().sub(t),r=Math.max(Math.hypot(o.x,o.z),1e-3);
-    camera.position.set(t.x+r*Math.sin(az),camera.position.y,t.z+r*Math.cos(az));if(spin.t>=1)spin=null}
   controls.update();renderer.render(scene,camera);
-  // compass: screen-up direction on the ground; north is -Z in this model
-  {const e=camera.matrixWorld.elements,ux=e[4],uz=e[6],fx=-e[8],fz=-e[10];const hx=Math.abs(ux)+Math.abs(uz)>1e-3?ux:fx,hz=Math.abs(ux)+Math.abs(uz)>1e-3?uz:fz;
-   const hd=Math.atan2(hx,-hz)*180/Math.PI;roseEl.style.transform=`rotate(${-hd}deg)`}
   const w=host.clientWidth,h=host.clientHeight;
   for(const l of labels){tmp.copy(l.v).project(camera);const vis=tmp.z<1&&Math.abs(tmp.x)<1.1&&Math.abs(tmp.y)<1.1&&camera.position.distanceTo(l.v)<2400;
     l.d.style.display=vis?'':'none';if(vis)l.d.style.transform=`translate(${(tmp.x*.5+.5)*w}px,${(-tmp.y*.5+.5)*h}px) translate(-50%,-100%)`}
 });
 window.__X={scene,camera,controls,renderer,setView};
-document.getElementById('compass').onclick=()=>{goal=null;spin={a0:controls.getAzimuthalAngle(),t:0}};
 document.getElementById('load').remove();
 }
-</script>
-<script>
-(function(){var t=document.getElementById("title"),b=document.getElementById("tmore");
-b.onclick=function(){var o=!t.classList.contains("open");t.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.textContent=o?"Hide":"Details"};
-var v=document.getElementById("view"),tm;
-function on(){clearTimeout(tm);document.body.classList.add("moving")}
-function off(){clearTimeout(tm);tm=setTimeout(function(){document.body.classList.remove("moving")},350)}
-v.addEventListener("pointerdown",on);addEventListener("pointerup",off);addEventListener("pointercancel",off);
-v.addEventListener("wheel",function(){on();off()},{passive:true});})();
 </script>
 </body>
 </html>
